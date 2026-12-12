@@ -57,7 +57,7 @@ public partial class ProfilePersistenceCoordinator : Node
         FlushNow();
     }
 
-    private string Snapshot() => JsonSerializer.Serialize(GameProfileRecord.Create(_session!.Profile), GameJson.Default);
+    private string Snapshot() => JsonSerializer.Serialize(GameProfileRecord.Create(_session!.Profile), GameGodotJson.Default);
 
     private static void TryPersist(Action action)
     {

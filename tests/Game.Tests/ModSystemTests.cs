@@ -371,9 +371,9 @@ public sealed class ModSystemTests
     {
         var json = JsonSerializer.Serialize(
             new ModVersionReference("addon", "1", SaveImpact.Structural),
-            GameJson.Default);
+            GameApplicationJson.Default);
 
-        var reference = JsonSerializer.Deserialize<ModVersionReference>(json, GameJson.Default);
+        var reference = JsonSerializer.Deserialize<ModVersionReference>(json, GameApplicationJson.Default);
 
         Assert.NotNull(reference);
         Assert.Equal(SaveImpact.Structural, reference.SaveImpact);

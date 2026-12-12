@@ -106,7 +106,7 @@ public sealed class LocalSaveStore
 		}
 
 		Directory.CreateDirectory(directoryPath);
-		var json = JsonSerializer.Serialize(envelope, GameJson.Default);
+		var json = JsonSerializer.Serialize(envelope, GameGodotJson.Default);
 		AtomicTextFile.Write(absolutePath, json, saveId.Kind == LocalSaveKind.Auto ? absolutePath + ".bak" : null);
 		Game.Logger.Info($"Saved {GetLogName(saveId)} to '{absolutePath}'.");
 		return absolutePath;
@@ -222,7 +222,7 @@ public sealed class LocalSaveStore
 		try
 		{
 			var json = File.ReadAllText(absolutePath);
-			var rawEnvelope = JsonSerializer.Deserialize<LocalSaveEnvelope>(json, GameJson.Default);
+			var rawEnvelope = JsonSerializer.Deserialize<LocalSaveEnvelope>(json, GameGodotJson.Default);
 			if (rawEnvelope is null)
 			{
 				Game.Logger.Warning($"Save file could not be deserialized: {absolutePath}");

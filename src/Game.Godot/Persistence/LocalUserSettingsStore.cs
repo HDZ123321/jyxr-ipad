@@ -27,7 +27,7 @@ public sealed class LocalUserSettingsStore
 		}
 
 		Directory.CreateDirectory(directoryPath);
-		var json = JsonSerializer.Serialize(settings, GameJson.Default);
+		var json = JsonSerializer.Serialize(settings, GameGodotJson.Default);
 		AtomicTextFile.Write(absolutePath, json);
 		Logger.Info($"Saved user settings to '{absolutePath}'.");
 		return absolutePath;
@@ -45,7 +45,7 @@ public sealed class LocalUserSettingsStore
 		try
 		{
 			var json = File.ReadAllText(absolutePath);
-			var loadedSettings = JsonSerializer.Deserialize<UserSettingsRecord>(json, GameJson.Default);
+			var loadedSettings = JsonSerializer.Deserialize<UserSettingsRecord>(json, GameGodotJson.Default);
 			if (loadedSettings is null)
 			{
 				Logger.Warning($"User settings could not be deserialized: {absolutePath}");

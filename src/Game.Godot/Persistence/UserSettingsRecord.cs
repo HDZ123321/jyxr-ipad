@@ -16,11 +16,10 @@ public sealed record UserSettingsRecord(
 	bool LargeMapMovementAnimationEnabled,
 	ScreenAspectMode ScreenAspectMode,
 	WindowDisplayMode WindowDisplayMode,
-	float LargeMapZoom)
+	float LargeMapZoom,
+	bool HideBattleHudDuringAutomatedTurns = true)
 {
 	public const int CurrentVersion = 9;
-
-	public bool HideBattleHudDuringAutomatedTurns { get; init; } = true;
 
 	public static UserSettingsRecord Default { get; } = new(
 		CurrentVersion,

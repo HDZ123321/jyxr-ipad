@@ -127,21 +127,9 @@ public static class BundledModInstaller
             return false;
         }
 
-        foreach (var directory in Directory.EnumerateDirectories(projectDataRoot.ModsDirectoryPath))
-        {
-            var folderName = Path.GetFileName(directory);
-            if (folderName.StartsWith('.'))
-            {
-                continue;
-            }
-
-            if (ModFilePathResolver.ResolveFile(directory, ModManifest.FileName) is not null)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return new ModRegistry(projectDataRoot)
+            .DiscoverMods()
+            .Any(static mod => mod.Manifest.Type == ModType.Game);
     }
 
     public static BundledModInstallResult EnsureInitialized(

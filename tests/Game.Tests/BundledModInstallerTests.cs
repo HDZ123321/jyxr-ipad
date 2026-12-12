@@ -125,9 +125,48 @@ public sealed class BundledModInstallerTests : IDisposable
         Assert.Equal("CoreFoundation unavailable", probeDiagnostic.DiagnosticError);
     }
 
+    [Fact]
+    public void InstallsMissingBundledGameModWhenOnlyAddonExistsInUserMods()
+    {
+        var bundledRoot = Path.Combine(_root, "bundled_mods");
+        var dataRoot = ProjectDataRoot.FromPath(Path.Combine(_root, "documents"));
+        CreateValidMod(Path.Combine(bundledRoot, "jyxr-base"), "jyxr-base", "game");
+        CreateValidMod(Path.Combine(bundledRoot, "addon-a"), "addon-a", "addon");
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "addon-a"), "addon-a", "addon");
+
+        Assert.False(BundledModInstaller.HasAnyInstalledMod(dataRoot));
+
+        var result = BundledModInstaller.EnsureInitialized(bundledRoot, dataRoot);
+
+        Assert.Equal(BundledModInstallStatus.Installed, result.Status);
+        Assert.Equal(["jyxr-base"], result.InstalledModIds);
+        Assert.True(BundledModInstaller.HasAnyInstalledMod(dataRoot));
+    }
+
+    [Fact]
+    public void DiscoverModsWithDiagnosticsReportsInvalidModManifestWithoutHidingValidMods()
+    {
+        var dataRoot = ProjectDataRoot.FromPath(Path.Combine(_root, "documents"));
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base"), "jyxr-base", "game");
+        var brokenDir = Path.Combine(dataRoot.ModsDirectoryPath, "broken-mod");
+        Directory.CreateDirectory(brokenDir);
+        File.WriteAllText(Path.Combine(brokenDir, "mod.json"), "{ \"id\": \"broken-mod\" }");
+        Directory.CreateDirectory(Path.Combine(dataRoot.ModsDirectoryPath, "unrelated-folder"));
+        Directory.CreateDirectory(Path.Combine(dataRoot.ModsDirectoryPath, ".installing-temp"));
+
+        var discovery = new ModRegistry(dataRoot).DiscoverModsWithDiagnostics();
+
+        var loaded = Assert.Single(discovery.Mods);
+        Assert.Equal("jyxr-base", loaded.ModId);
+        var failure = Assert.Single(discovery.Failures);
+        Assert.Equal(brokenDir, failure.ModDirectoryPath);
+        Assert.Contains("Required mod manifest field", failure.Reason);
+    }
+
     private static void CreateValidMod(string modDirectory, string modId, string modType)
     {
         Directory.CreateDirectory(Path.Combine(modDirectory, "data"));
+        var saveImpact = string.Equals(modType, "game", StringComparison.Ordinal) ? "structural" : "gameplay";
         File.WriteAllText(
             Path.Combine(modDirectory, "mod.json"),
             $$"""
@@ -137,7 +176,7 @@ public sealed class BundledModInstallerTests : IDisposable
               "version": "1.0.0",
               "type": "{{modType}}",
               "dependencies": [],
-              "saveImpact": "structural"
+              "saveImpact": "{{saveImpact}}"
             }
             """);
     }

@@ -44,7 +44,7 @@ public sealed class LocalProfileStore
 		try
 		{
 			var json = File.ReadAllText(absolutePath);
-			var loadedProfile = JsonSerializer.Deserialize<GameProfileRecord>(json, GameJson.Default);
+			var loadedProfile = JsonSerializer.Deserialize<GameProfileRecord>(json, GameGodotJson.Default);
 			if (loadedProfile is null)
 			{
 				Logger.Warning($"Global profile could not be deserialized: {absolutePath}");

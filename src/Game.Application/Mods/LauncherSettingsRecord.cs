@@ -33,7 +33,7 @@ public sealed class LauncherSettingsStore
         try
         {
             var json = File.ReadAllText(_settingsPath);
-            var settings = JsonSerializer.Deserialize<LauncherSettingsRecord>(json, GameJson.Default);
+            var settings = JsonSerializer.Deserialize<LauncherSettingsRecord>(json, GameApplicationJson.Default);
             return settings is { Version: LauncherSettingsRecord.CurrentVersion, EnabledAddonIds: not null }
                 ? settings
                 : LauncherSettingsRecord.Empty;
@@ -54,7 +54,7 @@ public sealed class LauncherSettingsStore
         }
 
         Directory.CreateDirectory(directoryPath);
-        var json = JsonSerializer.Serialize(settings, GameJson.Default);
+        var json = JsonSerializer.Serialize(settings, GameApplicationJson.Default);
 		AtomicTextFile.Write(_settingsPath, json);
     }
 }

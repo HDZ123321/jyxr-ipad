@@ -305,9 +305,25 @@ public partial class ModLauncherPanel : Control
 		_showcasePage.SetRefreshButtonText("重新扫描");
 		try
 		{
-			var mods = new ModRegistry(_projectDataRoot).DiscoverMods();
+			var discovery = new ModRegistry(_projectDataRoot).DiscoverModsWithDiagnostics();
+			foreach (var failure in discovery.Failures)
+			{
+				_logger.Error($"Failed to load mod at '{failure.ModDirectoryPath}': {failure.Reason}", failure.Exception);
+			}
+
 			var settings = new LauncherSettingsStore(_projectDataRoot.LauncherSettingsPath).LoadOrEmpty();
-			_showcasePage.Configure(mods, settings);
+			_showcasePage.Configure(discovery.Mods, settings);
+			if (discovery.Failures.Count > 0)
+			{
+				var first = discovery.Failures[0];
+				var folderName = Path.GetFileName(first.ModDirectoryPath);
+				var suffix = discovery.Failures.Count > 1
+					? $"（另有 {discovery.Failures.Count - 1} 个 MOD 加载失败）"
+					: string.Empty;
+				_showcasePage.ShowLoadError($"MOD「{folderName}」加载失败：{first.Reason}{suffix}");
+				return discovery.Mods.Count > 0;
+			}
+
 			return true;
 		}
 		catch (Exception exception)

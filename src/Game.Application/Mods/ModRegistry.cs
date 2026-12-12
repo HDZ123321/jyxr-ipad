@@ -3,6 +3,15 @@ using Game.Core.Serialization;
 
 namespace Game.Application.Mods;
 
+public sealed record ModLoadFailure(
+    string ModDirectoryPath,
+    string Reason,
+    Exception Exception);
+
+public sealed record ModDiscoveryResult(
+    IReadOnlyList<ModContext> Mods,
+    IReadOnlyList<ModLoadFailure> Failures);
+
 public sealed class ModRegistry
 {
     private static readonly HashSet<string> AllowedManifestFields =
@@ -37,24 +46,41 @@ public sealed class ModRegistry
         _projectDataRoot = projectDataRoot;
     }
 
-    public IReadOnlyList<ModContext> DiscoverMods()
+    public IReadOnlyList<ModContext> DiscoverMods() =>
+        DiscoverModsWithDiagnostics().Mods;
+
+    public ModDiscoveryResult DiscoverModsWithDiagnostics()
     {
         if (!Directory.Exists(_projectDataRoot.ModsDirectoryPath))
         {
-            return [];
+            return new ModDiscoveryResult([], []);
         }
 
         var mods = new List<ModContext>();
+        var failures = new List<ModLoadFailure>();
         foreach (var modDirectoryPath in Directory.EnumerateDirectories(_projectDataRoot.ModsDirectoryPath)
                      .OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
         {
-            if (TryLoadMod(modDirectoryPath, out var context))
+            var folderName = Path.GetFileName(modDirectoryPath);
+            if (folderName.StartsWith('.'))
             {
-                mods.Add(context);
+                continue;
+            }
+
+            try
+            {
+                mods.Add(LoadMod(_projectDataRoot, modDirectoryPath));
+            }
+            catch (Exception exception)
+            {
+                if (ModFilePathResolver.ResolveFile(modDirectoryPath, ModManifest.FileName) is not null)
+                {
+                    failures.Add(new ModLoadFailure(modDirectoryPath, exception.Message, exception));
+                }
             }
         }
 
-        return mods;
+        return new ModDiscoveryResult(mods, failures);
     }
 
     public ModContext LoadRequired(string modId)
@@ -81,7 +107,7 @@ public sealed class ModRegistry
 
         var json = File.ReadAllText(manifestPath);
         ValidateManifestFields(json, manifestPath);
-        var manifest = JsonSerializer.Deserialize<ModManifest>(json, GameJson.Default)
+        var manifest = JsonSerializer.Deserialize<ModManifest>(json, GameApplicationJson.Default)
             ?? throw new InvalidOperationException($"Unable to deserialize mod manifest: {manifestPath}");
         manifest.Validate();
 
@@ -93,20 +119,6 @@ public sealed class ModRegistry
 
         ValidatePackFiles(context);
         return context;
-    }
-
-    private bool TryLoadMod(string modDirectoryPath, out ModContext context)
-    {
-        try
-        {
-            context = LoadMod(_projectDataRoot, modDirectoryPath);
-            return true;
-        }
-        catch
-        {
-            context = null!;
-            return false;
-        }
     }
 
     private static void ValidateManifestFields(string json, string manifestPath)

@@ -1,5 +1,7 @@
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.Unicode;
 using Game.Core.Definitions;
 using Game.Core.Serialization;
 using Game.Core.Story;
@@ -54,10 +56,14 @@ public sealed partial class JsonContentLoader
     }
 
     private static JsonSerializerOptions CreateContentJson() =>
-        new(GameJson.Default)
+        new()
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             PropertyNameCaseInsensitive = false,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true,
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+            Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
+            TypeInfoResolver = GameJson.WithInitPropertyDefaults(GameContentJsonContext.Default),
         };
 }
