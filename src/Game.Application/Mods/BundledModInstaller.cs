@@ -11,8 +11,14 @@ public sealed record BundledModInstallResult(
     BundledModInstallStatus Status,
     IReadOnlyList<string> InstalledModIds);
 
+public sealed record BundledModsProbeResult(
+    string? ResolvedPath,
+    IReadOnlyList<string> ProbedPaths,
+    string? DiagnosticError = null);
+
 public static class BundledModInstaller
 {
+    public const string BundledModsFolderName = "bundled_mods";
     private static readonly HashSet<string> SkippedFileNames = new(StringComparer.OrdinalIgnoreCase)
     {
         ".DS_Store",
@@ -28,6 +34,90 @@ public static class BundledModInstaller
         ".git",
         "__MACOSX",
     };
+
+    public static BundledModsProbeResult ProbeBundledModsDirectory(
+        ProjectDataRoot projectDataRoot,
+        IEnumerable<string?> candidateBaseDirectories,
+        IEnumerable<string?>? siblingModBaseDirectories = null,
+        IEnumerable<string?>? directCandidatePaths = null,
+        string? diagnosticError = null)
+    {
+        ArgumentNullException.ThrowIfNull(projectDataRoot);
+        ArgumentNullException.ThrowIfNull(candidateBaseDirectories);
+
+        var probedPaths = new List<string>();
+        var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var normalizedUserModsPath = NormalizeFullPath(projectDataRoot.ModsDirectoryPath);
+
+        foreach (var baseDirectory in candidateBaseDirectories)
+        {
+            var normalizedBase = TryNormalizeRootedDirectory(baseDirectory);
+            if (normalizedBase is null)
+            {
+                continue;
+            }
+
+            var candidate = NormalizeFullPath(Path.Combine(normalizedBase, BundledModsFolderName));
+            if (seenPaths.Add(candidate))
+            {
+                probedPaths.Add(candidate);
+                if (Directory.Exists(candidate))
+                {
+                    return new BundledModsProbeResult(candidate, probedPaths);
+                }
+            }
+        }
+
+        if (directCandidatePaths is not null)
+        {
+            foreach (var directCandidate in directCandidatePaths)
+            {
+                var normalizedCandidate = TryNormalizeRootedDirectory(directCandidate);
+                if (normalizedCandidate is null)
+                {
+                    continue;
+                }
+
+                if (seenPaths.Add(normalizedCandidate))
+                {
+                    probedPaths.Add(normalizedCandidate);
+                    if (Directory.Exists(normalizedCandidate))
+                    {
+                        return new BundledModsProbeResult(normalizedCandidate, probedPaths);
+                    }
+                }
+            }
+        }
+
+        if (siblingModBaseDirectories is not null)
+        {
+            foreach (var baseDirectory in siblingModBaseDirectories)
+            {
+                var normalizedBase = TryNormalizeRootedDirectory(baseDirectory);
+                if (normalizedBase is null)
+                {
+                    continue;
+                }
+
+                var siblingMods = NormalizeFullPath(Path.Combine(normalizedBase, "mods"));
+                if (string.Equals(siblingMods, normalizedUserModsPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                if (seenPaths.Add(siblingMods))
+                {
+                    probedPaths.Add(siblingMods);
+                    if (Directory.Exists(siblingMods))
+                    {
+                        return new BundledModsProbeResult(siblingMods, probedPaths);
+                    }
+                }
+            }
+        }
+
+        return new BundledModsProbeResult(null, probedPaths, diagnosticError);
+    }
 
     public static bool HasAnyInstalledMod(ProjectDataRoot projectDataRoot)
     {
@@ -129,12 +219,12 @@ public static class BundledModInstaller
                 continue;
             }
 
-            if ((File.GetAttributes(filePath) & FileAttributes.ReparsePoint) != 0)
+            if (IsReparsePoint(filePath))
             {
                 continue;
             }
 
-            File.Copy(filePath, Path.Combine(destinationDirectory, fileName), overwrite: false);
+            CopyFileData(filePath, Path.Combine(destinationDirectory, fileName));
         }
 
         foreach (var subDirectory in Directory.EnumerateDirectories(sourceDirectory))
@@ -145,13 +235,74 @@ public static class BundledModInstaller
                 continue;
             }
 
-            if ((File.GetAttributes(subDirectory) & FileAttributes.ReparsePoint) != 0)
+            if (IsReparsePoint(subDirectory))
             {
                 continue;
             }
 
             CopyDirectoryRecursive(subDirectory, Path.Combine(destinationDirectory, directoryName));
         }
+    }
+
+    private static void CopyFileData(string sourcePath, string destinationPath)
+    {
+        // Stream raw file bytes instead of File.Copy so iOS/macOS bundle read-only mode bits
+        // and code-signature extended attributes are never propagated into Documents/mods/.
+        using var sourceStream = new FileStream(
+            sourcePath,
+            FileMode.Open,
+            FileAccess.Read,
+            FileShare.Read,
+            bufferSize: 81920,
+            FileOptions.SequentialScan);
+        using var destinationStream = new FileStream(
+            destinationPath,
+            FileMode.CreateNew,
+            FileAccess.Write,
+            FileShare.None,
+            bufferSize: 81920);
+        sourceStream.CopyTo(destinationStream, bufferSize: 81920);
+    }
+
+    private static bool IsReparsePoint(string path)
+    {
+        try
+        {
+            return (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static string? TryNormalizeRootedDirectory(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return null;
+        }
+
+        var trimmed = path.Trim();
+        if (!Path.IsPathRooted(trimmed))
+        {
+            return null;
+        }
+
+        try
+        {
+            return NormalizeFullPath(trimmed);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static string NormalizeFullPath(string path)
+    {
+        var fullPath = Path.GetFullPath(path);
+        return Path.TrimEndingDirectorySeparator(fullPath);
     }
 
     private static void TryDeleteDirectory(string directoryPath)

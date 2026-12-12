@@ -165,16 +165,17 @@ layout_mode = 1
 [node name="ClientVersionLabel" type="Label" parent="ContentRoot" unique_id=1801328943]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 483.0
+offset_left = 241.0
 offset_top = 925.0
-offset_right = 1260.0
-offset_bottom = 973.0
+offset_right = 1360.0
+offset_bottom = 991.0
 theme_override_colors/font_color = Color(1, 0.92, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 36
 text = "XR 客户端 vX.Y.Z · 重制：虹乡俗人 · 原作：汉家松鼠"
-horizontal_alignment = 2
+horizontal_alignment = 0
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="StartLoadoutButton" type="Button" parent="ContentRoot" unique_id=1801328944]
 unique_name_in_owner = true

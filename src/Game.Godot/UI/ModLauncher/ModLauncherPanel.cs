@@ -48,7 +48,9 @@ public partial class ModLauncherPanel : Control
 		var clientVersion = ProjectSettings.GetSetting(ClientVersionSetting).AsString();
 		_clientVersionLabel.Text = $"XR 客户端 v{clientVersion} · 重制：{ClientAuthor} · 原作：汉家松鼠";
 		_startLoadoutButton.Pressed += OnStartPressed;
-		_importModButton.Visible = OS.HasFeature("android") || OS.HasFeature("ios");
+		var showImportButton = OS.HasFeature("android") || OS.HasFeature("ios");
+		_importModButton.Visible = showImportButton;
+		ConfigureFooterLayout(showImportButton);
 		_importModButton.Pressed += OnImportPressed;
 		_importModDialog.FileSelected += OnImportFileSelected;
 		_showcasePage.SelectionChanged += RefreshActions;
@@ -90,21 +92,56 @@ public partial class ModLauncherPanel : Control
 		_clientVersionLabel.OffsetBottom = _baseVersionLabelBottom - bottomShift;
 	}
 
+	private void ConfigureFooterLayout(bool showImportButton)
+	{
+		_clientVersionLabel.OffsetLeft = 241f;
+		if (showImportButton)
+		{
+			_clientVersionLabel.OffsetRight = _importModButton.OffsetLeft - 30f;
+			_clientVersionLabel.HorizontalAlignment = HorizontalAlignment.Left;
+		}
+		else
+		{
+			_clientVersionLabel.OffsetRight = 1655f;
+			_clientVersionLabel.HorizontalAlignment = HorizontalAlignment.Center;
+		}
+	}
+
 	private async Task InitializeBundledModsAndRefreshAsync()
 	{
-		var bundledModsPath = ProjectDataRootResolver.ResolveBundledModsDirectoryPath(_projectDataRoot);
-		if (bundledModsPath is null || !HasStoragePermission() || BundledModInstaller.HasAnyInstalledMod(_projectDataRoot))
-		{
-			OnRefreshRequested();
-			return;
-		}
-
-		SetBusy(true, "首次启动：正在初始化内置基础 MOD，请稍候…");
 		try
 		{
+			if (!HasStoragePermission() || BundledModInstaller.HasAnyInstalledMod(_projectDataRoot))
+			{
+				OnRefreshRequested();
+				return;
+			}
+
+			var probe = ProjectDataRootResolver.ProbeBundledModsDirectory(_projectDataRoot);
+			if (probe.ResolvedPath is null)
+			{
+				var probedSummary = probe.ProbedPaths.Count > 0
+					? string.Join(", ", probe.ProbedPaths)
+					: "(none)";
+				_logger.Warning($"Bundled mods directory not found. Probed: {probedSummary}. Error: {probe.DiagnosticError ?? "none"}");
+				OnRefreshRequested();
+				if (!string.IsNullOrWhiteSpace(probe.DiagnosticError))
+				{
+					_showcasePage.ShowLoadError($"探测内置 MOD 目录失败：{probe.DiagnosticError}");
+				}
+				else if (OS.HasFeature("ios"))
+				{
+					_showcasePage.ShowLoadError(
+						$"未找到应用内置 MOD 目录（bundled_mods）。已探测：{string.Join("；", probe.ProbedPaths.Take(4))}");
+				}
+				return;
+			}
+
+			_logger.Info($"Resolved bundled mods directory: {probe.ResolvedPath}");
+			SetBusy(true, "首次启动：正在初始化内置基础 MOD，请稍候…");
 			await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
 			var result = await Task.Run(() => BundledModInstaller.EnsureInitialized(
-				bundledModsPath,
+				probe.ResolvedPath,
 				_projectDataRoot,
 				message => _logger.Info(message)));
 			if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
@@ -113,11 +150,19 @@ public partial class ModLauncherPanel : Control
 			}
 
 			SetBusy(false);
-			if (RefreshMods() && result.Status == BundledModInstallStatus.Installed && result.InstalledModIds.Count > 0)
+			if (RefreshMods())
 			{
-				_showcasePage.ShowMessage(
-					$"已自动初始化内置 MOD：{string.Join("、", result.InstalledModIds)}",
-					isError: false);
+				if (result.Status == BundledModInstallStatus.Installed && result.InstalledModIds.Count > 0)
+				{
+					_showcasePage.ShowMessage(
+						$"已自动初始化内置 MOD：{string.Join("、", result.InstalledModIds)}",
+						isError: false);
+				}
+				else if (result.Status == BundledModInstallStatus.NoBundledMods)
+				{
+					_showcasePage.ShowLoadError(
+						$"内置 MOD 目录中未找到有效的 mod.json：{probe.ResolvedPath}");
+				}
 			}
 		}
 		catch (Exception exception)
