@@ -1,0 +1,63 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_6w7vq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-0.tres" id="3_1vrvn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-1.tres" id="4_pnahl"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-2.tres" id="5_6faq4"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-3.tres" id="6_ek6q5"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-4.tres" id="7_qmypd"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-5.tres" id="8_tmhrn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-6.tres" id="9_nd15v"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-7.tres" id="10_wxmyf"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-8.tres" id="11_tuvi1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-9.tres" id="12_uu1sv"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-10.tres" id="13_cawsv"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-11.tres" id="14_7cv0c"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-12.tres" id="15_ld6rj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-13.tres" id="16_gp36m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/jianhuan-skill/jianhuan-skill-14.tres" id="17_iykaw"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_1vrvn"), ExtResource("4_pnahl"), ExtResource("5_6faq4"), ExtResource("6_ek6q5"), ExtResource("7_qmypd"), ExtResource("8_tmhrn"), ExtResource("9_nd15v"), ExtResource("10_wxmyf"), ExtResource("11_tuvi1"), ExtResource("12_uu1sv"), ExtResource("13_cawsv"), ExtResource("14_7cv0c"), ExtResource("15_ld6rj"), ExtResource("16_gp36m"), ExtResource("17_iykaw")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-40.473248, -96.1), Vector2(-40.436935, -96.1), Vector2(-40.441795, -96.1), Vector2(-40.473248, -96.1), Vector2(-40.42388, -96.1), Vector2(-40.473244, -96.1), Vector2(-40.473244, -96.1), Vector2(-40.473248, -96.1), Vector2(-40.473248, -96.1), Vector2(-40.473248, -96.1), Vector2(-40.42388, -96.05709), Vector2(-40.473248, -96.05709), Vector2(-40.473244, -96.07325), Vector2(-40.473248, -96.05709), Vector2(-39.457092, -96.07325)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.72413793, 1.72413793)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

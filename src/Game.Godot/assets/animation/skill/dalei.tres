@@ -1,0 +1,73 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_svlbm"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-0.tres" id="3_p3ui7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-1.tres" id="4_8562r"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-2.tres" id="5_2ju4l"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-3.tres" id="6_0s3aw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-4.tres" id="7_3li01"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-5.tres" id="8_0l5cb"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-6.tres" id="9_r7vvu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-7.tres" id="10_m8q42"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-8.tres" id="11_vghws"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-9.tres" id="12_lyncb"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-10.tres" id="13_nr5hu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-11.tres" id="14_6e2yn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-12.tres" id="15_6lya7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-13.tres" id="16_jlyw0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-14.tres" id="17_xyijc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-15.tres" id="18_nc621"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-16.tres" id="19_yd5pr"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-17.tres" id="20_wupws"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-18.tres" id="21_6x3sl"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-19.tres" id="22_qrvf6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-20.tres" id="23_mmcth"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-21.tres" id="24_0h6t4"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-22.tres" id="25_vkgg1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-23.tres" id="26_v0nwo"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/dalei-skill/dalei-skill-24.tres" id="27_ht774"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 2.0833333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.6666667, 0.75, 0.8333333, 0.9166667, 1, 1.0833334, 1.1666666, 1.25, 1.3333334, 1.4166666, 1.5, 1.5833334, 1.6666666, 1.75, 1.8333334, 1.9166666, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_p3ui7"), ExtResource("4_8562r"), ExtResource("5_2ju4l"), ExtResource("6_0s3aw"), ExtResource("7_3li01"), ExtResource("8_0l5cb"), ExtResource("9_r7vvu"), ExtResource("10_m8q42"), ExtResource("11_vghws"), ExtResource("12_lyncb"), ExtResource("13_nr5hu"), ExtResource("14_6e2yn"), ExtResource("15_6lya7"), ExtResource("16_jlyw0"), ExtResource("17_xyijc"), ExtResource("18_nc621"), ExtResource("19_yd5pr"), ExtResource("20_wupws"), ExtResource("21_6x3sl"), ExtResource("22_qrvf6"), ExtResource("23_mmcth"), ExtResource("24_0h6t4"), ExtResource("25_vkgg1"), ExtResource("26_v0nwo"), ExtResource("27_ht774")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.6666667, 0.75, 0.8333333, 0.9166667, 1, 1.0833334, 1.1666666, 1.25, 1.3333334, 1.4166666, 1.5, 1.5833334, 1.6666666, 1.75, 1.8333334, 1.9166666, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-54.92388, -105.28388), Vector2(-56.948685, -108.33325), Vector2(-58.92388, -109.28389), Vector2(-60.928265, -111.30028), Vector2(-60.95374, -111.28388), Vector2(-61.92388, -111.31709), Vector2(-63.923878, -111.25913), Vector2(-63.923878, -111.283875), Vector2(-63.963715, -111.323715), Vector2(-63.963715, -111.35807), Vector2(-64, -111.28388), Vector2(-64, -111.36), Vector2(-64, -111.36), Vector2(-63.923878, -111.36), Vector2(-64, -111.36001), Vector2(-63.973248, -111.34709), Vector2(-63.963715, -111.31709), Vector2(-63.973248, -111.36001), Vector2(-63.923878, -111.36), Vector2(-64, -111.36), Vector2(-64, -111.36), Vector2(-64, -111.33325), Vector2(-63.923878, -111.308685), Vector2(-60.957092, -108.3265), Vector2(-59.957092, -108.36)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.34374993, 2.34374993)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

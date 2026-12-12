@@ -1,0 +1,23 @@
+[
+  {
+    "id": "guarded",
+    "name": "Guarded",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "gengu",
+        "value": {
+          "op": "add",
+          "delta": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "burning",
+    "name": "Burning",
+    "isDebuff": true,
+    "affixes": []
+  }
+]

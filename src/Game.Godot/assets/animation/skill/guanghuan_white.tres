@@ -1,0 +1,62 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_62ox1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-0.tres" id="3_bv1hw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-1.tres" id="4_loryg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-2.tres" id="5_al1df"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-3.tres" id="6_27t2i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-4.tres" id="7_58k68"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-5.tres" id="8_fevh7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-6.tres" id="9_y66qa"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-7.tres" id="10_lmy5j"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-8.tres" id="11_1sbfc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-9.tres" id="12_bk4nh"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-10.tres" id="13_nvkkb"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-11.tres" id="14_hpaqy"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-12.tres" id="15_vf6gt"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_white-skill/guanghuan_white-skill-13.tres" id="16_7vl7v"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_bv1hw"), ExtResource("4_loryg"), ExtResource("5_al1df"), ExtResource("6_27t2i"), ExtResource("7_58k68"), ExtResource("8_fevh7"), ExtResource("9_y66qa"), ExtResource("10_lmy5j"), ExtResource("11_1sbfc"), ExtResource("12_bk4nh"), ExtResource("13_nvkkb"), ExtResource("14_hpaqy"), ExtResource("15_vf6gt"), ExtResource("16_7vl7v")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-109.92388, -50.973248), Vector2(-113.98709, -60.923874), Vector2(-51.92388, -59.923866), Vector2(-114.92388, -66.97325), Vector2(-114.92389, -70.92388), Vector2(-86.98708, -70.923874), Vector2(-118.948685, -82.923874), Vector2(-116.92389, -79.923874), Vector2(-111.98709, -91.923874), Vector2(-57.92388, -94.923874), Vector2(-112.92388, -104.923874), Vector2(-121.92388, -101.98708), Vector2(-126.92388, -109), Vector2(-116.923874, -109)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

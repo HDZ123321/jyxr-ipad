@@ -1,0 +1,57 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_ekqus"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-0.tres" id="3_7e0ct"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-1.tres" id="4_kdwae"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-2.tres" id="5_hnkgg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-3.tres" id="6_w2pdb"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-4.tres" id="7_lrc1o"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-5.tres" id="8_8oggi"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-6.tres" id="9_e4ju2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-7.tres" id="10_i543b"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-8.tres" id="11_p6va3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/fo-skill/fo-skill-9.tres" id="12_784ob"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_7e0ct"), ExtResource("4_kdwae"), ExtResource("5_hnkgg"), ExtResource("6_w2pdb"), ExtResource("7_lrc1o"), ExtResource("8_8oggi"), ExtResource("9_e4ju2"), ExtResource("10_i543b"), ExtResource("11_p6va3"), ExtResource("12_784ob")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-89.343994, -217.20387), Vector2(-111.28079, -217.13065), Vector2(-117.28079, -217.20387), Vector2(-119.35691, -214.20387), Vector2(-116.238594, -214.20387), Vector2(-107.314, -214.20387), Vector2(-107.28079, -214.20387), Vector2(-94.28079, -214.20387), Vector2(-94.28079, -214.20387), Vector2(-94.28079, -60.237095)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.21484379, 1.21484379)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

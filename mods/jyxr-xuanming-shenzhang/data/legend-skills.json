@@ -1,0 +1,34 @@
+[
+  {
+    "id": "玄冥寒毒-玄冥神掌",
+    "name": "玄冥神掌总诀式.玄阴蚀骨",
+    "startSkill": "玄冥神掌",
+    "probability": 0.3,
+    "requiredLevel": 10,
+    "buffs": [
+      {"id": "麻痹", "level": 3, "duration": 3, "chance": 100},
+      {"id": "中毒", "level": 8, "duration": 2, "chance": 100}
+    ],
+    "conditions": [
+      {"type": "talent", "targetId": "毒系精通"}
+    ],
+    "powerExtra": 3.0,
+    "animation": "longjuanfeng_green"
+  },
+  {
+    "id": "玄冥寒毒-玄冥神掌-2",
+    "name": "玄冥神掌总诀式.玄阴蚀骨",
+    "startSkill": "玄冥神掌",
+    "probability": 0.3,
+    "requiredLevel": 10,
+    "buffs": [
+      {"id": "麻痹", "level": 3, "duration": 3, "chance": 100},
+      {"id": "中毒", "level": 8, "duration": 2, "chance": 100}
+    ],
+    "conditions": [
+      {"type": "talent", "targetId": "毒圣"}
+    ],
+    "powerExtra": 3.0,
+    "animation": "longjuanfeng_green"
+  }
+]

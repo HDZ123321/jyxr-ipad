@@ -1,0 +1,62 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_ksf0m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-0.tres" id="3_0p5es"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-1.tres" id="4_le71m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-2.tres" id="5_yattm"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-3.tres" id="6_2h6lb"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-4.tres" id="7_a733b"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-5.tres" id="8_4a5vt"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-6.tres" id="9_5d5l2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-7.tres" id="10_ikr2y"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-8.tres" id="11_uhtac"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-9.tres" id="12_plcb2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-10.tres" id="13_kmh1m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-11.tres" id="14_ifviy"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-12.tres" id="15_rtui8"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/kulou_green-skill/kulou_green-skill-13.tres" id="16_ltnop"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_0p5es"), ExtResource("4_le71m"), ExtResource("5_yattm"), ExtResource("6_2h6lb"), ExtResource("7_a733b"), ExtResource("8_4a5vt"), ExtResource("9_5d5l2"), ExtResource("10_ikr2y"), ExtResource("11_uhtac"), ExtResource("12_plcb2"), ExtResource("13_kmh1m"), ExtResource("14_ifviy"), ExtResource("15_rtui8"), ExtResource("16_ltnop")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-76.5, -197.19865), Vector2(-111.74869, -156.95868), Vector2(-101.7871, -143.93387), Vector2(-100.723885, -142.93387), Vector2(-99.723885, -159.93387), Vector2(-96.7665, -162.93387), Vector2(-88.72388, -149.98325), Vector2(-98.723885, -159.97371), Vector2(-108.787094, -164.01), Vector2(-116.787094, -164.01), Vector2(-101.723885, -161.93387), Vector2(-122.389046, -197.12), Vector2(-103.43784, -197.12), Vector2(-104.448, -197.12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.01307187, 1.01307187)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

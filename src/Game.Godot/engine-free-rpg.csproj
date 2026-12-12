@@ -1,0 +1,47 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <AssemblyName>engine-free-rpg</AssemblyName>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>enginefreerpg</RootNamespace>
+    <!-- Godot's editor reads this directly rather than evaluating Directory.Build.props. -->
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease' Or '$(Configuration)' == 'ExportDebug'">
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <_EnableConsumingManagedCodeFromNativeHosting>true</_EnableConsumingManagedCodeFromNativeHosting>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+  </PropertyGroup>
+
+  <!-- iOS/iPadOS NativeAOT reflection and metadata preservation -->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('ios'))">
+    <PublishAot Condition="'$(PublishAot)' == ''">true</PublishAot>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <IlcGenerateCompleteTypeMetadata>true</IlcGenerateCompleteTypeMetadata>
+    <IlcGenerateStackTraceData>true</IlcGenerateStackTraceData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Game.Content/Game.Content.csproj" />
+    <ProjectReference Include="../Game.Application/Game.Application.csproj" />
+    <ProjectReference Include="../Game.Expressions/Game.Expressions.csproj" />
+    <ProjectReference Include="../Game.Presentation/Game.Presentation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'ExportRelease' Or '$(Configuration)' == 'ExportDebug' Or $(RuntimeIdentifier.StartsWith('ios'))">
+    <TrimmerRootAssembly Include="GodotSharp" />
+    <TrimmerRootAssembly Include="$(AssemblyName)" />
+    <TrimmerRootAssembly Include="Game.Core" />
+    <TrimmerRootAssembly Include="Game.Content" />
+    <TrimmerRootAssembly Include="Game.Application" />
+    <TrimmerRootAssembly Include="Game.Expressions" />
+    <TrimmerRootAssembly Include="Game.StoryDsl" />
+    <TrimmerRootAssembly Include="Game.Presentation" />
+    <RdXmlFile Include="Rd.xml" />
+  </ItemGroup>
+
+</Project>

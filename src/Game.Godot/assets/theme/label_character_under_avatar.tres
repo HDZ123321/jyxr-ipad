@@ -1,0 +1,6 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bny34iuy5pp6r"]
+
+[resource]
+font_size = 35
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)

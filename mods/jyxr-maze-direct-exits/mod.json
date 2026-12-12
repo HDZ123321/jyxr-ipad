@@ -1,0 +1,13 @@
+{
+  "id": "jyxr-maze-direct-exits",
+  "name": "迷宫直达",
+  "version": "1.2.3",
+  "type": "addon",
+  "dependencies": [
+    "jyxr-base"
+  ],
+  "saveImpact": "gameplay",
+  "description": "衡阳潇湘古林、华山后山、五毒教山路与森林、昆仑山山路、峨眉山路、黑木崖小路及长安一梦山洞可直接选择目的地，省去迷宫绕路及道路随机战斗。",
+  "packs": [],
+  "assemblies": []
+}

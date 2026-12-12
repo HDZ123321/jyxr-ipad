@@ -1,0 +1,121 @@
+[
+  {
+    "id": "level-1-3",
+    "when": "item_level >= 1 && item_level <= 3",
+    "options": [
+      {"kind": "attack_combo", "weight": 30, "ranges": [
+        {"min": "item_level * (1 + round * 2)", "max": "item_level * 2 * (1 + round * 2)"},
+        {"min": "1", "max": "item_level"}
+      ]},
+      {"kind": "defence_combo", "weight": 30, "ranges": [{"min": "3", "max": "10"}, {"min": "0", "max": "5"}]},
+      {"kind": "random_attribute", "weight": 100, "ranges": [
+        {"min": "floor(item_level * (round + 3) / 4) + item_level", "max": "floor(item_level * (round + 3) / 3) + item_level * 2"}
+      ]},
+      {"kind": "talent", "weight": 20, "pool": ["暴躁", "老江湖", "左手剑", "神兵", "宝甲", "鲁莽", "锐眼"]},
+      {"kind": "accuracy", "weight": 10, "ranges": [{"min": "5", "max": "10"}]},
+      {"kind": "external_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(3 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(15 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"}]},
+      {"kind": "internal_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(2 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(10 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 10 : 0)"}]},
+      {"kind": "form_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(10 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(25 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"}]}
+    ]
+  },
+  {
+    "id": "level-4-5",
+    "when": "item_level >= 4 && item_level <= 5",
+    "options": [
+      {"kind": "crit_chance", "weight": 10, "ranges": [{"min": "0.5", "max": "item_level", "mode": "decimal", "decimalPlaces": 2}]},
+      {"kind": "attack_combo", "weight": 30, "ranges": [
+        {"min": "item_level * (1 + round * 2)", "max": "item_level * 2 * (1 + round * 2)"},
+        {"min": "1", "max": "item_level"}
+      ]},
+      {"kind": "defence_combo", "weight": 30, "ranges": [{"min": "8", "max": "15"}, {"min": "0", "max": "5"}]},
+      {"kind": "random_attribute", "weight": 100, "ranges": [
+        {"min": "floor(item_level * (round + 3) / 4) + item_level", "max": "floor(item_level * (round + 3) / 3) + item_level * 2"}
+      ]},
+      {"kind": "talent", "weight": 20, "pool": ["暴躁", "老江湖", "左手剑", "神兵", "宝甲", "鲁莽", "锐眼"]},
+      {"kind": "lifesteal", "weight": 20, "ranges": [{"min": "1", "max": "3"}]},
+      {"kind": "crit_mult", "weight": 20, "ranges": [{"min": "1", "max": "5"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "quanzhang", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "jianfa", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "daofa", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "qimen", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "legend_skill_bonus", "weight": 100,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [
+          {"min": "floor(15 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(30 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"},
+          {"min": "0", "max": "10"}
+        ]},
+      {"kind": "accuracy", "weight": 20, "ranges": [{"min": "7", "max": "14"}]}
+    ]
+  },
+  {
+    "id": "level-6-7",
+    "when": "item_level >= 6 && item_level <= 7",
+    "options": [
+      {"kind": "crit_chance", "weight": 10, "ranges": [{"min": "0.5", "max": "item_level", "mode": "decimal", "decimalPlaces": 2}]},
+      {"kind": "attack_combo", "weight": 30, "ranges": [
+        {"min": "item_level * (1 + round * 2)", "max": "item_level * 2 * (1 + round * 2)"},
+        {"min": "1", "max": "item_level"}
+      ]},
+      {"kind": "defence_combo", "weight": 30, "ranges": [{"min": "10", "max": "30"}, {"min": "3", "max": "10"}]},
+      {"kind": "random_attribute", "weight": 100, "ranges": [
+        {"min": "floor(item_level * (round + 3) / 4) + item_level", "max": "floor(item_level * (round + 3) / 3) + item_level * 2"}
+      ]},
+      {"kind": "talent", "weight": 50, "pool": ["心眼通明", "拳掌增益", "剑法增益", "刀法增益", "奇门增益", "奋战", "真气护体"]},
+      {"kind": "lifesteal", "weight": 20, "ranges": [{"min": "1", "max": "5"}]},
+      {"kind": "crit_mult", "weight": 20, "ranges": [{"min": "5", "max": "10"}]},
+      {"kind": "accuracy", "weight": 20, "ranges": [{"min": "5", "max": "15"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "quanzhang", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "jianfa", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "daofa", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "weapon_bonus", "weight": 5, "weaponType": "qimen", "ranges": [{"min": "floor(item_level * 0.2 * (1 + round * 2))", "max": "floor(item_level * 0.4 * (1 + round * 2))"}]},
+      {"kind": "legend_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [
+          {"min": "floor(15 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(30 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"},
+          {"min": "0", "max": "10"}
+        ]},
+      {"kind": "external_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(3 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(15 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"}]},
+      {"kind": "internal_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(2 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(10 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 10 : 0)"}]},
+      {"kind": "form_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(10 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(25 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"}]},
+      {"kind": "speed", "weight": 20, "pool": ["0.1", "0.15"]},
+      {"kind": "anti_debuff", "weight": 20, "ranges": [{"min": "3", "max": "6"}]}
+    ]
+  },
+  {
+    "id": "level-7-legend",
+    "when": "item_level == 7",
+    "options": [
+      {"kind": "legend_skill_bonus", "weight": 100,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [
+          {"min": "floor(15 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(30 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"},
+          {"min": "0", "max": "10"}
+        ]},
+      {"kind": "external_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(3 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(15 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"}]},
+      {"kind": "internal_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(2 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(10 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 10 : 0)"}]},
+      {"kind": "form_skill_bonus", "weight": 20,
+        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
+        "ranges": [{"min": "floor(10 * (round + 3) / (skill_hard / 2 + 1))", "max": "floor(25 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"}]},
+      {"kind": "crit_chance", "weight": 10, "ranges": [{"min": "0.5", "max": "item_level", "mode": "decimal", "decimalPlaces": 2}]},
+      {"kind": "lifesteal", "weight": 20, "ranges": [{"min": "2", "max": "6"}]},
+      {"kind": "speed", "weight": 20, "pool": ["0.1", "0.15", "0.2", "0.25", "0.3"]},
+      {"kind": "anti_debuff", "weight": 20, "ranges": [{"min": "5", "max": "12"}]}
+    ]
+  }
+]

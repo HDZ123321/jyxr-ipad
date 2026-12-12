@@ -1,0 +1,699 @@
+{
+  "format": 2,
+  "operations": [
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "长安一梦山洞"
+      },
+      "value": {
+        "name": "长安一梦山洞",
+        "locations": [
+          {
+            "id": "长安一梦幽梦影",
+            "description": "前往长安一梦幽梦影。",
+            "picture": "地图.古墓派",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('长安一梦幽梦影')"
+              }
+            ]
+          },
+          {
+            "id": "长安一梦山洞深处",
+            "description": "前往长安一梦山洞深处。",
+            "picture": "地图.枯井底",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('长安一梦山洞深处')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回草场",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "story('original_长安一梦.山洞退缩')",
+                "image": null,
+                "description": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "峨眉山中1"
+      },
+      "value": {
+        "name": "峨眉山路",
+        "locations": [
+          {
+            "id": "峨眉金顶",
+            "description": "前往峨眉金顶。",
+            "picture": "地图.华山",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('峨眉金顶')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回大地图",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "map('大地图')",
+                "image": null,
+                "description": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "大地图"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "峨眉山"
+        },
+        "name"
+      ],
+      "value": "峨眉山路"
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "黑木崖小路1"
+      },
+      "value": {
+        "name": "黑木崖小路",
+        "locations": [
+          {
+            "id": "黑木崖",
+            "description": "前往黑木崖。",
+            "picture": "地图.黑木崖",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('黑木崖')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回黑木崖下",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "map('黑木崖下')",
+                "image": null,
+                "description": "黑木崖下"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "黑木崖下"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "黑木崖小路"
+        },
+        "name"
+      ],
+      "value": "黑木崖小路"
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "潇湘古林1"
+      },
+      "value": {
+        "name": "潇湘古林",
+        "locations": [
+          {
+            "id": "衡阳郊外",
+            "description": "穿过潇湘古林，前往衡阳郊外。",
+            "picture": "地图.郊外",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('衡阳郊外')"
+              }
+            ]
+          },
+          {
+            "id": "衡山派",
+            "description": "穿过潇湘古林，前往衡山派。",
+            "picture": "地图.帮派门前",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('衡山派')"
+              }
+            ]
+          },
+          {
+            "id": "湘江",
+            "description": "穿过潇湘古林，前往湘江。",
+            "picture": "地图.湘江",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('湘江')"
+              }
+            ]
+          },
+          {
+            "id": "唐诗山洞",
+            "description": "穿过潇湘古林，前往唐诗山洞。",
+            "picture": "地图.洞穴1",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('唐诗山洞')"
+              }
+            ]
+          },
+          {
+            "id": "药王庄",
+            "description": "穿过潇湘古林，前往药王庄。",
+            "picture": "地图.小村口",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('药王庄')"
+              }
+            ]
+          },
+          {
+            "id": "桃花源",
+            "description": "穿过潇湘古林，前往桃花源。",
+            "picture": "地图.桃花源",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('桃花源')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "description": "返回衡阳城。",
+            "picture": "地图.衡阳",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('衡阳')"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "衡山派"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('潇湘古林1')"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "湘江"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('潇湘古林1')"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "唐诗山洞"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('潇湘古林1')"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "华山"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "华山后山1"
+        },
+        "name"
+      ],
+      "value": "华山后山山路"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "华山"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "华山后山1"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('华山后山4')"
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "华山后山4"
+      },
+      "value": {
+        "name": "华山后山山路",
+        "locations": [
+          {
+            "id": "华山仙境",
+            "description": "前往华山仙境。",
+            "picture": "地图.黑木崖下",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('华山仙境')"
+              }
+            ]
+          },
+          {
+            "id": "华山后山",
+            "description": "前往华山后山。",
+            "picture": "地图.华山后山",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('华山后山')"
+              }
+            ]
+          },
+          {
+            "id": "哑仆",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "似乎是华山派的哑仆",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "story('bixuejianShyou_华山学武1')",
+                "when": "story_completed('bixuejianShyou_脱险') && !story_completed('mainStory_黑暗的阴影1')",
+                "repeatMode": "once",
+                "image": null,
+                "description": null
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回华山",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "map('华山')",
+                "image": null,
+                "description": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山山洞1"
+      },
+      "path": [
+        "name"
+      ],
+      "value": "昆仑避风洞"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山山洞2"
+      },
+      "path": [
+        "name"
+      ],
+      "value": "昆仑雪谷洞"
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山山路1"
+      },
+      "value": {
+        "name": "昆仑山山路",
+        "locations": [
+          {
+            "id": "昆仑山山洞1",
+            "name": "昆仑避风洞",
+            "description": "前往昆仑避风洞。",
+            "picture": "地图.山洞1",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('昆仑山山洞1')"
+              }
+            ]
+          },
+          {
+            "id": "昆仑山山洞2",
+            "name": "昆仑雪谷洞",
+            "description": "前往昆仑雪谷洞。",
+            "picture": "地图.山洞2",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('昆仑山山洞2')"
+              }
+            ]
+          },
+          {
+            "id": "昆仑山天池",
+            "description": "前往昆仑山天池。",
+            "picture": "地图.天池",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('昆仑山天池')"
+              }
+            ]
+          },
+          {
+            "id": "昆仑山之巅",
+            "description": "前往昆仑山之巅。",
+            "picture": "地图.昆仑山之巅",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('昆仑山之巅')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回昆仑山",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "map('昆仑山')",
+                "image": null,
+                "description": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "昆仑山山路1"
+        },
+        "name"
+      ],
+      "value": "昆仑山山路"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山山洞2"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('昆仑山山路1')"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山山洞3"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('昆仑山山路1')"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山山洞4"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('昆仑山山路1')"
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "昆仑山天池"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "返回"
+        },
+        "events",
+        {
+          "id": "1"
+        },
+        "action"
+      ],
+      "value": "map('昆仑山山路1')"
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "五毒教森林1"
+      },
+      "value": {
+        "name": "五毒教森林",
+        "locations": [
+          {
+            "id": "金蛇窟",
+            "description": "前往金蛇窟。",
+            "picture": "地图.华山山洞",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('金蛇窟')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回五毒教",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "map('五毒教')",
+                "image": null,
+                "description": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "merge",
+      "target": {
+        "kind": "map",
+        "id": "五毒教山中1"
+      },
+      "value": {
+        "name": "五毒教山路",
+        "locations": [
+          {
+            "id": "五毒教",
+            "description": "前往五毒教。",
+            "picture": "地图.五毒教",
+            "events": [
+              {
+                "id": "1",
+                "action": "map('五毒教')"
+              }
+            ]
+          },
+          {
+            "id": "返回",
+            "position": {
+              "x": -1,
+              "y": -1
+            },
+            "description": "返回大理",
+            "picture": null,
+            "events": [
+              {
+                "id": "1",
+                "action": "map('大理')",
+                "image": null,
+                "description": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {
+        "kind": "map",
+        "id": "大理"
+      },
+      "path": [
+        "locations",
+        {
+          "id": "五毒教山中1"
+        },
+        "name"
+      ],
+      "value": "五毒教山路"
+    }
+  ]
+}

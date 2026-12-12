@@ -1,0 +1,55 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_fsepg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-0.tres" id="3_8bynj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-1.tres" id="4_7ytcu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-2.tres" id="5_xndcj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-3.tres" id="6_i8bp8"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-4.tres" id="7_nwlc6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-5.tres" id="8_0581n"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi-skill/yunshi-skill-6.tres" id="9_q7we2"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 0.875
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_8bynj"), ExtResource("4_7ytcu"), ExtResource("5_xndcj"), ExtResource("6_i8bp8"), ExtResource("7_nwlc6"), ExtResource("8_0581n"), ExtResource("9_q7we2")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-92.861404, -169.06), Vector2(-91.904854, -169.06), Vector2(-115.85191, -169.06), Vector2(-119.87486, -165.98387), Vector2(-120.89102, -129.00868), Vector2(-120.89103, -169.06), Vector2(-119.87486, -113.04709)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.68224297, 1.68224297)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

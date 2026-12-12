@@ -1,0 +1,73 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_cudof"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-0.tres" id="3_8eso1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-1.tres" id="4_c0s6m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-2.tres" id="5_44ejs"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-3.tres" id="6_dwuvl"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-4.tres" id="7_s7dc1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-5.tres" id="8_5qd2s"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-6.tres" id="9_udxu8"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-7.tres" id="10_pmmg7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-8.tres" id="11_py8nt"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-9.tres" id="12_j4yoc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-10.tres" id="13_aaua5"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-11.tres" id="14_vt1x2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-12.tres" id="15_agy2f"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-13.tres" id="16_e0cal"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-14.tres" id="17_43mce"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-15.tres" id="18_y7it5"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-16.tres" id="19_m8dp6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-17.tres" id="20_rbosm"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-18.tres" id="21_6q4gj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-19.tres" id="22_ounnq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-20.tres" id="23_tye6d"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-21.tres" id="24_kcedf"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-22.tres" id="25_5odac"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-23.tres" id="26_7a1ct"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/guanghuan_yellow2-skill/guanghuan_yellow2-skill-24.tres" id="27_rm101"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_8eso1"), ExtResource("4_c0s6m"), ExtResource("5_44ejs"), ExtResource("6_dwuvl"), ExtResource("7_s7dc1"), ExtResource("8_5qd2s"), ExtResource("9_udxu8"), ExtResource("10_pmmg7"), ExtResource("11_py8nt"), ExtResource("12_j4yoc"), ExtResource("13_aaua5"), ExtResource("14_vt1x2"), ExtResource("15_agy2f"), ExtResource("16_e0cal"), ExtResource("17_43mce"), ExtResource("18_y7it5"), ExtResource("19_m8dp6"), ExtResource("20_rbosm"), ExtResource("21_6q4gj"), ExtResource("22_ounnq"), ExtResource("23_tye6d"), ExtResource("24_kcedf"), ExtResource("25_5odac"), ExtResource("26_7a1ct"), ExtResource("27_rm101")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-0.5, -0.5), Vector2(-57, -44.5), Vector2(-65, -49), Vector2(-80, -57), Vector2(-96, -67.5), Vector2(-113.5, -71.03991), Vector2(-131.5, -83.9374), Vector2(-151.15729, -93.16902), Vector2(-166.52896, -102.053986), Vector2(-167.94601, -98.8709), Vector2(-151.5, -92.28169), Vector2(-63.136147, -39.95305), Vector2(-62, -45.5), Vector2(-57, -43), Vector2(-56, -37.5), Vector2(-0.5, -0.5), Vector2(-58.5, -40), Vector2(-63, -44), Vector2(-64, -41.05634), Vector2(-64, -46.5), Vector2(-63, -46), Vector2(-61.5, -43), Vector2(-58.5, -40.5), Vector2(-54, -38), Vector2(-0.5, -0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

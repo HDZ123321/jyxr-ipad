@@ -1,0 +1,59 @@
+# .NET build and test output
+bin/
+obj/
+TestResults/
+artifacts/
+coverage/
+*.coverage
+*.coveragexml
+
+# IDE and editor state
+.vs/
+.idea/
+.vscode/
+*.cache
+*.ncrunch*
+*.rsuser
+*.suo
+*.user
+*.userosscache
+
+# Godot generated state
+.godot/
+.import/
+mono_crash.*.json
+
+# Android generated project and signing secrets
+/src/Game.Godot/android/
+*.jks
+*.keystore
+**/keystore.properties
+**/local.properties
+
+# Export output
+/export/
+/tools/ExportGame.local.psd1
+
+# Project-local content and runtime data
+# Keep core assets and mods tracked for cloud iOS IPA builds
+# /src/Game.Godot/assets/animation/
+# /src/Game.Godot/assets/art/
+# /src/Game.Godot/assets/font/
+# /src/Game.Godot/assets/launcher_art/
+# /src/Game.Godot/assets/video/
+/launcher/
+# /mods/
+/userdata/
+
+# Legacy reference data (contain nested .git files and not needed for build)
+jyx-legacy-data/
+jyx-legacy-dll/
+
+# Tool and agent state
+.agent
+.codex-temp
+__pycache__/
+*.py[cod]
+
+# Operating system metadata
+.DS_Store

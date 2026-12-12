@@ -1,0 +1,7 @@
+{
+  "id": "jyxr-base", "name": "金庸群侠传XR 原版复刻", "version": "0.9.0", "type": "game", "dependencies": [], "date": "2026-07-26", "description": "尽量复刻原版，仅修复错误和优化部分操作体验等，不算100%原汁原味。", "author": "虹乡俗人",
+  "packs": [],
+  "assemblies": [],
+  "minClientVersion": "0.1.0",
+  "saveImpact": "structural"
+}

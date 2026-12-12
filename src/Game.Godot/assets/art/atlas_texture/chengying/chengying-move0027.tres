@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas/SpriteAtlasTexture-chengying-1024x512-fmt12.png" id="1_s5h7a"]
+
+[resource]
+atlas = ExtResource("1_s5h7a")
+region = Rect2(841, 247, 79, 133)

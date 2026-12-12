@@ -1,0 +1,57 @@
+# TODO
+
+- 承接剧情 DSL 工具链的后续议题，评估一次性选项、局部变量、标签与元数据、入口段声明、访问历史和输入语法。各项先明确运行时状态语义与存档影响，再设计源码与运行态模型；当前 `.story` 语法见 [剧情源码编写指南](docs/story-authoring.md)。
+- 当同一角色实例可由多个 `CharacterDefinition` 模板创建时，若以后需要把既有实例从一个模板升级为另一个模板，应建立独立的“角色转化/重建”用例，不能让 `join` 隐式完成。例如低级程英升级为高级模板应走该用例。
+- `nvliumang`（移动）、`nvpanjun`（移动）、`huangrong`（移动、受击） 的模型动画帧区域、播放顺序与偏移均由 AI 根据现有图集推断，可能不正确；后续需要结合原始动画数据或人工逐帧校验并修正。
+- `CharacterDefinition` 的初始外功、内功已使用条目对象承载等级、上限和装备状态；装备仍使用 `EquipmentIds`。后续若需要在定义侧配置初始装备锻造等实例属性，再为装备引入相应条目对象。
+- 技能等级上限目前已接入 `SkillMaxLevelPolicy`，由基础上限、全局档案技能精通加成、周目加成和硬上限共同计算。`maxlevel` 剧情命令当前为了复刻 legacy 行为保留了独立的高周目指令增强；后续应去掉这层 `maxlevel` 增强，只保留普通精通加成和人物技能上限的周目规则。
+- 武学书学习默认会把 `GrantExternalSkillItemUseEffectDefinition.Level` / `GrantInternalSkillItemUseEffectDefinition.Level` 作为书本上限，并与 `SkillMaxLevelPolicy` 当前上限取较小值；`GameConfig.IgnoreSkillBookLevelLimit` 可切回旧的忽略书本上限行为。后续如要支持残章进度或特殊书籍覆盖规则，需要继续细化物品效果语义。
+- 随机战斗临时敌人的技能上限不按玩家技能实例上限配置单独设置。legacy 行为是按 `NPC_SKILL_LEVEL_ADD_BY_ZHOUMU` 增加 NPC 实际技能等级，并 clamp 到 `MAX_SKILL_LEVEL` / `MAX_INTERNALSKILL_LEVEL`；后续如复刻高周目 NPC 强化，应接入等级加成规则，而不是简单给临时敌人写入配置化 `MaxLevel`。
+- 玩家主动“遗忘技能”当前复用 `CharacterService.RemoveExternalSkill` / `RemoveInternalSkill` / `RemoveSpecialSkill`，并在 Godot UI 层限制派生技能和当前装备内功。后续如玩家交互规则与剧情强制 `remove` 明确分叉，再补应用层专门语义。
+- 内容加载目前只是“DTO 校验 + 按顺序构建 runtime definitions”，还不是真正的二阶段加载。后续如需支持定义间循环依赖，应改成“先注册 runtime definition 空壳，再统一 resolve 引用”的两阶段装配流程。
+- 当前 affix 引用解析集中在 `JsonContentLoader.ResolveAffixes(...)`，而不是各 definition 自己的 `Resolve(...)` 方法。后续如继续扩展 affix 来源，应把 affix 引用解析入口收敛成更明确的专门服务或 definition 统一协议，避免新增来源时漏掉 `GrantTalentAffix` 等需要 resolve 的条目。
+- `CharacterProjection.EffectiveTalents` / `CharacterInstance.HasEffectiveTalent(...)` 当前实际表达“已学习或经 Affix 授予的候选天赋闭包”：被其他天赋通过 `ReplaceTalentIds` 替换后，只屏蔽其 Affix 效果，仍保留在该集合中并继续满足天赋存在性判断。这个行为符合当前设计，但 `Effective` 命名容易让人误以为被替换天赋已从集合移除；后续应将其重命名为能表达候选/可判断语义的名称，或显式拆分“候选天赋”和“实际贡献效果的天赋”两套查询，避免内容条件和定制 handler 误用。
+- C# 自定义战斗效果当前只在 `CustomBattleEffectRegistry.Bind(...)` 中反序列化并校验参数形状，`JsonContentLoader` 会跳过其参数内的内容引用；`random_debuff`、`soul_chasing`、`attribute_contest_debuff` 等效果仍在战斗触发时按字符串解析 Buff。后续应让自定义效果参数显式参与内容装配和引用解析，把 Buff、技能、天赋等稳定 ID 转成已校验的 runtime definition 引用，使缺失引用在 MOD 加载阶段失败，不延迟到战斗路径抛错。
+- `BattleEffectCapabilityPolicy` 当前把基础 `IBattleEffectContext` 视为任意 hook timing 都允许的逃生口，使自定义效果可以声明最宽上下文、通过装配校验后再向下转换为具体 `BattleHookContext`，从而绕过 timing 与能力接口的边界。现有 `internal_energy_attack` 正以这种方式在 `OnHitConfirmed` 直接调用 MP 伤害和恢复 resolver，影响 `化功大法`、`北冥神功`、`吸星大法`、`鲲跃北溟`；`grieving_breeze`（`悲酥清风`）虽声明 `IActionStartEffectContext`，也会向下转换后调用接口未声明的 MP 伤害能力。后续应取消 `IBattleEffectContext` 的通配放行，原则上禁止 hook handler 以它作为能力类型；为 `IHitConfirmedEffectContext` 和行动开始上下文补齐所需的 MP 伤害/恢复窄能力，迁移上述内力天赋，并清除自定义 handler 对 `BattleHookContext` / `Engine` / resolver 的直接访问。需要补策略测试，确保 handler 声明的能力与 timing 不匹配时在内容装配阶段失败，且不能再通过基础上下文绕过。
+- 败北阻止天赋也绕过了能力接口和统一 resolver：`百足之虫`、`真气护体`、`无尽斗志` 的 handler 在 `BeforeDefeated` 直接对 `BattleUnit` 调用 `RestoreHp`、`RestoreMp`、`SpendMp`、`SetRage`、`RecordAbilityUsage`。其中直接恢复会跳过 `BattleRecoveryResolver` 及 `BeforeRecoveryResolved`，直接设置怒气会跳过 `BattleResourceResolver` 的事实记录，其余资源消耗和能力使用次数也没有通过 `IDefeatPreventionEffectContext` 声明。后续应把“阻止败北所需的气血/内力恢复、内力消耗、怒气设置、能力次数读取与登记”收敛为 `IDefeatPreventionEffectContext` 的窄操作，由 context 统一委托对应 resolver 并产出结构化战斗事实；handler 不再直接修改 `BattleUnit`。同时补测试覆盖恢复修正 hook、资源变化事实、能力次数登记，以及多个败北阻止效果按优先级竞争时只提交实际生效效果的资源变化。
+- `博览群书` 当前先用现有无参数 trait 表达，并在奥义触发率计算中写死触发倍率 `+0.5`；后续如果类似规则增多，可考虑把 trait 升级为带参数规则 trait，避免规则数值长期散落在代码里。
+- 技能范围修改已迁移为 `SkillTargetingModifierAffix`，当前支持按源技能或全技能修改 `cast_size` / `impact_size`；后续如需表达拳掌、剑法等某类技能范围，应引入独立 `SkillSelectorDefinition`，至少支持源技能、`WeaponType`、技能形态和来源类别。届时应新增与 `SkillKind` 正交的 `SkillSourceKind`，让招式/奥义保留自身形态并继承父技能来源；targeting affix 在 snapshot 中应按原始顺序匹配和应用，避免全局 bucket 与指定技能 bucket 组合时弱化多个 `add` / `override` 的顺序语义。
+- `CanImpactSelf` 当前只允许施法者进入技能覆盖范围产生的主要候选目标，后续仍会经过技能阵营、难度和 `AvoidFriendlyFire` 等友伤规则过滤。未来需要明确两层规则的优先级：它究竟只表达几何覆盖资格，还是应让施法者绕过友伤过滤并保证受到技能影响。
+- 战斗 AI 当前只按技能 definition 的几何范围生成主要目标，再基于这组主要目标筛选和评分候选；它不会执行技能效果计划来解析 `all_units`、`all_enemies`、`all_allies` 等 selector 产生的真实作用目标，也没有评价施加 Buff、移除状态、控制行动条等非伤害收益。因此，当技能定义的几何影响范围与效果执行时的真实影响范围不一致时，AI 可能直接丢弃本可使用的技能，或按错误的目标和收益评分；飞星术这类“对自己施放、实际影响全场”的攻击型状态绝技就是当前实例。后续应让候选生成与评分共用可预览的技能执行计划：先解析实际作用单位，再汇总伤害、治疗、状态、资源与行动节奏收益，避免继续按特殊 selector 或具体技能名称补分支。
+- 战斗 AI 候选计算已完成第一轮无行为变化优化：每次决策只准备一次技能、按移动落点复用最近敌距、以单遍择优替代完整排序，并移除绝技评分的高频效果数组分配。剩余热点是每个施法目标仍会创建影响格集合和目标列表、扫描全部战斗单位，且策略层仍要求完整物化候选集合。后续应先建立覆盖小型、常规和候选密集战场的固定 benchmark，再引入单次决策级 `BattleAiEvaluationContext`，集中维护存活单位/位置索引并让候选流式进入策略择优；不要引入跨战斗状态的全局可变缓存。需要用决策结果回归测试和分配量基准确保排序语义不变。
+- `Line` / `Fan` / `Cleave` 当前在施法位置与目标位置相同时仍会把方向兜底为右侧：`Cleave` 显式改写目标格，`Line` / `Fan` 通过 `ResolvePrimaryDirection(...)` 隐式向右。未来应明确方向技能是否禁止对自身格施法；如果允许，则应按单位当前朝向解析，而不是固定向右，随后清除这些兜底逻辑。
+- 四系中文名称目前分为属性名 `拳掌 / 剑法 / 刀法 / 奇门` 与技能系名 `拳掌 / 剑 / 刀 / 奇门`；后者为复刻 legacy 的“拳掌系 / 剑系 / 刀系 / 奇门系技能加成”文案，暂在 `AffixFormatter` 内局部映射。后续应把两套语义不同的名称集中到 `FormatterTextCn` 等统一文本入口，明确区分属性名与技能系名，避免新增四系词条、筛选或 UI 文案时重复散落映射。
+- `IContentRepository` 在真实游戏中是否需要全局可访问，后续需要结合地图、事件、宿主装配再判断。
+- 当前 `Party` 是全局队伍，无队伍 id/name；如果后续支持多队伍/多编队，需要重新建模队伍集合、队伍标识与存档结构。
+- 统一空值校验策略：内部代码以 C# nullable reference types 为主，边界层（宿主入口、内容加载入口、外部输入入口）保留显式运行时校验，避免在内部领域代码中堆积大量 `ArgumentNullException.ThrowIfNull`。
+- 当前地图采用地点与事件模型，已由 `MapDefinition`、`LocationState` 和 `MapEventProgressState` 承载。后续如需连续地形、区域、可通行性或场景切换锚点，再扩展相应模型。
+- 地图交互对象待建模：`InteractableDefinition`、`InteractableState`、`MapObjectDefinition`、`MapObjectState`，用于承载宝箱、门、机关、调查点、采集点、触发器等。
+- 剧情已有对白、选项及宿主演出命令。后续如需要统一镜头、角色入退场和多轨演出的时序，再设计独立演出序列模型。
+- 地图与战斗的衔接对象待建模：`BattleEncounterDefinition`、`EncounterTriggerDefinition`、`BattleResultProjection`，用于表达地图遭遇战入口、触发条件，以及战斗结果如何回写世界状态。
+- 剧情对白/选项中的 `$MALE$` / `$FEMALE$` 当前先在 `Game.Application` 做临时文本插值，只覆盖主角名与女主名，不属于正式统一变量系统。后续应与剧情变量读取/写入模型统一设计，避免模板文本占位与表达式变量长期分裂。
+- 剧情命令行调试入口 `StoryCommandLineService` 当前只把参数解析成 bool/number/string，不支持 list 参数；`random_item` / `random_join` 这类命令只能通过 JSON 剧情的 `["list", ...]` 调用。后续如需要在系统面板调试这些命令，应补明确的 list 命令行语法，例如 `random_item ["potion","elixir"] 2`，并覆盖带引号字符串与执行路径测试。
+- 商店系统后续待建模：商品刷新、回购、动态库存、商店关闭回调、剧情锁定商品、元宝商品展示分组，以及旧 `contentId == "元宝"` / `*残章` 兼容条目的清理策略。
+- 物品使用后续待建模：更完整的功能道具与普通剧情物品主动使用语义。战斗外已接入装备、武学书、绝技书、天赋书、属性/资源调整与剧情触发效果；消耗品已接入战斗内使用上下文、目标规则和效果执行。
+- 战斗内用药冷却当前在选择目标并提交 `UseItem(...)` 后才返回失败提示。后续应从 Core 抽出供规则执行与 UI 共用的物品目标可用性查询：只能对自己用药且自身仍在冷却，或所有合法目标都不可用时，点击物品按钮便直接提示并保持当前交互状态；存在可用队友目标时仍允许打开物品面板，并在目标高亮中排除不可用角色。不要在 Godot 侧重复难度、冷却与天赋判断。
+- 装备选择 UI 当前直接复用背包物品格与 tooltip，后续如装备比较、替换确认、套装/词条高亮变复杂，应抽专门 presenter，而不是把规则继续堆在 Godot 控件脚本里。
+- 战斗画面提交当前会把规则位置直接瞬移到棋盘，不在 `RenderUnits` 中补未等待的 Tween。后续技能击退、拉近、换位等位移需要表现时，应把位移建模为正式且可等待的动作演出，由统一演出管线播放完成后再提交最终画面。
+- `BattleUnit.GetActiveBuffs()` 当前每次调用都会过滤并创建列表；`MaxHp` / `MaxMp`、`ActionSpeed`、属性读取、UI 刷新等路径会间接重复触发。当前规模下先保持语义清晰，后续如战斗单位数、buff 数或自动推进 tick 压力上升，应按“buff 变更时刷新 active buff 快照/缓存”的方式重构，而不是在各调用点做临时缓存补丁。
+- Debuff 施加顺序与失败反馈暂未定案：当前顺序是“圣战免疫 → 抗性判定并发送 `BuffResisted` → `BeforeBuffApplied` 天赋增强 → 与现有同 ID Buff 比较”，因此一个最终无法覆盖现有高等级 Buff 或同等级长持续 Buff 的 Debuff，仍可能先消耗抗性随机数并向 UI 飘出“抵抗”；legacy 的普通抗性成功则静默跳过。后续需明确是保留当前反馈，还是改为“圣战免疫 → 天赋增强 → 新旧 Buff 比较 → 抗性判定”，并同时确定 `BeforeBuffApplied` 天赋台词、飘字和随机增强在最终无效或被抵抗时是否应产生副作用。
+- 当前战斗运行时的技能使用经验与角色使用经验由宿主通过队伍判定限制为我方单位。后续如果支持网络对战，需要重新建模“哪一方可获得持久化成长”和服务端权威校验，避免客户端队伍归属或自动战斗流程导致成长写入错误。
+- 当前战斗内角色升级直接修改 `CharacterInstance` 并通过 `BattleFactKind.CharacterLeveledUp` 做战斗内表现，没有发布应用层 `CharacterChangedEvent` / `CharacterLeveledUpEvent`。后续如果战斗中角色升级需要驱动 HUD、档案、成就或其他 session 订阅者，应把这条成长路径收敛回应用层服务或补明确的战斗结算事件桥接。
+- 普通战斗装备掉落的随机词条抽样当前按 legacy `ItemInstance.GenerateRandomTrigger()` 复刻：合并匹配等级表后，按配置顺序逐项执行 `weight / totalWeight` 试投，未命中则整轮重试，重复词条再重抽。该行为不是标准权重轮盘抽样；后续如改成一次随机数累计权重命中，应作为明确设计变更评估掉落分布差异。
+- 当前装备随机词条临时按 legacy 类型级策略去重，随机属性以及外功、内功、招式、奥义加成各自最多一条；目标信息仍保存在原子 affix 中。后续恢复新版目标级策略时，应让这些随机词条的 Key 重新包含属性或技能目标，使同一目标不重复、不同目标可并存。
+- 当前战斗运行时的命中结算暂按 legacy 顺序处理：目标侧 `BeforeHitResolved` 闪避/反制先落地，来源侧破闪避/失手后处理。因此可能出现“最终命中但目标闪避反制副作用已生效”的结果；后续需明确这是保留为原版结算顺序，还是拆成命中状态解析与最终结果副作用两阶段。
+- 当前造成伤害的特殊技能通过 `ApplyDirectDamage` 同时绕过命中、普通攻防计算和 `BeforeDamageApplied`，把“独立伤害公式 / 无视护甲”与“必中 / 不可反弹 / 不可转移 / 不可吸收”错误绑定。后续收敛伤害管线时，特殊技能继续使用自身 Effect 与独立伤害公式，但应统一生成不可变的伤害描述并进入公共结算管线；伤害描述用强类型字段分别表达命中方式（判定命中/必定命中）、减伤方式（普通/无视护甲/真实伤害）、来源归因（技能/持续伤害/反弹/转移/施法代价）以及是否允许反弹、转移、分摊、吸收和触发受伤响应，内容 Tag 只用于能力匹配与扩展规则，不承载核心结算不变量。命中、伤害计算、承伤前反应、伤害分量落地、承伤后响应与战败阶段各自只解释相关字段；同归剑法、天地同寿的自伤应建模为不可防御的施法代价，火枪等无视护甲伤害仍可按技能语义参与闪避和目标侧反制，中毒等周期伤害则显式关闭不适用的阶段。不要继续按技能类别扩增 `ApplyDirectDamage`、`ApplyPoisonDamage` 等彼此割裂的伤害入口。
+- 当前受击回怒采用“伤害事件级”语义，挂在公共 damage resolver 的 after-damage 路径：普通技能、直接/真实伤害和多段追加伤害只要造成敌对 HP 损失，都会各自按 `50% + 福缘 / 1000` 独立判定；显式关闭 after-damage 响应的 Buff 周期伤害不会判定。后续需明确继续保留事件级语义，还是改成“每次主动技能/攻击最多判定一次”；若改为后者，应引入伤害来源分类与攻击级结算上下文统一聚合，不在具体技能或天赋处理器中按偶然信息去重。
+- 当前主动攻击回怒根据技能执行计划的初始目标中是否存在敌方单位进行判定；若攻击型特殊技能仅对自己释放，再由 `all_enemies` 等 Effect 目标选择器派生实际敌方目标，本次施放不会回怒。后续出现此类正式技能时，应让技能执行结果显式记录本次是否实际作用于敌方单位，回怒步骤读取该结果并保持整次技能只判定一次，不要继续从初始施法目标推断。
+- `八卦阵` 当前把转移的 80% 作为不携带原技能的独立直接伤害，因此吸血只按原目标保留的 20% 实际伤害计算，与 legacy 一致；后续按一般 SRPG 语义改为“同一次攻击的多个承伤分量”：转移部分保留原攻击者、技能与伤害归因，各承伤者分别触发目标侧 `OnDamageTaken` / `BeforeDefeated`，攻击者侧 `OnDamageDealt` 与吸血只在汇总全部实际 HP 损失后触发一次。应在伤害应用上下文中引入明确的 `TransferDamage` 能力和伤害分量模型，不要通过让 `ApplyDirectDamage` 携带技能来补吸血，以免攻击侧 hook、吸血和连锁效果重复触发。
+- `攀云乘龙`、`无形剑气` 当前按 `BeforeDamageCalculation` 的 `final_damage` 后加值并入单次伤害，后续 `BeforeDamageApplied` 的精打细算、精明、伤害封顶或伤害取消可以抵消这部分追加伤害；这是当前不引入独立真实伤害事件的已知取舍。
+- `血刀大法` 与派生招式 `血刀大法.吸` 的技能自身基础吸血倍率尚未接入；legacy 分别为 `10%` 与 `20%`。后续应把它建模为技能定义上的固有吸血倍率，其中派生招式可以显式覆盖来源技能倍率；伤害结算时与角色 `lifesteal` 属性、`血海魔功`、`血魔刀法`、`嗜血狂魔` 等本次攻击加成先统一合并，再基于实际伤害取整并只执行一次恢复。不要把这两项技能专属倍率投影成角色常驻 `lifesteal` 属性。
+- `BeforeHitResolved` 应只承载命中结果确定前的闪避、破闪避、失手等逻辑。后续内容校验应禁止来源侧 `context_hit_state == hit` 的 hook，命中确认后的追加效果应使用 `OnHitConfirmed`，避免数据写法被运行时静默跳过。
+- 奥义音效配置列表目前由 `GameConfig.LegendFemaleVoiceSfxIds` / `LegendMaleVoiceSfxIds` / `LegendEffectSfxIds` 驱动。后续需要在配置加载或内容校验阶段保证这些列表非空，避免运行时随机取值时因空列表崩溃。
+- 天关 `achievementIds` 当前数据仍为空，legacy `nick` 未实际落入 `data/towers.json`。后续需要重新确认 legacy tower XML 的 `nick` 来源和转换逻辑，并补内容测试断言预期关卡能加载出成就。
+- 存档槽数量扩展到较大规模后，应把存档列表摘要升级为 `LocalSaveEnvelope` 内的一等 `metadata` 字段，而不是额外维护独立 `.meta.json` 文件。列表页应通过流式 JSON 读取只解析 envelope version 与 metadata，不完整反序列化 `SaveGame`；实际读档时再读取完整存档。metadata 可同时承载玩家自定义存档备注，用于在存档页显示和搜索/筛选。
+- 当前诊断日志抽象暂放在 `Game.Application`，后续如补齐 `Infrastructure` / `Hosting` 层，应迁移 `IDiagnosticLogger` 及相关实现的抽象边界，避免应用层长期承载宿主/基础设施能力接口。
+- 当前 DTO 与 runtime definition 存在较多重复字段。后续应收缩 DTO 噪音：优先只保留确有 raw/runtime 差异的类型，并考虑把 DTO 模型进一步内聚到 loader 内部，避免扩散成整层平行定义。
+- 继续梳理执行范围外宿主 UI 跨异步等待的状态归属。确认已完成后到业务提交之间发生读档时，调用方仍需验证原 session/state，避免旧结果继续修改新状态。

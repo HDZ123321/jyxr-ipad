@@ -1,0 +1,22 @@
+[
+  {
+    "category": "normal",
+    "id": "玄冥神掌秘籍",
+    "name": "玄冥神掌秘籍",
+    "type": "skill_book",
+    "consumeOnUse": false,
+    "level": 3,
+    "price": 300,
+    "cooldown": 0,
+    "canDrop": false,
+    "description": "连张三丰都怕的毒功",
+    "picture": "物品.拳谱",
+    "requirements": [
+      {"type": "stat", "statId": "quanzhang", "value": 60}
+    ],
+    "useEffects": [
+      {"type": "external_skill", "skillId": "玄冥神掌", "level": 10}
+    ],
+    "tagIds": ["skill_book.quanzhang"]
+  }
+]

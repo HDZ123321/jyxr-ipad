@@ -1,0 +1,63 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_e852m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-0.tres" id="3_wnb6y"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-1.tres" id="4_5uajl"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-2.tres" id="5_1sts3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-3.tres" id="6_dhsjk"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-4.tres" id="7_gvr3h"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-5.tres" id="8_au7hw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-6.tres" id="9_p3t5g"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-7.tres" id="10_ugf8r"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-8.tres" id="11_utg1i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-9.tres" id="12_og51n"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-10.tres" id="13_eqdkh"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-11.tres" id="14_il6co"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-12.tres" id="15_ngg3u"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-13.tres" id="16_bb0aj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/yunshi_big-skill/yunshi_big-skill-14.tres" id="17_836fg"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_wnb6y"), ExtResource("4_5uajl"), ExtResource("5_1sts3"), ExtResource("6_dhsjk"), ExtResource("7_gvr3h"), ExtResource("8_au7hw"), ExtResource("9_p3t5g"), ExtResource("10_ugf8r"), ExtResource("11_utg1i"), ExtResource("12_og51n"), ExtResource("13_eqdkh"), ExtResource("14_il6co"), ExtResource("15_ngg3u"), ExtResource("16_bb0aj"), ExtResource("17_836fg")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-13.147095, -115.8129), Vector2(-102.147095, -157.8129), Vector2(-102.147095, -157.87611), Vector2(-102.147095, -163.88902), Vector2(-102.147095, -163.88902), Vector2(-102.147095, -163.88902), Vector2(-102.133255, -163.88902), Vector2(-118.083885, -163.88902), Vector2(-95.117096, -158.82175), Vector2(-96.147095, -158.81291), Vector2(-96.133255, -153.87611), Vector2(-101.08389, -148.87611), Vector2(-90.147095, -163.88902), Vector2(-81.133255, -160.81291), Vector2(-81.133255, -152.8129)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.42187503, 2.42187503)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

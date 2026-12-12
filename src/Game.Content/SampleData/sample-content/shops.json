@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sample_shop",
+    "name": "Sample Shop",
+    "products": [
+      {
+        "id": "healing_potion",
+        "reward": {
+          "kind": "item",
+          "itemId": "healing_potion",
+          "quantity": 1
+        },
+        "price": 25
+      }
+    ]
+  }
+]

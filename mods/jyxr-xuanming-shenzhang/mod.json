@@ -1,0 +1,14 @@
+{
+  "id": "jyxr-xuanming-shenzhang",
+  "name": "玄冥神掌强化",
+  "version": "1.0.0",
+  "author": "看雪",
+  "type": "addon",
+  "dependencies": ["jyxr-base"],
+  "date": "2026-07-28",
+  "description": "强化玄冥神掌，加入玄阴蚀骨奥义、对应秘籍与炼狱天关掉落。",
+  "packs": [],
+  "assemblies": [],
+  "minClientVersion": "0.1.0",
+  "saveImpact": "gameplay"
+}

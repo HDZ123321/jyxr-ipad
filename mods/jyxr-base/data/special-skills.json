@@ -1,0 +1,240 @@
+[
+  {
+    "id": "华佗再世", "name": "华佗再世", "description": "治疗一个角色，治疗血量受自身的根骨与福缘加成。", "intent": "Support", "icon": "icon/icon_teji_001", "cooldown": 1,
+    "cost": {"mp": 200, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 10, "impactType": "single", "impactSize": 1},
+    "animation": "guanghuan_yellow2", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["救死扶伤，医者本分也。"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "huatuo_reborn_healing", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "一刀两断", "name": "一刀两断", "description": "威力无匹的攻击，一定几率减对方一半气血。", "intent": "Offensive", "icon": "icon/icon_teji_002", "cooldown": 5,
+    "cost": {"mp": 400, "rage": 3},
+    "targeting": {"castSize": 1, "impactType": "line", "impactSize": 11},
+    "animation": "jian_zhan", "audio": "音效.利器4",
+    "speech": {"lines": ["啊！！！！斩！"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "sever_in_two", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "沉鱼落雁", "name": "沉鱼落雁", "description": "美人顾盼，消除对方的怒气。", "intent": "Offensive", "icon": "icon/icon_teji_003", "cooldown": 4,
+    "cost": {"mp": 100, "rage": 1},
+    "targeting": {"castSize": 3, "impactType": "square", "impactSize": 5},
+    "animation": "guanghuan_bianfu", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["我……美么？"]},
+    "buffs": [],
+    "effects": [{"type": "set_rage", "target": {"type": "target"}, "value": 0}]
+  },
+  {
+    "id": "打鸡血", "name": "打鸡血", "description": "通过自我激励，增加自身怒气值和攻击力。", "intent": "Support", "icon": "icon/icon_teji_004", "cooldown": 4,
+    "cost": {"mp": 100, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_yellow2", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["啊~~~我的左手正在熊熊燃烧！", "爆发吧，小宇宙!", "来一管新鲜的鸡血！"]},
+    "buffs": [{"id": "攻击强化", "level": 3, "duration": 5, "chance": 100}],
+    "effects": [{"type": "add_rage", "target": {"type": "self"}, "value": 2}]
+  },
+  {
+    "id": "诗酒飘零", "name": "诗酒飘零", "description": "进入醉酒模式，攻击变得不可理喻。", "intent": "Support", "icon": "icon/icon_teji_005", "cooldown": 2,
+    "cost": {"mp": 300, "rage": 2},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_yellow", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["美酒过后诗百篇，醉卧长安梦不觉"]},
+    "buffs": [{"id": "醉酒", "level": 0, "duration": 3, "chance": 100}]
+  },
+  {
+    "id": "凌波微步", "name": "凌波微步", "description": "使身形变得飘忽不可见。", "intent": "Support", "icon": "icon/icon_teji_006", "cooldown": 10,
+    "cost": {"mp": 250, "rage": 3},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_blue2", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["凌波微步，罗袜生尘……"]},
+    "buffs": [{"id": "飘渺", "level": 8, "duration": 3, "chance": 100}, {"id": "神行", "level": 1, "duration": 3, "chance": 100}]
+  },
+  {
+    "id": "雪遁步行", "name": "雪遁步行", "description": "血刀门的身法技能，可以增加自身闪避及集气速度。", "intent": "Support", "icon": "icon/icon_teji_007", "cooldown": 12,
+    "cost": {"mp": 100, "rage": 1},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_yellow2", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["看我雪遁步行！", "血刀门也有轻功，不知道吧？哈哈！"]},
+    "buffs": [{"id": "飘渺", "level": 3, "duration": 5, "chance": 100}, {"id": "神行", "level": 1, "duration": 2, "chance": 100}]
+  },
+  {
+    "id": "同归剑法", "name": "同归剑法", "description": "全真教绝技，对自己同时造成1000点真实伤害，对敌人造成更大伤害。", "intent": "Offensive", "icon": "icon/icon_teji_008", "cooldown": 6,
+    "cost": {"mp": 250, "rage": 1},
+    "targeting": {"castSize": 1, "impactType": "single", "impactSize": 1},
+    "animation": "huozhu_jin", "audio": "音效.利器4",
+    "speech": {"lines": ["来吧！！看我同归剑法"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "mutual_destruction_sword", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "天地同寿", "name": "天地同寿", "description": "以死亡为代价，予以与自身残余气血相关的极大伤害。", "intent": "Offensive", "icon": "icon/icon_teji_009", "cooldown": 1,
+    "cost": {"mp": 0, "rage": 0},
+    "targeting": {"castSize": 1, "impactType": "single", "impactSize": 1},
+    "animation": "huozhu_jin", "audio": "音效.利器4",
+    "speech": {"lines": ["狗贼，我跟你拼了！"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "heaven_and_earth_same_lifespan", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "笑傲江湖曲", "name": "笑傲江湖曲", "description": "一曲笑傲惊天下，增强我方全体攻击力。", "intent": "Support", "icon": "icon/icon_teji_010", "cooldown": 5,
+    "cost": {"mp": 500, "rage": 2},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_orange", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["铮铮一曲玉石碎，为君且作沧海歌！"]},
+    "buffs": [],
+    "effects": [{"type": "apply_buff", "target": {"type": "all_allies"}, "buffId": "攻击强化", "level": 5, "duration": 3}]
+  },
+  {
+    "id": "襄儿的心愿", "name": "襄儿的心愿", "description": "襄儿的心愿，就是随时可以召唤大哥哥保护自己！对敌人造成随机真实伤害。攻击上限随襄儿等级提升。", "intent": "Offensive", "icon": "icon/icon_teji_011",
+    "cooldown": 5,
+    "cost": {"mp": 300, "rage": 2},
+    "targeting": {"castSize": 4, "impactType": "plus", "impactSize": 1},
+    "animation": "guanghuan_shengji", "audio": "音效.利器4",
+    "speech": {"lines": ["神雕大侠！襄儿在呼唤你！"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "xiang_er_wish_damage", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "火枪", "name": "火枪", "description": "韦小宝掏出他的火枪向敌人射击，造成真实伤害（无视护甲）及重伤敌人。伤害取决于敌我“福缘”的差距。", "intent": "Offensive", "icon": "icon/icon_teji_012", "cooldown": 2,
+    "cost": {"mp": 50, "rage": 0},
+    "targeting": {"castSize": 6, "impactType": "single", "impactSize": 0},
+    "animation": "baozha2", "audio": "音效.手枪",
+    "speech": {"lines": ["BIU BIU BIU!", "让你瞧瞧红毛鬼子的火器!"]},
+    "buffs": [{"id": "伤害加深", "level": 3, "duration": 3, "chance": 100}, {"id": "缓速", "level": 3, "duration": 3, "chance": 100}],
+    "effects": [{"type": "custom_ability", "effectId": "firearm_damage", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "撒石灰", "name": "撒石灰", "description": "韦小宝的下三滥手段，撒出石灰粉迷住对方的眼睛。", "intent": "Offensive", "icon": "icon/icon_teji_013", "cooldown": 3,
+    "cost": {"mp": 100, "rage": 0},
+    "targeting": {"castSize": 3, "impactType": "plus", "impactSize": 0},
+    "animation": "heixue", "audio": "音效.暗器1",
+    "speech": {"lines": ["看我的石灰粉！", "弄瞎你!"]},
+    "buffs": [{"id": "致盲", "level": 10, "duration": 2, "chance": 100}]
+  },
+  {
+    "id": "溜须拍马", "name": "溜须拍马", "description": "千穿万穿，马屁不穿。韦小宝的护身绝技。", "intent": "Support", "icon": "icon/icon_teji_014", "cooldown": 5,
+    "cost": {"mp": 0, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_yellow", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["各位好汉英明神武，鸟生鱼汤~"]},
+    "buffs": [{"id": "溜须拍马", "level": 0, "duration": 3, "chance": 100}]
+  },
+  {
+    "id": "易容术", "name": "易容术", "description": "阿朱的易容绝技，可藏身于敌阵之中。暗中突袭，威力巨大。", "intent": "Support", "icon": "icon/icon_teji_015", "cooldown": 3,
+    "cost": {"mp": 100, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_yellow", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["嘻嘻，待我易容改面，藏于暗处~"]},
+    "buffs": [],
+    "effects": [{"type": "apply_buff", "target": {"type": "self"}, "buffId": "易容", "level": 0, "duration": 3}]
+  },
+  {
+    "id": "过肩摔", "name": "过肩摔", "description": "将对手摔到身后并定身、麻痹，造成基于敌我定力之差的真实伤害。", "intent": "Offensive", "icon": "icon/icon_teji_016", "cooldown": 2,
+    "cost": {"mp": 0, "rage": 1},
+    "targeting": {"castSize": 1, "impactType": "single", "impactSize": 1},
+    "animation": "yuanquan", "audio": "音效.闷拳",
+    "buffs": [{"id": "定身", "level": 0, "duration": 4, "chance": 100}, {"id": "麻痹", "level": 3, "duration": 4, "chance": 100}],
+    "effects": [{"type": "custom_ability", "effectId": "shoulder_throw", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "神龙摆尾", "name": "神龙摆尾", "description": "一脚将对手踢开并定身、麻痹，造成基于移动距离的真实伤害。", "intent": "Offensive", "icon": "icon/icon_teji_017", "cooldown": 2,
+    "cost": {"mp": 0, "rage": 1},
+    "targeting": {"castSize": 1, "impactType": "single", "impactSize": 1},
+    "animation": "yuanquan", "audio": "音效.闷拳",
+    "buffs": [{"id": "定身", "level": 0, "duration": 4, "chance": 100}, {"id": "麻痹", "level": 3, "duration": 4, "chance": 100}],
+    "effects": [{"type": "custom_ability", "effectId": "dragon_tail_sweep", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "闪电貂", "name": "闪电貂", "description": "钟灵所饲养的毒性极强的闪电貂。", "intent": "Offensive", "icon": "icon/icon_teji_018", "cooldown": 5,
+    "cost": {"mp": 100, "rage": 2},
+    "targeting": {"castSize": 5, "impactType": "single", "impactSize": 1},
+    "animation": "longjuanfeng_green", "audio": "音效.利器4",
+    "speech": {"lines": ["貂儿，上！", "大坏人呀！"]},
+    "buffs": [{"id": "中毒", "level": 20, "duration": 3, "chance": 100}]
+  },
+  {
+    "id": "清心普善咒", "name": "清心普善咒", "description": "清雅脱俗，宁神静气。解除全体队友异常状态。", "intent": "Support", "icon": "icon/icon_teji_019", "cooldown": 3,
+    "cost": {"mp": 200, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_white", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["高山流水，韵远流长。"]},
+    "buffs": [],
+    "effects": [{"type": "remove_negative_buffs", "target": {"type": "all_allies"}}]
+  },
+  {
+    "id": "阿碧的歌声", "name": "阿碧的歌声", "description": "阿碧的歌声，柔美秀丽，解除全体队友异常状态。", "intent": "Support", "icon": "icon/icon_teji_020", "cooldown": 3,
+    "cost": {"mp": 100, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_white", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["吴歌一曲醉芙蓉~"]},
+    "buffs": [],
+    "effects": [{"type": "remove_negative_buffs", "target": {"type": "all_allies"}}]
+  },
+  {
+    "id": "吴侬软语", "name": "吴侬软语", "description": "吴侬软语，闻者心醉，解除敌人所有增益状态。", "intent": "Offensive", "icon": "icon/icon_teji_021", "cooldown": 3,
+    "cost": {"mp": 100, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_white", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["风轻轻，柳青青，侬的怒气快平息~"]},
+    "buffs": [],
+    "effects": [{"type": "remove_positive_buffs", "target": {"type": "all_enemies"}}]
+  },
+  {
+    "id": "武穆兵法", "name": "武穆兵法", "description": "武穆兵法排兵布阵，增强所有队友能力。", "intent": "Support", "icon": "icon/icon_teji_022", "cooldown": 5,
+    "cost": {"mp": 500, "rage": 4},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "aoyi_fire", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["将在谋，不在勇，吾万人敌"]},
+    "buffs": [],
+    "effects": [
+      {"type": "apply_buff", "target": {"type": "all_allies"}, "buffId": "攻击强化", "level": 5, "duration": 3},
+      {"type": "apply_buff", "target": {"type": "all_allies"}, "buffId": "防御强化", "level": 5, "duration": 3},
+      {"type": "apply_buff", "target": {"type": "all_allies"}, "buffId": "神速攻击", "level": 5, "duration": 3}
+    ]
+  },
+  {
+    "id": "解毒", "name": "解毒", "description": "不管多么强的毒，一律清除。", "intent": "Support", "icon": "icon/icon_teji_023", "cooldown": 1,
+    "cost": {"mp": 200, "rage": 0},
+    "targeting": {"canImpactSelf": true, "castSize": 10, "impactType": "square", "impactSize": 3},
+    "animation": "guanghuan_yellow", "audio": "音效.恢复类物品",
+    "speech": {"lines": ["百毒不侵！", "这都是小case"]},
+    "buffs": [],
+    "effects": [{"type": "remove_buff", "target": {"type": "target"}, "buffId": "中毒"}]
+  },
+  {
+    "id": "梯云纵", "name": "梯云纵", "description": "武当派冠绝天下的身法，能加快战斗集气速度。", "intent": "Support", "icon": "icon/icon_teji_024", "cooldown": 10,
+    "cost": {"mp": 350, "rage": 5},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "guanghuan_blue2", "audio": "音效.恢复类物品",
+    "buffs": [{"id": "神行", "level": 4, "duration": 2, "chance": 100}]
+  },
+  {
+    "id": "六合劲", "name": "六合劲", "description": "以武当派精纯的内功对对手进行攻击，可以立即打散对手的集气。", "intent": "Offensive", "icon": "icon/icon_teji_025", "cooldown": 8,
+    "cost": {"mp": 50, "rage": 4},
+    "targeting": {"castSize": 3, "impactType": "plus", "impactSize": 0},
+    "animation": "baozha2", "audio": "音效.内功攻击5",
+    "speech": {"lines": ["看我内功的劲力！"]},
+    "buffs": [{"id": "麻痹", "level": 1, "duration": 2, "chance": 100}],
+    "effects": [{"type": "set_rage", "target": {"type": "target"}, "value": 0}, {"type": "set_action_gauge", "target": {"type": "target"}, "value": 0}]
+  },
+  {
+    "id": "腐尸毒", "name": "腐尸毒", "description": "立即清算敌人的中毒，造成真实伤害。", "intent": "Offensive", "icon": "icon/icon_teji_026", "cooldown": 6,
+    "cost": {"mp": 300, "rage": 4},
+    "targeting": {"castSize": 2, "impactType": "square", "impactSize": 4},
+    "animation": "baozha2", "audio": "音效.内功攻击5",
+    "speech": {"lines": ["腐尸毒!"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "corpse_poison", "target": {"type": "target"}, "parameters": {}}]
+  },
+  {
+    "id": "飞星术", "name": "飞星术", "description": "星宿派狠毒的招数，不管敌我，全场随机中毒。", "intent": "Offensive", "icon": "icon/icon_teji_027", "cooldown": 7,
+    "cost": {"mp": 600, "rage": 0},
+    "targeting": {"canCastAtSelf": true, "canImpactSelf": true, "castSize": 0, "impactType": "single", "impactSize": 0},
+    "animation": "aoyi_jianpurple", "audio": "音效.利器3",
+    "speech": {"lines": ["给我中吧！"]},
+    "buffs": [],
+    "effects": [{"type": "custom_ability", "effectId": "random_buff", "target": {"type": "all_units"}, "parameters": {"buffId": "中毒", "chance": 1.0, "minimumLevel": 1, "maximumLevel": 10, "minimumDuration": 3, "maximumDuration": 6}}]
+  }
+]

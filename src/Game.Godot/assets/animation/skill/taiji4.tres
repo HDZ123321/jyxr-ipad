@@ -1,0 +1,66 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_x4q2r"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-0.tres" id="3_ebscv"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-1.tres" id="4_2pkol"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-2.tres" id="5_cdgsn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-3.tres" id="6_e3ixq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-4.tres" id="7_av6mq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-5.tres" id="8_eim48"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-6.tres" id="9_yhaty"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-7.tres" id="10_lkg6i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-8.tres" id="11_qybu3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-9.tres" id="12_mc2do"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-10.tres" id="13_ah70m"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-11.tres" id="14_ij6ue"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-12.tres" id="15_lgjbw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-13.tres" id="16_bj6u7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-14.tres" id="17_t7pbi"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-15.tres" id="18_tc1fr"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-16.tres" id="19_raj0a"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji4-skill/taiji4-skill-17.tres" id="20_6gt4s"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.8000001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_ebscv"), ExtResource("4_2pkol"), ExtResource("5_cdgsn"), ExtResource("6_e3ixq"), ExtResource("7_av6mq"), ExtResource("8_eim48"), ExtResource("9_yhaty"), ExtResource("10_lkg6i"), ExtResource("11_qybu3"), ExtResource("12_mc2do"), ExtResource("13_ah70m"), ExtResource("14_ij6ue"), ExtResource("15_lgjbw"), ExtResource("16_bj6u7"), ExtResource("17_t7pbi"), ExtResource("18_tc1fr"), ExtResource("19_raj0a"), ExtResource("20_6gt4s")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-79.107086, -152.12389), Vector2(-85.09325, -179.2), Vector2(-89.09324, -179.19998), Vector2(-97.09325, -179.20001), Vector2(-100.07709, -170.12387), Vector2(-96.04827, -148.12387), Vector2(-95.04388, -148.18709), Vector2(-92.04387, -137.12387), Vector2(-92.04387, -136.12387), Vector2(-100.107086, -133.12387), Vector2(-116.06588, -130.12386), Vector2(-133.04387, -134.14867), Vector2(-133.12, -135.18707), Vector2(-133.04387, -135.18707), Vector2(-133.12, -122.18707), Vector2(-115.060265, -92.12386), Vector2(-113.04388, -95.12387), Vector2(-108.04388, -88.12387)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.09375002, 1.09375002)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

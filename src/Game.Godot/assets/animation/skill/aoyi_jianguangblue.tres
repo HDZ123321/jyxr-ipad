@@ -1,0 +1,71 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_3shvi"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-0.tres" id="3_vyukw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-1.tres" id="4_hqcqd"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-2.tres" id="5_5m0xg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-3.tres" id="6_ufgfg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-4.tres" id="7_kd0oi"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-5.tres" id="8_oscdq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-6.tres" id="9_jtuck"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-7.tres" id="10_hj8p2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-8.tres" id="11_vrpp6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-9.tres" id="12_gbmc5"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-10.tres" id="13_0b5db"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-11.tres" id="14_hbrs6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-12.tres" id="15_vdrw3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-13.tres" id="16_r5826"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-14.tres" id="17_m2n4p"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-15.tres" id="18_pgqjk"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-16.tres" id="19_amx58"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-17.tres" id="20_b4jsj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-18.tres" id="21_nkhrg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-19.tres" id="22_2c27q"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-20.tres" id="23_soeiu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-21.tres" id="24_vssk3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianguangblue-skill/aoyi_jianguangblue-skill-22.tres" id="25_grqag"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 2.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_vyukw"), ExtResource("4_hqcqd"), ExtResource("5_5m0xg"), ExtResource("6_ufgfg"), ExtResource("7_kd0oi"), ExtResource("8_oscdq"), ExtResource("9_jtuck"), ExtResource("10_hj8p2"), ExtResource("11_vrpp6"), ExtResource("12_gbmc5"), ExtResource("13_0b5db"), ExtResource("14_hbrs6"), ExtResource("15_vdrw3"), ExtResource("16_r5826"), ExtResource("17_m2n4p"), ExtResource("18_pgqjk"), ExtResource("19_amx58"), ExtResource("20_b4jsj"), ExtResource("21_nkhrg"), ExtResource("22_2c27q"), ExtResource("23_soeiu"), ExtResource("24_vssk3"), ExtResource("25_grqag")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-114.97325, -70.69109), Vector2(-113.98708, -71.68421), Vector2(-91.97325, -75.69109), Vector2(-71.98708, -75.62787), Vector2(-113.9665, -71.69109), Vector2(-114.92388, -70.69109), Vector2(-113.95709, -70.69109), Vector2(-86, -75.64428), Vector2(-128, -92.65268), Vector2(-114.98708, -75.6458), Vector2(-89.9523, -61.627884), Vector2(-87.95709, -75.62787), Vector2(-102.98709, -75.62787), Vector2(-114.98708, -61.62788), Vector2(-114.98708, -61.627884), Vector2(-99.981964, -82.60737), Vector2(-75.9665, -80.69108), Vector2(-73.98709, -80.62787), Vector2(-39.92388, -44.677254), Vector2(-85.923874, -46.64987), Vector2(-103.98709, -47.627876), Vector2(-69.923874, -51.62788), Vector2(-67.99806, -157.80388)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.953125, 1.953125)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

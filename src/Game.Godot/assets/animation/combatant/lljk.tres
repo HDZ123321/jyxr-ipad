@@ -1,0 +1,153 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-attack0000.tres" id="2_tgqqj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack001.tres" id="3_0ux5i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack003.tres" id="4_na4l1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack005.tres" id="5_3nnis"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack007.tres" id="6_ctc2x"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack009.tres" id="7_a1nja"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack011.tres" id="8_epuog"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack013.tres" id="9_rmxyn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack015.tres" id="10_bxw6i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack017.tres" id="11_4ydj7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-attack019.tres" id="12_myau0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-be001.tres" id="13_tgqqj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-be003.tres" id="14_0ux5i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-be005.tres" id="15_na4l1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-be007.tres" id="16_3nnis"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-be009.tres" id="17_ctc2x"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-stand001.tres" id="18_na4l1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-stand003.tres" id="19_3nnis"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-stand005.tres" id="20_ctc2x"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-stand007.tres" id="21_a1nja"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-stand009.tres" id="22_epuog"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move001.tres" id="23_na4l1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move003.tres" id="24_3nnis"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move005.tres" id="25_ctc2x"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move007.tres" id="26_a1nja"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move009.tres" id="27_epuog"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move011.tres" id="28_rmxyn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move013.tres" id="29_bxw6i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/lljk/lljk-move015.tres" id="30_4ydj7"]
+
+[sub_resource type="Animation" id="Animation_bxlgm"]
+resource_name = "attack"
+length = 1.6666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1, 1.1666666, 1.3333334, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_0ux5i"), ExtResource("4_na4l1"), ExtResource("5_3nnis"), ExtResource("6_ctc2x"), ExtResource("7_a1nja"), ExtResource("8_epuog"), ExtResource("9_rmxyn"), ExtResource("10_bxw6i"), ExtResource("11_4ydj7"), ExtResource("12_myau0")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1, 1.1666666, 1.3333334, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-42.923885, -103.923874), Vector2(-105.923874, -105.97325), Vector2(-72.98709, -103.97325), Vector2(-39.97325, -98.97324), Vector2(-39.957096, -98.97324), Vector2(-40.948685, -120.97325), Vector2(-40.948685, -101.923874), Vector2(-43.92388, -102.97325), Vector2(-93.98709, -106.97325), Vector2(-49.923878, -105.963715)]
+}
+
+[sub_resource type="Animation" id="Animation_s0w1m"]
+resource_name = "hit"
+length = 0.8333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("13_tgqqj"), ExtResource("14_0ux5i"), ExtResource("15_na4l1"), ExtResource("16_3nnis"), ExtResource("17_ctc2x")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-42.923885, -103.923874), Vector2(-60.923878, -97.923874), Vector2(-45.957092, -106.963715), Vector2(-42.923885, -99.923874), Vector2(-42.923885, -102.923874)]
+}
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "idle"
+length = 0.8333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("18_na4l1"), ExtResource("19_3nnis"), ExtResource("20_ctc2x"), ExtResource("21_a1nja"), ExtResource("22_epuog")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-42.923885, -103.923874), Vector2(-42.923885, -103.97324), Vector2(-42.923885, -102.95709), Vector2(-42.923885, -103.963715), Vector2(-42.923885, -103.923874)]
+}
+
+[sub_resource type="Animation" id="Animation_7lg3g"]
+resource_name = "move"
+length = 1.3333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1, 1.1666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("23_na4l1"), ExtResource("24_3nnis"), ExtResource("25_ctc2x"), ExtResource("26_a1nja"), ExtResource("27_epuog"), ExtResource("28_rmxyn"), ExtResource("29_bxw6i"), ExtResource("30_4ydj7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1, 1.1666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-44.957096, -110.923874), Vector2(-37.95709, -112.94868), Vector2(-23.932726, -115.923874), Vector2(-31.959055, -112.98709), Vector2(-42.948685, -111.923874), Vector2(-37.98709, -114.923874), Vector2(-21.987091, -114.94869), Vector2(-36.92388, -111.923874)]
+}
+
+[resource]
+_data = {
+&"attack": SubResource("Animation_bxlgm"),
+&"hit": SubResource("Animation_s0w1m"),
+&"idle": SubResource("Animation_b34fb"),
+&"move": SubResource("Animation_7lg3g")
+}

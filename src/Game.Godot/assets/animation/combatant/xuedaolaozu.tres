@@ -1,0 +1,146 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-attack0000.tres" id="2_2sefo"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0004.tres" id="3_vcl6f"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0006.tres" id="4_mhh16"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0008.tres" id="5_6n6ou"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0010.tres" id="6_sgw83"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0012.tres" id="7_0nxfw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0014.tres" id="8_fa2pr"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-attack0016.tres" id="9_gulqd"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-be0010.tres" id="10_fs1dt"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-be0012.tres" id="11_2sefo"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-be0014.tres" id="12_vcl6f"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-be0016.tres" id="13_mhh16"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-stand0010.tres" id="14_2sefo"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-stand0012.tres" id="15_vcl6f"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-stand0014.tres" id="16_mhh16"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-stand0016.tres" id="17_6n6ou"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-stand0018.tres" id="18_sgw83"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-stand0020.tres" id="19_0nxfw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-move0013.tres" id="19_fs1dt"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-move0015.tres" id="20_2sefo"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-move0017.tres" id="21_vcl6f"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-move0019.tres" id="22_mhh16"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-move0021.tres" id="23_6n6ou"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuedaolaozu/xuedaolaozu-move0023.tres" id="24_sgw83"]
+
+[sub_resource type="Animation" id="Animation_bxlgm"]
+resource_name = "attack"
+length = 1.1666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_vcl6f"), ExtResource("4_mhh16"), ExtResource("5_6n6ou"), ExtResource("6_sgw83"), ExtResource("7_0nxfw"), ExtResource("8_fa2pr"), ExtResource("9_gulqd")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-45.973248, -98.923874), Vector2(-1.923885, -127.923874), Vector2(9.07613, -94.97325), Vector2(3.026754, -123.97324), Vector2(-7.9522934, -128.95708), Vector2(-31.957094, -111.940285), Vector2(-42.97325, -101)]
+}
+
+[sub_resource type="Animation" id="Animation_s0w1m"]
+resource_name = "hit"
+length = 0.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("10_fs1dt"), ExtResource("11_2sefo"), ExtResource("12_vcl6f"), ExtResource("13_mhh16")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-45.973248, -98.923874), Vector2(-74.923874, -89.923874), Vector2(-69.923874, -97.943634), Vector2(-47.948685, -98.97325)]
+}
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("14_2sefo"), ExtResource("15_vcl6f"), ExtResource("16_mhh16"), ExtResource("17_6n6ou"), ExtResource("18_sgw83"), ExtResource("19_0nxfw")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-45.973248, -98.923874), Vector2(-42.973248, -96.923874), Vector2(-41.92388, -95.93788), Vector2(-43.92388, -94.98709), Vector2(-45.973248, -96.923874), Vector2(-45.95709, -97.923874)]
+}
+
+[sub_resource type="Animation" id="Animation_7lg3g"]
+resource_name = "move"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("19_fs1dt"), ExtResource("20_2sefo"), ExtResource("21_vcl6f"), ExtResource("22_mhh16"), ExtResource("23_6n6ou"), ExtResource("24_sgw83")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-51.957096, -133.97325), Vector2(-52.97325, -134.97325), Vector2(-50.923885, -131.9523), Vector2(-45.92388, -132.97327), Vector2(-43.92388, -133.99113), Vector2(-47.95709, -131.97327)]
+}
+
+[resource]
+_data = {
+&"attack": SubResource("Animation_bxlgm"),
+&"hit": SubResource("Animation_s0w1m"),
+&"idle": SubResource("Animation_b34fb"),
+&"move": SubResource("Animation_7lg3g")
+}

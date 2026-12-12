@@ -1,0 +1,56 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://dg5ad8mj3jdf4"]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-0.tres" id="3_nwvxn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-1.tres" id="4_f6rnw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-2.tres" id="5_mq2ws"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-3.tres" id="6_rk43u"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-4.tres" id="7_kgndw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-5.tres" id="8_0woj6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-6.tres" id="9_itmgf"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-7.tres" id="10_s70v8"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/gunzi-skill/gunzi-skill-8.tres" id="11_h2pty"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 0.90000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_nwvxn"), ExtResource("4_f6rnw"), ExtResource("5_mq2ws"), ExtResource("6_rk43u"), ExtResource("7_kgndw"), ExtResource("8_0woj6"), ExtResource("9_itmgf"), ExtResource("10_s70v8"), ExtResource("11_h2pty")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-72.61325, -111.77588), Vector2(-94.63115, -110.753876), Vector2(-98.583626, -102.75388), Vector2(-107.59709, -85.753876), Vector2(-122.64, -73.81709), Vector2(-112.62709, -80.753876), Vector2(-114.64, -88.80734), Vector2(-101.62888, -47.80325), Vector2(-98.56388, -45.817093)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.369863, 1.369863)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

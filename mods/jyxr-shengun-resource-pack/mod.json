@@ -1,0 +1,14 @@
+{
+  "id": "jyxr-shengun-resource-pack",
+  "name": "神棍资源替换包",
+  "author": "神棍中的VIP",
+  "version": "1.0.1",
+  "type": "addon",
+  "dependencies": ["jyxr-base"],
+  "date": "2026-07-31",
+  "description": "神棍大佬所做头像包。",
+  "packs": [],
+  "assemblies": [],
+  "minClientVersion": "0.1.0",
+  "saveImpact": "none"
+}

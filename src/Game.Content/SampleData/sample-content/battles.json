@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sample_battle",
+    "name": "Sample Battle",
+    "background": "battle_bg/sample_map",
+    "participants": [],
+    "randomParticipants": []
+  }
+]

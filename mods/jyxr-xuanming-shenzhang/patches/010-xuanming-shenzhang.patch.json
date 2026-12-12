@@ -1,0 +1,44 @@
+{
+  "format": 2,
+  "operations": [
+    {
+      "op": "merge",
+      "target": {"kind": "externalSkill", "id": "玄冥神掌"},
+      "value": {
+        "powerStep": 0.6,
+        "affixes": [
+          {"effect": {"type": "stat_modifier", "stat": "quanzhang", "value": {"op": "add", "delta": 12}}, "minimumLevel": 10},
+          {"effect": {"type": "stat_modifier", "stat": "accuracy", "value": {"op": "add", "delta": 0.1}}, "minimumLevel": 12},
+          {"effect": {"type": "weapon_bonus_modifier", "weaponType": "quanzhang", "value": {"op": "add", "delta": 0.08}}, "minimumLevel": 14},
+          {"effect": {"type": "skill_bonus_modifier", "skillId": "玄冥寒毒-玄冥神掌", "value": {"op": "add", "delta": 0.25}}, "minimumLevel": 16},
+          {"effect": {"type": "legend_skill_chance_modifier", "skillId": "玄冥寒毒-玄冥神掌", "value": {"op": "add", "delta": 0.08}}, "minimumLevel": 16},
+          {"effect": {"type": "skill_bonus_modifier", "skillId": "玄冥寒毒-玄冥神掌", "value": {"op": "add", "delta": 0.25}}, "minimumLevel": 18},
+          {"effect": {"type": "legend_skill_chance_modifier", "skillId": "玄冥寒毒-玄冥神掌", "value": {"op": "add", "delta": 0.08}}, "minimumLevel": 18},
+          {"effect": {"type": "grant_talent", "talentId": "自我主义"}, "minimumLevel": 20}
+        ]
+      }
+    },
+    {
+      "op": "set",
+      "target": {"kind": "externalSkill", "id": "玄冥神掌"},
+      "path": ["formSkills", {"id": "玄冥神掌.九幽归天"}, "buffs"],
+      "value": [
+        {"id": "内伤", "level": 3, "duration": 3, "chance": 100},
+        {"id": "缓速", "level": 3, "duration": 3, "chance": 100},
+        {"id": "中毒", "level": 10, "duration": 5, "chance": 100}
+      ]
+    },
+    {
+      "op": "append",
+      "target": {"kind": "tower", "id": "炼狱"},
+      "path": [
+        "stages",
+        {"id": "天关.炼狱.来吧，小规模的华山论剑"},
+        "rewards"
+      ],
+      "values": [
+        {"id": "玄冥神掌秘籍", "reward": {"kind": "item", "itemId": "玄冥神掌秘籍"}, "weight": 0.5, "maxClaims": 1}
+      ]
+    }
+  ]
+}

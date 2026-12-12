@@ -1,0 +1,76 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_ddwqk"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-0.tres" id="3_5bt0i"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-1.tres" id="4_v2krn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-2.tres" id="5_8qv1x"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-3.tres" id="6_sijjn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-4.tres" id="7_k44f3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-5.tres" id="8_vuia1"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-6.tres" id="9_phy3l"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-7.tres" id="10_symna"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-8.tres" id="11_bp80c"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-9.tres" id="12_kjnaf"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-10.tres" id="13_v65ax"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-11.tres" id="14_5gerl"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-12.tres" id="15_0a5i0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-13.tres" id="16_fh24u"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-14.tres" id="17_3nktm"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-15.tres" id="18_5nlix"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-16.tres" id="19_80t2n"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-17.tres" id="20_csd01"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-18.tres" id="21_kmjks"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-19.tres" id="22_yi2tj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-20.tres" id="23_fsijf"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-21.tres" id="24_dr4ci"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-22.tres" id="25_h86j6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-23.tres" id="26_oorjq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-24.tres" id="27_efc34"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-25.tres" id="28_cjdnj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-26.tres" id="29_u533s"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_huanrao-skill/aoyi_huanrao-skill-27.tres" id="30_ocwbo"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 2.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_5bt0i"), ExtResource("4_v2krn"), ExtResource("5_8qv1x"), ExtResource("6_sijjn"), ExtResource("7_k44f3"), ExtResource("8_vuia1"), ExtResource("9_phy3l"), ExtResource("10_symna"), ExtResource("11_bp80c"), ExtResource("12_kjnaf"), ExtResource("13_v65ax"), ExtResource("14_5gerl"), ExtResource("15_0a5i0"), ExtResource("16_fh24u"), ExtResource("17_3nktm"), ExtResource("18_5nlix"), ExtResource("19_80t2n"), ExtResource("20_csd01"), ExtResource("21_kmjks"), ExtResource("22_yi2tj"), ExtResource("23_fsijf"), ExtResource("24_dr4ci"), ExtResource("25_h86j6"), ExtResource("26_oorjq"), ExtResource("27_efc34"), ExtResource("28_cjdnj"), ExtResource("29_u533s"), ExtResource("30_ocwbo")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70), Vector2(-128, -70)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 5)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

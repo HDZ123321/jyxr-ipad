@@ -1,0 +1,13 @@
+<Directives xmlns="http://schemas.microsoft.com/netfx/2013/01/metadata">
+  <Application>
+    <!-- Preserve all reflection and System.Text.Json serialization metadata for iOS NativeAOT -->
+    <Assembly Name="GodotSharp" Dynamic="Required All" />
+    <Assembly Name="engine-free-rpg" Dynamic="Required All" />
+    <Assembly Name="Game.Core" Dynamic="Required All" />
+    <Assembly Name="Game.Content" Dynamic="Required All" />
+    <Assembly Name="Game.Application" Dynamic="Required All" />
+    <Assembly Name="Game.Expressions" Dynamic="Required All" />
+    <Assembly Name="Game.StoryDsl" Dynamic="Required All" />
+    <Assembly Name="Game.Presentation" Dynamic="Required All" />
+  </Application>
+</Directives>

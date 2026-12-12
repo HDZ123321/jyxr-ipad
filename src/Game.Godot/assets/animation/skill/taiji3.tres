@@ -1,0 +1,54 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_14ntn"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji3-skill/taiji3-skill-0.tres" id="3_kc1rc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji3-skill/taiji3-skill-1.tres" id="4_inu2d"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji3-skill/taiji3-skill-2.tres" id="5_l1wss"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji3-skill/taiji3-skill-3.tres" id="6_isth6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji3-skill/taiji3-skill-4.tres" id="7_0m43p"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/taiji3-skill/taiji3-skill-5.tres" id="8_6i6p8"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_kc1rc"), ExtResource("4_inu2d"), ExtResource("5_l1wss"), ExtResource("6_isth6"), ExtResource("7_0m43p"), ExtResource("8_6i6p8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-106.60103, -176.64), Vector2(-106.60103, -176.64), Vector2(-104.23253, -176.64), Vector2(-102.41, -176.65366), Vector2(-104.23253, -176.64), Vector2(-106.669785, -176.64)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.06640625, 1.06640625)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

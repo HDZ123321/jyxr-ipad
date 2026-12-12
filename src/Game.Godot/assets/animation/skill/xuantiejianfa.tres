@@ -1,0 +1,64 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_6wmmu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-0.tres" id="3_odq5y"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-1.tres" id="4_6dli6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-2.tres" id="5_h7yyc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-3.tres" id="6_rwche"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-4.tres" id="7_g73wx"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-5.tres" id="8_rh2ox"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-6.tres" id="9_po8pc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-7.tres" id="10_6c6e0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-8.tres" id="11_crnu5"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-9.tres" id="12_p6x3q"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-10.tres" id="13_pxe4n"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-11.tres" id="14_gk0vy"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-12.tres" id="15_4troh"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-13.tres" id="16_3lcxu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-14.tres" id="17_3pvxg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xuantiejianfa-skill/xuantiejianfa-skill-15.tres" id="18_m8gbx"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_odq5y"), ExtResource("4_6dli6"), ExtResource("5_h7yyc"), ExtResource("6_rwche"), ExtResource("7_g73wx"), ExtResource("8_rh2ox"), ExtResource("9_po8pc"), ExtResource("10_6c6e0"), ExtResource("11_crnu5"), ExtResource("12_p6x3q"), ExtResource("13_pxe4n"), ExtResource("14_gk0vy"), ExtResource("15_4troh"), ExtResource("16_3lcxu"), ExtResource("17_3pvxg"), ExtResource("18_m8gbx")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-26.5, -34.5), Vector2(-29.5, -42.9), Vector2(-31.5, -49.200005), Vector2(-35.5, -57.2), Vector2(-36.5, -62), Vector2(-39.5, -72), Vector2(-40.5, -78), Vector2(-39, -86), Vector2(-38.5, -91), Vector2(-39.5, -98), Vector2(-40.5, -88), Vector2(-39, -83), Vector2(-38.5, -69), Vector2(-37, -65), Vector2(-37, -52), Vector2(-36, -51)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

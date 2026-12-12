@@ -1,0 +1,53 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_eotl2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/anqi-skill/anqi-skill-0.tres" id="3_oisu3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/anqi-skill/anqi-skill-1.tres" id="4_gpxx3"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/anqi-skill/anqi-skill-2.tres" id="5_cukwu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/anqi-skill/anqi-skill-3.tres" id="6_eiwtm"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/anqi-skill/anqi-skill-4.tres" id="7_f81tm"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_oisu3"), ExtResource("4_gpxx3"), ExtResource("5_cukwu"), ExtResource("6_eiwtm"), ExtResource("7_f81tm")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-43.957096, -98.44388), Vector2(-63.923878, -83.46869), Vector2(-41.97325, -83.44388), Vector2(-48.92388, -107.520004), Vector2(-38.957092, -107.52)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.17187498, 1.17187498)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

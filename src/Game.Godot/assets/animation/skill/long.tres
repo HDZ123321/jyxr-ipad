@@ -1,0 +1,66 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_gikgl"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-0.tres" id="3_qojpf"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-1.tres" id="4_b5ne0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-2.tres" id="5_afvdk"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-3.tres" id="6_e8vq5"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-4.tres" id="7_mf4td"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-5.tres" id="8_xt0ab"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-6.tres" id="9_b3ffc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-7.tres" id="10_gkgcj"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-8.tres" id="11_ldrlu"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-9.tres" id="12_beouh"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-10.tres" id="13_0cdc8"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-11.tres" id="14_asmkk"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-12.tres" id="15_p36cx"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-13.tres" id="16_x8las"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-14.tres" id="17_1uosg"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-15.tres" id="18_jk4i2"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-16.tres" id="19_6j7w4"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/long-skill/long-skill-17.tres" id="20_et3jq"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 1.8000001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_qojpf"), ExtResource("4_b5ne0"), ExtResource("5_afvdk"), ExtResource("6_e8vq5"), ExtResource("7_mf4td"), ExtResource("8_xt0ab"), ExtResource("9_b3ffc"), ExtResource("10_gkgcj"), ExtResource("11_ldrlu"), ExtResource("12_beouh"), ExtResource("13_0cdc8"), ExtResource("14_asmkk"), ExtResource("15_p36cx"), ExtResource("16_x8las"), ExtResource("17_1uosg"), ExtResource("18_jk4i2"), ExtResource("19_6j7w4"), ExtResource("20_et3jq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-88, -69.14869), Vector2(-88, -68.14869), Vector2(-88, -68.14869), Vector2(-88, -71.13396), Vector2(-88, -72.14362), Vector2(-88, -75.17325), Vector2(-88, -73.1571), Vector2(-88, -70.12388), Vector2(-88, -69.18709), Vector2(-59.40182, -66.773254), Vector2(-83.401825, -202.74869), Vector2(-89.415665, -189.73788), Vector2(-91.42857, -197.72386), Vector2(-91.42857, -180.7871), Vector2(-91.42857, -189.72388), Vector2(-91.42857, -194.72389), Vector2(-86.38566, -175.72388), Vector2(-59.352448, -197.72386)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

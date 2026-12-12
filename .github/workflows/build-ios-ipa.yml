@@ -1,0 +1,331 @@
+name: Build iOS (iPad) Unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_mode:
+        description: "内置 MOD 打包策略"
+        required: true
+        default: "base-and-light-addons"
+        type: choice
+        options:
+          - base-and-light-addons
+          - all-mods
+          - base-only
+      bundle_identifier:
+        description: "iOS Bundle Identifier（可按个人签名证书调整）"
+        required: true
+        default: "com.jyxr.game"
+        type: string
+      godot_version:
+        description: "Godot .NET 版本号"
+        required: true
+        default: "4.7.2-stable"
+        type: string
+      run_tests:
+        description: "导出前运行 .NET 单元测试"
+        required: false
+        default: true
+        type: boolean
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: "10.0.x"
+  GODOT_PRESET_NAME: "iOS iPad"
+  IPA_OUTPUT_NAME: "JYXR-iPad-unsigned.ipa"
+
+jobs:
+  build-ios-ipa:
+    name: Build Unsigned iPad IPA
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Resolve build parameters
+        id: params
+        shell: bash
+        run: |
+          GODOT_VERSION="${{ github.event.inputs.godot_version || '4.7.2-stable' }}"
+          BUNDLE_MODE="${{ github.event.inputs.bundle_mode || 'base-and-light-addons' }}"
+          BUNDLE_ID="${{ github.event.inputs.bundle_identifier || 'com.jyxr.game' }}"
+          TEMPLATE_DIR="${GODOT_VERSION/-/.}.mono"
+          echo "godot_version=${GODOT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "template_dir=${TEMPLATE_DIR}" >> "$GITHUB_OUTPUT"
+          echo "bundle_mode=${BUNDLE_MODE}" >> "$GITHUB_OUTPUT"
+          echo "bundle_identifier=${BUNDLE_ID}" >> "$GITHUB_OUTPUT"
+          echo "Godot version: ${GODOT_VERSION}, template dir: ${TEMPLATE_DIR}, bundle_mode: ${BUNDLE_MODE}, bundle_id: ${BUNDLE_ID}"
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install .NET iOS workload (for NativeAOT)
+        shell: bash
+        run: |
+          dotnet --info
+          dotnet workload install ios --skip-manifest-update || dotnet workload install ios
+          dotnet workload list
+
+      - name: Run .NET unit tests
+        if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.run_tests == 'true' }}
+        shell: bash
+        run: |
+          dotnet test tests/Game.Expressions.Tests/Game.Expressions.Tests.csproj -c Release
+          dotnet test tests/Game.Tests/Game.Tests.csproj -c Release
+
+      - name: Cache Godot macOS Mono & Export Templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot-ci/${{ steps.params.outputs.godot_version }}
+          key: godot-mono-macos-ios-${{ steps.params.outputs.godot_version }}
+
+      - name: Download and install Godot .NET & iOS export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VERSION="${{ steps.params.outputs.godot_version }}"
+          TEMPLATE_DIR="${{ steps.params.outputs.template_dir }}"
+          CACHE_DIR="$HOME/.cache/godot-ci/${GODOT_VERSION}"
+          mkdir -p "${CACHE_DIR}"
+
+          EDITOR_ZIP="${CACHE_DIR}/Godot_v${GODOT_VERSION}_mono_macos.universal.zip"
+          TEMPLATES_TPZ="${CACHE_DIR}/Godot_v${GODOT_VERSION}_mono_export_templates.tpz"
+
+          if [ ! -f "${EDITOR_ZIP}" ]; then
+            echo "Downloading Godot ${GODOT_VERSION} Mono macOS editor..."
+            curl -fL --retry 3 --retry-delay 5 \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_mono_macos.universal.zip" \
+              -o "${EDITOR_ZIP}"
+          fi
+
+          if [ ! -f "${TEMPLATES_TPZ}" ]; then
+            echo "Downloading Godot ${GODOT_VERSION} Mono export templates..."
+            curl -fL --retry 3 --retry-delay 5 \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_mono_export_templates.tpz" \
+              -o "${TEMPLATES_TPZ}"
+          fi
+
+          GODOT_INSTALL_DIR="$RUNNER_TEMP/godot"
+          mkdir -p "${GODOT_INSTALL_DIR}"
+          unzip -q -o "${EDITOR_ZIP}" -d "${GODOT_INSTALL_DIR}"
+
+          GODOT_BIN="${GODOT_INSTALL_DIR}/Godot_mono.app/Contents/MacOS/Godot"
+          if [ ! -x "${GODOT_BIN}" ]; then
+            GODOT_BIN="$(find "${GODOT_INSTALL_DIR}" -type f -path '*.app/Contents/MacOS/Godot*' | head -n 1)"
+          fi
+          chmod +x "${GODOT_BIN}"
+          echo "GODOT_BIN=${GODOT_BIN}" >> "$GITHUB_ENV"
+          "${GODOT_BIN}" --version
+
+          DEST_TEMPLATES="$HOME/Library/Application Support/Godot/export_templates/${TEMPLATE_DIR}"
+          mkdir -p "${DEST_TEMPLATES}"
+          TEMP_UNPACK="$RUNNER_TEMP/godot_templates"
+          rm -rf "${TEMP_UNPACK}"
+          mkdir -p "${TEMP_UNPACK}"
+          unzip -q -o "${TEMPLATES_TPZ}" -d "${TEMP_UNPACK}"
+          if [ -d "${TEMP_UNPACK}/templates" ]; then
+            cp -R "${TEMP_UNPACK}/templates/." "${DEST_TEMPLATES}/"
+          else
+            cp -R "${TEMP_UNPACK}/." "${DEST_TEMPLATES}/"
+          fi
+          ls -la "${DEST_TEMPLATES}"
+
+      - name: Prepare Godot C# solution & bundle identifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT_DIR="src/Game.Godot"
+          if [ ! -f "${PROJECT_DIR}/engine-free-rpg.sln" ]; then
+            dotnet new sln --name engine-free-rpg --format sln --output "${PROJECT_DIR}"
+            dotnet sln "${PROJECT_DIR}/engine-free-rpg.sln" add "${PROJECT_DIR}/engine-free-rpg.csproj"
+          fi
+
+          BUNDLE_ID="${{ steps.params.outputs.bundle_identifier }}"
+          if [ "${BUNDLE_ID}" != "com.jyxr.game" ]; then
+            python3 - "${PROJECT_DIR}/export_presets.cfg" "${BUNDLE_ID}" << 'PYEOF'
+          import re, sys
+          path, bundle_id = sys.argv[1], sys.argv[2]
+          text = open(path, 'r', encoding='utf-8').read()
+          text, count = re.subn(
+              r'(application/bundle_identifier=")[^"]*(")',
+              rf'\g<1>{bundle_id}\g<2>',
+              text,
+              count=1
+          )
+          assert count == 1, "Failed to update application/bundle_identifier in export_presets.cfg"
+          open(path, 'w', encoding='utf-8').write(text)
+          PYEOF
+          fi
+
+      - name: Import Godot project assets and export iOS Xcode project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p export/ios
+          echo "Importing Godot resources..."
+          "${GODOT_BIN}" --headless --path src/Game.Godot --import 2>&1 | tee export/ios/godot-import.log || true
+
+          echo "Exporting iOS Xcode project using preset '${GODOT_PRESET_NAME}'..."
+          "${GODOT_BIN}" --headless --path src/Game.Godot \
+            --export-release "${GODOT_PRESET_NAME}" \
+            "../../export/ios/JYXR.xcodeproj" 2>&1 | tee export/ios/godot-export.log
+
+          if [ ! -d "export/ios/JYXR.xcodeproj" ]; then
+            echo "::error::Godot did not generate export/ios/JYXR.xcodeproj"
+            exit 1
+          fi
+          ls -la export/ios
+
+      - name: Verify Info.plist file sharing and iPad settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          PLIST_PATH="$(find export/ios -maxdepth 3 -name '*-Info.plist' -o -name 'Info.plist' | head -n 1)"
+          if [ -z "${PLIST_PATH}" ]; then
+            echo "::error::Could not locate exported Info.plist under export/ios"
+            exit 1
+          fi
+          echo "Patching/verifying Info.plist at: ${PLIST_PATH}"
+
+          ensure_plist_bool() {
+            local key="$1"
+            local val="$2"
+            /usr/libexec/PlistBuddy -c "Set :${key} ${val}" "${PLIST_PATH}" 2>/dev/null \
+              || /usr/libexec/PlistBuddy -c "Add :${key} bool ${val}" "${PLIST_PATH}"
+          }
+
+          ensure_plist_string() {
+            local key="$1"
+            local val="$2"
+            /usr/libexec/PlistBuddy -c "Set :${key} ${val}" "${PLIST_PATH}" 2>/dev/null \
+              || /usr/libexec/PlistBuddy -c "Add :${key} string ${val}" "${PLIST_PATH}"
+          }
+
+          ensure_plist_bool "UIFileSharingEnabled" "true"
+          ensure_plist_bool "LSSupportsOpeningDocumentsInPlace" "true"
+          ensure_plist_bool "UIRequiresFullScreen" "true"
+          ensure_plist_string "CFBundleDisplayName" "金庸群侠传XR"
+          plutil -lint "${PLIST_PATH}"
+
+      - name: Build unsigned iOS ARM64 .app with xcodebuild
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          XCODEPROJ="export/ios/JYXR.xcodeproj"
+          SCHEME_NAME="$(xcodebuild -list -json -project "${XCODEPROJ}" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['project']['schemes'][0])")"
+          echo "Building Xcode scheme: ${SCHEME_NAME}"
+
+          DERIVED_DATA="$RUNNER_TEMP/DerivedData"
+          xcodebuild \
+            -project "${XCODEPROJ}" \
+            -scheme "${SCHEME_NAME}" \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath "${DERIVED_DATA}" \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            build 2>&1 | tee export/ios/xcodebuild.log
+
+          APP_PATH="$(find "${DERIVED_DATA}/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' | head -n 1)"
+          if [ -z "${APP_PATH}" ] || [ ! -d "${APP_PATH}" ]; then
+            echo "::error::Compiled .app bundle not found in ${DERIVED_DATA}/Build/Products/Release-iphoneos"
+            exit 1
+          fi
+          echo "BUILT_APP_PATH=${APP_PATH}" >> "$GITHUB_ENV"
+          echo "Built app: ${APP_PATH}"
+
+      - name: Embed bundled base mods and package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE_DIR="$RUNNER_TEMP/ipa-stage"
+          rm -rf "${STAGE_DIR}"
+          mkdir -p "${STAGE_DIR}/Payload"
+
+          APP_BASENAME="$(basename "${BUILT_APP_PATH}")"
+          TARGET_APP="${STAGE_DIR}/Payload/${APP_BASENAME}"
+          cp -R "${BUILT_APP_PATH}" "${TARGET_APP}"
+          rm -rf "${TARGET_APP}/_CodeSignature"
+
+          BUNDLED_MODS_DIR="${TARGET_APP}/bundled_mods"
+          mkdir -p "${BUNDLED_MODS_DIR}"
+          BUNDLE_MODE="${{ steps.params.outputs.bundle_mode }}"
+          echo "Embedding bundled mods with mode: ${BUNDLE_MODE}"
+
+          copy_mod() {
+            local mod_id="$1"
+            if [ -d "mods/${mod_id}" ]; then
+              echo "  + Including mod: ${mod_id}"
+              cp -R "mods/${mod_id}" "${BUNDLED_MODS_DIR}/${mod_id}"
+            else
+              echo "  ! Mod directory not found, skipping: mods/${mod_id}"
+            fi
+          }
+
+          case "${BUNDLE_MODE}" in
+            base-only)
+              copy_mod "jyxr-base"
+              ;;
+            base-and-light-addons)
+              copy_mod "jyxr-base"
+              copy_mod "jyxr-maze-direct-exits"
+              copy_mod "jyxr-xuanming-shenzhang"
+              ;;
+            all-mods)
+              for dir in mods/*/; do
+                [ -f "${dir}/mod.json" ] && copy_mod "$(basename "${dir}")"
+              done
+              ;;
+          esac
+
+          # Remove VCS and OS metadata files from bundled mods
+          find "${BUNDLED_MODS_DIR}" \( -name '.DS_Store' -o -name '.gdignore' -o -name '.nomedia' -o -name '.gitignore' \) -delete
+          find "${BUNDLED_MODS_DIR}" -type d -name '.git' -exec rm -rf {} +
+
+          mkdir -p export/ios/dist
+          IPA_PATH="$(pwd)/export/ios/dist/${IPA_OUTPUT_NAME}"
+          (cd "${STAGE_DIR}" && zip -r -y -q "${IPA_PATH}" Payload)
+
+          shasum -a 256 "${IPA_PATH}" | tee "${IPA_PATH}.sha256"
+          ls -lh "${IPA_PATH}"
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JYXR-iPad-unsigned-ipa
+          path: |
+            export/ios/dist/${{ env.IPA_OUTPUT_NAME }}
+            export/ios/dist/${{ env.IPA_OUTPUT_NAME }}.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-logs
+          path: |
+            export/ios/godot-import.log
+            export/ios/godot-export.log
+            export/ios/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7

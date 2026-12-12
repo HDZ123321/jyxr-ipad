@@ -1,0 +1,70 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/xiake/xiake-stand0000.tres" id="2_8qjab"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-0.tres" id="3_yolof"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-1.tres" id="4_sxv00"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-2.tres" id="5_6orlq"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-3.tres" id="6_25er6"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-4.tres" id="7_obha7"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-5.tres" id="8_cvscx"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-6.tres" id="9_yurel"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-7.tres" id="10_dn46y"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-8.tres" id="11_sw6da"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-9.tres" id="12_bk437"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-10.tres" id="13_drg5q"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-11.tres" id="14_tx0df"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-12.tres" id="15_5fxyw"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-13.tres" id="16_46jv0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-14.tres" id="17_mqrbh"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-15.tres" id="18_eelrc"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-16.tres" id="19_eisen"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-17.tres" id="20_o5hg0"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-18.tres" id="21_3dx4v"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-19.tres" id="22_xkn16"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-20.tres" id="23_s2jds"]
+[ext_resource type="Texture2D" path="res://assets/art/atlas_texture/aoyi_jianpurple-skill/aoyi_jianpurple-skill-21.tres" id="24_od7jp"]
+
+[sub_resource type="Animation" id="Animation_b34fb"]
+resource_name = "default"
+length = 2.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("3_yolof"), ExtResource("4_sxv00"), ExtResource("5_6orlq"), ExtResource("6_25er6"), ExtResource("7_obha7"), ExtResource("8_cvscx"), ExtResource("9_yurel"), ExtResource("10_dn46y"), ExtResource("11_sw6da"), ExtResource("12_bk437"), ExtResource("13_drg5q"), ExtResource("14_tx0df"), ExtResource("15_5fxyw"), ExtResource("16_46jv0"), ExtResource("17_mqrbh"), ExtResource("18_eelrc"), ExtResource("19_eisen"), ExtResource("20_o5hg0"), ExtResource("21_3dx4v"), ExtResource("22_xkn16"), ExtResource("23_s2jds"), ExtResource("24_od7jp")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-61.923885, -11.523881), Vector2(-117.94869, -49.563713), Vector2(-116.94868, -70.6), Vector2(-118.98266, -70.59999), Vector2(-116.97326, -70.59999), Vector2(-127.99999, -70.6), Vector2(-127.99999, -70.6), Vector2(-126.92388, -70.6), Vector2(-126.98708, -57.59807), Vector2(-105.9665, -58.523876), Vector2(-87.923874, -34.599995), Vector2(-85.97326, -34.59403), Vector2(-79.98709, -34.594025), Vector2(-79.963715, -34.585327), Vector2(-124.98708, -50.552296), Vector2(-126.948685, -50.55229), Vector2(-97.98709, -56.523876), Vector2(-69.923874, -59.58709), Vector2(-16.987085, -53.52388), Vector2(6.051315, -52.587086), Vector2(23.012913, -35.58709), Vector2(15.012907, -43.587093)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.34374993, 2.34374993)]
+}
+
+[resource]
+_data = {
+&"default": SubResource("Animation_b34fb")
+}

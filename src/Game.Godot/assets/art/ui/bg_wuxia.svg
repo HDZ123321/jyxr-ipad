@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#102b27"/>
+      <stop offset="38%" stop-color="#274d2a"/>
+      <stop offset="100%" stop-color="#163621"/>
+    </linearGradient>
+    <radialGradient id="mist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eef6cf" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#eef6cf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dce483" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#dce483" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <ellipse cx="920" cy="460" rx="430" ry="250" fill="url(#warm)"/>
+  <ellipse cx="1120" cy="520" rx="300" ry="180" fill="url(#mist)"/>
+  <ellipse cx="360" cy="680" rx="320" ry="230" fill="url(#mist)"/>
+  <ellipse cx="1500" cy="310" rx="250" ry="140" fill="url(#mist)"/>
+  <ellipse cx="980" cy="820" rx="630" ry="180" fill="url(#mist)"/>
+
+  <g fill="#091311" opacity="0.95">
+    <rect x="20" y="640" width="28" height="440"/>
+    <rect x="74" y="700" width="34" height="380"/>
+    <rect x="156" y="742" width="26" height="338"/>
+    <rect x="1734" y="618" width="24" height="462"/>
+    <rect x="1810" y="702" width="30" height="378"/>
+  </g>
+
+  <g fill="#0a120f" opacity="0.96">
+    <path d="M0 1004 L126 930 L260 1018 L402 936 L590 1036 L760 928 L948 1048 L1140 940 L1300 1028 L1494 926 L1694 1038 L1836 952 L1920 988 L1920 1080 L0 1080 Z"/>
+  </g>
+
+  <g stroke="#3f6b42" stroke-width="10" stroke-linecap="round" opacity="0.55">
+    <path d="M58 722 L134 646"/>
+    <path d="M54 790 L142 732"/>
+    <path d="M1768 702 L1694 634"/>
+    <path d="M1818 792 L1732 724"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Parlot" Version="1.5.7" />
+  </ItemGroup>
+
+</Project>
