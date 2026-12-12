@@ -1,0 +1,14 @@
+{
+  "id": "jyxr-wanqian",
+  "name": "万千群侠传 3.96 资源包",
+  "author": "方圆 / 移植 HDZ123321",
+  "version": "0.1.0",
+  "type": "addon",
+  "dependencies": ["jyxr-base"],
+  "date": "2026-12-12",
+  "description": "从《金庸群侠传X 万千群侠传 3.96 PC 整合版》提取的新增美术与音频资源：头像 511、图标 16、物品 135、地图 75、战斗背景 2、音频 33，共 772 个文件。整合版的数据表（剧情/技能/角色/战斗等）以 Secure XML 加密，本包暂不含数据，逆向记录见 docs/wanqian-396-reverse.md。",
+  "packs": [],
+  "assemblies": [],
+  "minClientVersion": "0.1.0",
+  "saveImpact": "none"
+}
