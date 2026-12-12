@@ -163,10 +163,39 @@ public sealed class BundledModInstallerTests : IDisposable
         Assert.Contains("Required mod manifest field", failure.Reason);
     }
 
-    private static void CreateValidMod(string modDirectory, string modId, string modType)
+    [Fact]
+    public void InstallsNewlyBundledAddonOnUpgradeOnceAndRespectsManualDeletion()
+    {
+        var bundledRoot = Path.Combine(_root, "bundled_mods");
+        var dataRoot = ProjectDataRoot.FromPath(Path.Combine(_root, "documents"));
+        CreateValidMod(Path.Combine(bundledRoot, "jyxr-base"), "jyxr-base", "game");
+        CreateValidMod(Path.Combine(bundledRoot, "jyxr-wanqian"), "jyxr-wanqian", "addon", ["jyxr-base"]);
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base"), "jyxr-base", "game");
+
+        var firstUpgrade = BundledModInstaller.EnsureInitialized(bundledRoot, dataRoot);
+        Assert.Equal(BundledModInstallStatus.Installed, firstUpgrade.Status);
+        Assert.Equal(["jyxr-wanqian"], firstUpgrade.InstalledModIds);
+        Assert.True(Directory.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian")));
+
+        // User deletes the bundled addon later; subsequent launches must not force-reinstall it.
+        Directory.Delete(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian"), recursive: true);
+        var afterDeletion = BundledModInstaller.EnsureInitialized(bundledRoot, dataRoot);
+        Assert.Equal(BundledModInstallStatus.AlreadyInitialized, afterDeletion.Status);
+        Assert.Empty(afterDeletion.InstalledModIds);
+        Assert.False(Directory.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian")));
+    }
+
+    private static void CreateValidMod(
+        string modDirectory,
+        string modId,
+        string modType,
+        IReadOnlyList<string>? dependencies = null)
     {
         Directory.CreateDirectory(Path.Combine(modDirectory, "data"));
         var saveImpact = string.Equals(modType, "game", StringComparison.Ordinal) ? "structural" : "gameplay";
+        var depsJson = dependencies is null || dependencies.Count == 0
+            ? "[]"
+            : "[" + string.Join(", ", dependencies.Select(static d => $"\"{d}\"")) + "]";
         File.WriteAllText(
             Path.Combine(modDirectory, "mod.json"),
             $$"""
@@ -175,7 +204,7 @@ public sealed class BundledModInstallerTests : IDisposable
               "name": "{{modId}}",
               "version": "1.0.0",
               "type": "{{modType}}",
-              "dependencies": [],
+              "dependencies": {{depsJson}},
               "saveImpact": "{{saveImpact}}"
             }
             """);

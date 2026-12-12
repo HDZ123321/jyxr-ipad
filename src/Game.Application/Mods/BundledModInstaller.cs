@@ -19,6 +19,7 @@ public sealed record BundledModsProbeResult(
 public static class BundledModInstaller
 {
     public const string BundledModsFolderName = "bundled_mods";
+    private const string InitializedHistoryFileName = "bundled-initialized.txt";
     private static readonly HashSet<string> SkippedFileNames = new(StringComparer.OrdinalIgnoreCase)
     {
         ".DS_Store",
@@ -140,14 +141,13 @@ public static class BundledModInstaller
         ArgumentNullException.ThrowIfNull(projectDataRoot);
 
         Directory.CreateDirectory(projectDataRoot.ModsDirectoryPath);
-        if (HasAnyInstalledMod(projectDataRoot))
-        {
-            return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
-        }
+        var hasInstalledGameMod = HasAnyInstalledMod(projectDataRoot);
 
         if (string.IsNullOrWhiteSpace(bundledModsDirectoryPath) || !Directory.Exists(bundledModsDirectoryPath))
         {
-            return new BundledModInstallResult(BundledModInstallStatus.NoBundledMods, []);
+            return hasInstalledGameMod
+                ? new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, [])
+                : new BundledModInstallResult(BundledModInstallStatus.NoBundledMods, []);
         }
 
         var sourceModDirectories = Directory.EnumerateDirectories(bundledModsDirectoryPath)
@@ -159,40 +159,158 @@ public static class BundledModInstaller
 
         if (sourceModDirectories.Length == 0)
         {
-            return new BundledModInstallResult(BundledModInstallStatus.NoBundledMods, []);
+            return hasInstalledGameMod
+                ? new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, [])
+                : new BundledModInstallResult(BundledModInstallStatus.NoBundledMods, []);
         }
 
+        var initializedHistory = LoadInitializedHistory(projectDataRoot);
         var installedModIds = new List<string>(sourceModDirectories.Length);
-        foreach (var sourceModDirectory in sourceModDirectories)
+
+        if (!hasInstalledGameMod)
         {
-            var folderName = Path.GetFileName(sourceModDirectory);
-            var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
-            if (Directory.Exists(targetModDirectory))
+            foreach (var sourceModDirectory in sourceModDirectories)
             {
-                continue;
-            }
+                var folderName = Path.GetFileName(sourceModDirectory);
+                var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
+                if (Directory.Exists(targetModDirectory))
+                {
+                    continue;
+                }
 
-            var stagingDirectory = Path.Combine(
-                projectDataRoot.ModsDirectoryPath,
-                $".installing-{folderName}-{Guid.NewGuid():N}");
-
-            try
-            {
-                CopyDirectoryRecursive(sourceModDirectory, stagingDirectory);
-                Directory.Move(stagingDirectory, targetModDirectory);
+                InstallBundledModDirectory(sourceModDirectory, targetModDirectory, folderName, projectDataRoot, logInfo);
                 installedModIds.Add(folderName);
-                logInfo?.Invoke($"Initialized bundled mod '{folderName}' to '{targetModDirectory}'.");
+                initializedHistory.Add(folderName);
+                if (TryLoadBundledManifest(projectDataRoot, sourceModDirectory) is { } manifest)
+                {
+                    initializedHistory.Add(manifest.Id);
+                }
             }
-            catch
+        }
+        else
+        {
+            var existingModIds = new HashSet<string>(
+                new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
+                StringComparer.OrdinalIgnoreCase);
+
+            foreach (var sourceModDirectory in sourceModDirectories)
             {
-                TryDeleteDirectory(stagingDirectory);
-                throw;
+                var folderName = Path.GetFileName(sourceModDirectory);
+                var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
+                if (Directory.Exists(targetModDirectory) || initializedHistory.Contains(folderName))
+                {
+                    continue;
+                }
+
+                var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
+                if (manifest is null ||
+                    manifest.Type != ModType.Addon ||
+                    existingModIds.Contains(manifest.Id) ||
+                    initializedHistory.Contains(manifest.Id))
+                {
+                    continue;
+                }
+
+                if (!manifest.ResolvedDependencies.All(dep => existingModIds.Contains(dep)))
+                {
+                    continue;
+                }
+
+                InstallBundledModDirectory(sourceModDirectory, targetModDirectory, folderName, projectDataRoot, logInfo);
+                installedModIds.Add(folderName);
+                existingModIds.Add(manifest.Id);
+                initializedHistory.Add(folderName);
+                initializedHistory.Add(manifest.Id);
             }
         }
 
-        return installedModIds.Count > 0
-            ? new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds)
-            : new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
+        if (installedModIds.Count > 0)
+        {
+            SaveInitializedHistory(projectDataRoot, initializedHistory);
+            return new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds);
+        }
+
+        return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
+    }
+
+    private static void InstallBundledModDirectory(
+        string sourceModDirectory,
+        string targetModDirectory,
+        string folderName,
+        ProjectDataRoot projectDataRoot,
+        Action<string>? logInfo)
+    {
+        var stagingDirectory = Path.Combine(
+            projectDataRoot.ModsDirectoryPath,
+            $".installing-{folderName}-{Guid.NewGuid():N}");
+
+        try
+        {
+            CopyDirectoryRecursive(sourceModDirectory, stagingDirectory);
+            Directory.Move(stagingDirectory, targetModDirectory);
+            logInfo?.Invoke($"Initialized bundled mod '{folderName}' to '{targetModDirectory}'.");
+        }
+        catch
+        {
+            TryDeleteDirectory(stagingDirectory);
+            throw;
+        }
+    }
+
+    private static ModManifest? TryLoadBundledManifest(ProjectDataRoot projectDataRoot, string sourceModDirectory)
+    {
+        try
+        {
+            return ModRegistry.LoadMod(projectDataRoot, sourceModDirectory).Manifest;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static HashSet<string> LoadInitializedHistory(ProjectDataRoot projectDataRoot)
+    {
+        var history = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var path = Path.Combine(projectDataRoot.LauncherDirectoryPath, InitializedHistoryFileName);
+        if (!File.Exists(path))
+        {
+            return history;
+        }
+
+        try
+        {
+            foreach (var line in File.ReadAllLines(path))
+            {
+                var trimmed = line.Trim();
+                if (trimmed.Length > 0)
+                {
+                    history.Add(trimmed);
+                }
+            }
+        }
+        catch
+        {
+            // Treat unreadable history as empty; existing mod directories still guard against overwrites.
+        }
+
+        return history;
+    }
+
+    private static void SaveInitializedHistory(ProjectDataRoot projectDataRoot, HashSet<string> history)
+    {
+        try
+        {
+            Directory.CreateDirectory(projectDataRoot.LauncherDirectoryPath);
+            var path = Path.Combine(projectDataRoot.LauncherDirectoryPath, InitializedHistoryFileName);
+            var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
+            File.WriteAllLines(tempPath, history.OrderBy(static id => id, StringComparer.OrdinalIgnoreCase));
+            File.Move(tempPath, path, overwrite: true);
+        }
+        catch
+        {
+            // Best-effort marker persistence; installed mod directories remain intact.
+        }
     }
 
     private static void CopyDirectoryRecursive(string sourceDirectory, string destinationDirectory)
