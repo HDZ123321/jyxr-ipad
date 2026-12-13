@@ -1,0 +1,476 @@
+[
+  {
+    "id": "mainStory_黑暗的阴影",
+    "action": "story('mainStory_黑暗的阴影')",
+    "repeatMode": "once",
+    "when": "character_level('主角') >= 10 && friend_count >= 4"
+  },
+  {
+    "id": "mainStory_神秘剑客",
+    "action": "story('mainStory_神秘剑客')",
+    "repeatMode": "once",
+    "when": "character_level('主角') >= 20 && friend_count >= 8 && story_completed('mainStory_黑暗的阴影1')"
+  },
+  {
+    "id": "mainStory_组织1",
+    "action": "story('mainStory_组织1')",
+    "repeatMode": "once",
+    "when": "character_level('主角') >= 25 && friend_count >= 8 && story_completed('mainStory_神秘剑客1')"
+  },
+  {
+    "id": "mainStory_紧急",
+    "action": "story('mainStory_紧急')",
+    "repeatMode": "once",
+    "when": "character_level('主角') >= 30 && friend_count >= 8 && story_completed('mainStory_组织1')"
+  },
+  {
+    "id": "天策府_出师",
+    "action": "story('天策府_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 60 && sect == '天策'"
+  },
+  {
+    "id": "长歌门_出师",
+    "action": "story('长歌门_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 64 && sect == '长歌门'"
+  },
+  {
+    "id": "纯阳_出师",
+    "action": "story('纯阳_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 64 && sect == '纯阳'"
+  },
+  {
+    "id": "峨眉派_出师",
+    "action": "story('峨眉派_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 62 && sect == '峨眉'"
+  },
+  {
+    "id": "峨眉派_门比1",
+    "action": "story('峨眉派_门比1')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 150 && sect == '峨眉'"
+  },
+  {
+    "id": "门派鬼谷_出师",
+    "action": "story('门派鬼谷_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 62 && sect == '鬼谷派'"
+  },
+  {
+    "id": "藏剑山庄_出师",
+    "action": "story('藏剑山庄_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 64 && sect == '藏剑山庄'"
+  },
+  {
+    "id": "唐门_出师",
+    "action": "story('唐门_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 65 && sect == '唐门'"
+  },
+  {
+    "id": "天地会_出师",
+    "action": "story('天地会_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 60 && sect == '天地会'"
+  },
+  {
+    "id": "青城派_出师",
+    "action": "story('青城派_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 57 && sect == '青城派'"
+  },
+  {
+    "id": "血刀门_出师",
+    "action": "story('血刀门_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 90 && sect == '血刀门'"
+  },
+  {
+    "id": "丐帮_出师",
+    "action": "story('丐帮_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 59 && sect == '丐帮'"
+  },
+  {
+    "id": "日月神教_出师",
+    "action": "story('日月神教_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 58 && sect == '日月神教'"
+  },
+  {
+    "id": "门派泰山_泰山出师",
+    "action": "story('门派泰山_泰山出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 60 && sect == '泰山'"
+  },
+  {
+    "id": "门派嵩山_嵩山出师",
+    "action": "story('门派嵩山_嵩山出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 62 && sect == '嵩山'"
+  },
+  {
+    "id": "门派衡山_衡山出师",
+    "action": "story('门派衡山_衡山出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 63 && sect == '衡山'"
+  },
+  {
+    "id": "门派恒山_恒山出师",
+    "action": "story('门派恒山_恒山出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 58 && sect == '恒山'"
+  },
+  {
+    "id": "门派华山_华山出师",
+    "action": "story('门派华山_华山出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 69 && sect == '华山'"
+  },
+  {
+    "id": "血刀门_门内比武",
+    "action": "story('血刀门_门内比武')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 150 && sect == '血刀门'"
+  },
+  {
+    "id": "门派灵鹫宫_出师",
+    "action": "story('门派灵鹫宫_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 64 && sect == '灵鹫宫'"
+  },
+  {
+    "id": "灵鹫宫_攻打",
+    "action": "story('灵鹫宫_攻打')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 240 && sect == '灵鹫宫' && !story_completed('灵鹫宫_委屈求全')"
+  },
+  {
+    "id": "灵鹫宫_攻打_完成珍珑棋局",
+    "action": "story('灵鹫宫_攻打_完成珍珑棋局')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 360 && sect == '灵鹫宫' && story_completed('灵鹫宫_委屈求全')"
+  },
+  {
+    "id": "少林寺_福建南少林",
+    "action": "story('少林寺_福建南少林')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 40 && sect == '少林寺'"
+  },
+  {
+    "id": "少林派_南少林出师",
+    "action": "story('少林派_南少林出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 75 && sect == '少林寺' && story_completed('少林寺_福建南少林破败')"
+  },
+  {
+    "id": "南少林_如来心经1",
+    "action": "story('南少林_如来心经1')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 300 && sect == '少林寺' && story_completed('少林派_南少林出师') && story_completed('南少林_如来神掌6')"
+  },
+  {
+    "id": "南少林_如来神掌",
+    "action": "story('南少林_如来神掌')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 250 && sect == '少林寺' && story_completed('少林派_南少林出师')"
+  },
+  {
+    "id": "少林派_少林出师",
+    "action": "story('少林派_少林出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 75 && sect == '少林寺' && !story_completed('少林寺_福建南少林破败')"
+  },
+  {
+    "id": "少林派_门派大比",
+    "action": "story('少林派_门派大比')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 150 && sect == '少林寺' && !story_completed('少林寺_福建南少林破败')"
+  },
+  {
+    "id": "少林_金刚门",
+    "action": "story('少林_金刚门')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 250 && sect == '少林寺'"
+  },
+  {
+    "id": "全真教_门派大比",
+    "action": "story('全真教_门派大比')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 50 && sect == '全真教'"
+  },
+  {
+    "id": "全真教_大校",
+    "action": "story('全真教_大校')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 100 && sect == '全真教'"
+  },
+  {
+    "id": "武当派_出师",
+    "action": "story('武当派_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 65 && sect == '武当派'"
+  },
+  {
+    "id": "星宿派_出师",
+    "action": "story('星宿派_出师')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 50 && sect == '星宿派'"
+  },
+  {
+    "id": "星宿派_星宿老仙考校",
+    "action": "story('星宿派_星宿老仙考校')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 90 && sect == '星宿派'"
+  },
+  {
+    "id": "星宿派_召回擂鼓山",
+    "action": "story('星宿派_召回擂鼓山')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 150 && sect == '星宿派'"
+  },
+  {
+    "id": "倚天屠龙剧情.主角线57地点洛阳",
+    "action": "story('倚天屠龙剧情.主角线57地点洛阳')",
+    "repeatMode": "once",
+    "when": "story_completed('倚天屠龙剧情.主角线56地点洛阳') && story_completed('倚天屠龙剧情.主角线41地点少林') && story_completed('倚天屠龙剧情.主角线43地点武当') && story_completed('倚天屠龙剧情.主角线45地点峨眉') && story_completed('倚天屠龙剧情.主角线47地点华山') && story_completed('倚天屠龙剧情.主角线49地点崆峒') && story_completed('倚天屠龙剧情.主角线51地点昆仑') && story_completed('mainStory_紧急1')"
+  },
+  {
+    "id": "武界已通证明",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('五周目全真之战')"
+  },
+  {
+    "id": "武界已通证明#2",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('六周目武当之战')"
+  },
+  {
+    "id": "武界已通证明#3",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('七周目华山之战')"
+  },
+  {
+    "id": "武界已通证明#4",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('八周目恒山之战')"
+  },
+  {
+    "id": "武界已通证明#5",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('九周目泰山之战')"
+  },
+  {
+    "id": "武界已通证明#6",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十周目峨眉之战')"
+  },
+  {
+    "id": "武界已通证明#7",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十一周目古墓之战')"
+  },
+  {
+    "id": "武界已通证明#8",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十二周目神全真高手')"
+  },
+  {
+    "id": "武界已通证明#9",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十三周目神血刀高手')"
+  },
+  {
+    "id": "武界已通证明#10",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十四周目神大轮高手')"
+  },
+  {
+    "id": "武界已通证明#11",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十五周目神之华山2')"
+  },
+  {
+    "id": "武界已通证明#12",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十六周目神之全真1')"
+  },
+  {
+    "id": "武界已通证明#13",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十七周目神之全真2')"
+  },
+  {
+    "id": "武界已通证明#14",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十八周目神之嵩山2')"
+  },
+  {
+    "id": "武界已通证明#15",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('十九周目神之血刀1')"
+  },
+  {
+    "id": "武界已通证明#16",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十周目神之血刀3')"
+  },
+  {
+    "id": "武界已通证明#17",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十一周目神之古墓2')"
+  },
+  {
+    "id": "武界已通证明#18",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十二周目神之大轮1')"
+  },
+  {
+    "id": "武界已通证明#19",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十三周目神之大轮3')"
+  },
+  {
+    "id": "武界已通证明#20",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十四周目超神华山2')"
+  },
+  {
+    "id": "武界已通证明#21",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十五周目超神全真1')"
+  },
+  {
+    "id": "武界已通证明#22",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十六周目超神全真3')"
+  },
+  {
+    "id": "武界已通证明#23",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十七周目超神嵩山2')"
+  },
+  {
+    "id": "武界已通证明#24",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十八周目超神血刀1')"
+  },
+  {
+    "id": "武界已通证明#25",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('二十九周目超神血刀3')"
+  },
+  {
+    "id": "武界已通证明#26",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十周目超神古墓1')"
+  },
+  {
+    "id": "武界已通证明#27",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十一周目超神古墓2')"
+  },
+  {
+    "id": "武界已通证明#28",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十二周目超神古墓3')"
+  },
+  {
+    "id": "武界已通证明#29",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十三周目超神大轮1')"
+  },
+  {
+    "id": "武界已通证明#30",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十四周目超神大轮2')"
+  },
+  {
+    "id": "武界已通证明#31",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十五周目超神大轮3')"
+  },
+  {
+    "id": "武界已通证明#32",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十六周目超神组合1')"
+  },
+  {
+    "id": "武界已通证明#33",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十七周目超神组合2')"
+  },
+  {
+    "id": "武界已通证明#34",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十八周目超神组合3')"
+  },
+  {
+    "id": "武界已通证明#35",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('三十九周目超神再组1')"
+  },
+  {
+    "id": "武界已通证明#36",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('四十周目超神再组2')"
+  },
+  {
+    "id": "武界已通证明#37",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('四十一周目超神再组3')"
+  },
+  {
+    "id": "武界已通证明#38",
+    "action": "story('武界已通证明')",
+    "repeatMode": "once",
+    "when": "story_completed('四十二周目五岳无量人1')"
+  },
+  {
+    "id": "同福天数判断",
+    "action": "story('同福天数判断')",
+    "repeatMode": "once",
+    "when": "elapsed_days > 90"
+  }
+]

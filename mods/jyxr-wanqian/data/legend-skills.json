@@ -1,0 +1,6368 @@
+[
+  {
+    "name": "罗汉伏魔拳",
+    "startSkill": "大金刚掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "罗汉拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi_zhangblue",
+    "id": "罗汉伏魔拳-大金刚掌"
+  },
+  {
+    "name": "罗汉伏魔拳",
+    "startSkill": "大金刚掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "罗汉拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi_zhangblue",
+    "id": "罗汉伏魔拳-大金刚掌-2"
+  },
+  {
+    "name": "千年杀",
+    "startSkill": "一阳指",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "猛男心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 17.0,
+    "animation": "aoyi_guangzhu",
+    "id": "千年杀-一阳指"
+  },
+  {
+    "name": "一指阴阳判生死",
+    "startSkill": "幻阴指",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "一阳指",
+        "level": 9
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "longjuanfeng2",
+    "id": "一指阴阳判生死-幻阴指"
+  },
+  {
+    "name": "一指阴阳判生死",
+    "startSkill": "一阳指",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "幻阴指",
+        "level": 9
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "longjuanfeng2",
+    "id": "一指阴阳判生死-一阳指"
+  },
+  {
+    "name": "钢铁奔雷",
+    "startSkill": "铁掌",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "黑沙掌",
+        "level": 12
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_baozhahuo",
+    "id": "钢铁奔雷-铁掌"
+  },
+  {
+    "name": "嵩山绝学.寒冰烈火掌",
+    "startSkill": "寒冰神掌",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "嵩山神掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "bingkuai",
+    "id": "嵩山绝学.寒冰烈火掌-寒冰神掌"
+  },
+  {
+    "name": "寒冰神掌.寒冰真气",
+    "startSkill": "寒冰神掌",
+    "probability": 0.11,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "寒冰真气",
+        "level": 10
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "bingkuai",
+    "id": "寒冰神掌.寒冰真气-寒冰神掌"
+  },
+  {
+    "name": "嵩山神掌.天下无双",
+    "startSkill": "嵩山神掌",
+    "probability": 0.11,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "大嵩阳手",
+        "level": 10
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "aoyi_baozhahuo",
+    "id": "嵩山神掌.天下无双-嵩山神掌"
+  },
+  {
+    "name": "嵩山绝学.寒冰烈火掌",
+    "startSkill": "嵩山神掌",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "寒冰神掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "bingkuai",
+    "id": "嵩山绝学.寒冰烈火掌-嵩山神掌"
+  },
+  {
+    "name": "嵩山绝学.寒冰烈火掌",
+    "startSkill": "寒冰神掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "虚弱",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "寒冰神掌",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "嵩山神掌",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "大嵩阳手",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "bingkuai",
+    "id": "嵩山绝学.寒冰烈火掌-寒冰烈火真气"
+  },
+  {
+    "name": "嵩山绝学.寒冰烈火剑",
+    "startSkill": "子午十二剑",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "麻痹",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "嵩山剑法",
+        "level": 10
+      },
+      {
+        "type": "talent",
+        "targetId": "寒冰烈火剑"
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "嵩山绝学.寒冰烈火剑-子午十二剑"
+  },
+  {
+    "name": "空明神拳",
+    "startSkill": "空明拳",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "昊天掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "空明神拳-空明拳"
+  },
+  {
+    "name": "庖丁解牛神拳",
+    "startSkill": "庖丁解牛",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "百花错拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 16.0,
+    "animation": "quanji",
+    "id": "庖丁解牛神拳-庖丁解牛"
+  },
+  {
+    "name": "碧海潮生",
+    "startSkill": "弹指神通",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "落英神剑掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi3",
+    "id": "碧海潮生-弹指神通"
+  },
+  {
+    "name": "潇湘夜雨.一剑落七雁",
+    "startSkill": "百变千幻云雾十三式",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "衡山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "luoxing_purple",
+    "id": "潇湘夜雨.一剑落七雁-百变千幻云雾十三式"
+  },
+  {
+    "name": "金蛇出洞.群蛇乱舞",
+    "startSkill": "金蛇剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "金蛇锥",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.群蛇乱舞-金蛇剑法"
+  },
+  {
+    "name": "金蛇出洞.群蛇乱舞",
+    "startSkill": "金蛇游身掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "金蛇剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.群蛇乱舞-金蛇游身掌"
+  },
+  {
+    "name": "金蛇出洞.群蛇乱舞",
+    "startSkill": "金蛇锥",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "金蛇剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.群蛇乱舞-金蛇锥"
+  },
+  {
+    "name": "两仪八卦阵法",
+    "startSkill": "八卦游身掌",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "反两仪刀法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "八卦刀法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "两仪剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "aoyi_baguajian",
+    "id": "两仪八卦阵法-八卦游身掌"
+  },
+  {
+    "name": "两仪八卦阵法",
+    "startSkill": "八卦刀法",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "两仪剑法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "反两仪刀法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "八卦游身掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_baguajian",
+    "id": "两仪八卦阵法-八卦刀法"
+  },
+  {
+    "name": "两仪八卦阵法",
+    "startSkill": "两仪剑法",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 8,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "反两仪刀法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "八卦刀法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "八卦游身掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi_baguajian",
+    "id": "两仪八卦阵法-两仪剑法"
+  },
+  {
+    "name": "两仪八卦阵法",
+    "startSkill": "反两仪刀法",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 8,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "两仪剑法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "八卦刀法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "八卦游身掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_baguajian",
+    "id": "两仪八卦阵法-反两仪刀法"
+  },
+  {
+    "name": "罗汉伏魔刀",
+    "startSkill": "燃木刀法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "降魔刀法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_fire",
+    "id": "罗汉伏魔刀-燃木刀法"
+  },
+  {
+    "name": "罗汉伏魔剑",
+    "startSkill": "达摩剑法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "罗汉剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "yunshi_big",
+    "id": "罗汉伏魔剑-达摩剑法"
+  },
+  {
+    "name": "群蜂乱舞",
+    "startSkill": "玉蜂针",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 8,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "冰魄银针",
+        "level": 9
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "longjuanfeng2",
+    "id": "群蜂乱舞-玉蜂针"
+  },
+  {
+    "name": "星之光陨剑",
+    "startSkill": "日月鞭法",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "流星锤",
+        "level": 15
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "luoxing_purple",
+    "id": "星之光陨剑-日月鞭法"
+  },
+  {
+    "name": "日月魔剑",
+    "startSkill": "日月鞭法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "劫运",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "毒龙鞭法",
+        "level": 15
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_guangjian",
+    "id": "日月魔剑-日月鞭法"
+  },
+  {
+    "name": "天地唯我独尊",
+    "startSkill": "天山折梅手",
+    "probability": 0.11,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天山掌法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_fire",
+    "id": "天地唯我独尊-天山折梅手"
+  },
+  {
+    "name": "天地唯我独尊生死符",
+    "startSkill": "天山六阳掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天山掌法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_shengsifu",
+    "id": "天地唯我独尊生死符-天山六阳掌"
+  },
+  {
+    "name": "星宿派绝学.幽冥神掌",
+    "startSkill": "三阴蜈蚣爪",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "抽髓掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_baozhahuo",
+    "id": "星宿派绝学.幽冥神掌-三阴蜈蚣爪"
+  },
+  {
+    "name": "全真绝学.北斗七星剑阵",
+    "startSkill": "七星七绝剑",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "全真剑法",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "一剑化三清",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "aoyi3",
+    "id": "全真绝学.北斗七星剑阵-七星七绝剑"
+  },
+  {
+    "name": "全真绝学.三花聚顶.炼神返虚",
+    "startSkill": "三花聚顶掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "昊天掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "hua",
+    "id": "全真绝学.三花聚顶.炼神返虚-三花聚顶掌"
+  },
+  {
+    "name": "六脉轮回.无形剑气",
+    "startSkill": "六脉神剑",
+    "probability": 0.1,
+    "requiredLevel": 12,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "段氏心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_bluelight",
+    "id": "六脉轮回.无形剑气-六脉神剑"
+  },
+  {
+    "name": "丐帮绝学.打狗棒法奥义",
+    "startSkill": "打狗棒法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "打狗棒法入门",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_dagoubang",
+    "id": "丐帮绝学.打狗棒法奥义-打狗棒法"
+  },
+  {
+    "name": "玉女素心.冷月三清",
+    "startSkill": "玉女素心剑",
+    "probability": 0.11,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "玉女剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_flower",
+    "id": "玉女素心.冷月三清-玉女素心剑"
+  },
+  {
+    "name": "玉女素心.静月",
+    "startSkill": "玉女素心剑",
+    "probability": 0.11,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "古墓剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_flower",
+    "id": "玉女素心.静月-玉女素心剑"
+  },
+  {
+    "name": "绝户虎爪手.断子绝孙爪",
+    "startSkill": "绝户虎爪手",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "绵掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_baozhahuo",
+    "id": "绝户虎爪手.断子绝孙爪-绝户虎爪手"
+  },
+  {
+    "name": "武当绝学.太极拳奥义",
+    "startSkill": "太极拳",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "绵掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_baguajian",
+    "id": "武当绝学.太极拳奥义-太极拳"
+  },
+  {
+    "name": "武当绝学.太极剑奥义",
+    "startSkill": "太极剑",
+    "probability": 0.11,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "柔云剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_baguajian",
+    "id": "武当绝学.太极剑奥义-太极剑"
+  },
+  {
+    "name": "炎火刀气",
+    "startSkill": "火焰刀法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "密宗大手印",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "aoyi_fire",
+    "id": "炎火刀气-火焰刀法"
+  },
+  {
+    "name": "少林阵法.金刚伏魔圈",
+    "startSkill": "日月神鞭",
+    "probability": 0.5,
+    "requiredLevel": 10,
+    "buffs": [],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "金刚伏魔圈"
+      },
+      {
+        "type": "internal_skill",
+        "targetId": "易筋经",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "foxiang",
+    "id": "少林阵法.金刚伏魔圈-日月神鞭"
+  },
+  {
+    "name": "罗汉伏魔阵",
+    "startSkill": "日月神鞭",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "袖里乾坤",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "foxiang",
+    "id": "罗汉伏魔阵-日月神鞭"
+  },
+  {
+    "name": "黑天烈焰.焚尽八荒",
+    "startSkill": "烈焰黑枪",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "麻痹",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "黑炎心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_fire",
+    "id": "黑天烈焰.焚尽八荒-烈焰黑枪"
+  },
+  {
+    "name": "黑天烈焰.焚尽八荒",
+    "startSkill": "烈焰黑剑",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "虚弱",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "黑炎心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_fire",
+    "id": "黑天烈焰.焚尽八荒-烈焰黑剑"
+  },
+  {
+    "name": "罗汉伏魔爪",
+    "startSkill": "龙爪手",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "罗汉拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "aoyi_long2",
+    "id": "罗汉伏魔爪-龙爪手"
+  },
+  {
+    "name": "降龙十八掌.履霜冰至",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "莲花掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "bingkuai",
+    "id": "降龙十八掌.履霜冰至-降龙十八掌"
+  },
+  {
+    "name": "降龙十八掌.密云不雨",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "铜锤手",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "dalei",
+    "id": "降龙十八掌.密云不雨-降龙十八掌"
+  },
+  {
+    "name": "降龙十八掌.突如其来",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "擒龙功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "aoyi_long3",
+    "id": "降龙十八掌.突如其来-降龙十八掌"
+  },
+  {
+    "name": "降龙十八掌.神龙摆尾",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "太祖长拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_long4",
+    "id": "降龙十八掌.神龙摆尾-降龙十八掌"
+  },
+  {
+    "name": "降龙十八掌.履霜冰至",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "莲花掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "bingkuai",
+    "id": "降龙十八掌.履霜冰至-降龙十八掌-2"
+  },
+  {
+    "name": "降龙十八掌.密云不雨",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "铜锤手",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "dalei",
+    "id": "降龙十八掌.密云不雨-降龙十八掌-2"
+  },
+  {
+    "name": "降龙十八掌.突如其来",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "擒龙功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "aoyi_long3",
+    "id": "降龙十八掌.突如其来-降龙十八掌-2"
+  },
+  {
+    "name": "降龙十八掌.神龙摆尾",
+    "startSkill": "降龙十八掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "太祖长拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_long4",
+    "id": "降龙十八掌.神龙摆尾-降龙十八掌-2"
+  },
+  {
+    "name": "降龙十八掌.履霜冰至",
+    "startSkill": "降龙十八掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "莲花掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "bingkuai",
+    "id": "降龙十八掌.履霜冰至-降龙十八掌-3"
+  },
+  {
+    "name": "降龙十八掌.密云不雨",
+    "startSkill": "降龙十八掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "铜锤手",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "dalei",
+    "id": "降龙十八掌.密云不雨-降龙十八掌-3"
+  },
+  {
+    "name": "降龙十八掌.突如其来",
+    "startSkill": "降龙十八掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "擒龙功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "aoyi_long3",
+    "id": "降龙十八掌.突如其来-降龙十八掌-3"
+  },
+  {
+    "name": "降龙十八掌.神龙摆尾",
+    "startSkill": "降龙十八掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "太祖长拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_long4",
+    "id": "降龙十八掌.神龙摆尾-降龙十八掌-3"
+  },
+  {
+    "name": "绝学.无招胜有招",
+    "startSkill": "独孤九剑",
+    "probability": 0.1,
+    "requiredLevel": 13,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "华山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi_jianying",
+    "id": "绝学.无招胜有招-独孤九剑"
+  },
+  {
+    "name": "重剑无锋.大巧不工",
+    "startSkill": "玄铁剑法",
+    "probability": 0.12,
+    "requiredLevel": 12,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "古墓剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_jianying",
+    "id": "重剑无锋.大巧不工-玄铁剑法"
+  },
+  {
+    "name": "绝学.刀剑归真",
+    "startSkill": "胡家刀法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "苗家剑法",
+        "level": 9
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_baguadao",
+    "id": "绝学.刀剑归真-胡家刀法"
+  },
+  {
+    "name": "绝学.刀剑归真",
+    "startSkill": "苗家剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "胡家刀法",
+        "level": 9
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_baguajian",
+    "id": "绝学.刀剑归真-苗家剑法"
+  },
+  {
+    "name": "风驰一刀斩",
+    "startSkill": "胡家刀法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "狂风刀法",
+        "level": 15
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "风驰一刀斩-胡家刀法"
+  },
+  {
+    "name": "风驰一刀斩",
+    "startSkill": "狂风刀法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "胡家刀法",
+        "level": 15
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "风驰一刀斩-狂风刀法"
+  },
+  {
+    "name": "流氓神拳.一石二鸟",
+    "startSkill": "野球拳",
+    "probability": 1.0,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "流氓神拳"
+      },
+      {
+        "type": "skill",
+        "targetId": "弄伏山拳",
+        "level": 15
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "aoyi_guangzhu",
+    "id": "流氓神拳.一石二鸟-野球拳"
+  },
+  {
+    "name": "流氓神拳.布不遮身",
+    "startSkill": "野球拳",
+    "probability": 1.0,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "弄伏山拳",
+        "level": 15
+      },
+      {
+        "type": "talent",
+        "targetId": "流氓神拳"
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "aoyi_guangzhu",
+    "id": "流氓神拳.布不遮身-野球拳"
+  },
+  {
+    "name": "流氓神拳.双剪戏水",
+    "startSkill": "野球拳",
+    "probability": 1.0,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "致盲",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "弄伏山拳",
+        "level": 15
+      },
+      {
+        "type": "talent",
+        "targetId": "流氓神拳"
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "aoyi_guangzhu",
+    "id": "流氓神拳.双剪戏水-野球拳"
+  },
+  {
+    "name": "流氓神拳.流氓无敌",
+    "startSkill": "野球拳",
+    "probability": 1.0,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "麻痹",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "弄伏山拳",
+        "level": 15
+      },
+      {
+        "type": "talent",
+        "targetId": "流氓神拳"
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "aoyi_guangzhu",
+    "id": "流氓神拳.流氓无敌-野球拳"
+  },
+  {
+    "name": "黯然销魂.左手帝",
+    "startSkill": "黯然销魂掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "九阴神功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_hongzha",
+    "id": "黯然销魂.左手帝-黯然销魂掌"
+  },
+  {
+    "name": "葵花望月.阴凛玄煞",
+    "startSkill": "辟邪剑法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "狂风快剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_kuihua",
+    "id": "葵花望月.阴凛玄煞-辟邪剑法"
+  },
+  {
+    "name": "奇门三才.逍遥八方刀",
+    "startSkill": "奇门三才刀",
+    "probability": 0.11,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "丐帮心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "奇门三才.逍遥八方刀-奇门三才刀"
+  },
+  {
+    "name": "血刀大法奥义.血海无边",
+    "startSkill": "血刀大法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "血刀心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 18.0,
+    "animation": "aoyi_huanrao",
+    "id": "血刀大法奥义.血海无边-血刀大法"
+  },
+  {
+    "name": "连城剑法落星式",
+    "startSkill": "连城剑法",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "神照功",
+        "level": 15
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "连城剑法落星式-连城剑法"
+  },
+  {
+    "name": "青莲掌法.莲花绽放",
+    "startSkill": "青莲掌法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "太白剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_quanpurple",
+    "id": "青莲掌法.莲花绽放-青莲掌法"
+  },
+  {
+    "name": "金乌刀法.十日耀天",
+    "startSkill": "金乌刀法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "柴山十八路",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_quanpurple",
+    "id": "金乌刀法.十日耀天-金乌刀法"
+  },
+  {
+    "name": "逍遥无极剑",
+    "startSkill": "上清剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "归藏剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "dalei",
+    "id": "逍遥无极剑-上清剑法"
+  },
+  {
+    "name": "罗汉伏魔掌",
+    "startSkill": "般若掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "劫运",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "罗汉伏魔功",
+        "level": 10
+      },
+      {
+        "type": "skill",
+        "targetId": "如来千手法",
+        "level": 10
+      },
+      {
+        "type": "talent",
+        "targetId": "罗汉伏魔神掌"
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_banruozhang",
+    "id": "罗汉伏魔掌-般若掌"
+  },
+  {
+    "name": "罗汉伏魔棍",
+    "startSkill": "伏魔棍",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "伏魔杖法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_gunzibaozha",
+    "id": "罗汉伏魔棍-伏魔棍"
+  },
+  {
+    "name": "金刚降魔棍",
+    "startSkill": "伏魔棍",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "韦陀棍",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_gunzibaozha",
+    "id": "金刚降魔棍-伏魔棍"
+  },
+  {
+    "name": "如来神掌.九天落佛",
+    "startSkill": "如来神掌",
+    "probability": 0.1,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "佛光普照",
+        "level": 20
+      }
+    ],
+    "powerExtra": 14.0,
+    "animation": "aoyi_banruozhang",
+    "id": "如来神掌.九天落佛-如来神掌"
+  },
+  {
+    "name": "如来神掌.九天落佛",
+    "startSkill": "如来神掌",
+    "probability": 1.0,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "佛光普照",
+        "level": 20
+      }
+    ],
+    "powerExtra": 14.0,
+    "animation": "aoyi_banruozhang",
+    "id": "如来神掌.九天落佛-如来神掌-2"
+  },
+  {
+    "name": "如来神掌.万佛朝宗",
+    "startSkill": "如来神掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "小洪拳",
+        "level": 15
+      },
+      {
+        "type": "skill",
+        "targetId": "大洪拳",
+        "level": 15
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_banruozhang",
+    "id": "如来神掌.万佛朝宗-如来神掌"
+  },
+  {
+    "name": "如来神掌.万佛朝宗",
+    "startSkill": "如来神掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "小洪拳",
+        "level": 15
+      },
+      {
+        "type": "skill",
+        "targetId": "大洪拳",
+        "level": 15
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_banruozhang",
+    "id": "如来神掌.万佛朝宗-如来神掌-2"
+  },
+  {
+    "name": "罗汉伏魔指",
+    "startSkill": "拈花指",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天竺佛指",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi_hongzha",
+    "id": "罗汉伏魔指-拈花指"
+  },
+  {
+    "name": "龙象般若功.神力金刚指",
+    "startSkill": "大力金刚指",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "龙象般若功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi_baozhahuo",
+    "id": "龙象般若功.神力金刚指-大力金刚指"
+  },
+  {
+    "name": "西域少林绝学.大力金刚指",
+    "startSkill": "大力金刚指",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "密宗大手印",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_zhua",
+    "id": "西域少林绝学.大力金刚指-大力金刚指"
+  },
+  {
+    "name": "追魂夺命连环剑",
+    "startSkill": "书生夺命剑",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "夺命连环三仙剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi_guangjian",
+    "id": "追魂夺命连环剑-书生夺命剑"
+  },
+  {
+    "name": "越女剑法奥义式",
+    "startSkill": "越女剑法",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "致盲",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "越女剑法",
+        "level": 10
+      },
+      {
+        "type": "internal_skill",
+        "targetId": "九阴神功",
+        "level": 10
+      },
+      {
+        "type": "internal_skill",
+        "targetId": "九阳神功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_guangjian",
+    "id": "越女剑法奥义式-越女剑法"
+  },
+  {
+    "name": "劈石破玉拳",
+    "startSkill": "劈石拳",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "破玉拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_guangzhu",
+    "id": "劈石破玉拳-劈石拳"
+  },
+  {
+    "name": "劈石猛虎拳",
+    "startSkill": "劈石拳",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "伏虎掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 2.0,
+    "animation": "aoyi_hongzha",
+    "id": "劈石猛虎拳-劈石拳"
+  },
+  {
+    "name": "百步混元掌",
+    "startSkill": "混元掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "混元功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_hongzha",
+    "id": "百步混元掌-混元掌"
+  },
+  {
+    "name": "百步混元掌",
+    "startSkill": "混元掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "混元功",
+        "level": 10
+      },
+      {
+        "type": "talent",
+        "targetId": "混元一气"
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_hongzha",
+    "id": "百步混元掌-混元一气"
+  },
+  {
+    "name": "三仙剑奥义.夺命追魂",
+    "startSkill": "夺命连环三仙剑",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "华山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "三仙剑奥义.夺命追魂-夺命连环三仙剑"
+  },
+  {
+    "name": "紫霞青峰剑",
+    "startSkill": "太岳三青峰",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "紫霞神功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_jianpurple",
+    "id": "紫霞青峰剑-太岳三青峰"
+  },
+  {
+    "name": "烟雨剑法.灵幻剑花",
+    "startSkill": "烟雨剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "劫运",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "奏乐潇湘仙雨",
+        "level": 15
+      },
+      {
+        "type": "skill",
+        "targetId": "奏乐生命旋律",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_flower",
+    "id": "烟雨剑法.灵幻剑花-烟雨剑法"
+  },
+  {
+    "name": "烟雨剑法.灵幻剑花",
+    "startSkill": "奏乐潇湘仙雨",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "奏乐生命旋律",
+        "level": 15
+      },
+      {
+        "type": "skill",
+        "targetId": "烟雨剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_bluelight",
+    "id": "烟雨剑法.灵幻剑花-奏乐潇湘仙雨"
+  },
+  {
+    "name": "烟雨剑法.灵幻剑花",
+    "startSkill": "奏乐生命旋律",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "致盲",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "奏乐潇湘仙雨",
+        "level": 15
+      },
+      {
+        "type": "skill",
+        "targetId": "烟雨剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_jianying",
+    "id": "烟雨剑法.灵幻剑花-奏乐生命旋律"
+  },
+  {
+    "name": "衡山五神剑.千剑纵横势",
+    "startSkill": "衡山五神剑",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "虚弱",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "衡山剑法",
+        "level": 20
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi3",
+    "id": "衡山五神剑.千剑纵横势-衡山五神剑"
+  },
+  {
+    "name": "逆转乾坤.偷月换日",
+    "startSkill": "日月乾坤",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "虚弱",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "劫运",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "奏乐衡阳古林",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_guangzhu",
+    "id": "逆转乾坤.偷月换日-日月乾坤"
+  },
+  {
+    "name": "笑傲江湖.红尘苍生",
+    "startSkill": "奏乐笑傲江湖上",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "奏乐衡阳古林",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_bluelight",
+    "id": "笑傲江湖.红尘苍生-奏乐笑傲江湖上"
+  },
+  {
+    "name": "笑傲江湖.红尘苍生",
+    "startSkill": "奏乐笑傲江湖下",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "致盲",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "奏乐衡阳古林",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_huanrao",
+    "id": "笑傲江湖.红尘苍生-奏乐笑傲江湖下"
+  },
+  {
+    "name": "日月神教.千秋万载.一统江湖",
+    "startSkill": "日月神掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "黑木掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "aoyi_fire",
+    "id": "日月神教.千秋万载.一统江湖-日月神掌"
+  },
+  {
+    "name": "鸳鸯刀法.夫妻同心",
+    "startSkill": "鸳鸯刀法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "夫妻刀法",
+        "level": 15
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_flower",
+    "id": "鸳鸯刀法.夫妻同心-鸳鸯刀法"
+  },
+  {
+    "name": "神驼雪山掌.冰封山庄",
+    "startSkill": "神驼雪山掌",
+    "probability": 0.12,
+    "requiredLevel": 12,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "灵蛇拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "bingkuai",
+    "id": "神驼雪山掌.冰封山庄-神驼雪山掌"
+  },
+  {
+    "name": "灵蛇乱舞",
+    "startSkill": "灵蛇杖法",
+    "probability": 0.12,
+    "requiredLevel": 12,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "灵蛇拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "bingkuai",
+    "id": "灵蛇乱舞-灵蛇杖法"
+  },
+  {
+    "name": "天罡三十六路刀法",
+    "startSkill": "天罡刀法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "草原刀法",
+        "level": 15
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi_fire",
+    "id": "天罡三十六路刀法-天罡刀法"
+  },
+  {
+    "name": "天罡雁行式",
+    "startSkill": "天罡刀法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "雁行刀",
+        "level": 15
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "aoyi_baguadao",
+    "id": "天罡雁行式-天罡刀法"
+  },
+  {
+    "name": "万花剑法.万花绽放",
+    "startSkill": "万花剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "恒山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_guangzhu",
+    "id": "万花剑法.万花绽放-万花剑法"
+  },
+  {
+    "name": "万花剑法.花开花落",
+    "startSkill": "万花剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "绵里藏针剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_guangzhu",
+    "id": "万花剑法.花开花落-万花剑法"
+  },
+  {
+    "name": "观音降世.普渡众生",
+    "startSkill": "观音拂尘功",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "摆姨拂尘功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_quanpurple",
+    "id": "观音降世.普渡众生-观音拂尘功"
+  },
+  {
+    "name": "观音降世.慈悲为怀",
+    "startSkill": "观音拂尘功",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "慈悲拂尘功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_quanpurple",
+    "id": "观音降世.慈悲为怀-观音拂尘功"
+  },
+  {
+    "name": "观音降世.佛光普照",
+    "startSkill": "观音拂尘功",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "拂尘",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_quanpurple",
+    "id": "观音降世.佛光普照-观音拂尘功"
+  },
+  {
+    "name": "观音降世.观世神掌",
+    "startSkill": "观世音掌法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天长掌法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 16.0,
+    "animation": "aoyi_quanpurple",
+    "id": "观音降世.观世神掌-观世音掌法"
+  },
+  {
+    "name": "观音降世.观世神掌",
+    "startSkill": "观世音掌法",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天长掌法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 16.0,
+    "animation": "aoyi_quanpurple",
+    "id": "观音降世.观世神掌-观世音掌法-2"
+  },
+  {
+    "name": "美女拳法.贵妃醉酒",
+    "startSkill": "美女拳法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天罗地网掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi_quanpurple",
+    "id": "美女拳法.贵妃醉酒-美女拳法"
+  },
+  {
+    "name": "天绫地罗.天罗地网",
+    "startSkill": "天绫地罗缎",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "玉女心经",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "aoyi_laolong",
+    "id": "天绫地罗.天罗地网-天绫地罗缎"
+  },
+  {
+    "name": "岱宗如何.一击制敌",
+    "startSkill": "岱宗如何",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "五大夫剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_laolong",
+    "id": "岱宗如何.一击制敌-岱宗如何"
+  },
+  {
+    "name": "岱宗如何.一击制敌",
+    "startSkill": "岱宗如何",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "五大夫剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_laolong",
+    "id": "岱宗如何.一击制敌-岱宗如何-2"
+  },
+  {
+    "name": "泰山十八盘.天险奇势",
+    "startSkill": "泰山十八盘",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "泰山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "泰山十八盘.天险奇势-泰山十八盘"
+  },
+  {
+    "name": "七星落长空.朗月无云",
+    "startSkill": "七星落长空",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "泰山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_flower",
+    "id": "七星落长空.朗月无云-七星落长空"
+  },
+  {
+    "name": "断子绝孙无影连环腿",
+    "startSkill": "断流踢",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 8,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "轻身",
+        "level": 1,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "弄伏山拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_huanrao",
+    "id": "断子绝孙无影连环腿-断流踢"
+  },
+  {
+    "name": "霸王神枪.天下无双",
+    "startSkill": "霸王枪",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "岳家枪法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "aoyi_fire",
+    "id": "霸王神枪.天下无双-霸王枪"
+  },
+  {
+    "name": "枪盾齐鸣.冲风破浪",
+    "startSkill": "霸王枪",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "致盲",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "劫运",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "盾术",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_fire",
+    "id": "枪盾齐鸣.冲风破浪-霸王枪"
+  },
+  {
+    "name": "枪盾齐鸣.冲风破浪",
+    "startSkill": "盾术",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "霸王枪",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_fire",
+    "id": "枪盾齐鸣.冲风破浪-盾术"
+  },
+  {
+    "name": "火舞艳阳",
+    "startSkill": "火尖枪",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 2.0,
+    "animation": "aoyi_fire",
+    "id": "火舞艳阳-火尖枪"
+  },
+  {
+    "name": "火舞艳阳",
+    "startSkill": "火尖枪",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 2.0,
+    "animation": "aoyi_fire",
+    "id": "火舞艳阳-火尖枪-2"
+  },
+  {
+    "name": "神剑.巴尔蒙克",
+    "startSkill": "流星剑",
+    "probability": 0.13,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "神剑直系"
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi_guangjian",
+    "id": "神剑.巴尔蒙克-流星剑"
+  },
+  {
+    "name": "神剑.圣母咏唱",
+    "startSkill": "流星剑",
+    "probability": 0.14,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "麻痹",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "绝剑"
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi_jianpurple",
+    "id": "神剑.圣母咏唱-流星剑"
+  },
+  {
+    "name": "界王拳",
+    "startSkill": "龙拳裂破",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 13.0,
+    "animation": "aoyi_long",
+    "id": "界王拳-龙拳裂破"
+  },
+  {
+    "name": "界王拳",
+    "startSkill": "龙拳裂破",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 13.0,
+    "animation": null,
+    "id": "界王拳-龙拳裂破-2"
+  },
+  {
+    "name": "九头龙闪",
+    "startSkill": "拔刀斩",
+    "probability": 0.13,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "浪子剑意"
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "aoyi_long4",
+    "id": "九头龙闪-拔刀斩"
+  },
+  {
+    "name": "九头龙闪",
+    "startSkill": "拔刀斩",
+    "probability": 1.0,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 20.0,
+    "animation": "aoyi_long4",
+    "id": "九头龙闪-拔刀斩-2"
+  },
+  {
+    "name": "青龙一刀斩",
+    "startSkill": "青龙偃月刀",
+    "probability": 0.13,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "青龙一刀斩"
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "aoyi_long4",
+    "id": "青龙一刀斩-青龙偃月刀"
+  },
+  {
+    "name": "青龙一刀斩",
+    "startSkill": "青龙偃月刀",
+    "probability": 1.0,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 12.0,
+    "animation": "aoyi_long4",
+    "id": "青龙一刀斩-青龙偃月刀-2"
+  },
+  {
+    "name": "天山剑法.冰雪飞花",
+    "startSkill": "天山剑法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "天山剑法决",
+        "level": 10
+      }
+    ],
+    "powerExtra": 9.0,
+    "animation": "bingkuai",
+    "id": "天山剑法.冰雪飞花-天山剑法"
+  },
+  {
+    "name": "忘情剑.无情无我",
+    "startSkill": "忘情剑",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "无妄神功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_guangzhu",
+    "id": "忘情剑.无情无我-忘情剑"
+  },
+  {
+    "name": "碧落苍穹.银河九天",
+    "startSkill": "碧落苍穹",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "铁剑剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "longjuanfeng2",
+    "id": "碧落苍穹.银河九天-碧落苍穹"
+  },
+  {
+    "name": "碧落苍穹.银河九天",
+    "startSkill": "碧落苍穹",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "铁剑剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "longjuanfeng2",
+    "id": "碧落苍穹.银河九天-碧落苍穹-2"
+  },
+  {
+    "name": "天外飞仙",
+    "startSkill": "天外飞龙",
+    "probability": 0.13,
+    "requiredLevel": 20,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "华山剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 20.0,
+    "animation": "aoyi3",
+    "id": "天外飞仙-天外飞龙"
+  },
+  {
+    "name": "古墓绝学.冰魄神针",
+    "startSkill": "冰魄银针",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "玉蜂针",
+        "level": 10
+      }
+    ],
+    "powerExtra": 18.0,
+    "animation": "longjuanfeng_green",
+    "id": "古墓绝学.冰魄神针-冰魄银针"
+  },
+  {
+    "name": "回风拂柳剑.气旋飞花",
+    "startSkill": "回风拂柳剑",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "青木剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_flower",
+    "id": "回风拂柳剑.气旋飞花-回风拂柳剑"
+  },
+  {
+    "name": "凝血神爪.夺命式",
+    "startSkill": "凝血神爪",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "玄门正气",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_zhua",
+    "id": "凝血神爪.夺命式-凝血神爪"
+  },
+  {
+    "name": "虚空剑法.虚空行走",
+    "startSkill": "虚空剑术",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "虚空剑术",
+        "level": 10
+      }
+    ],
+    "powerExtra": 17.0,
+    "animation": "aoyi3",
+    "id": "虚空剑法.虚空行走-虚空剑术"
+  },
+  {
+    "name": "九阴神爪之极意",
+    "startSkill": "极九阴神爪",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "九阴白骨爪",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_zhua",
+    "id": "九阴神爪之极意-极九阴神爪"
+  },
+  {
+    "name": "截手九式.雁行斜击",
+    "startSkill": "截手九式",
+    "probability": 0.14,
+    "requiredLevel": 16,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "四象掌",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_quanpurple",
+    "id": "截手九式.雁行斜击-截手九式"
+  },
+  {
+    "name": "灭绝剑法.画地为牢",
+    "startSkill": "灭绝剑法",
+    "probability": 0.1,
+    "requiredLevel": 16,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "峨眉心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "aoyi_jianpurple",
+    "id": "灭绝剑法.画地为牢-灭绝剑法"
+  },
+  {
+    "name": "风陵剑法.一世情伤",
+    "startSkill": "风陵剑法",
+    "probability": 0.12,
+    "requiredLevel": 17,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "峨眉剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 18.0,
+    "animation": "aoyi_flower",
+    "id": "风陵剑法.一世情伤-风陵剑法"
+  },
+  {
+    "name": "风陵剑法.有情之剑",
+    "startSkill": "风陵剑法",
+    "probability": 0.12,
+    "requiredLevel": 17,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "玉箫剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 18.0,
+    "animation": "aoyi_flower",
+    "id": "风陵剑法.有情之剑-风陵剑法"
+  },
+  {
+    "name": "炎之刃.真红审判",
+    "startSkill": "炎之刃",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "炎之刃",
+        "level": 10
+      }
+    ],
+    "powerExtra": 4.0,
+    "animation": "aoyi_huanrao",
+    "id": "炎之刃.真红审判-炎之刃"
+  },
+  {
+    "name": "炎杀黑龙波",
+    "startSkill": "邪王炎杀剑",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "邪王炎杀拳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_long4",
+    "id": "炎杀黑龙波-邪王炎杀剑"
+  },
+  {
+    "name": "炎杀黑龙波",
+    "startSkill": "邪王炎杀拳",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "邪王炎杀剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_long4",
+    "id": "炎杀黑龙波-邪王炎杀拳"
+  },
+  {
+    "name": "青字九打.城字十八破",
+    "startSkill": "青字九打",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "松风剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi_baguadao",
+    "id": "青字九打.城字十八破-青字九打"
+  },
+  {
+    "name": "千里御剑.飞剑十三剑",
+    "startSkill": "千里御剑",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "松风剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "千里御剑.飞剑十三剑-千里御剑"
+  },
+  {
+    "name": "摧心断骨",
+    "startSkill": "摧心掌",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "青城内功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "longjuanfeng2",
+    "id": "摧心断骨-摧心掌"
+  },
+  {
+    "name": "天马彗星拳",
+    "startSkill": "天马流星拳",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 7.0,
+    "animation": "aoyi_guangzhu",
+    "id": "天马彗星拳-天马流星拳"
+  },
+  {
+    "name": "暴雨梨花针.风起云涌",
+    "startSkill": "暴雨梨花针",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "含沙射影",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "longjuanfeng2",
+    "id": "暴雨梨花针.风起云涌-暴雨梨花针"
+  },
+  {
+    "name": "星罗密布.九宫飞星",
+    "startSkill": "星罗密布",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "孔雀翎",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi_flower",
+    "id": "星罗密布.九宫飞星-星罗密布"
+  },
+  {
+    "name": "霹雳雷火刀.电火雷光",
+    "startSkill": "霹雳雷火刀",
+    "probability": 0.12,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "唐门刀法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_guangzhu",
+    "id": "霹雳雷火刀.电火雷光-霹雳雷火刀"
+  },
+  {
+    "name": "传说技.天魔解体",
+    "startSkill": "天魔刀法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "唐门刀法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_guangzhu",
+    "id": "传说技.天魔解体-天魔刀法"
+  },
+  {
+    "name": "擒龙控鹤.只手摘星",
+    "startSkill": "纵鹤擒龙",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "菩提血",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_baozhahuo",
+    "id": "擒龙控鹤.只手摘星-纵鹤擒龙"
+  },
+  {
+    "name": "无敌风火轮",
+    "startSkill": "金刚神柱",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "无上大力杵",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.0,
+    "animation": "longjuanfeng2",
+    "id": "无敌风火轮-金刚神柱"
+  },
+  {
+    "name": "百步飞剑.纵剑天下",
+    "startSkill": "百步飞剑",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "鬼谷剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 16.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "百步飞剑.纵剑天下-百步飞剑"
+  },
+  {
+    "name": "横贯四方.势如流星",
+    "startSkill": "横贯四方",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "鬼谷剑法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "横贯四方.势如流星-横贯四方"
+  },
+  {
+    "name": "山居秋暝.剑隐灵峰",
+    "startSkill": "灵峰剑式",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "观澜剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_guangjian",
+    "id": "山居秋暝.剑隐灵峰-灵峰剑式"
+  },
+  {
+    "name": "秀水剑法.游龙戏凤",
+    "startSkill": "秀水剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "暮雨剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "秀水剑法.游龙戏凤-秀水剑法"
+  },
+  {
+    "name": "四季剑法.四季如画",
+    "startSkill": "四季剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "意剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 2.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "四季剑法.四季如画-四季剑法"
+  },
+  {
+    "name": "四季剑法.四季轮回",
+    "startSkill": "四季剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "君子风",
+        "level": 10
+      }
+    ],
+    "powerExtra": 2.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "四季剑法.四季轮回-四季剑法"
+  },
+  {
+    "name": "四季剑法.春夏秋冬",
+    "startSkill": "四季剑法",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "致盲",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "残照剑",
+        "level": 10
+      }
+    ],
+    "powerExtra": 2.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "四季剑法.春夏秋冬-四季剑法"
+  },
+  {
+    "name": "小明剑法.天马行空",
+    "startSkill": "小明剑法",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "天道"
+      }
+    ],
+    "powerExtra": 12.0,
+    "animation": "aoyi_guangzhu",
+    "id": "小明剑法.天马行空-小明剑法"
+  },
+  {
+    "name": "龙腾四海.行云布雨",
+    "startSkill": "龙卷雨击",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 10.0,
+    "animation": "longjuanfeng2",
+    "id": "龙腾四海.行云布雨-龙卷雨击"
+  },
+  {
+    "name": "龙腾四海.翻天覆地",
+    "startSkill": "龙腾",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 17.0,
+    "animation": "longjuanfeng2",
+    "id": "龙腾四海.翻天覆地-龙腾"
+  },
+  {
+    "name": "小冰飞刀.例无虚发",
+    "startSkill": "小冰飞刀",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 20.0,
+    "animation": "aoyi_guangjian",
+    "id": "小冰飞刀.例无虚发-小冰飞刀"
+  },
+  {
+    "name": "小冰飞刀.例无虚发",
+    "startSkill": "小冰飞刀",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 20.0,
+    "animation": "aoyi_guangjian",
+    "id": "小冰飞刀.例无虚发-小冰飞刀-2"
+  },
+  {
+    "name": "青莲诗仙.剑舞天下",
+    "startSkill": "诗仙剑法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "太白剑法",
+        "level": 9
+      }
+    ],
+    "powerExtra": 19.0,
+    "animation": "aoyi_guangjian",
+    "id": "青莲诗仙.剑舞天下-诗仙剑法"
+  },
+  {
+    "name": "会当凌绝顶.一览众山小",
+    "startSkill": "诗圣刀法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "长歌剑法",
+        "level": 9
+      }
+    ],
+    "powerExtra": 7.0,
+    "animation": "aoyi_guangjian",
+    "id": "会当凌绝顶.一览众山小-诗圣刀法"
+  },
+  {
+    "name": "九转归一.六合独尊",
+    "startSkill": "九转归一",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "四星轮回",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "九转归一.六合独尊-九转归一"
+  },
+  {
+    "name": "九转归一.法相天地",
+    "startSkill": "九转归一",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "三才化生",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "九转归一.法相天地-九转归一"
+  },
+  {
+    "name": "九转归一.逆转乾坤",
+    "startSkill": "九转归一",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "五方行尽",
+        "level": 10
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "九转归一.逆转乾坤-九转归一"
+  },
+  {
+    "name": "人剑合一.万剑归宗",
+    "startSkill": "人剑合一",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "天地无极",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi3",
+    "id": "人剑合一.万剑归宗-人剑合一"
+  },
+  {
+    "name": "人剑合一.万剑合一",
+    "startSkill": "人剑合一",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "玄一无相",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "aoyi3",
+    "id": "人剑合一.万剑合一-人剑合一"
+  },
+  {
+    "name": "居合贯诚.一闪",
+    "startSkill": "居合贯诚",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "剑冲阴阳",
+        "level": 10
+      }
+    ],
+    "powerExtra": 5.0,
+    "animation": "aoyi3",
+    "id": "居合贯诚.一闪-居合贯诚"
+  },
+  {
+    "name": "八仙过海.各仙神通",
+    "startSkill": "醉八仙",
+    "probability": 0.14,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "吕祖阴阳扇",
+        "level": 10
+      }
+    ],
+    "powerExtra": 8.8,
+    "animation": "luoxing_purple",
+    "id": "八仙过海.各仙神通-醉八仙"
+  },
+  {
+    "name": "游龙枪术.飞龙七十三式",
+    "startSkill": "游龙枪术",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "龙牙枪法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_long4",
+    "id": "游龙枪术.飞龙七十三式-游龙枪术"
+  },
+  {
+    "name": "游龙枪术.万枪合一",
+    "startSkill": "游龙枪术",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "羽林枪法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_long4",
+    "id": "游龙枪术.万枪合一-游龙枪术"
+  },
+  {
+    "name": "游龙枪术.横扫八方",
+    "startSkill": "游龙枪术",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "破风枪法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_long4",
+    "id": "游龙枪术.横扫八方-游龙枪术"
+  },
+  {
+    "name": "奔雷枪术.雷霆之怒",
+    "startSkill": "奔雷枪术",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "沧月枪法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "longjuanfeng2",
+    "id": "奔雷枪术.雷霆之怒-奔雷枪术"
+  },
+  {
+    "name": "奔雷枪术.雷霆一击",
+    "startSkill": "奔雷枪术",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "skill",
+        "targetId": "定军枪法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 15.0,
+    "animation": "longjuanfeng2",
+    "id": "奔雷枪术.雷霆一击-奔雷枪术"
+  },
+  {
+    "name": "无影神拳.排山倒海",
+    "startSkill": "无影神拳",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "神照功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 16.0,
+    "animation": "aoyi_baguadao",
+    "id": "无影神拳.排山倒海-无影神拳"
+  },
+  {
+    "name": "无影神拳.排山倒海",
+    "startSkill": "无影神拳",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "神照功",
+        "level": 10
+      }
+    ],
+    "powerExtra": 16.0,
+    "animation": "aoyi_baguadao",
+    "id": "无影神拳.排山倒海-无影神拳-2"
+  },
+  {
+    "name": "五魂封印",
+    "startSkill": "封印之箭",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 10.0,
+    "animation": "aoyi_baguajian",
+    "id": "五魂封印-封印之箭"
+  },
+  {
+    "name": "五魂封印",
+    "startSkill": "封印之箭",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 7,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 10.0,
+    "animation": "aoyi_baguajian",
+    "id": "五魂封印-封印之箭-2"
+  },
+  {
+    "name": "宇宙第一猛男.胸口碎大石",
+    "startSkill": "单身狗拳法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "猛男心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 13.0,
+    "animation": "aoyi3",
+    "id": "宇宙第一猛男.胸口碎大石-单身狗拳法"
+  },
+  {
+    "name": "宇宙第一猛男.怀中抱妹坐",
+    "startSkill": "圣蛋剑法",
+    "probability": 0.13,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "铁壁",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "猛男心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi3",
+    "id": "宇宙第一猛男.怀中抱妹坐-圣蛋剑法"
+  },
+  {
+    "name": "宇宙第一猛男.电眼迷众生",
+    "startSkill": "烟花刀法",
+    "probability": 0.1,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "运势",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "猛男心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 11.0,
+    "animation": "aoyi3",
+    "id": "宇宙第一猛男.电眼迷众生-烟花刀法"
+  },
+  {
+    "name": "宇宙第一猛男.双肱二头肌",
+    "startSkill": "鞭炮杖法",
+    "probability": 0.13,
+    "requiredLevel": 15,
+    "buffs": [
+      {
+        "id": "麻痹",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "虚弱",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "猛男心法",
+        "level": 10
+      }
+    ],
+    "powerExtra": 1.0,
+    "animation": "aoyi3",
+    "id": "宇宙第一猛男.双肱二头肌-鞭炮杖法"
+  },
+  {
+    "name": "有情天地剑二十三",
+    "startSkill": "圣灵剑法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "麻痹",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "无双诀",
+        "level": 10
+      }
+    ],
+    "powerExtra": 6.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "有情天地剑二十三-圣灵剑法"
+  },
+  {
+    "name": "火麟蚀日",
+    "startSkill": "蚀日剑法",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 2,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "百战",
+        "level": 2,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 2,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 2,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "生命恢复",
+        "level": 2,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "断脉剑气",
+        "level": 10
+      }
+    ],
+    "powerExtra": 3.0,
+    "animation": "luoxing_purple",
+    "id": "火麟蚀日-蚀日剑法"
+  },
+  {
+    "name": "傲寒六诀.冷刃冰心",
+    "startSkill": "傲寒六诀",
+    "probability": 0.13,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "冰心诀",
+        "level": 10
+      }
+    ],
+    "powerExtra": 10.0,
+    "animation": "aoyi_bluelight",
+    "id": "傲寒六诀.冷刃冰心-傲寒六诀"
+  },
+  {
+    "name": "三分归元气",
+    "startSkill": "三分神指",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "longjuanfeng2",
+    "id": "三分归元气-三分神指"
+  },
+  {
+    "name": "三分归元气",
+    "startSkill": "三分神指",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "longjuanfeng2",
+    "id": "三分归元气-三分神指-2"
+  },
+  {
+    "name": "三分归元气",
+    "startSkill": "三分神指",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "longjuanfeng2",
+    "id": "三分归元气-三分神指-3"
+  },
+  {
+    "name": "三分归元气",
+    "startSkill": "排云掌",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "云无相",
+        "level": 1,
+        "duration": 20,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "三分归元气",
+        "level": 10
+      },
+      {
+        "type": "talent",
+        "targetId": "三分归元"
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "longjuanfeng2",
+    "id": "三分归元气-排云掌"
+  },
+  {
+    "name": "三分归元气",
+    "startSkill": "风神腿",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风驰",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "风无形",
+        "level": 1,
+        "duration": 20,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "三分归元气",
+        "level": 10
+      },
+      {
+        "type": "talent",
+        "targetId": "三分归元"
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_jianguangblue",
+    "id": "三分归元气-风神腿"
+  },
+  {
+    "name": "三分归元气",
+    "startSkill": "天霜拳",
+    "probability": 0.1,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "麻痹",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "真气涌动",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "天霜劲",
+        "level": 1,
+        "duration": 20,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "internal_skill",
+        "targetId": "三分归元气",
+        "level": 10
+      },
+      {
+        "type": "talent",
+        "targetId": "三分归元"
+      }
+    ],
+    "powerExtra": 0.0,
+    "animation": "aoyi_zhua",
+    "id": "三分归元气-天霜拳"
+  },
+  {
+    "name": "七伤神拳.七脉皆伤",
+    "startSkill": "七伤拳",
+    "probability": 0.12,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [
+      {
+        "type": "talent",
+        "targetId": "七脉皆伤"
+      }
+    ],
+    "powerExtra": 17.0,
+    "animation": "aoyi_jianpurple",
+    "id": "七伤神拳.七脉皆伤-七伤拳"
+  },
+  {
+    "name": "金蛇出洞.双蛇飞舞",
+    "startSkill": "金蛇剑法",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.双蛇飞舞-金蛇剑法"
+  },
+  {
+    "name": "金蛇出洞.双蛇飞舞",
+    "startSkill": "金蛇剑法",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.双蛇飞舞-金蛇剑法-2"
+  },
+  {
+    "name": "金蛇出洞.双蛇飞舞",
+    "startSkill": "金蛇游身掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.双蛇飞舞-金蛇游身掌"
+  },
+  {
+    "name": "金蛇出洞.双蛇飞舞",
+    "startSkill": "金蛇游身掌",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.双蛇飞舞-金蛇游身掌-2"
+  },
+  {
+    "name": "金蛇出洞.双蛇飞舞",
+    "startSkill": "金蛇锥",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.双蛇飞舞-金蛇锥"
+  },
+  {
+    "name": "金蛇出洞.双蛇飞舞",
+    "startSkill": "金蛇锥",
+    "probability": 1.0,
+    "requiredLevel": 10,
+    "buffs": [
+      {
+        "id": "百战",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "迅疾",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "conditions": [],
+    "powerExtra": 0.0,
+    "animation": "aoyi3",
+    "id": "金蛇出洞.双蛇飞舞-金蛇锥-2"
+  }
+]

@@ -1,16 +1,14 @@
 {
   "id": "jyxr-wanqian",
-  "name": "万千群侠传 3.96 资源包",
+  "name": "万千群侠传 3.96",
   "author": "方圆 / 移植 HDZ123321",
-  "version": "0.2.0",
-  "type": "addon",
-  "dependencies": [
-    "jyxr-base"
-  ],
-  "date": "2026-12-12",
-  "description": "从《金庸群侠传X 万千群侠传 3.96 PC 整合版》提取的 772 个新增美术与音频资源（头像 511、图标 16、物品 135、地图 75、战斗背景 2、音乐 33），已注册全部资源 ID，并将 511 个万千头像接入开局可选头像、33 首万千 BGM 接入主界面音乐欣赏与随机战斗音乐。",
+  "version": "1.0.0",
+  "type": "game",
+  "dependencies": [],
+  "date": "2026-12-13",
+  "description": "《金庸群侠传X 万千群侠传 3.96 PC 整合版》完整移植主 MOD：已离线破解并完整转换全部 22 个加密脚本数据表（1221 角色、2115 物品、705 武学/绝技/内功与 211 奥义、592 天赋、54 Buff、287 地图、832 战斗、92 商店、72 天关与 5830 段剧情）及对应美术音频资源。",
   "packs": [],
   "assemblies": [],
   "minClientVersion": "0.1.0",
-  "saveImpact": "none"
+  "saveImpact": "structural"
 }

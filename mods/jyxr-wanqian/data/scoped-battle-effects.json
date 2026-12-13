@@ -1,0 +1,63 @@
+[
+  {
+    "id": "大小姐.队友减益",
+    "scope": {"type": "all_allies", "includeSelf": false},
+    "activation": "source_alive", "lifetime": "battle", "grantMode": "per_provider",
+    "affixes": [
+      {
+        "type": "hook", "timing": "BeforeDamageCalculation",
+        "conditions": [{"type": "context_unit_role", "role": "source"}],
+        "effects": [{"type": "modify_damage_context", "field": "final_damage", "op": "more", "delta": 0.9}]
+      }
+    ]
+  },
+  {
+    "id": "自我主义.队友减益",
+    "scope": {"type": "all_allies", "includeSelf": false},
+    "activation": "source_alive", "lifetime": "battle", "grantMode": "per_provider",
+    "affixes": [
+      {
+        "type": "hook", "timing": "BeforeDamageCalculation",
+        "conditions": [{"type": "context_unit_role", "role": "source"}],
+        "effects": [{"type": "modify_damage_context", "field": "final_damage", "op": "more", "delta": 0.9}]
+      }
+    ]
+  },
+  {
+    "id": "金刚伏魔圈.组阵",
+    "scope": {"type": "explicit_units"},
+    "activation": "always", "lifetime": "remove_when_member_defeated", "grantMode": "per_team_group", "requiredMembers": 3,
+    "affixes": [
+      {"type": "trait", "traitId": "CannotMove"},
+      {"type": "skill_targeting_modifier", "sourceSkillId": "日月神鞭", "field": "cast_size", "value": {"op": "override", "delta": 10}},
+      {
+        "type": "hook", "timing": "BeforeDamageCalculation",
+        "conditions": [{"type": "context_unit_role", "role": "source"}],
+        "effects": [
+          {"type": "modify_damage_context", "field": "final_damage", "op": "more", "delta": 1.5},
+          {"type": "custom", "effectId": "vajra_demon_subduing_formation_attack_speech", "parameters": {"speech": "金刚伏魔圈！"}}
+        ]
+      },
+      {
+        "type": "hook", "timing": "OnDefeated",
+        "effects": [{"type": "custom", "effectId": "vajra_demon_subduing_formation_defeat_text", "parameters": {"text": "金刚伏魔圈解除!"}}]
+      }
+    ]
+  },
+  {
+    "id": "五行阵.伤害分担",
+    "scope": {"type": "all_allies", "includeSelf": true},
+    "activation": "always", "lifetime": "battle", "grantMode": "per_team_group", "requiredMembers": 1,
+    "affixes": [
+      {
+        "type": "hook", "timing": "BeforeDamageApplied",
+        "effects": [
+          {
+            "type": "custom", "effectId": "five_elements_formation_damage_share",
+            "parameters": {"talentId": "五行阵", "speech": "五行秘术！", "radius": 5, "chance": 0.5}
+          }
+        ]
+      }
+    ]
+  }
+]

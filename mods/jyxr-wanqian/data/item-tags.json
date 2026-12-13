@@ -1,0 +1,21 @@
+[
+  {"id": "weapon", "name": "武器", "order": 10},
+  {"id": "armor", "name": "防具", "order": 20},
+  {"id": "accessory", "name": "饰品", "order": 30},
+  {"id": "weapon.quanzhang", "name": "拳套", "order": 40},
+  {"id": "weapon.jianfa", "name": "剑刃", "order": 50},
+  {"id": "weapon.daofa", "name": "刀锋", "order": 60},
+  {"id": "weapon.qimen", "name": "奇兵", "order": 70},
+  {"id": "skill_book.jianfa", "name": "剑谱", "order": 90},
+  {"id": "skill_book.quanzhang", "name": "拳经", "order": 80},
+  {"id": "skill_book.daofa", "name": "刀录", "order": 100},
+  {"id": "skill_book.qimen", "name": "奇典", "order": 110},
+  {"id": "internal_skill", "name": "内功", "order": 120},
+  {"id": "restore_hp", "name": "恢复生命", "order": 100},
+  {"id": "restore_mp", "name": "恢复内力", "order": 110},
+  {"id": "detoxify", "name": "解毒", "order": 120},
+  {"id": "add_rage", "name": "增加怒气", "order": 130},
+  {"id": "battle_buff", "name": "战斗增益", "order": 140},
+  {"id": "max_hp", "name": "生命上限", "order": 200},
+  {"id": "max_mp", "name": "内力上限", "order": 210}
+]

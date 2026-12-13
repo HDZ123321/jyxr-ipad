@@ -28,7 +28,7 @@ public partial class ConsolePanel : JyPanel
 		}
 
 		AppendConsoleLine("系统", "命令行执行剧本指令，当前不支持 jump。");
-		AppendConsoleLine("系统", "示例：item 道口烧鸡 / log \"踏入江湖\"");
+		AppendConsoleLine("系统", "输入 help 查看全部内置指令；示例：item 道口烧鸡 / log \"踏入江湖\"");
 		if (!Game.IsMobilePlatform)
 		{
 			_consoleInput.CallDeferred(Control.MethodName.GrabFocus);
@@ -48,6 +48,12 @@ public partial class ConsolePanel : JyPanel
 			return;
 		}
 
+		if (TryHandleBuiltInHelp(commandLine))
+		{
+			_consoleInput.Clear();
+			return;
+		}
+
 		try
 		{
 			await Game.StoryService.CommandLine.ExecuteAsync(commandLine);
@@ -59,6 +65,26 @@ public partial class ConsolePanel : JyPanel
 			Game.Logger.Error($"Console command failed: {commandLine}", exception);
 			AppendConsoleLine("错误", exception.Message);
 		}
+	}
+
+	private bool TryHandleBuiltInHelp(string commandLine)
+	{
+		if (!commandLine.Equals("help", StringComparison.OrdinalIgnoreCase) &&
+			commandLine != "?" &&
+			commandLine != "？" &&
+			!commandLine.StartsWith("help ", StringComparison.OrdinalIgnoreCase))
+		{
+			return false;
+		}
+
+		AppendConsoleLine("帮助", "【物品/货币】item <ID> [数] | cost_item <ID> [数] | get_money <银两> | yuanbao <元宝> | chest");
+		AppendConsoleLine("帮助", "【属性/成长】change_stat <角色> <属性> <值> | get_point <角色> <点> | get_exp <角色> <经验> | levelup <角色> [级]");
+		AppendConsoleLine("帮助", "【武学/天赋】learn <角色> <武学> [级] | learn_special <角色> <特技> | learn_talent <角色> <天赋> | upgrade_skill <角色> <武学> [级] | maxlevel <武学> [上限]");
+		AppendConsoleLine("帮助", "【队伍/外貌】join <角色> | follow <角色> | leave <角色> | head <角色> <头像ID> | animation <角色> <模型ID>");
+		AppendConsoleLine("帮助", "【剧情/战斗】run_story <剧情ID> | run_battle <战斗ID> | map <地图ID> | shop <商店ID> | xilian | tower | huashan | trial | zhenlong | arena");
+		AppendConsoleLine("帮助", "【进度/周目】cost_day <天> | set_round <周目> | set_difficulty <normal|hard|crazy> | daode <道德> | menpai <门派> | set_flag <名> | nextzhoumu | log \"文本\"");
+		AppendConsoleLine("提示", "输入 story help 可打开可视化内置指令速查与快捷调试菜单。");
+		return true;
 	}
 
 	private void AppendConsoleLine(string source, string message)

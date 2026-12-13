@@ -1,0 +1,7519 @@
+[
+  {
+    "id": "基本内功",
+    "name": "基本内功",
+    "description": "天下内功的根基",
+    "icon": "icon/icon_neigong_001",
+    "hard": 1.0,
+    "yin": 25,
+    "yang": 25,
+    "attackScale": 0.15,
+    "criticalScale": 0.1,
+    "defenceScale": 0.15,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 17
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 17
+          }
+        },
+        "minimumLevel": 14
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 17
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 17
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 17
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 17
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "血刀心法",
+    "name": "血刀心法",
+    "description": "血刀门的入门心法，只重攻不重防",
+    "icon": "icon/icon_neigong_002",
+    "hard": 2.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.6,
+    "criticalScale": 0.1,
+    "defenceScale": 0.0,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "lifesteal",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "血刀大法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "血刀大法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "血海魔功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.21
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "血刀大法",
+          "value": {
+            "op": "add",
+            "delta": 0.6
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "血刀大法奥义.血海无边",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "血刀大法奥义.血海无边",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "全真心法",
+    "name": "全真心法",
+    "description": "全真派的内功心法",
+    "icon": "icon/icon_neigong_003",
+    "hard": 2.0,
+    "yin": 40,
+    "yang": 40,
+    "attackScale": 0.35,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "先天功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "先天功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "泰山心法",
+    "name": "泰山心法",
+    "description": "泰山派的内功心法",
+    "icon": "icon/tsxf",
+    "hard": 3.0,
+    "yin": 40,
+    "yang": 40,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "泰山凝气功",
+          "value": {
+            "op": "add",
+            "delta": 0.48
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "玄门正气",
+    "name": "玄门正气",
+    "description": "天地会门生专用心法，道长亲传好感人",
+    "icon": "icon/xmzq",
+    "hard": 3.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.5,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "凝血神爪",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "玄门正气",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "凝血神爪",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "玄水心法",
+    "name": "玄水心法",
+    "description": "藏剑山庄入门心法",
+    "icon": "icon/xuanshuixinfa",
+    "hard": 3.0,
+    "yin": 40,
+    "yang": 40,
+    "attackScale": 0.35,
+    "criticalScale": 0.1,
+    "defenceScale": 0.25,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "意剑",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 14
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "君子风",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "山居剑意",
+          "value": {
+            "op": "add",
+            "delta": 0.9
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "问水决",
+          "value": {
+            "op": "add",
+            "delta": 0.9
+          }
+        },
+        "minimumLevel": 19
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.12
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "基本吐纳",
+    "name": "基本吐纳",
+    "description": "鬼谷派的入门心法",
+    "icon": "icon/jbtn",
+    "hard": 4.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.35,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "鬼谷剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "鬼谷吐纳术",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 10
+      }
+    ]
+  },
+  {
+    "id": "唐门心法",
+    "name": "唐门心法",
+    "description": "唐门入门心法",
+    "icon": "icon/tmxf",
+    "hard": 3.0,
+    "yin": 45,
+    "yang": 35,
+    "attackScale": 0.4,
+    "criticalScale": 0.1,
+    "defenceScale": 0.25,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "惊羽诀",
+          "value": {
+            "op": "add",
+            "delta": 0.9
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天罗诡道",
+          "value": {
+            "op": "add",
+            "delta": 0.9
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天魔无相",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 65
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "峨眉心法",
+    "name": "峨眉心法",
+    "description": "峨眉入门心法",
+    "icon": "icon/emxf",
+    "hard": 3.0,
+    "yin": 20,
+    "yang": 40,
+    "attackScale": 0.35,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.07
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "峨眉剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "灭绝剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.25
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "峨眉九阳功",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 19
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "灭绝剑法.画地为牢",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "灭绝剑法.画地为牢",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "惊羽诀",
+    "name": "惊羽诀",
+    "description": "唐门高级心法",
+    "icon": "icon/jyj",
+    "hard": 10.0,
+    "yin": 70,
+    "yang": 140,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "惊羽"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "天罗诡道",
+    "name": "天罗诡道",
+    "description": "唐门高深心法",
+    "icon": "icon/tlgd",
+    "hard": 10.0,
+    "yin": 140,
+    "yang": 70,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "九宫飞星",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "天罗诡道"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "天魔无相",
+    "name": "天魔无相",
+    "description": "唐门秘传高深心法",
+    "icon": "icon/tmwx",
+    "hard": 10.0,
+    "yin": 142,
+    "yang": 142,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天魔无相",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 19
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "天魔解体"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.18
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "神心法",
+    "name": "神心法",
+    "description": "神专的内功心法，你学不到，别想学",
+    "icon": "icon/icon_neigong_003",
+    "hard": 15.0,
+    "yin": 200,
+    "yang": 200,
+    "attackScale": 1.0,
+    "criticalScale": 0.1,
+    "defenceScale": 1.0,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 100
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.8
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "lifesteal",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 17
+      }
+    ]
+  },
+  {
+    "id": "天山心法",
+    "name": "天山心法",
+    "description": "灵鹫宫的内功心法，据说藏着很大秘密",
+    "icon": "icon/icon_neigong_004",
+    "hard": 3.0,
+    "yin": 40,
+    "yang": 30,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "北冥神功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "八荒六合唯我独尊功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "八荒六合唯我独尊功",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 65
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "小无相功",
+          "value": {
+            "op": "add",
+            "delta": 0.9
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "丐帮心法",
+    "name": "丐帮心法",
+    "description": "丐帮心法，要饭者的象征",
+    "icon": "icon/gbxf",
+    "hard": 2.0,
+    "yin": 30,
+    "yang": 30,
+    "attackScale": 0.4,
+    "criticalScale": 0.1,
+    "defenceScale": 0.2,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "逍遥游",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "奇门三才.逍遥八方刀",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "奇门三才.逍遥八方刀",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "武当心法",
+    "name": "武当心法",
+    "description": "武当派的内功心法",
+    "icon": "icon/icon_neigong_007",
+    "hard": 3.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.45,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "太极神功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "纯阳无极功",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "太极神功",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.27
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "倚天屠龙笔法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "恒山心法",
+    "name": "恒山心法",
+    "description": "恒山派的内功心法",
+    "icon": "icon/icon_neigong_036",
+    "hard": 2.0,
+    "yin": 40,
+    "yang": 40,
+    "attackScale": 0.2,
+    "criticalScale": 0.1,
+    "defenceScale": 0.5,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.12
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "恒山剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "慈悲拂尘功",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天长掌法",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "绵里藏针剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "恒山静诀",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.12
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "华山心法",
+    "name": "华山心法",
+    "description": "华山派的内功心法",
+    "icon": "icon/hsxf",
+    "hard": 2.0,
+    "yin": 40,
+    "yang": 40,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.2,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.22
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "紫霞神功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.23
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "淑女剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "嵩山心法",
+    "name": "嵩山心法",
+    "description": "嵩山派的内功心法",
+    "icon": "icon/ssxf",
+    "hard": 2.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "寒冰真气",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "寒冰烈火功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "衡山心法",
+    "name": "衡山心法",
+    "description": "衡山派的内功心法",
+    "icon": "icon/hsxff",
+    "hard": 2.0,
+    "yin": 50,
+    "yang": 30,
+    "attackScale": 0.2,
+    "criticalScale": 0.1,
+    "defenceScale": 0.4,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "衡山剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "镇岳诀",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 18
+      }
+    ]
+  },
+  {
+    "id": "青城内功",
+    "name": "青城内功",
+    "description": "青城内功青山重重",
+    "icon": "icon/icon_neigong_006",
+    "hard": 2.0,
+    "yin": 45,
+    "yang": 45,
+    "attackScale": 0.35,
+    "criticalScale": 0.1,
+    "defenceScale": 0.35,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "松风剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "摧心掌",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "阴阳双修功法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.12
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "阴阳双修功法",
+    "name": "阴阳双修功法",
+    "description": "青城内功独家练气法诀",
+    "icon": "icon/yysx",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.8,
+    "criticalScale": 0.1,
+    "defenceScale": 0.8,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 14
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "阴阳双修功法",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "阴阳双修功法",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "阴阳双修功法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "阴阳合一"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "星宿心法",
+    "name": "星宿心法",
+    "description": "星宿派的入门内功",
+    "icon": "icon/icon_neigong_006",
+    "hard": 2.0,
+    "yin": 50,
+    "yang": 0,
+    "attackScale": 0.2,
+    "criticalScale": 0.1,
+    "defenceScale": 0.4,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "化功大法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "化功大法",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "石梁心法",
+    "name": "石梁心法",
+    "description": "石梁派心法",
+    "icon": "icon/icon_neigong_007",
+    "hard": 2.0,
+    "yin": 40,
+    "yang": 40,
+    "attackScale": 0.5,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 14
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "七弦无形剑",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "少林心法",
+    "name": "少林心法",
+    "description": "少林派早课",
+    "icon": "icon/icon_neigong_008",
+    "hard": 2.0,
+    "yin": 0,
+    "yang": 60,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "少林九阳功",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "易筋经",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "如来心经",
+          "value": {
+            "op": "add",
+            "delta": 0.6
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "易筋经.易筋伐髓",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "易筋经.易筋伐髓",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 16
+      }
+    ]
+  },
+  {
+    "id": "段氏心法",
+    "name": "段氏心法",
+    "description": "大理段氏的内功心法",
+    "icon": "icon/icon_neigong_009",
+    "hard": 6.0,
+    "yin": 0,
+    "yang": 80,
+    "attackScale": 0.6,
+    "criticalScale": 0.1,
+    "defenceScale": 0.4,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "六脉神剑",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.18
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "六脉轮回.无形剑气",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "六脉轮回.无形剑气",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "紫霞神功",
+    "name": "紫霞神功",
+    "description": "华山派秘传心法",
+    "icon": "icon/icon_neigong_010",
+    "hard": 10.0,
+    "yin": 40,
+    "yang": 145,
+    "attackScale": 0.76,
+    "criticalScale": 0.1,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.07
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "紫霞青峰剑",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "紫霞青峰剑",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "紫霞神功",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "紫霞真气"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "化功大法",
+    "name": "化功大法",
+    "description": "星宿老仙丁春秋为武林所不齿的内功绝技",
+    "icon": "icon/icon_neigong_011",
+    "hard": 10.0,
+    "yin": 137,
+    "yang": 0,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "抽髓掌",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "化星术"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "化骨绵掌",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "天山剑法决",
+    "name": "天山剑法决",
+    "description": "天山大侠配合天山剑法所打造的独家内功",
+    "icon": "icon/icon_neigong_012",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 100,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天山剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.27
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天山剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天山剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天山剑法.冰雪飞花",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "天山剑法.冰雪飞花",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "天山剑意"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "少林九阳功",
+    "name": "少林九阳功",
+    "description": "九阳神功在少林的分枝",
+    "icon": "icon/icon_neigong_013",
+    "hard": 6.0,
+    "yin": 0,
+    "yang": 75,
+    "attackScale": 0.6,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.06
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.05
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "九阳神功",
+          "value": {
+            "op": "add",
+            "delta": 0.16
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.06
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "武当九阳功",
+    "name": "武当九阳功",
+    "description": "九阳神功在武当派的分枝",
+    "icon": "icon/icon_neigong_014",
+    "hard": 6.0,
+    "yin": 0,
+    "yang": 75,
+    "attackScale": 0.4,
+    "criticalScale": 0.1,
+    "defenceScale": 0.7,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "九阳神功",
+          "value": {
+            "op": "add",
+            "delta": 0.16
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "峨眉九阳功",
+    "name": "峨眉九阳功",
+    "description": "九阳神功在峨眉的分枝",
+    "icon": "icon/icon_neigong_015",
+    "hard": 6.0,
+    "yin": 50,
+    "yang": 75,
+    "attackScale": 0.5,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "lifesteal",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "九阳神功",
+          "value": {
+            "op": "add",
+            "delta": 0.16
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.13
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "玉女心经",
+    "name": "玉女心经",
+    "description": "古墓派高级内功",
+    "icon": "icon/icon_neigong_016",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 50,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "古墓绝学.双剑合璧",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "古墓绝学.双剑合璧",
+          "value": {
+            "op": "add",
+            "delta": 0.05
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "玉女素心"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "玉女心经",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.09
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "罗汉伏魔功",
+    "name": "罗汉伏魔功",
+    "description": "集佛家内功之大成，深奥精微",
+    "icon": "icon/icon_neigong_017",
+    "hard": 10.0,
+    "yin": 100,
+    "yang": 135,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "罗汉金身"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "罗汉伏魔功",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "蛤蟆功",
+    "name": "蛤蟆功",
+    "description": "西毒欧阳锋的独创内功，“呱呱”",
+    "icon": "icon/icon_neigong_018",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 0,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "蛤蟆吐纳"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 18
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.23
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "小无相功",
+    "name": "小无相功",
+    "description": "无形无相",
+    "icon": "icon/icon_neigong_019",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "无形无相"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "参合指",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "太极神功",
+    "name": "太极神功",
+    "description": "张三丰所悟的太极心法",
+    "icon": "icon/icon_neigong_020",
+    "hard": 10.0,
+    "yin": 148,
+    "yang": 148,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "太极真意"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "北冥神功",
+    "name": "北冥神功",
+    "description": "逍遥派心法宝典，能够吸取内力",
+    "icon": "icon/icon_neigong_021",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.76,
+    "criticalScale": 0.1,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.05
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.05
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.07
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "北冥有鱼"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "北冥神功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "控鹤功",
+    "name": "控鹤功",
+    "description": "谢烟客的心法",
+    "icon": "icon/icon_neigong_022",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 40,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "纵鹤"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "无妄神功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 41
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "控鹤功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "无妄神功",
+    "name": "无妄神功",
+    "description": "依“无妄”卦象所创内功，讲求“天雷无妄，无妄而得，必有所失，必有所得”",
+    "icon": "icon/icon_neigong_023",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "无妄",
+        "name": "无妄",
+        "description": "无妄神功，嘿嘿，负面给你，增益给我，爽歪歪",
+        "cooldown": 5,
+        "cost": {
+          "rage": 1
+        },
+        "targeting": {
+          "castSize": 6,
+          "impactType": "single",
+          "impactSize": 1
+        },
+        "powerExtra": 0.0,
+        "animation": "anqi",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 60
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "忘情剑",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "忘情剑.无情无我",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "忘情剑.无情无我",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "无妄神功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "控鹤功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "太玄神功",
+    "name": "太玄神功",
+    "description": "侠客岛石壁上记载的神奇无上内功",
+    "icon": "icon/icon_neigong_024",
+    "hard": 10.0,
+    "yin": 140,
+    "yang": 140,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "太玄真气"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "血海魔功",
+    "name": "血海魔功",
+    "description": "血刀门神秘的邪恶内功",
+    "icon": "icon/icon_neigong_025",
+    "hard": 10.0,
+    "yin": 138,
+    "yang": 0,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "血海魔功",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "嗜血魔心"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.18
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "混元功",
+    "name": "混元功",
+    "description": "华山派由内而外的内功，需配合混元掌使用。",
+    "icon": "icon/icon_neigong_026",
+    "hard": 10.0,
+    "yin": 0,
+    "yang": 145,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "混元掌",
+          "value": {
+            "op": "add",
+            "delta": 0.25
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "混元掌",
+          "value": {
+            "op": "add",
+            "delta": 0.25
+          }
+        },
+        "minimumLevel": 14
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "百步混元掌",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "百步混元掌",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "混元功",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "百步神拳"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "寒冰真气",
+    "name": "寒冰真气",
+    "description": "嵩山派掌门左冷禅的独门内功",
+    "icon": "icon/icon_neigong_027",
+    "hard": 10.0,
+    "yin": 143,
+    "yang": 100,
+    "attackScale": 0.79,
+    "criticalScale": 0.1,
+    "defenceScale": 0.79,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "寒冰绵掌",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "寒冰神掌.寒冰真气",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "寒冰神掌.寒冰真气",
+          "value": {
+            "op": "add",
+            "delta": 0.25
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "日月心经",
+    "name": "日月心经",
+    "description": "日月神教代代相传的心法",
+    "icon": "icon/icon_neigong_028",
+    "hard": 6.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.5,
+    "criticalScale": 0.1,
+    "defenceScale": 0.5,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "吸星心法",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "吸星心法",
+    "name": "吸星心法",
+    "description": "日月神教令外人闻风而逃的秘传内功心法",
+    "icon": "icon/xxdf",
+    "hard": 10.0,
+    "yin": 143,
+    "yang": 98,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "吸星心法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "吸星真意"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.19
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "八荒六合唯我独尊功",
+    "name": "八荒六合唯我独尊功",
+    "description": "易经归藏，天地至理，八荒六合，唯我独尊",
+    "icon": "icon/icon_neigong_029",
+    "hard": 10.0,
+    "yin": 148,
+    "yang": 148,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "八荒六合唯我独尊",
+        "name": "八荒六合唯我独尊",
+        "description": "恢复已经损失的50%血量外加50%蓝，同时获得唯我独尊加成，期间伤害提高30%",
+        "cooldown": 10,
+        "cost": {
+          "rage": 3
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 41
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "鬼谷吐纳术",
+    "name": "鬼谷吐纳术",
+    "description": "鬼谷派的高级心法",
+    "icon": "icon/ggtns",
+    "hard": 10.0,
+    "yin": 148,
+    "yang": 148,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "鬼谷吐纳术",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "合纵连横"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "神照功",
+    "name": "神照功",
+    "description": "有神罩着，当然牛逼了",
+    "icon": "icon/icon_neigong_030",
+    "hard": 10.0,
+    "yin": 137,
+    "yang": 137,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "神照护体",
+        "name": "神照护体",
+        "description": "神照护体，劳资强无敌，你打不动我滴",
+        "cooldown": 10,
+        "cost": {
+          "rage": 4
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.07
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "连城剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "神照功",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "无影神拳",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "无影神拳.排山倒海",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "无影神拳.排山倒海",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "连城剑法落星式",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "连城剑法落星式",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "逍遥游",
+    "name": "逍遥游",
+    "description": "丐帮的高级心法，只有聪明的弟子才学得到哦",
+    "icon": "icon/xyy",
+    "hard": 10.0,
+    "yin": 148,
+    "yang": 50,
+    "attackScale": 0.79,
+    "criticalScale": 0.1,
+    "defenceScale": 0.79,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "逍遥游",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "逍遥游"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "泰山凝气功",
+    "name": "泰山凝气功",
+    "description": "泰山派的顶级内功心法，凝神聚气稳如狗",
+    "icon": "icon/tsgx",
+    "hard": 10.0,
+    "yin": 145,
+    "yang": 145,
+    "attackScale": 0.76,
+    "criticalScale": 0.1,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.12
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "泰山凝气功",
+          "value": {
+            "op": "add",
+            "delta": 0.48
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "凝气化形"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "镇岳诀",
+    "name": "镇岳诀",
+    "description": "衡山派镇派之心法，一般人学不到",
+    "icon": "icon/zyj",
+    "hard": 10.0,
+    "yin": 0,
+    "yang": 142,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "镇岳诀",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "镇岳"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 53
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "恒山静诀",
+    "name": "恒山静诀",
+    "description": "恒山派的顶级内功心法",
+    "icon": "icon/hsjj",
+    "hard": 10.0,
+    "yin": 143,
+    "yang": 50,
+    "attackScale": 0.77,
+    "criticalScale": 0.1,
+    "defenceScale": 0.77,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 53
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "恒山静诀",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "静心"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "先天功",
+    "name": "先天功",
+    "description": "先天真气，生生不息",
+    "icon": "icon/icon_neigong_031",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.18
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "先天真气"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "问水决",
+    "name": "问水决",
+    "description": "轻灵飘逸，行云流水",
+    "icon": "icon/wenshuijue",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 90,
+    "attackScale": 0.8,
+    "criticalScale": 0.1,
+    "defenceScale": 0.8,
+    "formSkills": [
+      {
+        "id": "似水流年",
+        "name": "似水流年",
+        "description": "水一般的柔，哪里跑，放心你跑不过我，哈哈哈",
+        "cooldown": 8,
+        "cost": {
+          "rage": 3
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.17
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "上善若水.斯人独秀",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "上善若水.斯人独秀",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "山居剑意",
+    "name": "山居剑意",
+    "description": "重剑又无锋，大巧又不工",
+    "icon": "icon/shanjujianyi",
+    "hard": 10.0,
+    "yin": 90,
+    "yang": 140,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.09
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 48
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "山居剑意"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "纯阳无极功",
+    "name": "纯阳无极功",
+    "description": "武当派张三丰所创至高心法，必须处男才能使哦~",
+    "icon": "icon/icon_neigong_032",
+    "hard": 10.0,
+    "yin": 0,
+    "yang": 150,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [
+      {
+        "id": "纯阳无极童子功",
+        "name": "纯阳无极童子功",
+        "description": "纯阳无极之身，童子功的力量，自身所有不良状态转变为增益状态",
+        "cooldown": 8,
+        "cost": {
+          "rage": 5
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "纯阳无极功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.09
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "龙象般若功",
+    "name": "龙象般若功",
+    "description": "雪山密宗的盖世奇功",
+    "icon": "icon/icon_neigong_033",
+    "hard": 10.0,
+    "yin": 95,
+    "yang": 135,
+    "attackScale": 0.76,
+    "criticalScale": 0.1,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "龙象金身"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "龙象般若功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "龙象般若功.神力金刚指",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "龙象般若功.神力金刚指",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "如来心经",
+    "name": "如来心经",
+    "description": "如来佛祖所传下来的心经",
+    "icon": "icon/rlxj",
+    "hard": 10.0,
+    "yin": 90,
+    "yang": 150,
+    "attackScale": 0.76,
+    "criticalScale": 0.1,
+    "defenceScale": 0.76,
+    "formSkills": [
+      {
+        "id": "大日如来",
+        "name": "大日如来",
+        "description": "如来之力,封禁自身周围2格敌人",
+        "cooldown": 10,
+        "cost": {
+          "rage": 3
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.08
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.09
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "如来心经",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "铁血大旗功",
+    "name": "铁血大旗功",
+    "description": "铁剑门绝传内功,大成后周身运转无碍,有夺天之造化",
+    "icon": "icon/icon_neigong_034",
+    "hard": 10.0,
+    "yin": 80,
+    "yang": 138,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "铁血大旗功",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "铁血大旗"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "铁剑剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "易筋经",
+    "name": "易筋经",
+    "description": "少林至高无上的内功宝典",
+    "icon": "icon/icon_neigong_035",
+    "hard": 10.0,
+    "yin": 145,
+    "yang": 145,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "易筋经.易筋伐髓",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "易筋经.易筋伐髓",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "罗汉伏魔功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "无漏之体"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "易筋经",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "九阴神功",
+    "name": "九阴神功",
+    "description": "至高无上的内功心法",
+    "icon": "icon/icon_neigong_036",
+    "hard": 10.0,
+    "yin": 160,
+    "yang": 0,
+    "attackScale": 0.76,
+    "criticalScale": 0.12,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.12
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "九阴归一"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "逆运九阴神功",
+    "name": "逆运九阴神功",
+    "description": "走火入魔的九阴神功",
+    "icon": "icon/icon_neigong_037",
+    "hard": 10.0,
+    "yin": 160,
+    "yang": 0,
+    "attackScale": 1.5,
+    "criticalScale": 0.1,
+    "defenceScale": 0.0,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "我是疯子"
+        },
+        "minimumLevel": 15,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.26
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "逆运九阴神功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "九阳神功",
+    "name": "九阳神功",
+    "description": "至高无上的内功心法",
+    "icon": "icon/icon_neigong_038",
+    "hard": 10.0,
+    "yin": 0,
+    "yang": 160,
+    "attackScale": 0.76,
+    "criticalScale": 0.12,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "九阳归一"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "九阳神功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "葵花宝典",
+    "name": "葵花宝典",
+    "description": "欲练神功，必先自宫",
+    "icon": "icon/icon_neigong_039",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 0,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "葵花望月",
+        "name": "葵花望月",
+        "description": "葵花望月，大幅度提高行动力",
+        "cooldown": 3,
+        "cost": {
+          "rage": 2
+        },
+        "targeting": {
+          "castSize": 6,
+          "impactType": "single",
+          "impactSize": 1
+        },
+        "powerExtra": 0.0,
+        "animation": "anqi",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "葵花宝典",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 17
+      }
+    ]
+  },
+  {
+    "id": "黑炎心法",
+    "name": "黑炎心法",
+    "description": "神秘的黑暗武学",
+    "icon": "icon/icon_neigong_040",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.88,
+    "criticalScale": 0.1,
+    "defenceScale": 0.88,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "黑炎心法",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "黑天烈焰.焚尽八荒",
+          "value": {
+            "op": "add",
+            "delta": 0.9
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "黑天烈焰.焚尽八荒",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "墨阴神功",
+    "name": "墨阴神功",
+    "description": "传自战国墨家的古老心法，适宜女性使用",
+    "icon": "icon/icon_neigong_041",
+    "hard": 14.0,
+    "yin": 140,
+    "yang": 110,
+    "attackScale": 1.2,
+    "criticalScale": 0.1,
+    "defenceScale": 1.0,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 5
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "墨阳神功",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "墨阳神功",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 65
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "墨阳神功",
+    "name": "墨阳神功",
+    "description": "传自战国墨家的古老心法，适宜男性使用",
+    "icon": "icon/icon_neigong_042",
+    "hard": 14.0,
+    "yin": 110,
+    "yang": 140,
+    "attackScale": 1.0,
+    "criticalScale": 0.1,
+    "defenceScale": 1.2,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 85
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "墨阴神功",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "墨阴神功",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 80
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "天罡战气",
+    "name": "天罡战气",
+    "description": "前代失传之心法，不知为何会流落于此",
+    "icon": "icon/icon_neigong_013",
+    "hard": 10.0,
+    "yin": 50,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天罡战气",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "天罡战气"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "唐寅心法",
+    "name": "唐寅心法",
+    "description": "唐伯虎家传心法，你喜欢吗？",
+    "icon": "icon/tyxf",
+    "hard": 10.0,
+    "yin": 100,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "唐寅心法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "霸王枪"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "猛男心法",
+    "name": "猛男心法",
+    "description": "猛男专用心法，小心被抱抱",
+    "icon": "icon/mnxf",
+    "hard": 10.0,
+    "yin": 80,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "宇宙第一猛男.胸口碎大石",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "宇宙第一猛男.胸口碎大石",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "宇宙第一猛男.怀中抱妹坐",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "宇宙第一猛男.怀中抱妹坐",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "宇宙第一猛男.电眼迷众生",
+          "value": {
+            "op": "add",
+            "delta": 0.6
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "宇宙第一猛男.电眼迷众生",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "宇宙第一猛男.双肱二头肌",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "宇宙第一猛男.双肱二头肌",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "猛男"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "千年杀",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "千年杀",
+          "value": {
+            "op": "add",
+            "delta": 0.05
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "鬼影心法",
+    "name": "鬼影心法",
+    "description": "鬼影重重，影分身大法",
+    "icon": "icon/gyxf",
+    "hard": 10.0,
+    "yin": 140,
+    "yang": 0,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "鬼影心法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "鬼道"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "麻辣烫心法",
+    "name": "麻辣烫心法",
+    "description": "吃完六块钱的麻辣烫，然后该干嘛去干嘛去",
+    "icon": "icon/lhjj",
+    "hard": 7.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.5,
+    "criticalScale": 0.1,
+    "defenceScale": 0.5,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 100
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "鬼影心法",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "猛男心法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "猛男心法",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "长歌心法",
+    "name": "长歌心法",
+    "description": "长歌门专属心法",
+    "icon": "icon/cgxf",
+    "hard": 3.0,
+    "yin": 50,
+    "yang": 50,
+    "attackScale": 0.25,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "莫问",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "相知",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "莫问",
+    "name": "莫问",
+    "description": "有酒我逍遥，无酒我亦颠，莫问？莫问！",
+    "icon": "icon/mowen",
+    "hard": 10.0,
+    "yin": 90,
+    "yang": 140,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "莫问",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "莫问"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "相知",
+    "name": "相知",
+    "description": "儒门有志羁风雨，失鹿山河散若星。",
+    "icon": "icon/xiangzi",
+    "hard": 10.0,
+    "yin": 146,
+    "yang": 90,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "相知",
+        "name": "相知",
+        "description": "相知我心，获得相知状态，期间奥义概率提高5倍",
+        "cooldown": 10,
+        "cost": {
+          "rage": 3
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "相知",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "纯阳心法",
+    "name": "纯阳心法",
+    "description": "纯阳入门心法。",
+    "icon": "icon/cyxf",
+    "hard": 3.0,
+    "yin": 40,
+    "yang": 50,
+    "attackScale": 0.3,
+    "criticalScale": 0.1,
+    "defenceScale": 0.3,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 80
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "玄一无相",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "三才化生",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "坐忘经",
+          "value": {
+            "op": "add",
+            "delta": 0.25
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "无极经",
+          "value": {
+            "op": "add",
+            "delta": 0.25
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "紫阳经",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 85
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "坐忘经",
+    "name": "坐忘经",
+    "description": "纯阳高级心法。",
+    "icon": "icon/zuoyj",
+    "hard": 7.0,
+    "yin": 70,
+    "yang": 75,
+    "attackScale": 0.6,
+    "criticalScale": 0.1,
+    "defenceScale": 0.7,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "四星轮回",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "五方行尽",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "八仙过海",
+          "value": {
+            "op": "add",
+            "delta": 0.44
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "无极经",
+    "name": "无极经",
+    "description": "无极之道，我的剑就是你的剑。",
+    "icon": "icon/wjj",
+    "hard": 7.0,
+    "yin": 75,
+    "yang": 70,
+    "attackScale": 0.7,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "剑冲阴阳",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天地无极",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "太虚剑意",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "太虚剑意",
+    "name": "太虚剑意",
+    "description": "纯阳剑系顶级心法。",
+    "icon": "icon/txjy",
+    "hard": 10.0,
+    "yin": 90,
+    "yang": 145,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "太虚剑意"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "太虚剑意",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "紫阳经",
+    "name": "紫阳经",
+    "description": "其实是紫霞功，和华山的重复了，这个吊多了。",
+    "icon": "icon/zyjing",
+    "hard": 10.0,
+    "yin": 90,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "紫气东来"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "紫阳经",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 17
+      }
+    ]
+  },
+  {
+    "id": "八仙过海",
+    "name": "八仙过海",
+    "description": "八仙过海，各显神通。",
+    "icon": "icon/bxgh",
+    "hard": 10.0,
+    "yin": 144,
+    "yang": 144,
+    "attackScale": 0.8,
+    "criticalScale": 0.1,
+    "defenceScale": 0.8,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "八仙过海"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "八仙过海",
+          "value": {
+            "op": "add",
+            "delta": 0.44
+          }
+        },
+        "minimumLevel": 15
+      }
+    ]
+  },
+  {
+    "id": "天策心法",
+    "name": "天策心法",
+    "description": "天策入门心法。",
+    "icon": "icon/tiancxf",
+    "hard": 3.0,
+    "yin": 35,
+    "yang": 45,
+    "attackScale": 0.35,
+    "criticalScale": 0.1,
+    "defenceScale": 0.25,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "羽林枪法",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "傲血战意",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "铁牢律",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 35
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "傲血战意",
+    "name": "傲血战意",
+    "description": "杨宁临死前亲传心法，战斗力感人。",
+    "icon": "icon/aoxzy",
+    "hard": 10.0,
+    "yin": 85,
+    "yang": 145,
+    "attackScale": 0.76,
+    "criticalScale": 0.1,
+    "defenceScale": 0.76,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "傲血战意",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 19
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "傲血战意"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "铁牢律",
+    "name": "铁牢律",
+    "description": "天策府看门绝技心法。",
+    "icon": "icon/tiell",
+    "hard": 10.0,
+    "yin": 145,
+    "yang": 100,
+    "attackScale": 0.78,
+    "criticalScale": 0.1,
+    "defenceScale": 0.78,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "铁牢律",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 17
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "铁牢律"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "断脉剑气",
+    "name": "断脉剑气",
+    "description": "蚀日剑气",
+    "icon": "icon/duanmaijianqi",
+    "hard": 10.0,
+    "yin": 0,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "断脉剑气",
+        "name": "断脉剑气",
+        "description": "获得断脉剑气增幅，期间必定暴击，且伤害大幅度增强",
+        "cooldown": 10,
+        "cost": {
+          "rage": 2
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "蚀日剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "断脉剑气",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.15
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "火麟蚀日",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "火麟蚀日",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "冰心诀",
+    "name": "冰心诀",
+    "description": "聂风家传心法",
+    "icon": "icon/bingxinjue",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 0,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "冰心",
+        "name": "冰心",
+        "description": "聂家家传冰心口诀，清除自身不良状态，并获得冰心加持，期间无视技能负面，且增强伤害",
+        "cooldown": 10,
+        "cost": {
+          "rage": 2
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "bili",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "傲寒六诀",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "冰心诀",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 25
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "傲寒六诀.冷刃冰心",
+          "value": {
+            "op": "add",
+            "delta": 0.3
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "傲寒六诀.冷刃冰心",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 18
+      }
+    ]
+  },
+  {
+    "id": "三分归元气",
+    "name": "三分归元气",
+    "description": "三元炼气术",
+    "icon": "icon/sanfenguiyuanqi",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "元气",
+        "name": "元气",
+        "description": "恢复已经损失的50%蓝",
+        "cooldown": 6,
+        "cost": {
+          "rage": 0
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "三分神指",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "三分归元气",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "三分归元气",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "元气"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      }
+    ]
+  },
+  {
+    "id": "炼气术",
+    "name": "炼气术",
+    "description": "天下会入门炼气法门",
+    "icon": "icon/jichulianqishu",
+    "hard": 10.0,
+    "yin": 100,
+    "yang": 100,
+    "attackScale": 0.6,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 80
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "三分归元气",
+          "value": {
+            "op": "add",
+            "delta": 1
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 85
+          }
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "炼气术",
+          "value": {
+            "op": "add",
+            "delta": 0.8
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "无双诀",
+    "name": "无双诀",
+    "description": "无双城顶级心法",
+    "icon": "icon/wushuangjue",
+    "hard": 10.0,
+    "yin": 143,
+    "yang": 143,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [
+      {
+        "id": "无双剑气",
+        "name": "无双剑气",
+        "description": "天下无双，自身周围2格敌方所有增益转换成负面",
+        "cooldown": 10,
+        "cost": {
+          "rage": 4
+        },
+        "targeting": {
+          "castSize": 0,
+          "impactType": "square",
+          "impactSize": 4
+        },
+        "powerExtra": 0.0,
+        "animation": "ziguang",
+        "audio": "音效.内功攻击4",
+        "unlockLevel": 20,
+        "buffs": []
+      }
+    ],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "wuxing",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "crit_mult",
+          "value": {
+            "op": "add",
+            "delta": 0.18
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "圣灵剑法",
+          "value": {
+            "op": "add",
+            "delta": 0.35
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "有情天地剑二十三",
+          "value": {
+            "op": "add",
+            "delta": 0.4
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "有情天地剑二十三",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "无双诀",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "离合神功",
+    "name": "离合神功",
+    "description": "崆峒派顶级心法",
+    "icon": "icon/bingxj",
+    "hard": 30.0,
+    "yin": 145,
+    "yang": 145,
+    "attackScale": 0.65,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 18
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      }
+    ]
+  },
+  {
+    "id": "崆峒不老功",
+    "name": "崆峒不老功",
+    "description": "崆峒派顶级心法",
+    "icon": "icon/kongtongbulaogong",
+    "hard": 10.0,
+    "yin": 145,
+    "yang": 145,
+    "attackScale": 0.65,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "fuyuan",
+          "value": {
+            "op": "add",
+            "delta": 55
+          }
+        },
+        "minimumLevel": 12
+      }
+    ]
+  },
+  {
+    "id": "崆峒气功",
+    "name": "崆峒气功",
+    "description": "崆峒派入门心法",
+    "icon": "icon/kongtongbulaogong",
+    "hard": 10.0,
+    "yin": 145,
+    "yang": 145,
+    "attackScale": 0.65,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 18
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 12
+      }
+    ]
+  },
+  {
+    "id": "斗转星移",
+    "name": "斗转星移",
+    "description": "慕容世家的顶级武学",
+    "icon": "icon/icon_waigong_146",
+    "hard": 10.0,
+    "yin": 160,
+    "yang": 160,
+    "attackScale": 0.8,
+    "criticalScale": 0.1,
+    "defenceScale": 0.8,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "诸般封印"
+        },
+        "minimumLevel": 15,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "max_hp",
+          "value": {
+            "op": "increase",
+            "delta": 0.17
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "以彼之道.还施彼身",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "以彼之道.还施彼身",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "斗转星移",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "以彼之道.还施彼身",
+          "value": {
+            "op": "add",
+            "delta": 0.2
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "legend_skill_chance_modifier",
+          "skillId": "以彼之道.还施彼身",
+          "value": {
+            "op": "add",
+            "delta": 0.1
+          }
+        },
+        "minimumLevel": 18
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "斗转星移",
+          "value": {
+            "op": "add",
+            "delta": 0.45
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "易经篇",
+    "name": "易经篇",
+    "description": "风水入门知识",
+    "icon": "icon/zhouyipian",
+    "hard": 8.0,
+    "yin": 100,
+    "yang": 100,
+    "attackScale": 0.6,
+    "criticalScale": 0.1,
+    "defenceScale": 0.6,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "地相"
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "天机九算",
+    "name": "天机九算",
+    "description": "天机门镇派绝学",
+    "icon": "icon/tianjijiusuan",
+    "hard": 10.0,
+    "yin": 140,
+    "yang": 140,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "天相"
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 30
+          }
+        },
+        "minimumLevel": 16
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 40
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  },
+  {
+    "id": "天缘奇卷上篇",
+    "name": "天缘奇卷上篇",
+    "description": "逆转生死",
+    "icon": "icon/tianyuanqijuan",
+    "hard": 10.0,
+    "yin": 0,
+    "yang": 150,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 15
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "天罡"
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天缘奇卷上篇",
+          "value": {
+            "op": "add",
+            "delta": 1
+          }
+        },
+        "minimumLevel": 16
+      }
+    ]
+  },
+  {
+    "id": "天缘奇卷下篇",
+    "name": "天缘奇卷下篇",
+    "description": "逆转阴阳",
+    "icon": "icon/tianjijiusuan2",
+    "hard": 10.0,
+    "yin": 150,
+    "yang": 0,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 15
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 13
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 15
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "地煞"
+        },
+        "minimumLevel": 20
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "天缘奇卷下篇",
+          "value": {
+            "op": "add",
+            "delta": 1
+          }
+        },
+        "minimumLevel": 16
+      }
+    ]
+  },
+  {
+    "id": "寒冰烈火功",
+    "name": "寒冰烈火功",
+    "description": "寒冰烈火真气",
+    "icon": "icon/hanbingliehuogong",
+    "hard": 10.0,
+    "yin": 135,
+    "yang": 135,
+    "attackScale": 0.75,
+    "criticalScale": 0.1,
+    "defenceScale": 0.75,
+    "formSkills": [],
+    "affixes": [
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "dingli",
+          "value": {
+            "op": "add",
+            "delta": 20
+          }
+        },
+        "minimumLevel": 10
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "gengu",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "stat_modifier",
+          "stat": "shenfa",
+          "value": {
+            "op": "add",
+            "delta": 50
+          }
+        },
+        "minimumLevel": 12
+      },
+      {
+        "effect": {
+          "type": "grant_talent",
+          "talentId": "寒冰烈火真气"
+        },
+        "minimumLevel": 20,
+        "requiresEquippedInternalSkill": true
+      },
+      {
+        "effect": {
+          "type": "skill_bonus_modifier",
+          "skillId": "寒冰烈火功",
+          "value": {
+            "op": "add",
+            "delta": 0.5
+          }
+        },
+        "minimumLevel": 20
+      }
+    ]
+  }
+]

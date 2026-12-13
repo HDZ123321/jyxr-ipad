@@ -1,0 +1,7919 @@
+[
+  {
+    "id": "方圆的神秘宝藏",
+    "name": "方圆的神秘宝藏",
+    "description": "获得各种奇珍异宝",
+    "stages": [
+      {
+        "id": "天关.方圆的宝库一",
+        "name": "天关.方圆的宝库一",
+        "battleId": "天关.方圆的宝库一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 0.1,
+            "maxClaims": 1
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.方圆的宝库二",
+        "name": "天关.方圆的宝库二",
+        "battleId": "天关.方圆的宝库二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 0.1,
+            "maxClaims": 1
+          },
+          {
+            "id": "蜈蚣大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "蜈蚣大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "武学奇才心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "武学奇才心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "破魔心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "破魔心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "斗转星移之法",
+            "reward": {
+              "kind": "item",
+              "itemId": "斗转星移之法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "隐身术大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "隐身术大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "狂怒",
+            "reward": {
+              "kind": "item",
+              "itemId": "狂怒"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "催眠术大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "催眠术大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 0.3,
+            "maxClaims": 3
+          },
+          {
+            "id": "来啊互相伤害啊",
+            "reward": {
+              "kind": "item",
+              "itemId": "来啊互相伤害啊"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "独孤求败心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "独孤求败心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "天下轻功总决",
+            "reward": {
+              "kind": "item",
+              "itemId": "天下轻功总决"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 0.3,
+            "maxClaims": 2
+          },
+          {
+            "id": "草上飞大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "草上飞大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "我又黑又硬",
+            "reward": {
+              "kind": "item",
+              "itemId": "我又黑又硬"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "百穴归一神功",
+            "reward": {
+              "kind": "item",
+              "itemId": "百穴归一神功"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "幻舞大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "幻舞大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "幻影大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "幻影大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "不老长春功法",
+            "reward": {
+              "kind": "item",
+              "itemId": "不老长春功法"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "神兵斗者",
+            "reward": {
+              "kind": "item",
+              "itemId": "神兵斗者"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "传世宝甲",
+            "reward": {
+              "kind": "item",
+              "itemId": "传世宝甲"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "百斩之术",
+            "reward": {
+              "kind": "item",
+              "itemId": "百斩之术"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "定身术",
+            "reward": {
+              "kind": "item",
+              "itemId": "定身术"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "灵心慧质",
+            "reward": {
+              "kind": "item",
+              "itemId": "灵心慧质"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "精明天赋书",
+            "reward": {
+              "kind": "item",
+              "itemId": "精明天赋书"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "至空至明心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "至空至明心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "兵魂",
+            "reward": {
+              "kind": "item",
+              "itemId": "兵魂"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "力王",
+            "reward": {
+              "kind": "item",
+              "itemId": "力王"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "风驰",
+            "reward": {
+              "kind": "item",
+              "itemId": "风驰"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "悟心",
+            "reward": {
+              "kind": "item",
+              "itemId": "悟心"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "坚韧",
+            "reward": {
+              "kind": "item",
+              "itemId": "坚韧"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "铁骨",
+            "reward": {
+              "kind": "item",
+              "itemId": "铁骨"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "命魂",
+            "reward": {
+              "kind": "item",
+              "itemId": "命魂"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "气魄",
+            "reward": {
+              "kind": "item",
+              "itemId": "气魄"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.方圆的宝库三",
+        "name": "天关.方圆的宝库三",
+        "battleId": "天关.方圆的宝库三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "万千铸魂石【武】",
+            "reward": {
+              "kind": "item",
+              "itemId": "万千铸魂石【武】"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "万千铸魂石【气】",
+            "reward": {
+              "kind": "item",
+              "itemId": "万千铸魂石【气】"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "万千铸魂石【奥】",
+            "reward": {
+              "kind": "item",
+              "itemId": "万千铸魂石【奥】"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 0.3,
+            "maxClaims": 6
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "飞天之舞",
+            "reward": {
+              "kind": "item",
+              "itemId": "飞天之舞"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "锋芒之术",
+            "reward": {
+              "kind": "item",
+              "itemId": "锋芒之术"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "真气涌动诀",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气涌动诀"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "轮回之舞",
+            "reward": {
+              "kind": "item",
+              "itemId": "轮回之舞"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "迷之空虚",
+            "reward": {
+              "kind": "item",
+              "itemId": "迷之空虚"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 0.3,
+            "maxClaims": 6
+          },
+          {
+            "id": "万千大金砖",
+            "reward": {
+              "kind": "item",
+              "itemId": "万千大金砖"
+            },
+            "weight": 0.005,
+            "maxClaims": 5
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "武印之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "武印之书"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "风之舞",
+            "reward": {
+              "kind": "item",
+              "itemId": "风之舞"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "天煞之力",
+            "reward": {
+              "kind": "item",
+              "itemId": "天煞之力"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "净月之心",
+            "reward": {
+              "kind": "item",
+              "itemId": "净月之心"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "风之斩",
+            "reward": {
+              "kind": "item",
+              "itemId": "风之斩"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          },
+          {
+            "id": "来啊互相伤害啊",
+            "reward": {
+              "kind": "item",
+              "itemId": "来啊互相伤害啊"
+            },
+            "weight": 0.3,
+            "maxClaims": 3
+          },
+          {
+            "id": "不屈意志",
+            "reward": {
+              "kind": "item",
+              "itemId": "不屈意志"
+            },
+            "weight": 0.3,
+            "maxClaims": 10
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "round >= 5"
+  },
+  {
+    "id": "江湖异人",
+    "name": "江湖异人",
+    "description": "与江湖上各种奇人异士一争高下。",
+    "stages": [
+      {
+        "id": "天关.江湖异人.渔樵耕读",
+        "name": "天关.江湖异人.渔樵耕读",
+        "battleId": "天关.江湖异人.渔樵耕读",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "大还丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "大还丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "白酒",
+            "reward": {
+              "kind": "item",
+              "itemId": "白酒"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "松风剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "松风剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "南山刀法谱",
+            "reward": {
+              "kind": "item",
+              "itemId": "南山刀法谱"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "太祖长拳谱",
+            "reward": {
+              "kind": "item",
+              "itemId": "太祖长拳谱"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.江湖异人.高手来了！",
+        "name": "天关.江湖异人.高手来了！",
+        "battleId": "天关.江湖异人.高手来了！",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "黑玉断续膏",
+            "reward": {
+              "kind": "item",
+              "itemId": "黑玉断续膏"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "无量剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "无量剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "绕指柔剑剑谱",
+            "reward": {
+              "kind": "item",
+              "itemId": "绕指柔剑剑谱"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "峨眉剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "峨眉剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "全真剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "全真剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "铁剑剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "铁剑剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "古墓剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "古墓剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "雷震剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "雷震剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "草原刀法",
+            "reward": {
+              "kind": "item",
+              "itemId": "草原刀法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "流星锤法",
+            "reward": {
+              "kind": "item",
+              "itemId": "流星锤法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.江湖异人.四个和尚",
+        "name": "天关.江湖异人.四个和尚",
+        "battleId": "天关.江湖异人.四个和尚",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "生生造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "生生造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "佛光普照",
+            "reward": {
+              "kind": "item",
+              "itemId": "佛光普照"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "铁掌掌谱",
+            "reward": {
+              "kind": "item",
+              "itemId": "铁掌掌谱"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "绵掌掌谱",
+            "reward": {
+              "kind": "item",
+              "itemId": "绵掌掌谱"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "幻阴指指法精要",
+            "reward": {
+              "kind": "item",
+              "itemId": "幻阴指指法精要"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "般若掌秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "般若掌秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "达摩剑法",
+            "reward": {
+              "kind": "item",
+              "itemId": "达摩剑法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "两仪剑法",
+            "reward": {
+              "kind": "item",
+              "itemId": "两仪剑法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "反两仪刀法",
+            "reward": {
+              "kind": "item",
+              "itemId": "反两仪刀法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "大剪刀心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "大剪刀心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "黑血神针秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "黑血神针秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "伏魔杖法",
+            "reward": {
+              "kind": "item",
+              "itemId": "伏魔杖法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "海叟钓法",
+            "reward": {
+              "kind": "item",
+              "itemId": "海叟钓法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "天竺佛指心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "天竺佛指心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "袖里乾坤心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "袖里乾坤心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "神蛋一号",
+            "reward": {
+              "kind": "item",
+              "itemId": "神蛋一号"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神蛋二号",
+            "reward": {
+              "kind": "item",
+              "itemId": "神蛋二号"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神蛋三号",
+            "reward": {
+              "kind": "item",
+              "itemId": "神蛋三号"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.江湖异人.雁门关的雪？血？",
+        "name": "天关.江湖异人.雁门关的雪？血？",
+        "battleId": "天关.江湖异人.雁门关的雪？血？",
+        "index": 3,
+        "rewards": [
+          {
+            "id": "灭仙爪",
+            "reward": {
+              "kind": "item",
+              "itemId": "灭仙爪"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "倚天剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "倚天剑"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "屠龙刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "屠龙刀"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "打狗棒",
+            "reward": {
+              "kind": "item",
+              "itemId": "打狗棒"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "玉竹萧",
+            "reward": {
+              "kind": "item",
+              "itemId": "玉竹萧"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "青萧剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "青萧剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "红玉琴",
+            "reward": {
+              "kind": "item",
+              "itemId": "红玉琴"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神兵斗者",
+            "reward": {
+              "kind": "item",
+              "itemId": "神兵斗者"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "传世宝甲",
+            "reward": {
+              "kind": "item",
+              "itemId": "传世宝甲"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "一阳指书",
+            "reward": {
+              "kind": "item",
+              "itemId": "一阳指书"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "天王保命丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "天王保命丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "松果",
+            "reward": {
+              "kind": "item",
+              "itemId": "松果"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.江湖异人.终章",
+        "name": "天关.江湖异人.终章",
+        "battleId": "天关.江湖异人.终章",
+        "index": 4,
+        "rewards": [
+          {
+            "id": "天关.炼狱之证",
+            "reward": {
+              "kind": "item",
+              "itemId": "天关.炼狱之证"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "蚩尤的护甲",
+            "reward": {
+              "kind": "item",
+              "itemId": "蚩尤的护甲"
+            },
+            "weight": 0.25,
+            "maxClaims": 2
+          },
+          {
+            "id": "姜子牙的道袍",
+            "reward": {
+              "kind": "item",
+              "itemId": "姜子牙的道袍"
+            },
+            "weight": 0.25,
+            "maxClaims": 2
+          },
+          {
+            "id": "岳飞的重铠",
+            "reward": {
+              "kind": "item",
+              "itemId": "岳飞的重铠"
+            },
+            "weight": 0.25,
+            "maxClaims": 2
+          },
+          {
+            "id": "被诅咒的木刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "被诅咒的木刀"
+            },
+            "weight": 0.25,
+            "maxClaims": 2
+          },
+          {
+            "id": "灵心慧质",
+            "reward": {
+              "kind": "item",
+              "itemId": "灵心慧质"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "道家仙丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "道家仙丹"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "碧玉飞簪",
+            "reward": {
+              "kind": "item",
+              "itemId": "碧玉飞簪"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "真.倚天剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "真.倚天剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "真.屠龙刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "真.屠龙刀"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "真.打狗棒",
+            "reward": {
+              "kind": "item",
+              "itemId": "真.打狗棒"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "真.灭仙爪",
+            "reward": {
+              "kind": "item",
+              "itemId": "真.灭仙爪"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "紫薇软剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫薇软剑"
+            },
+            "weight": 0.25,
+            "maxClaims": 1
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ]
+  },
+  {
+    "id": "决战光明顶",
+    "name": "决战光明顶",
+    "description": "你将扮演六大派高手，围剿明教光明顶。",
+    "stages": [
+      {
+        "id": "天关.决战光明顶",
+        "name": "天关.决战光明顶",
+        "battleId": "天关.决战光明顶",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "烈阳之衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "烈阳之衣裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "虹光拳套裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "虹光拳套裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "少林心法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "少林心法秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.决战光明顶之证') >= 1"
+  },
+  {
+    "id": "林平之的复仇",
+    "name": "林平之的复仇",
+    "description": "你将扮演林平之，完成对木高峰、余沧海的复仇。",
+    "stages": [
+      {
+        "id": "天关.林平之的复仇",
+        "name": "天关.林平之的复仇",
+        "battleId": "天关.林平之的复仇",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "辟邪之剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "辟邪之剑裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "战魂衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "战魂衣裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.林平之的复仇') >= 1"
+  },
+  {
+    "id": "血战少室山",
+    "name": "血战少室山",
+    "description": "你将扮演庄聚贤，慕容复，丁春秋对战天龙三兄弟",
+    "stages": [
+      {
+        "id": "血战少室山.初战",
+        "name": "血战少室山.初战",
+        "battleId": "血战少室山.初战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "血战少室山.决战",
+        "name": "血战少室山.决战",
+        "battleId": "血战少室山.决战",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "黑木掌秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "黑木掌秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "菩提血秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "菩提血秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "星光靴裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "星光靴裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "辟邪之剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "辟邪之剑裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "碧空神刀裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "碧空神刀裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.血战少室山') >= 1"
+  },
+  {
+    "id": "越女剑",
+    "name": "越女剑",
+    "description": "挑战《越女剑》顶级BOSS 阿青",
+    "stages": [
+      {
+        "id": "天关.越女剑",
+        "name": "天关.越女剑",
+        "battleId": "天关.越女剑",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "越女剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "越女剑法秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "越女神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "越女神剑裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "枫叶项链裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "枫叶项链裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.越女剑') >= 1"
+  },
+  {
+    "id": "炼狱",
+    "name": "炼狱",
+    "description": "炼狱级天关，挑战各个绝顶高手，获取丰厚的奖励。",
+    "stages": [
+      {
+        "id": "天关.炼狱.作为炼狱，一开始就应该很难",
+        "name": "天关.炼狱.作为炼狱，一开始就应该很难",
+        "battleId": "天关.炼狱.作为炼狱，一开始就应该很难",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "灭仙爪",
+            "reward": {
+              "kind": "item",
+              "itemId": "灭仙爪"
+            },
+            "weight": 0.2,
+            "maxClaims": 3
+          },
+          {
+            "id": "倚天剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "倚天剑"
+            },
+            "weight": 0.2,
+            "maxClaims": 3
+          },
+          {
+            "id": "屠龙刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "屠龙刀"
+            },
+            "weight": 0.2,
+            "maxClaims": 3
+          },
+          {
+            "id": "打狗棒",
+            "reward": {
+              "kind": "item",
+              "itemId": "打狗棒"
+            },
+            "weight": 0.2,
+            "maxClaims": 3
+          },
+          {
+            "id": "松果",
+            "reward": {
+              "kind": "item",
+              "itemId": "松果"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.炼狱.来吧，小规模的华山论剑",
+        "name": "天关.炼狱.来吧，小规模的华山论剑",
+        "battleId": "天关.炼狱.来吧，小规模的华山论剑",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "鸳鸯刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "鸳鸯刀"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神兵斗者",
+            "reward": {
+              "kind": "item",
+              "itemId": "神兵斗者"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "传世宝甲",
+            "reward": {
+              "kind": "item",
+              "itemId": "传世宝甲"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "道家仙丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "道家仙丹"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "太乙拂尘",
+            "reward": {
+              "kind": "item",
+              "itemId": "太乙拂尘"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "黄金棒",
+            "reward": {
+              "kind": "item",
+              "itemId": "黄金棒"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "蛇胆",
+            "reward": {
+              "kind": "item",
+              "itemId": "蛇胆"
+            },
+            "weight": 0.5,
+            "maxClaims": 3
+          },
+          {
+            "id": "元宝",
+            "reward": {
+              "kind": "yuanbao"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.炼狱.谁才是高手高手高高手",
+        "name": "天关.炼狱.谁才是高手高手高高手",
+        "battleId": "天关.炼狱.谁才是高手高手高高手",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "破魔心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "破魔心法"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "迷之空虚",
+            "reward": {
+              "kind": "item",
+              "itemId": "迷之空虚"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "催眠术大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "催眠术大法"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "不老长春功法",
+            "reward": {
+              "kind": "item",
+              "itemId": "不老长春功法"
+            },
+            "weight": 0.5,
+            "maxClaims": 2
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "赤蛇鞭",
+            "reward": {
+              "kind": "item",
+              "itemId": "赤蛇鞭"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "碧玉飞簪",
+            "reward": {
+              "kind": "item",
+              "itemId": "碧玉飞簪"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "红龙二胡",
+            "reward": {
+              "kind": "item",
+              "itemId": "红龙二胡"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "红玉萧",
+            "reward": {
+              "kind": "item",
+              "itemId": "红玉萧"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "玉萧剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "玉萧剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "黑檀木琴",
+            "reward": {
+              "kind": "item",
+              "itemId": "黑檀木琴"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "金刚八卦刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "金刚八卦刀"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "八卦手套",
+            "reward": {
+              "kind": "item",
+              "itemId": "八卦手套"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "冷月宝刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "冷月宝刀"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "真.金蛇剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "真.金蛇剑"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "独孤求败的草帽",
+            "reward": {
+              "kind": "item",
+              "itemId": "独孤求败的草帽"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "达摩祖师的木鱼",
+            "reward": {
+              "kind": "item",
+              "itemId": "达摩祖师的木鱼"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "孙悟空的紧箍咒",
+            "reward": {
+              "kind": "item",
+              "itemId": "孙悟空的紧箍咒"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.炼狱.又见血战重阳宫！",
+        "name": "天关.炼狱.又见血战重阳宫！",
+        "battleId": "天关.炼狱.又见血战重阳宫！",
+        "index": 3,
+        "rewards": [
+          {
+            "id": "两仪之刃",
+            "reward": {
+              "kind": "item",
+              "itemId": "两仪之刃"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "赤夜爪",
+            "reward": {
+              "kind": "item",
+              "itemId": "赤夜爪"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "鱼肠",
+            "reward": {
+              "kind": "item",
+              "itemId": "鱼肠"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "魔神信物",
+            "reward": {
+              "kind": "item",
+              "itemId": "魔神信物"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "彩霞神衣",
+            "reward": {
+              "kind": "item",
+              "itemId": "彩霞神衣"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "千变魔女的披风",
+            "reward": {
+              "kind": "item",
+              "itemId": "千变魔女的披风"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "彩云披风",
+            "reward": {
+              "kind": "item",
+              "itemId": "彩云披风"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "缤纷鞋",
+            "reward": {
+              "kind": "item",
+              "itemId": "缤纷鞋"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "天罡战刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "天罡战刀"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "水晶护符",
+            "reward": {
+              "kind": "item",
+              "itemId": "水晶护符"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神拳护手",
+            "reward": {
+              "kind": "item",
+              "itemId": "神拳护手"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "鸣凤剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "鸣凤剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "莲花拂尘",
+            "reward": {
+              "kind": "item",
+              "itemId": "莲花拂尘"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "真武剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "真武剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "五彩玲珑服",
+            "reward": {
+              "kind": "item",
+              "itemId": "五彩玲珑服"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "流光披风",
+            "reward": {
+              "kind": "item",
+              "itemId": "流光披风"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "飞马靴",
+            "reward": {
+              "kind": "item",
+              "itemId": "飞马靴"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "火神戒指",
+            "reward": {
+              "kind": "item",
+              "itemId": "火神戒指"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "水晶珠链",
+            "reward": {
+              "kind": "item",
+              "itemId": "水晶珠链"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "幻彩光标",
+            "reward": {
+              "kind": "item",
+              "itemId": "幻彩光标"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "碧空战刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "碧空战刀"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "三尖枪",
+            "reward": {
+              "kind": "item",
+              "itemId": "三尖枪"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神器赤霄",
+            "reward": {
+              "kind": "item",
+              "itemId": "神器赤霄"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "神器吸魂",
+            "reward": {
+              "kind": "item",
+              "itemId": "神器吸魂"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "紫晶披风",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫晶披风"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "天涯明月",
+            "reward": {
+              "kind": "item",
+              "itemId": "天涯明月"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "幽幽相思",
+            "reward": {
+              "kind": "item",
+              "itemId": "幽幽相思"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "碧水剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "碧水剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "龙泉剑",
+            "reward": {
+              "kind": "item",
+              "itemId": "龙泉剑"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 0.5,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.炼狱之证') >= 1 && difficulty == 'crazy'"
+  },
+  {
+    "id": "华山论剑",
+    "name": "华山论剑",
+    "description": "最终华山论剑",
+    "stages": [
+      {
+        "id": "华山论剑.不服输的高手们",
+        "name": "华山论剑.不服输的高手们",
+        "battleId": "华山论剑.不服输的高手们",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "仙灵琼露",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙灵琼露"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "华山论剑.来吧，把你们统统打倒",
+        "name": "华山论剑.来吧，把你们统统打倒",
+        "battleId": "华山论剑.来吧，把你们统统打倒",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "仙灵琼露",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙灵琼露"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "华山论剑.不怕死的就上吧",
+        "name": "华山论剑.不怕死的就上吧",
+        "battleId": "华山论剑.不怕死的就上吧",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "仙灵琼露",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙灵琼露"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "华山论剑.天下第一战",
+        "name": "华山论剑.天下第一战",
+        "battleId": "华山论剑.天下第一战",
+        "index": 3,
+        "rewards": [
+          {
+            "id": "仙灵琼露",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙灵琼露"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.华山论剑之证') >= 1"
+  },
+  {
+    "id": "武魄之战",
+    "name": "武魄之战",
+    "description": "谁是最强？",
+    "stages": [
+      {
+        "id": "天关.武魄之战一",
+        "name": "天关.武魄之战一",
+        "battleId": "天关.武魄之战一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "归藏剑秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "归藏剑秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "我又黑又硬",
+            "reward": {
+              "kind": "item",
+              "itemId": "我又黑又硬"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.武魄之战二",
+        "name": "天关.武魄之战二",
+        "battleId": "天关.武魄之战二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "紫晶神甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫晶神甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "仙羽拂尘裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙羽拂尘裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "战魂衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "战魂衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "含沙射影秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "含沙射影秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "我又黑又硬",
+            "reward": {
+              "kind": "item",
+              "itemId": "我又黑又硬"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.武魄之战') >= 1"
+  },
+  {
+    "id": "神之灭",
+    "name": "神之灭",
+    "description": "受死吧少年！",
+    "stages": [
+      {
+        "id": "天关.神之灭.一",
+        "name": "天关.神之灭.一",
+        "battleId": "天关.神之灭.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "蜈蚣大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "蜈蚣大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.神之灭.二",
+        "name": "天关.神之灭.二",
+        "battleId": "天关.神之灭.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.神之灭.三",
+        "name": "天关.神之灭.三",
+        "battleId": "天关.神之灭.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "迷之空虚",
+            "reward": {
+              "kind": "item",
+              "itemId": "迷之空虚"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "鬼谷剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "鬼谷剑法秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "白虎之刃裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "白虎之刃裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "青龙护手裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "青龙护手裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "玄武神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄武神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "朱雀羽扇裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "朱雀羽扇裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.神之灭.四",
+        "name": "天关.神之灭.四",
+        "battleId": "天关.神之灭.四",
+        "index": 3,
+        "rewards": [
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "飞仙鞋裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "飞仙鞋裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "紫晶护手裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫晶护手裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "凌波靴裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "凌波靴裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "天马靴裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天马靴裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "意剑秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "意剑秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.神之灭.五",
+        "name": "天关.神之灭.五",
+        "battleId": "天关.神之灭.五",
+        "index": 4,
+        "rewards": [
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "真我之心",
+            "reward": {
+              "kind": "item",
+              "itemId": "真我之心"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "格斗之神教学",
+            "reward": {
+              "kind": "item",
+              "itemId": "格斗之神教学"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "先天神衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "先天神衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "达摩祖师的袈裟裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "达摩祖师的袈裟裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "钢铁铠甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "钢铁铠甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "星移披肩裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "星移披肩裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.神之灭') >= 1"
+  },
+  {
+    "id": "起源之战一",
+    "name": "起源之战一",
+    "description": "与华山首席一决高下吧",
+    "stages": [
+      {
+        "id": "天关.起源之战一.来吧",
+        "name": "天关.起源之战一.来吧",
+        "battleId": "天关.起源之战一.来吧",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战一.继续",
+        "name": "天关.起源之战一.继续",
+        "battleId": "天关.起源之战一.继续",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "混元护手裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "混元护手裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 16
+          },
+          {
+            "id": "玉女项链裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "玉女项链裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "唐门刀法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "唐门刀法秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战一.终结",
+        "name": "天关.起源之战一.终结",
+        "battleId": "天关.起源之战一.终结",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "紫霞披风裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫霞披风裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "青龙战衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "青龙战衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "魂玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "魂玉裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.起源之战一') >= 1"
+  },
+  {
+    "id": "起源之战二",
+    "name": "起源之战二",
+    "description": "与嵩山首席一决高下吧",
+    "stages": [
+      {
+        "id": "天关.起源之战二.来吧",
+        "name": "天关.起源之战二.来吧",
+        "battleId": "天关.起源之战二.来吧",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 16
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战二.继续",
+        "name": "天关.起源之战二.继续",
+        "battleId": "天关.起源之战二.继续",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "雪山之剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "雪山之剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血腥徽章裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "血腥徽章裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "玄一无相秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄一无相秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战二.终结",
+        "name": "天关.起源之战二.终结",
+        "battleId": "天关.起源之战二.终结",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "不老长春衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "不老长春衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "奇迹之魂裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "奇迹之魂裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "恒山神衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "恒山神衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.起源之战二') >= 1"
+  },
+  {
+    "id": "起源之战三",
+    "name": "起源之战三",
+    "description": "与泰山首席一决高下吧",
+    "stages": [
+      {
+        "id": "天关.起源之战三.来吧",
+        "name": "天关.起源之战三.来吧",
+        "battleId": "天关.起源之战三.来吧",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 16
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战三.继续",
+        "name": "天关.起源之战三.继续",
+        "battleId": "天关.起源之战三.继续",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "彩虹裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "彩虹裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "白虎圣袍裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "白虎圣袍裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "三才化生秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "三才化生秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战三.终结",
+        "name": "天关.起源之战三.终结",
+        "battleId": "天关.起源之战三.终结",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "无双神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无双神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "云龙披风裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "云龙披风裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "玄天宝玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄天宝玉裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.起源之战三') >= 1"
+  },
+  {
+    "id": "起源之战四",
+    "name": "起源之战四",
+    "description": "与恒山首席一决高下吧",
+    "stages": [
+      {
+        "id": "天关.起源之战四.来吧",
+        "name": "天关.起源之战四.来吧",
+        "battleId": "天关.起源之战四.来吧",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战四.继续",
+        "name": "天关.起源之战四.继续",
+        "battleId": "天关.起源之战四.继续",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "神器碧落裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "神器碧落裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "玄武披风裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄武披风裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "长歌剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "长歌剑法秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战四.终结",
+        "name": "天关.起源之战四.终结",
+        "battleId": "天关.起源之战四.终结",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "仙露羽衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙露羽衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "深蓝之泪裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "深蓝之泪裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "两仪八卦之魂裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "两仪八卦之魂裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.起源之战四') >= 1"
+  },
+  {
+    "id": "起源之战五",
+    "name": "起源之战五",
+    "description": "与衡山首席一决高下吧",
+    "stages": [
+      {
+        "id": "天关.起源之战五.来吧",
+        "name": "天关.起源之战五.来吧",
+        "battleId": "天关.起源之战五.来吧",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 16
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战五.继续",
+        "name": "天关.起源之战五.继续",
+        "battleId": "天关.起源之战五.继续",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "天罡战刃裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天罡战刃裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "仙游羽衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "仙游羽衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "青木剑法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "青木剑法秘籍"
+            },
+            "weight": 0.5,
+            "maxClaims": 1
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.起源之战五.终结",
+        "name": "天关.起源之战五.终结",
+        "battleId": "天关.起源之战五.终结",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "朱雀神铠裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "朱雀神铠裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "无双腰带裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无双腰带裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "流光羽盔裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "流光羽盔裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.起源之战五') >= 1"
+  },
+  {
+    "id": "猛男健身俱乐部",
+    "name": "猛男健身俱乐部",
+    "description": "小心精尽人亡",
+    "stages": [
+      {
+        "id": "天关.猛男健身俱乐部",
+        "name": "天关.猛男健身俱乐部",
+        "battleId": "天关.猛男健身俱乐部",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "猛男的证明",
+            "reward": {
+              "kind": "item",
+              "itemId": "猛男的证明"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "花猛男甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "花猛男甲裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "我又黑又硬",
+            "reward": {
+              "kind": "item",
+              "itemId": "我又黑又硬"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.猛男健身俱乐部') >= 1"
+  },
+  {
+    "id": "墨晶琴挑战",
+    "name": "墨晶琴挑战",
+    "description": "去挑战琴灵吧，少年",
+    "stages": [
+      {
+        "id": "天关.琴灵之挑战",
+        "name": "天关.琴灵之挑战",
+        "battleId": "天关.琴灵之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "墨晶琴",
+            "reward": {
+              "kind": "item",
+              "itemId": "墨晶琴"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "异世人心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "异世人心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.墨晶琴之证') >= 1"
+  },
+  {
+    "id": "切糕套装一",
+    "name": "切糕套装一",
+    "description": "哟哟切克闹",
+    "stages": [
+      {
+        "id": "天关.切糕套装",
+        "name": "天关.切糕套装",
+        "battleId": "天关.切糕套装",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "切糕用刀",
+            "reward": {
+              "kind": "item",
+              "itemId": "切糕用刀"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.切糕套装一') >= 1"
+  },
+  {
+    "id": "切糕套装二",
+    "name": "切糕套装二",
+    "description": "哟哟切克闹",
+    "stages": [
+      {
+        "id": "天关.切糕套装",
+        "name": "天关.切糕套装",
+        "battleId": "天关.切糕套装",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "新疆小贩服",
+            "reward": {
+              "kind": "item",
+              "itemId": "新疆小贩服"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "催眠术大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "催眠术大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.切糕套装二') >= 1"
+  },
+  {
+    "id": "切糕套装三",
+    "name": "切糕套装三",
+    "description": "哟哟切克闹",
+    "stages": [
+      {
+        "id": "天关.切糕套装",
+        "name": "天关.切糕套装",
+        "battleId": "天关.切糕套装",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "切糕",
+            "reward": {
+              "kind": "item",
+              "itemId": "切糕"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.切糕套装三') >= 1"
+  },
+  {
+    "id": "论剑华山",
+    "name": "论剑华山",
+    "description": "华山论剑",
+    "stages": [
+      {
+        "id": "华山论剑.第一战",
+        "name": "华山论剑.第一战",
+        "battleId": "华山论剑.第一战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 10
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "华山论剑.决战",
+        "name": "华山论剑.决战",
+        "battleId": "华山论剑.决战",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "生意经",
+            "reward": {
+              "kind": "item",
+              "itemId": "生意经"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "金蛇神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "金蛇神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "孔雀翎秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "孔雀翎秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "大嵩阳手秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "大嵩阳手秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "华山论剑.华山之巅",
+        "name": "华山论剑.华山之巅",
+        "battleId": "华山论剑.华山之巅",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "天罡战甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天罡战甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "重阳挂饰裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "重阳挂饰裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "灵火神戒裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "灵火神戒裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.论剑华山') >= 1"
+  },
+  {
+    "id": "真猛男决赛",
+    "name": "真猛男决赛",
+    "description": "谁是真猛男",
+    "stages": [
+      {
+        "id": "天关.最强猛男争霸",
+        "name": "天关.最强猛男争霸",
+        "battleId": "天关.最强猛男争霸",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九宫飞星秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "九宫飞星秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "羽林枪法秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "羽林枪法秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "我又黑又硬",
+            "reward": {
+              "kind": "item",
+              "itemId": "我又黑又硬"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.谁是最强猛女？",
+        "name": "天关.谁是最强猛女？",
+        "battleId": "天关.谁是最强猛女？",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "猛男的披风裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "猛男的披风裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "我又黑又硬",
+            "reward": {
+              "kind": "item",
+              "itemId": "我又黑又硬"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "真气护体法门",
+            "reward": {
+              "kind": "item",
+              "itemId": "真气护体法门"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.真猛男决赛') >= 1"
+  },
+  {
+    "id": "惊鸿之战",
+    "name": "惊鸿之战",
+    "description": "惊鸿之战",
+    "stages": [
+      {
+        "id": "天关.惊鸿之战.一",
+        "name": "天关.惊鸿之战.一",
+        "battleId": "天关.惊鸿之战.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 20
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊鸿之战.二",
+        "name": "天关.惊鸿之战.二",
+        "battleId": "天关.惊鸿之战.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "迷之空虚",
+            "reward": {
+              "kind": "item",
+              "itemId": "迷之空虚"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "十万个冷笑话",
+            "reward": {
+              "kind": "item",
+              "itemId": "十万个冷笑话"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊鸿之战.三",
+        "name": "天关.惊鸿之战.三",
+        "battleId": "天关.惊鸿之战.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "青城内功秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "青城内功秘籍"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 20
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "十万个冷笑话",
+            "reward": {
+              "kind": "item",
+              "itemId": "十万个冷笑话"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊鸿之战.四",
+        "name": "天关.惊鸿之战.四",
+        "battleId": "天关.惊鸿之战.四",
+        "index": 3,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          },
+          {
+            "id": "天堂之拳裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天堂之拳裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "黄泉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "黄泉裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "浑天宝剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "浑天宝剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "霸王之刃裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "霸王之刃裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 1.0,
+            "maxClaims": 2
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊鸿之战.五",
+        "name": "天关.惊鸿之战.五",
+        "battleId": "天关.惊鸿之战.五",
+        "index": 4,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "罗汉伏魔铠裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "罗汉伏魔铠裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "天劫裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天劫裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "金刚战铠裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "金刚战铠裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "千叶羽衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "千叶羽衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊鸿之战.六",
+        "name": "天关.惊鸿之战.六",
+        "battleId": "天关.惊鸿之战.六",
+        "index": 5,
+        "rewards": [
+          {
+            "id": "万珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "万珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "混元战甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "混元战甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "永恒战甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "永恒战甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "青龙盘指裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "青龙盘指裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "玄武手镯裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄武手镯裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "朱雀护腕裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "朱雀护腕裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "白虎戒指裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "白虎戒指裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.惊鸿之战') >= 1"
+  },
+  {
+    "id": "轮回之战一",
+    "name": "轮回之战一",
+    "description": "元神之战，超越的存在",
+    "stages": [
+      {
+        "id": "天关.轮回之战一.一",
+        "name": "天关.轮回之战一.一",
+        "battleId": "天关.轮回之战一.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 20
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战一.二",
+        "name": "天关.轮回之战一.二",
+        "battleId": "天关.轮回之战一.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "雷炎裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "雷炎裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "炼气术秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "炼气术秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战一.三",
+        "name": "天关.轮回之战一.三",
+        "battleId": "天关.轮回之战一.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "万珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "万珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "浑天战甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "浑天战甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "星辰铠甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "星辰铠甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "星陨宝石裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "星陨宝石裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.轮回之战一') >= 1"
+  },
+  {
+    "id": "轮回之战二",
+    "name": "轮回之战二",
+    "description": "元神之战，超越的存在",
+    "stages": [
+      {
+        "id": "天关.轮回之战二.一",
+        "name": "天关.轮回之战二.一",
+        "battleId": "天关.轮回之战二.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 20
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战二.二",
+        "name": "天关.轮回之战二.二",
+        "battleId": "天关.轮回之战二.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "基本吐纳秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "基本吐纳秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "天机裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天机裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战二.三",
+        "name": "天关.轮回之战二.三",
+        "battleId": "天关.轮回之战二.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "万珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "万珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "贪狼裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "贪狼裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "玄天战衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄天战衣裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "破天靴裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "破天靴裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.轮回之战二') >= 1"
+  },
+  {
+    "id": "轮回之战三",
+    "name": "轮回之战三",
+    "description": "元神之战，超越的存在",
+    "stages": [
+      {
+        "id": "天关.轮回之战三.一",
+        "name": "天关.轮回之战三.一",
+        "battleId": "天关.轮回之战三.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 20
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战三.二",
+        "name": "天关.轮回之战三.二",
+        "battleId": "天关.轮回之战三.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "浩然正气掌秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "浩然正气掌秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "赤魂裂天爪裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "赤魂裂天爪裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战三.三",
+        "name": "天关.轮回之战三.三",
+        "battleId": "天关.轮回之战三.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "万珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "万珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "御心宝甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "御心宝甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "如来东游记裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "如来东游记裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "日月八星裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "日月八星裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.轮回之战三') >= 1"
+  },
+  {
+    "id": "轮回之战四",
+    "name": "轮回之战四",
+    "description": "元神之战，超越的存在",
+    "stages": [
+      {
+        "id": "天关.轮回之战四.一",
+        "name": "天关.轮回之战四.一",
+        "battleId": "天关.轮回之战四.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 20
+          },
+          {
+            "id": "厚黑学",
+            "reward": {
+              "kind": "item",
+              "itemId": "厚黑学"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战四.二",
+        "name": "天关.轮回之战四.二",
+        "battleId": "天关.轮回之战四.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "玄门正气秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "玄门正气秘籍"
+            },
+            "weight": 0.3,
+            "maxClaims": 1
+          },
+          {
+            "id": "风中奇缘裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "风中奇缘裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.轮回之战四.三",
+        "name": "天关.轮回之战四.三",
+        "battleId": "天关.轮回之战四.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "万珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "万珍汤"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "天威圣甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天威圣甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "七星护甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "七星护甲裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "星歌星愿裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "星歌星愿裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.轮回之战四') >= 1"
+  },
+  {
+    "id": "惊世之战",
+    "name": "惊世之战",
+    "description": "超越神的天关，惊世之神",
+    "stages": [
+      {
+        "id": "天关.惊世之战.一",
+        "name": "天关.惊世之战.一",
+        "battleId": "天关.惊世之战.一",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "催眠术大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "催眠术大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 30
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊世之战.二",
+        "name": "天关.惊世之战.二",
+        "battleId": "天关.惊世之战.二",
+        "index": 1,
+        "rewards": [
+          {
+            "id": "无心经",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心经"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "催眠术大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "催眠术大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "乾坤大挪移奥义心法",
+            "reward": {
+              "kind": "item",
+              "itemId": "乾坤大挪移奥义心法"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "生死轮回",
+            "reward": {
+              "kind": "item",
+              "itemId": "生死轮回"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 30
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊世之战.三",
+        "name": "天关.惊世之战.三",
+        "battleId": "天关.惊世之战.三",
+        "index": 2,
+        "rewards": [
+          {
+            "id": "让你弃疗大法",
+            "reward": {
+              "kind": "item",
+              "itemId": "让你弃疗大法"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "破坏之王心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "破坏之王心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "空气之剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "空气之剑裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "引流之刃裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "引流之刃裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "千珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "千珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊世之战.四",
+        "name": "天关.惊世之战.四",
+        "battleId": "天关.惊世之战.四",
+        "index": 3,
+        "rewards": [
+          {
+            "id": "战神之书",
+            "reward": {
+              "kind": "item",
+              "itemId": "战神之书"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "无限手套裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无限手套裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "霸王神枪裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "霸王神枪裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊世之战.五",
+        "name": "天关.惊世之战.五",
+        "battleId": "天关.惊世之战.五",
+        "index": 4,
+        "rewards": [
+          {
+            "id": "怒不可挡心得",
+            "reward": {
+              "kind": "item",
+              "itemId": "怒不可挡心得"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "五岳神衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "五岳神衣裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "四海神衣裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "四海神衣裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "无双战甲裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无双战甲裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "麒麟披风裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "麒麟披风裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "十万个冷笑话",
+            "reward": {
+              "kind": "item",
+              "itemId": "十万个冷笑话"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "渺无影踪",
+            "reward": {
+              "kind": "item",
+              "itemId": "渺无影踪"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      },
+      {
+        "id": "天关.惊世之战.六",
+        "name": "天关.惊世之战.六",
+        "battleId": "天关.惊世之战.六",
+        "index": 5,
+        "rewards": [
+          {
+            "id": "格斗之神教学",
+            "reward": {
+              "kind": "item",
+              "itemId": "格斗之神教学"
+            },
+            "weight": 1.0,
+            "maxClaims": 3
+          },
+          {
+            "id": "无双宝玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无双宝玉裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "魂心宝玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "魂心宝玉裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "无心宝玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心宝玉裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "浑天宝玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "浑天宝玉裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "至尊宝玉裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "至尊宝玉裂片"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "渺无影踪",
+            "reward": {
+              "kind": "item",
+              "itemId": "渺无影踪"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.惊世之战') >= 1"
+  },
+  {
+    "id": "终极之战",
+    "name": "终极之战",
+    "description": "最强天关没有之一",
+    "stages": [],
+    "when": "item_count('天关.终极之战') >= 1"
+  },
+  {
+    "id": "古墓天绫挑战",
+    "name": "古墓天绫挑战",
+    "description": "女装大佬",
+    "stages": [
+      {
+        "id": "天关.古墓天绫挑战",
+        "name": "天关.古墓天绫挑战",
+        "battleId": "天关.古墓天绫挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "天绫银丝手裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天绫银丝手裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【古墓】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【古墓】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.古墓天绫挑战') >= 1"
+  },
+  {
+    "id": "古墓玄铁挑战",
+    "name": "古墓玄铁挑战",
+    "description": "杨老板教你做人",
+    "stages": [],
+    "when": "item_count('天关.古墓玄铁挑战') >= 1"
+  },
+  {
+    "id": "古墓朝英挑战",
+    "name": "古墓朝英挑战",
+    "description": "去接受祖先的教训吧，少年",
+    "stages": [
+      {
+        "id": "天关.古墓朝英挑战",
+        "name": "天关.古墓朝英挑战",
+        "battleId": "天关.古墓朝英挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "朝英神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "朝英神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【古墓】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【古墓】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.古墓朝英挑战') >= 1"
+  },
+  {
+    "id": "全真七星之战",
+    "name": "全真七星之战",
+    "description": "迎接大全真的北斗七星之力",
+    "stages": [
+      {
+        "id": "天关.全真七星之战",
+        "name": "天关.全真七星之战",
+        "battleId": "天关.全真七星之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "北斗七星剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "北斗七星剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【全真】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【全真】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.全真七星之战') >= 1"
+  },
+  {
+    "id": "全真真元之战",
+    "name": "全真真元之战",
+    "description": "王老板给你好东西",
+    "stages": [
+      {
+        "id": "天关.全真真元之战",
+        "name": "天关.全真真元之战",
+        "battleId": "天关.全真真元之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "真元拳套裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "真元拳套裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【全真】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【全真】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.全真真元之战') >= 1"
+  },
+  {
+    "id": "魔刀之战",
+    "name": "魔刀之战",
+    "description": "让你见识下血刀门的真正厉害",
+    "stages": [
+      {
+        "id": "天关.魔刀之战",
+        "name": "天关.魔刀之战",
+        "battleId": "天关.魔刀之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "嗜血魔刀裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "嗜血魔刀裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【血刀】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【血刀】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.魔刀之战') >= 1"
+  },
+  {
+    "id": "少林之挑战",
+    "name": "少林之挑战",
+    "description": "少林七十二绝技不是盖的",
+    "stages": [
+      {
+        "id": "天关.少林之挑战",
+        "name": "天关.少林之挑战",
+        "battleId": "天关.少林之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "尘佛裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "尘佛裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【少林】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【少林】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.少林之挑战') >= 1"
+  },
+  {
+    "id": "真武之战",
+    "name": "真武之战",
+    "description": "迎接童子功的厉害吧",
+    "stages": [
+      {
+        "id": "天关.真武之战",
+        "name": "天关.真武之战",
+        "battleId": "天关.真武之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "真武神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "真武神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【武当】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【武当】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.真武之战') >= 1"
+  },
+  {
+    "id": "飞星之战",
+    "name": "飞星之战",
+    "description": "星宿老仙，法力无边",
+    "stages": [
+      {
+        "id": "天关.飞星之战",
+        "name": "天关.飞星之战",
+        "battleId": "天关.飞星之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "门派队友令【星宿】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【星宿】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "飞星扇裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "飞星扇裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.飞星之战') >= 1"
+  },
+  {
+    "id": "灵鹫之战",
+    "name": "灵鹫之战",
+    "description": "零九零九零九",
+    "stages": [
+      {
+        "id": "天关.灵鹫之战",
+        "name": "天关.灵鹫之战",
+        "battleId": "天关.灵鹫之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "灭神之力裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "灭神之力裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【灵鹫】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【灵鹫】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.灵鹫之战') >= 1"
+  },
+  {
+    "id": "丐帮之战",
+    "name": "丐帮之战",
+    "description": "丐帮吐槽大会",
+    "stages": [
+      {
+        "id": "天关.丐帮之战",
+        "name": "天关.丐帮之战",
+        "battleId": "天关.丐帮之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "门派队友令【丐帮】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【丐帮】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "碧玉打狗棒裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "碧玉打狗棒裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.丐帮之战') >= 1"
+  },
+  {
+    "id": "御风之战",
+    "name": "御风之战",
+    "description": "天地会不知道哪里得来的牛逼武器",
+    "stages": [
+      {
+        "id": "天关.御风之战",
+        "name": "天关.御风之战",
+        "battleId": "天关.御风之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "御风裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "御风裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【天地会】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【天地会】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.御风之战') >= 1"
+  },
+  {
+    "id": "大伦之战",
+    "name": "大伦之战",
+    "description": "一柱擎天，谁的柱子更长，谁的柱子更粗",
+    "stages": [
+      {
+        "id": "天关.大伦之战",
+        "name": "天关.大伦之战",
+        "battleId": "天关.大伦之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "大力金刚神柱裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "大力金刚神柱裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【大轮】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【大轮】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.大伦之战') >= 1"
+  },
+  {
+    "id": "华山剑宗之战",
+    "name": "华山剑宗之战",
+    "description": "谁的剑法更快",
+    "stages": [
+      {
+        "id": "天关.华山剑宗之战",
+        "name": "天关.华山剑宗之战",
+        "battleId": "天关.华山剑宗之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "紫薇神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫薇神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【华山】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【华山】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.华山剑宗之战') >= 1"
+  },
+  {
+    "id": "华山气宗之战",
+    "name": "华山气宗之战",
+    "description": "谁的内功更高",
+    "stages": [
+      {
+        "id": "天关.华山气宗之战",
+        "name": "天关.华山气宗之战",
+        "battleId": "天关.华山气宗之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "混元掌秘籍",
+            "reward": {
+              "kind": "item",
+              "itemId": "混元掌秘籍"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "破神裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "破神裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.华山气宗之战') >= 1"
+  },
+  {
+    "id": "五岳神剑之战",
+    "name": "五岳神剑之战",
+    "description": "迎战五岳先祖吧",
+    "stages": [
+      {
+        "id": "天关.五岳神剑之战",
+        "name": "天关.五岳神剑之战",
+        "battleId": "天关.五岳神剑之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "五岳神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "五岳神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 4
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.五岳神剑之战') >= 1"
+  },
+  {
+    "id": "嵩山之战",
+    "name": "嵩山之战",
+    "description": "左老板送你好东西",
+    "stages": [
+      {
+        "id": "天关.嵩山之战",
+        "name": "天关.嵩山之战",
+        "battleId": "天关.嵩山之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "冰火移魂裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "冰火移魂裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【嵩山】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【嵩山】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.嵩山之战') >= 1"
+  },
+  {
+    "id": "镇岳之战",
+    "name": "镇岳之战",
+    "description": "衡山镇派之宝",
+    "stages": [
+      {
+        "id": "天关.镇岳之战",
+        "name": "天关.镇岳之战",
+        "battleId": "天关.镇岳之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "镇岳裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "镇岳裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【衡山】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【衡山】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.镇岳之战') >= 1"
+  },
+  {
+    "id": "笑傲江湖之战",
+    "name": "笑傲江湖之战",
+    "description": "送你好东西",
+    "stages": [
+      {
+        "id": "天关.笑傲江湖之战",
+        "name": "天关.笑傲江湖之战",
+        "battleId": "天关.笑傲江湖之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "镇魂琴裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "镇魂琴裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【衡山】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【衡山】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.笑傲江湖之战') >= 1"
+  },
+  {
+    "id": "恒山之战",
+    "name": "恒山之战",
+    "description": "师太送你好东西",
+    "stages": [
+      {
+        "id": "天关.恒山之战",
+        "name": "天关.恒山之战",
+        "battleId": "天关.恒山之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "慧心裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "慧心裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【恒山】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【恒山】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.恒山之战') >= 1"
+  },
+  {
+    "id": "泰山铁剑之战",
+    "name": "泰山铁剑之战",
+    "description": "泰山镇派之剑",
+    "stages": [
+      {
+        "id": "天关.泰山铁剑之战",
+        "name": "天关.泰山铁剑之战",
+        "battleId": "天关.泰山铁剑之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "泰山铁剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "泰山铁剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【泰山】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【泰山】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.泰山铁剑之战') >= 1"
+  },
+  {
+    "id": "倚天神剑之战",
+    "name": "倚天神剑之战",
+    "description": "倚天不出，谁与争锋",
+    "stages": [
+      {
+        "id": "天关.倚天神剑之战",
+        "name": "天关.倚天神剑之战",
+        "battleId": "天关.倚天神剑之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "倚天神剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "倚天神剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【峨眉】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【峨眉】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.倚天神剑之战') >= 1"
+  },
+  {
+    "id": "屠龙宝刀之战",
+    "name": "屠龙宝刀之战",
+    "description": "宝刀屠龙，号令群雄",
+    "stages": [
+      {
+        "id": "天关.屠龙宝刀之战",
+        "name": "天关.屠龙宝刀之战",
+        "battleId": "天关.屠龙宝刀之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "屠龙宝刀裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "屠龙宝刀裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【峨眉】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【峨眉】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.屠龙宝刀之战') >= 1"
+  },
+  {
+    "id": "日月神教之战",
+    "name": "日月神教之战",
+    "description": "据说有日月开山祖师的武器",
+    "stages": [
+      {
+        "id": "天关.日月神教之战",
+        "name": "天关.日月神教之战",
+        "battleId": "天关.日月神教之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "无心裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "无心裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【日月神教】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【日月神教】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.日月神教之战') >= 1"
+  },
+  {
+    "id": "青城之挑战",
+    "name": "青城之挑战",
+    "description": "大青城强无敌",
+    "stages": [
+      {
+        "id": "天关.青城之挑战",
+        "name": "天关.青城之挑战",
+        "battleId": "天关.青城之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "诛魂裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "诛魂裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【青城】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【青城】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.青城之挑战') >= 1"
+  },
+  {
+    "id": "唐门雷刀之挑战",
+    "name": "唐门雷刀之挑战",
+    "description": "宝刀在手，天下我有",
+    "stages": [
+      {
+        "id": "天关.唐门雷刀之挑战",
+        "name": "天关.唐门雷刀之挑战",
+        "battleId": "天关.唐门雷刀之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "雷魂魔刃裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "雷魂魔刃裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【唐门】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【唐门】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.唐门雷刀之挑战') >= 1"
+  },
+  {
+    "id": "唐门追云之挑战",
+    "name": "唐门追云之挑战",
+    "description": "谁跑的更快？",
+    "stages": [
+      {
+        "id": "天关.唐门追云之挑战",
+        "name": "天关.唐门追云之挑战",
+        "battleId": "天关.唐门追云之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "追云裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "追云裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【唐门】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【唐门】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.唐门追云之挑战') >= 1"
+  },
+  {
+    "id": "天策龙魂之挑战",
+    "name": "天策龙魂之挑战",
+    "description": "天策镇军神兵",
+    "stages": [
+      {
+        "id": "天关.天策龙魂之挑战",
+        "name": "天关.天策龙魂之挑战",
+        "battleId": "天关.天策龙魂之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "龙魂裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "龙魂裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【天策】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【天策】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.天策龙魂之挑战') >= 1"
+  },
+  {
+    "id": "天问之挑战",
+    "name": "天问之挑战",
+    "description": "鬼谷神器挑战",
+    "stages": [
+      {
+        "id": "天关.天问之挑战",
+        "name": "天关.天问之挑战",
+        "battleId": "天关.天问之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "天问裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天问裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【鬼谷】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【鬼谷】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.天问之挑战') >= 1"
+  },
+  {
+    "id": "吕祖纯阳之战",
+    "name": "吕祖纯阳之战",
+    "description": "去挑战纯阳之灵吧",
+    "stages": [
+      {
+        "id": "天关.吕祖纯阳之战",
+        "name": "天关.吕祖纯阳之战",
+        "battleId": "天关.吕祖纯阳之战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "吕祖纯阳裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "吕祖纯阳裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【纯阳】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【纯阳】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.吕祖纯阳之战') >= 1"
+  },
+  {
+    "id": "正阳之挑战",
+    "name": "正阳之挑战",
+    "description": "藏剑山庄神器挑战",
+    "stages": [
+      {
+        "id": "天关.正阳之挑战",
+        "name": "天关.正阳之挑战",
+        "battleId": "天关.正阳之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "正阳之剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "正阳之剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【藏剑】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【藏剑】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.正阳之挑战') >= 1"
+  },
+  {
+    "id": "绝世好剑之争夺战",
+    "name": "绝世好剑之争夺战",
+    "description": "风云七武器之一",
+    "stages": [
+      {
+        "id": "天关.绝世好剑之争夺战",
+        "name": "天关.绝世好剑之争夺战",
+        "battleId": "天关.绝世好剑之争夺战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "绝世好剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "绝世好剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【天下会.步惊云】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【天下会.步惊云】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.绝世好剑之争夺战') >= 1"
+  },
+  {
+    "id": "雪饮刀之争夺战",
+    "name": "雪饮刀之争夺战",
+    "description": "风云七武器之一",
+    "stages": [
+      {
+        "id": "天关.雪饮刀之争夺战",
+        "name": "天关.雪饮刀之争夺战",
+        "battleId": "天关.雪饮刀之争夺战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "雪饮狂刀裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "雪饮狂刀裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【天下会.聂风】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【天下会.聂风】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.雪饮刀之争夺战') >= 1"
+  },
+  {
+    "id": "火麟剑争夺战",
+    "name": "火麟剑争夺战",
+    "description": "风云七武器之一",
+    "stages": [
+      {
+        "id": "天关.火麟剑争夺战",
+        "name": "天关.火麟剑争夺战",
+        "battleId": "天关.火麟剑争夺战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "火麟剑裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "火麟剑裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【天下会.剑圣】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【天下会.剑圣】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.火麟剑争夺战') >= 1"
+  },
+  {
+    "id": "天机之挑战",
+    "name": "天机之挑战",
+    "description": "谁说天算没有武学的",
+    "stages": [
+      {
+        "id": "天关.天机之挑战",
+        "name": "天关.天机之挑战",
+        "battleId": "天关.天机之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "天机罗盘裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "天机罗盘裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【天算门】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【天算门】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.天机之挑战') >= 1"
+  },
+  {
+    "id": "长歌紫金风琴之挑战",
+    "name": "长歌紫金风琴之挑战",
+    "description": "长歌神器之战",
+    "stages": [
+      {
+        "id": "天关.长歌紫金风琴之挑战",
+        "name": "天关.长歌紫金风琴之挑战",
+        "battleId": "天关.长歌紫金风琴之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "紫金风琴裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "紫金风琴裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【长歌】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【长歌】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.长歌紫金风琴之挑战') >= 1"
+  },
+  {
+    "id": "诗王争霸赛",
+    "name": "诗王争霸赛",
+    "description": "湿身，淫的一首好湿，谁才是湿王",
+    "stages": [
+      {
+        "id": "天关.诗王争霸赛",
+        "name": "天关.诗王争霸赛",
+        "battleId": "天关.诗王争霸赛",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "九天造化丹",
+            "reward": {
+              "kind": "item",
+              "itemId": "九天造化丹"
+            },
+            "weight": 1.0
+          },
+          {
+            "id": "诗刃裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "诗刃裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "门派队友令【长歌】",
+            "reward": {
+              "kind": "item",
+              "itemId": "门派队友令【长歌】"
+            },
+            "weight": 0.2,
+            "maxClaims": 1
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.诗王争霸赛') >= 1"
+  },
+  {
+    "id": "灵武之战",
+    "name": "灵武之战",
+    "description": "灵武之战",
+    "stages": [
+      {
+        "id": "天关.灵标之挑战",
+        "name": "天关.灵标之挑战",
+        "battleId": "天关.灵标之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "灵幻彩裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "灵幻彩裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.灵武之战') >= 1"
+  },
+  {
+    "id": "神武之战",
+    "name": "神武之战",
+    "description": "神武之战",
+    "stages": [
+      {
+        "id": "天关.神紫之挑战",
+        "name": "天关.神紫之挑战",
+        "battleId": "天关.神紫之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "神幻彩裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "神幻彩裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.神武之战') >= 1"
+  },
+  {
+    "id": "灵披之战",
+    "name": "灵披之战",
+    "description": "灵披之战",
+    "stages": [
+      {
+        "id": "天关.灵标之挑战",
+        "name": "天关.灵标之挑战",
+        "battleId": "天关.灵标之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "灵彩云裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "灵彩云裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.灵披之战') >= 1"
+  },
+  {
+    "id": "神披之战",
+    "name": "神披之战",
+    "description": "神披之战",
+    "stages": [
+      {
+        "id": "天关.灵披之挑战",
+        "name": "天关.灵披之挑战",
+        "battleId": "天关.灵披之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "神彩云裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "神彩云裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.神披之战') >= 1"
+  },
+  {
+    "id": "灵鞋之战",
+    "name": "灵鞋之战",
+    "description": "灵鞋之战",
+    "stages": [
+      {
+        "id": "天关.灵鞋之挑战",
+        "name": "天关.灵鞋之挑战",
+        "battleId": "天关.灵鞋之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "灵五彩裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "灵五彩裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "王母蟠桃",
+            "reward": {
+              "kind": "item",
+              "itemId": "王母蟠桃"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.灵鞋之战') >= 1"
+  },
+  {
+    "id": "神鞋之战",
+    "name": "神鞋之战",
+    "description": "神鞋之战",
+    "stages": [
+      {
+        "id": "天关.神紫之挑战",
+        "name": "天关.神紫之挑战",
+        "battleId": "天关.神紫之挑战",
+        "index": 0,
+        "rewards": [
+          {
+            "id": "虚空结晶",
+            "reward": {
+              "kind": "item",
+              "itemId": "虚空结晶"
+            },
+            "weight": 1.0,
+            "maxClaims": 1
+          },
+          {
+            "id": "血炼石",
+            "reward": {
+              "kind": "item",
+              "itemId": "血炼石"
+            },
+            "weight": 1.0,
+            "maxClaims": 5
+          },
+          {
+            "id": "神五彩裂片",
+            "reward": {
+              "kind": "item",
+              "itemId": "神五彩裂片"
+            },
+            "weight": 0.5,
+            "maxClaims": 5
+          },
+          {
+            "id": "百珍汤",
+            "reward": {
+              "kind": "item",
+              "itemId": "百珍汤"
+            },
+            "weight": 1.0
+          }
+        ],
+        "achievementIds": []
+      }
+    ],
+    "when": "item_count('天关.神鞋之战') >= 1"
+  }
+]
