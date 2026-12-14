@@ -33,7 +33,7 @@ on:
       - "v*"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   DOTNET_VERSION: "10.0.x"
@@ -315,7 +315,31 @@ jobs:
           shasum -a 256 "${IPA_PATH}" | tee "${IPA_PATH}.sha256"
           ls -lh "${IPA_PATH}"
 
+      - name: Upload unsigned IPA to GitHub Release (ci-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="ios-ipa-latest"
+          IPA_FILE="export/ios/dist/${IPA_OUTPUT_NAME}"
+          SHA_FILE="${IPA_FILE}.sha256"
+          SHA_VAL="$(awk '{print $1}' "${SHA_FILE}")"
+          NOTES="Automated iOS (iPad) Unsigned IPA build from commit \`${GITHUB_SHA}\` (Run \`${GITHUB_RUN_ID}\`, bundle_mode=\`${{ steps.params.outputs.bundle_mode }}\`).\n\nSHA-256: \`${SHA_VAL}\`"
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${IPA_FILE}" "${SHA_FILE}" --clobber
+            gh release edit "${TAG}" --target "${GITHUB_SHA}" --notes "$(printf '%b' "${NOTES}")"
+          else
+            gh release create "${TAG}" "${IPA_FILE}" "${SHA_FILE}" \
+              --prerelease \
+              --target "${GITHUB_SHA}" \
+              --title "iOS iPad Unsigned IPA (Latest CI Build)" \
+              --notes "$(printf '%b' "${NOTES}")"
+          fi
+
       - name: Upload unsigned IPA artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: JYXR-iPad-unsigned-ipa
@@ -323,10 +347,11 @@ jobs:
             export/ios/dist/${{ env.IPA_OUTPUT_NAME }}
             export/ios/dist/${{ env.IPA_OUTPUT_NAME }}.sha256
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
 
       - name: Upload build logs on failure
         if: failure()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ios-build-logs
@@ -335,4 +360,4 @@ jobs:
             export/ios/godot-export.log
             export/ios/xcodebuild.log
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
