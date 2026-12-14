@@ -49,7 +49,21 @@ public sealed partial class BattleEngine
                 command.Messages);
         }
 
-        var resolvedSkill = _legendSkillResolver.Resolve(_legendSkillsProvider(skill.Id), skill, _random);
+        Dictionary<string, int>? activeBuffLevels = null;
+        if (unit.Buffs.Count > 0)
+        {
+            activeBuffLevels = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var activeBuff in unit.Buffs)
+            {
+                if (!activeBuffLevels.TryGetValue(activeBuff.Definition.Id, out var currentLevel) ||
+                    activeBuff.Level > currentLevel)
+                {
+                    activeBuffLevels[activeBuff.Definition.Id] = activeBuff.Level;
+                }
+            }
+        }
+
+        var resolvedSkill = _legendSkillResolver.Resolve(_legendSkillsProvider(skill.Id), skill, _random, activeBuffLevels);
         var resolvedSpecialSkill = resolvedSkill as SpecialSkillInstance;
         var skillCastInfo = BattleSkillCastInfo.Create(skill, resolvedSkill);
 

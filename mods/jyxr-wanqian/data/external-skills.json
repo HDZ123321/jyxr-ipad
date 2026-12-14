@@ -22927,7 +22927,14 @@
     "powerStep": 0.75,
     "animation": "long3",
     "audio": "音效.破空钝器",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "降龙真气",
+        "level": 1,
+        "duration": 4,
+        "chance": 65
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [
       {
@@ -24659,7 +24666,14 @@
     "powerStep": 0.55,
     "animation": "pilihuo",
     "audio": "音效.威猛利器2",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "浪子剑气",
+        "level": 3,
+        "duration": 4,
+        "chance": 70
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [
       {
@@ -25519,7 +25533,14 @@
     "powerStep": 0.8,
     "animation": "luoxing_purple",
     "audio": "音效.威猛利器2",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "封印之箭",
+        "level": 1,
+        "duration": 4,
+        "chance": 80
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [],
     "affixes": [
@@ -30465,7 +30486,14 @@
     "powerStep": 0.7,
     "animation": "biaoxue",
     "audio": "音效.拳3",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "无影神拳",
+        "level": 2,
+        "duration": 4,
+        "chance": 80
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [
       {
@@ -30590,7 +30618,14 @@
     "powerStep": 0.7,
     "animation": "baozha5",
     "audio": "音效.拳2",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "天霜劲",
+        "level": 10,
+        "duration": 4,
+        "chance": 60
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [],
     "affixes": [
@@ -30692,7 +30727,14 @@
     "powerStep": 0.7,
     "animation": "dabiaoxue",
     "audio": "音效.暗器1",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "云无相",
+        "level": 10,
+        "duration": 4,
+        "chance": 60
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [],
     "affixes": [
@@ -30794,7 +30836,14 @@
     "powerStep": 0.7,
     "animation": "long3",
     "audio": "音效.打雷",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "风无形",
+        "level": 10,
+        "duration": 4,
+        "chance": 60
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [],
     "affixes": [
@@ -31657,7 +31706,14 @@
     "powerStep": 0.8,
     "animation": "hua",
     "audio": "音效.利器4",
-    "buffs": [],
+    "buffs": [
+      {
+        "id": "青龙偃月刀",
+        "level": 2,
+        "duration": 4,
+        "chance": 80
+      }
+    ],
     "levelOverrides": [],
     "formSkills": [
       {

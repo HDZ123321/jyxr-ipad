@@ -14,6 +14,8 @@ public partial class BattleUnitView : Node2D
 	private static readonly Color RagePipColor = new(1f, 0.78f, 0.1f, 1f);
 	private static readonly Color EnemyNameColor = Colors.Red;
 
+	private Node2D _animationSlot = null!;
+	private Vector2 _animationSlotBaseScale = Vector2.One;
 	private Sprite2D _sprite = null!;
 	private Sprite2D _activeArrow = null!;
 	private AnimationPlayer _animationPlayer = null!;
@@ -37,6 +39,8 @@ public partial class BattleUnitView : Node2D
 
 	public override void _Ready()
 	{
+		_animationSlot = GetNode<Node2D>("AnimationSlot");
+		_animationSlotBaseScale = new Vector2(Mathf.Abs(_animationSlot.Scale.X), _animationSlot.Scale.Y);
 		_sprite = GetNode<Sprite2D>("%Sprite");
 		_activeArrow = GetNode<Sprite2D>("%ActiveArrow");
 		_animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
@@ -136,6 +140,7 @@ public partial class BattleUnitView : Node2D
 		}
 
 		_animationLibrary = animationLibrary;
+		_sprite.Scale = Vector2.One;
 		if (animationLibrary is not null)
 		{
 			_animationPlayer.AddAnimationLibrary(LibraryKey, animationLibrary);
@@ -147,7 +152,8 @@ public partial class BattleUnitView : Node2D
 
 	private void SetFacing(BattleFacing facing)
 	{
-		_sprite.Scale = new Vector2(facing == BattleFacing.Right ? 1f : -1f, 1f);
+		var sign = facing == BattleFacing.Right ? 1f : -1f;
+		_animationSlot.Scale = new Vector2(_animationSlotBaseScale.X * sign, _animationSlotBaseScale.Y);
 	}
 
 	private void TravelAnimation(string animationName)

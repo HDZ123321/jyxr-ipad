@@ -56,7 +56,43 @@
     "id": "冥想",
     "name": "冥想",
     "description": "每回合回复内力值",
-    "isDebuff": false
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "add_mp",
+            "target": {
+              "type": "self"
+            },
+            "value": 200
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeRecoveryResolved",
+        "effects": [
+          {
+            "type": "modify_recovery",
+            "op": "increase",
+            "delta": 0.25
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          },
+          {
+            "type": "context_recovery_kind",
+            "kind": "mp"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "刀封印",
@@ -74,19 +110,87 @@
     "id": "剧毒",
     "name": "剧毒",
     "description": "每回合大量掉血，痛哦。",
-    "isDebuff": true
+    "isDebuff": true,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "apply_buff",
+            "target": {
+              "type": "self"
+            },
+            "buffId": "中毒",
+            "level": 10,
+            "duration": 2,
+            "chance": 100
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "source_attack",
+            "op": "more",
+            "delta": 1.0,
+            "deltaPerBuffLevel": 0.05
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_relation",
+            "role": "source",
+            "relation": "enemy"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "回气",
     "name": "回气",
     "description": "回复内力。",
-    "isDebuff": false
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "add_mp",
+            "target": {
+              "type": "self"
+            },
+            "value": 150
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "回风",
     "name": "回风",
     "description": "回复生命。",
-    "isDebuff": false
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "add_hp",
+            "target": {
+              "type": "self"
+            },
+            "value": 200
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "圣战",
@@ -374,13 +478,137 @@
     "id": "睡眠",
     "name": "睡眠",
     "description": "睡着了，怒气也会减少，要注意一打就会醒，但被打的时候受到的伤害会加倍。",
-    "isDebuff": true
+    "isDebuff": true,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "set_rage",
+            "target": {
+              "type": "self"
+            },
+            "value": 0
+          },
+          {
+            "type": "custom",
+            "effectId": "drunkenness",
+            "parameters": {
+              "skipChance": 1.0,
+              "rage": 0,
+              "skipReason": "睡眠"
+            }
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 2.0
+          },
+          {
+            "type": "remove_buff",
+            "target": {
+              "type": "self"
+            },
+            "buffId": "睡眠"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          },
+          {
+            "type": "context_unit_relation",
+            "role": "source",
+            "relation": "enemy"
+          }
+        ],
+        "floatText": {
+          "text": "惊醒!",
+          "style": "Harmful"
+        }
+      }
+    ]
   },
   {
     "id": "石化",
     "name": "石化",
     "description": "缓缓僵硬，下回合开始就动不了啦，但受到高额伤害后会打坏石头。同时在石化状态中受到的伤害会减半",
-    "isDebuff": true
+    "isDebuff": true,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "custom",
+            "effectId": "drunkenness",
+            "parameters": {
+              "skipChance": 1.0,
+              "rage": 0,
+              "skipReason": "石化"
+            }
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.5
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          },
+          {
+            "type": "context_unit_relation",
+            "role": "source",
+            "relation": "enemy"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "OnDamageTaken",
+        "effects": [
+          {
+            "type": "remove_buff",
+            "target": {
+              "type": "self"
+            },
+            "buffId": "石化"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "damage_positive"
+          },
+          {
+            "type": "chance",
+            "value": 0.35
+          }
+        ],
+        "floatText": {
+          "text": "碎石解除!",
+          "style": "Normal"
+        }
+      }
+    ]
   },
   {
     "id": "神行",
@@ -441,7 +669,40 @@
     "id": "诅咒",
     "name": "诅咒",
     "description": "每回合自动掉血蓝。",
-    "isDebuff": true
+    "isDebuff": true,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "apply_buff",
+            "target": {
+              "type": "self"
+            },
+            "buffId": "中毒",
+            "level": 7,
+            "duration": 2,
+            "chance": 100
+          },
+          {
+            "type": "apply_buff",
+            "target": {
+              "type": "self"
+            },
+            "buffId": "内伤",
+            "level": 7,
+            "duration": 2,
+            "chance": 100
+          }
+        ]
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "defence",
+        "mulPerLevel": -0.05
+      }
+    ]
   },
   {
     "id": "诸般封印",
@@ -620,6 +881,12 @@
         "type": "buff_level_stat_modifier",
         "stat": "speed",
         "mulPerLevel": 0.08
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "movement",
+        "addBase": 1,
+        "addPerLevel": 0.5
       }
     ]
   },
@@ -632,6 +899,11 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "evasion",
+        "addPerLevel": 0.04
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "speed",
         "mulPerLevel": 0.05
       }
     ]
@@ -646,6 +918,11 @@
         "type": "buff_level_stat_modifier",
         "stat": "attack",
         "mulPerLevel": 0.08
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.05
       }
     ]
   },
@@ -658,7 +935,12 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "defence",
-        "mulPerLevel": 0.1
+        "mulPerLevel": 0.12
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "anti_crit_chance",
+        "addPerLevel": 0.04
       }
     ]
   },
@@ -666,7 +948,43 @@
     "id": "生命恢复",
     "name": "生命恢复",
     "isDebuff": false,
-    "description": "气血滋养，持续恢复生命。"
+    "description": "气血滋养，持续恢复生命。",
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "add_hp",
+            "target": {
+              "type": "self"
+            },
+            "value": 280
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeRecoveryResolved",
+        "effects": [
+          {
+            "type": "modify_recovery",
+            "op": "increase",
+            "delta": 0.2
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          },
+          {
+            "type": "context_recovery_kind",
+            "kind": "hp"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "真气涌动",
@@ -677,7 +995,20 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "attack",
-        "mulPerLevel": 0.05
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "add_mp",
+            "target": {
+              "type": "self"
+            },
+            "value": 160
+          }
+        ]
       }
     ]
   },
@@ -690,7 +1021,12 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "crit_chance",
-        "mulPerLevel": 0.05
+        "addPerLevel": 0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "accuracy",
+        "addPerLevel": 0.04
       }
     ]
   },
@@ -703,7 +1039,33 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "evasion",
-        "mulPerLevel": 0.05
+        "addPerLevel": 0.04
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.0,
+            "deltaPerBuffLevel": 0.06
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          },
+          {
+            "type": "context_skill_name_contains",
+            "values": [
+              "排云",
+              "三分"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -716,7 +1078,33 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "defence",
-        "mulPerLevel": 0.05
+        "mulPerLevel": 0.08
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.0,
+            "deltaPerBuffLevel": 0.06
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          },
+          {
+            "type": "context_skill_name_contains",
+            "values": [
+              "天霜",
+              "三分"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -729,7 +1117,33 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "speed",
-        "mulPerLevel": 0.05
+        "mulPerLevel": 0.08
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.0,
+            "deltaPerBuffLevel": 0.06
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          },
+          {
+            "type": "context_skill_name_contains",
+            "values": [
+              "风神",
+              "三分"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -743,6 +1157,22 @@
         "type": "buff_level_stat_modifier",
         "stat": "defence",
         "mulPerLevel": -0.08
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "apply_buff",
+            "target": {
+              "type": "self"
+            },
+            "buffId": "中毒",
+            "level": 5,
+            "duration": 2,
+            "chance": 100
+          }
+        ]
       }
     ]
   },
@@ -756,6 +1186,11 @@
         "type": "buff_level_stat_modifier",
         "stat": "attack",
         "mulPerLevel": -0.1
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_chance",
+        "addPerLevel": -0.03
       }
     ]
   },
@@ -769,6 +1204,26 @@
         "type": "buff_level_stat_modifier",
         "stat": "defence",
         "mulPerLevel": -0.12
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.0,
+            "deltaPerBuffLevel": 0.05
+          }
+        ],
+        "conditions": [
+          {
+            "type": "context_unit_relation",
+            "role": "source",
+            "relation": "enemy"
+          }
+        ]
       }
     ]
   },
@@ -781,7 +1236,372 @@
       {
         "type": "buff_level_stat_modifier",
         "stat": "anti_crit_chance",
-        "mulPerLevel": -0.05
+        "addPerLevel": -0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "evasion",
+        "addPerLevel": -0.03
+      }
+    ]
+  },
+  {
+    "id": "罗汉伏魔神拳",
+    "name": "罗汉伏魔神拳",
+    "description": "伏魔架势，提升外功攻击与暴击，并可触发罗汉伏魔拳奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "降龙真气",
+    "name": "降龙真气",
+    "description": "降龙真气护体，提升攻击与暴击，并可激发降龙十八掌绝学奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "飞龙在天",
+    "name": "飞龙在天",
+    "description": "飞龙在天架势，大幅提升降龙绝学威力并触发降龙奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.08
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.05
+      }
+    ]
+  },
+  {
+    "id": "石头",
+    "name": "石头",
+    "description": "流氓猜拳架势【石头】，野球拳可派生一石二鸟奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.03
+      }
+    ]
+  },
+  {
+    "id": "布",
+    "name": "布",
+    "description": "流氓猜拳架势【布】，野球拳可派生布不遮身奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.03
+      }
+    ]
+  },
+  {
+    "id": "剪刀",
+    "name": "剪刀",
+    "description": "流氓猜拳架势【剪刀】，野球拳可派生双剪戏水奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.03
+      }
+    ]
+  },
+  {
+    "id": "流氓神拳",
+    "name": "流氓神拳",
+    "description": "流氓神拳真意爆发，野球拳可派生流氓无敌奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.08
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.05
+      }
+    ]
+  },
+  {
+    "id": "万佛朝宗",
+    "name": "万佛朝宗",
+    "description": "万佛朝宗金身架势，如来神掌可派生九天落佛与万佛朝宗奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.07
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "佛印",
+    "name": "佛印",
+    "description": "观音佛印加持，观世音掌法可派生观音降世.观世神掌奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "岱宗之剑",
+    "name": "岱宗之剑",
+    "description": "岱宗剑意凝聚（2层以上可触发岱宗如何.一击制敌奥义）",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "风火轮",
+    "name": "风火轮",
+    "description": "乾坤风火轮疾驰，火尖枪可触发火舞艳阳奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "赛亚人形态",
+    "name": "赛亚人形态",
+    "description": "超级赛亚人变身形态，龙拳裂破可触发界王拳奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.1
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.06
+      }
+    ]
+  },
+  {
+    "id": "浪子剑气",
+    "name": "浪子剑气",
+    "description": "浪子剑气蓄势（3层以上拔刀斩可触发九头龙闪奥义）",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.05
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "青龙偃月刀",
+    "name": "青龙偃月刀",
+    "description": "青龙刀意蓄积（2层以上青龙偃月刀可触发青龙一刀斩奥义）",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "银河九天",
+    "name": "银河九天",
+    "description": "铁剑银河剑意（2层以上碧落苍穹可触发银河九天奥义）",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "冰之刀",
+    "name": "冰之刀",
+    "description": "寒冰飞刀真意，小冰飞刀可触发例无虚发奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.07
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.05
+      }
+    ]
+  },
+  {
+    "id": "无影神拳",
+    "name": "无影神拳",
+    "description": "无影拳意蓄积（2层以上可触发无影神拳.排山倒海奥义）",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "封印之箭",
+    "name": "封印之箭",
+    "description": "五魂封印箭意，封印之箭可触发五魂封印奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "金蛇飞舞",
+    "name": "金蛇飞舞",
+    "description": "金蛇剑意流转，金蛇武学可触发金蛇出洞.双蛇飞舞奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
+      }
+    ]
+  },
+  {
+    "id": "金蛇连舞",
+    "name": "金蛇连舞",
+    "description": "金蛇连环剑意，金蛇武学可触发金蛇出洞.双蛇飞舞奥义",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.06
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.04
       }
     ]
   }

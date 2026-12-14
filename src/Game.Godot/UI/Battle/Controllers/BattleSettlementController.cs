@@ -46,6 +46,12 @@ internal sealed class BattleSettlementController(
             {
                 GameRoot.BattleService.ApplyPlayerBattleCarryover(state);
                 GameRoot.BattleService.RecordDefeatedEnemies(state);
+                var battleDef = GameRoot.ContentRepository.TryGetBattle(request.BattleId, out var def) ? def : null;
+                if (battleDef?.TrainingMode == true)
+                {
+                    GameRoot.BattleService.RestorePartyBattleResources();
+                }
+
                 if (isWin)
                 {
                     settlement = GameRoot.BattleService.PreviewVictorySettlement(state, request);

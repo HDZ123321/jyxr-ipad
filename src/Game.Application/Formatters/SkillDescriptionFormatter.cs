@@ -190,6 +190,12 @@ public static class SkillDescriptionFormatter
                     FormatTargetedEffectCn($"怒气设为 {setRage.Value}", setRage.Target),
                 SetActionGaugeBattleEffectDefinition setActionGauge =>
                     FormatTargetedEffectCn($"行动值设为 {setActionGauge.Value}", setActionGauge.Target),
+                AddActionGaugeBattleEffectDefinition addActionGauge =>
+                    FormatTargetedEffectCn(
+                        addActionGauge.Value >= 0
+                            ? $"行动值 +{addActionGauge.Value}"
+                            : $"行动值 {addActionGauge.Value}",
+                        addActionGauge.Target),
                 AddHpBattleEffectDefinition addHp =>
                     FormatTargetedEffectCn($"恢复气血 {addHp.Value}", addHp.Target),
                 AddMpBattleEffectDefinition addMp =>
@@ -407,6 +413,10 @@ public static class SkillDescriptionFormatter
                 $"需要特殊技能「{ResolveSpecialSkillName(specialSkill.TargetId, contentRepository)}」",
             RequiredTalentLegendConditionDefinition talent =>
                 $"需要天赋「{ResolveTalentName(talent.TargetId, contentRepository)}」",
+            RequiredBuffLegendConditionDefinition buff =>
+                buff.Level > 0
+                    ? $"需要状态「{(contentRepository.TryGetBuff(buff.TargetId, out var buffDef) ? buffDef.Name : buff.TargetId)}」达到{buff.Level}级"
+                    : $"需要状态「{(contentRepository.TryGetBuff(buff.TargetId, out var buffDef2) ? buffDef2.Name : buff.TargetId)}」",
             _ => throw new NotSupportedException($"Unsupported legend condition type '{condition.GetType().Name}'.")
         };
 

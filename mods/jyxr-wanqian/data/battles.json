@@ -137,7 +137,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "南贤居_木头人_战斗",
@@ -229,7 +230,9 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))",
+    "trainingMode": true
   },
   {
     "id": "测试木头人",
@@ -289,7 +292,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "破庙战田青文",
@@ -435,7 +439,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "original_新手地图.接镖劫匪2",
@@ -505,7 +510,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "商家堡.商宝震练功",
@@ -2055,7 +2061,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "绝情谷大厅_战斗1",
@@ -4667,7 +4674,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "arena_沙漠4v4",
@@ -4757,7 +4765,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "arena_血战重阳宫",
@@ -4817,7 +4826,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "arena_三吃一",
@@ -4867,7 +4877,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "张无忌_战斗",
@@ -8553,7 +8564,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "三个冲虚",
@@ -8643,7 +8655,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "坏蛋欧阳克",
@@ -8785,7 +8798,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "向问天衡山",
@@ -9093,7 +9107,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之华山2",
@@ -9303,7 +9318,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之华山3",
@@ -9513,7 +9529,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之全真1",
@@ -9683,7 +9700,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之全真2",
@@ -9893,7 +9911,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之全真3",
@@ -10103,7 +10122,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之嵩山1",
@@ -10273,7 +10293,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之嵩山2",
@@ -10483,7 +10504,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之嵩山3",
@@ -10693,7 +10715,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之血刀1",
@@ -10863,7 +10886,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之血刀2",
@@ -11073,7 +11097,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之血刀3",
@@ -11283,7 +11308,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之古墓1",
@@ -11453,7 +11479,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之古墓2",
@@ -11663,7 +11690,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之古墓3",
@@ -11873,7 +11901,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之大轮1",
@@ -12043,7 +12072,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之大轮2",
@@ -12253,7 +12283,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神之大轮3",
@@ -12463,7 +12494,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神华山1",
@@ -12633,7 +12665,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神华山2",
@@ -12843,7 +12876,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神华山3",
@@ -13053,7 +13087,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神全真1",
@@ -13223,7 +13258,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神全真2",
@@ -13433,7 +13469,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神全真3",
@@ -13643,7 +13680,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神嵩山1",
@@ -13813,7 +13851,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神嵩山2",
@@ -14023,7 +14062,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神嵩山3",
@@ -14233,7 +14273,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神血刀1",
@@ -14403,7 +14444,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神血刀2",
@@ -14613,7 +14655,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神血刀3",
@@ -14823,7 +14866,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神古墓1",
@@ -14993,7 +15037,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神古墓2",
@@ -15203,7 +15248,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神古墓3",
@@ -15413,7 +15459,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神大轮1",
@@ -15583,7 +15630,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神大轮2",
@@ -15793,7 +15841,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神大轮3",
@@ -16003,7 +16052,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神组合1",
@@ -16173,7 +16223,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神组合2",
@@ -16383,7 +16434,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神组合3",
@@ -16593,7 +16645,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神再组1",
@@ -16823,7 +16876,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神再组2",
@@ -17053,7 +17107,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "超神再组3",
@@ -17283,7 +17338,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神华山高手",
@@ -17453,7 +17509,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神全真高手",
@@ -17623,7 +17680,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神嵩山高手",
@@ -17793,7 +17851,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神血刀高手",
@@ -17963,7 +18022,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神古墓高手",
@@ -18133,7 +18193,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "神大轮高手",
@@ -18303,7 +18364,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "惊世超神之战",
@@ -18433,7 +18495,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "侯人英",
@@ -19077,7 +19140,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "青城门人1",
@@ -19139,7 +19203,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "唐无乐2",
@@ -20812,7 +20877,7 @@
           "x": 2,
           "y": 1
         },
-        "team": 1,
+        "team": 2,
         "facing": 1,
         "characterId": "宋远桥",
         "partyIndex": null
@@ -20822,7 +20887,7 @@
           "x": 2,
           "y": 3
         },
-        "team": 1,
+        "team": 2,
         "facing": 1,
         "characterId": "莫声谷",
         "partyIndex": null
@@ -20866,9 +20931,20 @@
         "facing": 0,
         "characterId": null,
         "partyIndex": 2
+      },
+      {
+        "position": {
+          "x": 8,
+          "y": 1
+        },
+        "team": 2,
+        "facing": 2,
+        "characterId": "木头人",
+        "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "武当派_天柱峰之战",
@@ -22944,7 +23020,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山论剑.来吧，把你们统统打倒",
@@ -23054,7 +23131,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山论剑.不怕死的就上吧",
@@ -23164,7 +23242,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山论剑.天下第一战",
@@ -23274,7 +23353,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "白驼山欧阳克_战斗",
@@ -23431,7 +23511,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "岳王墓_战斗",
@@ -23601,7 +23682,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "梅超风_战斗",
@@ -32029,7 +32111,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "连城诀_唐诗山洞.直接杀死狄云",
@@ -32168,7 +32251,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "唐诗山洞狄云等人_战斗",
@@ -32327,7 +32411,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天宁寺_战斗_梅念笙",
@@ -34404,7 +34489,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "山中等级1_战斗",
@@ -34507,7 +34593,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "山中等级2_战斗",
@@ -34610,7 +34697,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "山中等级3_战斗",
@@ -34713,7 +34801,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "雪山中等级0_战斗",
@@ -34836,7 +34925,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "雪山中等级1_战斗",
@@ -34959,7 +35049,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "雪山中等级2_战斗",
@@ -35082,7 +35173,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "雪山中等级3_战斗",
@@ -35205,7 +35297,8 @@
         "model": null,
         "boss": false
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山弟子_战斗",
@@ -35305,7 +35398,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山高手_战斗",
@@ -35405,7 +35499,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "嵩山弟子_战斗",
@@ -35545,7 +35640,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "嵩山高手_战斗",
@@ -35665,7 +35761,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "黑又硬",
@@ -35785,7 +35882,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "莫大_战斗",
@@ -35835,7 +35933,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "周伯通_战斗",
@@ -35895,7 +35994,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "长安一梦_战斗",
@@ -36730,7 +36830,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "真武七截阵_战斗",
@@ -36870,7 +36971,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "武当_真武七截阵_战斗",
@@ -36980,7 +37082,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "武当究极战_战斗",
@@ -37150,7 +37253,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "无量山洞庄子_战斗",
@@ -37572,7 +37676,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠独孤九剑_战斗",
@@ -37682,7 +37787,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠九阴真经_战斗",
@@ -37772,7 +37878,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠斗转星移_战斗",
@@ -37862,7 +37969,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆公孙谷主",
@@ -37892,7 +38000,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆木桑道长",
@@ -37922,7 +38031,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆岳不群",
@@ -37952,7 +38062,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆庄聚贤",
@@ -37982,7 +38093,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆胡一刀",
@@ -38012,7 +38124,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆毒手药王",
@@ -38042,7 +38155,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆周伯通",
@@ -38072,7 +38186,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆一灯大师",
@@ -38102,7 +38217,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆东方不败",
@@ -38132,7 +38248,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆风清扬",
@@ -38162,7 +38279,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆慕容博",
@@ -38192,7 +38310,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "松鼠旅馆无崖子",
@@ -38222,7 +38341,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "古墓叛徒_战斗",
@@ -38740,7 +38860,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "灭门大轮1",
@@ -39423,7 +39544,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "original_山庄风云神秘人",
@@ -40076,7 +40198,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "珍珑棋局_战斗",
@@ -40153,7 +40276,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "序章_战斗十大善人",
@@ -42776,7 +42900,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "袁九变身_战斗",
@@ -42939,7 +43064,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.江湖异人.高手来了！",
@@ -42982,7 +43108,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.江湖异人.四个和尚",
@@ -43052,7 +43179,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.江湖异人.雁门关的雪？血？",
@@ -43127,7 +43255,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.江湖异人.终章",
@@ -43202,7 +43331,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.炼狱.作为炼狱，一开始就应该很难",
@@ -43255,7 +43385,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.炼狱.来吧，小规模的华山论剑",
@@ -43332,7 +43463,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.炼狱.谁才是高手高手高高手",
@@ -43365,7 +43497,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.炼狱.又见血战重阳宫！",
@@ -43434,7 +43567,8 @@
         "model": null,
         "boss": true
       }
-    ]
+    ],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.神之灭.一",
@@ -43564,7 +43698,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.神之灭.二",
@@ -43704,7 +43839,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.神之灭.三",
@@ -43874,7 +44010,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.神之灭.四",
@@ -44054,7 +44191,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.神之灭.五",
@@ -44244,7 +44382,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战一.来吧",
@@ -44374,7 +44513,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战一.继续",
@@ -44544,7 +44684,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战一.终结",
@@ -44734,7 +44875,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战二.来吧",
@@ -44864,7 +45006,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战二.继续",
@@ -45034,7 +45177,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战二.终结",
@@ -45224,7 +45368,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战三.来吧",
@@ -45354,7 +45499,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战三.继续",
@@ -45524,7 +45670,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战三.终结",
@@ -45714,7 +45861,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战四.来吧",
@@ -45844,7 +45992,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战四.继续",
@@ -46014,7 +46163,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战四.终结",
@@ -46204,7 +46354,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战五.来吧",
@@ -46334,7 +46485,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战五.继续",
@@ -46504,7 +46656,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.起源之战五.终结",
@@ -46694,7 +46847,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战五岳之巅.华山开始",
@@ -46804,7 +46958,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战五岳之巅.嵩山继续",
@@ -46914,7 +47069,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战五岳之巅.泰山又来",
@@ -47024,7 +47180,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战五岳之巅.怛山再来",
@@ -47134,7 +47291,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战五岳之巅.衡山已到",
@@ -47244,7 +47402,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战五岳之巅.决战五岳之巅",
@@ -47354,7 +47513,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊世之战.一",
@@ -47484,7 +47644,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊世之战.二",
@@ -47644,7 +47805,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊世之战.三",
@@ -47814,7 +47976,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊世之战.四",
@@ -47994,7 +48157,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊世之战.五",
@@ -48184,7 +48348,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊世之战.六",
@@ -48384,7 +48549,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.决战光明顶",
@@ -48826,7 +48992,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "血战少室山.初战",
@@ -49210,7 +49377,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.猛男健身俱乐部",
@@ -51755,7 +51923,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池降龙十八掌",
@@ -51785,7 +51954,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池夫妻刀法",
@@ -51825,7 +51995,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池胡家刀法",
@@ -51855,7 +52026,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池鸳鸯刀法",
@@ -51885,7 +52057,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池倚天屠龙笔法",
@@ -51915,7 +52088,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池斗转星移",
@@ -51945,7 +52119,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池打狗棒法",
@@ -51975,7 +52150,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池太极剑法",
@@ -52005,7 +52181,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池狂风快剑",
@@ -52035,7 +52212,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "东海剑池独孤九剑",
@@ -52065,7 +52243,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "星宿派毒物1",
@@ -59351,7 +59530,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山论剑.决战",
@@ -59501,7 +59681,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "华山论剑.华山之巅",
@@ -59661,7 +59842,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "方圆之意",
@@ -60123,7 +60305,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.谁是最强猛女？",
@@ -60263,7 +60446,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "大伦龙象昆仑变身之战",
@@ -61762,7 +61946,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "步惊云战雄霸一",
@@ -61835,7 +62020,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "雄霸战剑圣",
@@ -61865,7 +62051,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "主角战独孤鸣",
@@ -65538,7 +65725,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "五周目全真之战",
@@ -65708,7 +65896,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "六周目少林之战",
@@ -65878,7 +66067,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "六周目武当之战",
@@ -66048,7 +66238,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "七周目灵鹫之战",
@@ -66218,7 +66409,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "七周目华山之战",
@@ -66388,7 +66580,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "八周目衡山之战",
@@ -66558,7 +66751,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "八周目恒山之战",
@@ -66728,7 +66922,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "九周目嵩山之战",
@@ -66898,7 +67093,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "九周目泰山之战",
@@ -67068,7 +67264,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "十周目丐帮之战",
@@ -67238,7 +67435,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "十周目峨眉之战",
@@ -67408,7 +67606,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "十一周目日月神教之战",
@@ -67578,7 +67777,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "十一周目古墓之战",
@@ -67748,7 +67948,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊鸿之战.一",
@@ -67918,7 +68119,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊鸿之战.二",
@@ -68108,7 +68310,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊鸿之战.三",
@@ -68298,7 +68501,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊鸿之战.四",
@@ -68488,7 +68692,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊鸿之战.五",
@@ -68678,7 +68883,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.惊鸿之战.六",
@@ -68868,7 +69074,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战一.一",
@@ -69018,7 +69225,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战一.二",
@@ -69208,7 +69416,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战一.三",
@@ -69408,7 +69617,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战二.一",
@@ -69558,7 +69768,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战二.二",
@@ -69748,7 +69959,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战二.三",
@@ -69948,7 +70160,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战三.一",
@@ -70098,7 +70311,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战三.二",
@@ -70288,7 +70502,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战三.三",
@@ -70488,7 +70703,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战四.一",
@@ -70638,7 +70854,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战四.二",
@@ -70828,7 +71045,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.轮回之战四.三",
@@ -71028,7 +71246,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.古墓天绫挑战",
@@ -76692,7 +76911,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.武魄之战二",
@@ -76822,7 +77042,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.方圆的宝库一",
@@ -76942,7 +77163,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.方圆的宝库二",
@@ -77062,7 +77284,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "天关.方圆的宝库三",
@@ -77182,7 +77405,8 @@
         "partyIndex": null
       }
     ],
-    "randomParticipants": []
+    "randomParticipants": [],
+    "setMoneyFormula": "100+$MONEY$*(1+($ROUND$*0.1))"
   },
   {
     "id": "五岳无量人",

@@ -34328,8 +34328,8 @@
     "category": "normal",
     "id": "古墓天绫挑战碎片一",
     "name": "古墓天绫挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34337,14 +34337,19 @@
     "description": "可以和古墓天绫挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.古墓天绫挑战天关合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "古墓天绫挑战碎片二",
     "name": "古墓天绫挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34352,14 +34357,19 @@
     "description": "可以和古墓天绫挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.古墓天绫挑战天关合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "少林之挑战碎片一",
     "name": "少林之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34367,14 +34377,19 @@
     "description": "可以和古墓天绫挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.少林之挑战天关合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "少林之挑战碎片二",
     "name": "少林之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34382,14 +34397,19 @@
     "description": "可以和古墓天绫挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.少林之挑战天关合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "真武之战碎片一",
     "name": "真武之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34397,14 +34417,19 @@
     "description": "可以和真武之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.真武之战天关合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "真武之战碎片二",
     "name": "真武之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34412,14 +34437,19 @@
     "description": "可以和真武之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.真武之战天关合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "灵鹫之战碎片一",
     "name": "灵鹫之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34427,14 +34457,19 @@
     "description": "可以和灵鹫之战碎片二和三合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.灵鹫之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "灵鹫之战碎片二",
     "name": "灵鹫之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34442,14 +34477,19 @@
     "description": "可以和灵鹫之战碎片一和三合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.灵鹫之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "灵鹫之战碎片三",
     "name": "灵鹫之战碎片三",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34457,14 +34497,19 @@
     "description": "可以和灵鹫之战碎片二和一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.灵鹫之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "丐帮之战碎片一",
     "name": "丐帮之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34472,14 +34517,19 @@
     "description": "可以和丐帮之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.丐帮之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "丐帮之战碎片二",
     "name": "丐帮之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34487,14 +34537,19 @@
     "description": "可以和丐帮之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.丐帮之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "御风之战碎片一",
     "name": "御风之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34502,14 +34557,19 @@
     "description": "可以和御风之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.御风之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "御风之战碎片二",
     "name": "御风之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34517,14 +34577,19 @@
     "description": "可以和御风之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.御风之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "大伦之战碎片一",
     "name": "大伦之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34532,14 +34597,19 @@
     "description": "可以和御风之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.大伦之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "大伦之战碎片二",
     "name": "大伦之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34547,14 +34617,19 @@
     "description": "可以和御风之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.大伦之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "华山气宗之战碎片一",
     "name": "华山气宗之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34562,14 +34637,19 @@
     "description": "可以和华山气宗之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.华山气宗之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "华山气宗之战碎片二",
     "name": "华山气宗之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34577,14 +34657,19 @@
     "description": "可以和华山气宗之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.华山气宗之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "华山剑宗之战碎片一",
     "name": "华山剑宗之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34592,14 +34677,19 @@
     "description": "可以和华山剑宗之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.华山剑宗之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "华山剑宗之战碎片二",
     "name": "华山剑宗之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34607,14 +34697,19 @@
     "description": "可以和华山剑宗之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.华山剑宗之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "五岳神剑之战碎片一",
     "name": "五岳神剑之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34622,14 +34717,19 @@
     "description": "可以和五岳神剑之战碎片二，三，四，五合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.五岳神剑之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "五岳神剑之战碎片二",
     "name": "五岳神剑之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34637,14 +34737,19 @@
     "description": "可以和五岳神剑之战碎片一，三，四，五合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.五岳神剑之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "五岳神剑之战碎片三",
     "name": "五岳神剑之战碎片三",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34652,14 +34757,19 @@
     "description": "可以和五岳神剑之战碎片一，二，四，五合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.五岳神剑之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "五岳神剑之战碎片四",
     "name": "五岳神剑之战碎片四",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34667,14 +34777,19 @@
     "description": "可以和五岳神剑之战碎片一，二，三，五合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.五岳神剑之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "五岳神剑之战碎片五",
     "name": "五岳神剑之战碎片五",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34682,14 +34797,19 @@
     "description": "可以和五岳神剑之战碎片一，二，三，四合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.五岳神剑之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "嵩山之战碎片一",
     "name": "嵩山之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34697,14 +34817,19 @@
     "description": "可以嵩山之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.嵩山之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "嵩山之战碎片二",
     "name": "嵩山之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34712,14 +34837,19 @@
     "description": "可以嵩山之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.嵩山之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "镇岳之战碎片一",
     "name": "镇岳之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34727,14 +34857,19 @@
     "description": "可以镇岳之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.镇岳之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "镇岳之战碎片二",
     "name": "镇岳之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34742,14 +34877,19 @@
     "description": "可以镇岳之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.镇岳之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "笑傲江湖之战碎片一",
     "name": "笑傲江湖之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34757,14 +34897,19 @@
     "description": "可以笑傲江湖之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.笑傲江湖之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "笑傲江湖之战碎片二",
     "name": "笑傲江湖之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34772,7 +34917,12 @@
     "description": "可以笑傲江湖之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.笑傲江湖之战合成"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -35108,8 +35258,8 @@
     "category": "normal",
     "id": "诗王争霸赛碎片一",
     "name": "诗王争霸赛碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35117,14 +35267,19 @@
     "description": "可以诗王争霸赛碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.诗王争霸赛合成"
+      }
+    ]
   },
   {
     "category": "normal",
     "id": "诗王争霸赛碎片二",
     "name": "诗王争霸赛碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35132,7 +35287,12 @@
     "description": "可以诗王争霸赛碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.诗王争霸赛合成"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -41024,7 +41184,7 @@
     "id": "天赋洗练书",
     "name": "天赋洗练书",
     "type": "utility",
-    "consumeOnUse": true,
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -41032,7 +41192,12 @@
     "description": "可以移除天赋",
     "picture": "物品.奇门谱",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "tianfuxilian"
+      }
+    ]
   },
   {
     "category": "equipment",
@@ -41049,9 +41214,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41086,9 +41251,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41123,9 +41288,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41160,9 +41325,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41197,9 +41362,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41234,9 +41399,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41271,9 +41436,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41308,9 +41473,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41345,9 +41510,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41382,9 +41547,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41419,9 +41584,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41456,9 +41621,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41493,9 +41658,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41530,9 +41695,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41567,9 +41732,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41604,9 +41769,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41641,9 +41806,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41678,9 +41843,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41715,9 +41880,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41752,9 +41917,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41789,9 +41954,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41826,9 +41991,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41863,9 +42028,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41900,9 +42065,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41937,9 +42102,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -41974,9 +42139,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42011,9 +42176,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42048,9 +42213,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42085,9 +42250,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42122,9 +42287,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42159,9 +42324,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42179,9 +42344,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42199,9 +42364,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42219,9 +42384,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42239,9 +42404,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42259,9 +42424,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42279,9 +42444,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42299,9 +42464,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42319,9 +42484,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42339,9 +42504,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42359,9 +42524,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42379,9 +42544,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42399,9 +42564,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42419,9 +42584,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42439,9 +42604,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": []
   },
   {
@@ -42604,9 +42769,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "grant_talent",
@@ -42629,9 +42794,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "grant_talent",
@@ -42654,9 +42819,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "grant_talent",
@@ -42679,9 +42844,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "grant_talent",
@@ -42704,9 +42869,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "grant_talent",
@@ -42729,9 +42894,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42786,9 +42951,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42843,9 +43008,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42900,9 +43065,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -42957,9 +43122,9 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "accessory"
+      "book"
     ],
-    "slotType": "accessory",
+    "slotType": "book",
     "affixes": [
       {
         "type": "stat_modifier",
@@ -43052,7 +43217,12 @@
     "description": "用于洗练装备的外功",
     "picture": "物品.血炼石",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "外功洗练重置"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43067,7 +43237,12 @@
     "description": "用于洗练装备的内功",
     "picture": "物品.血炼石",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "内功洗练重置"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43082,7 +43257,12 @@
     "description": "用于洗练装备的奥义",
     "picture": "物品.血炼石",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "奥义洗练重置"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43117,7 +43297,12 @@
     "description": "换模型",
     "picture": "物品.露比",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片（露比）"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43132,7 +43317,12 @@
     "description": "换头像",
     "picture": "头像.主角一号",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片（测试）"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43147,7 +43337,12 @@
     "description": "换头像",
     "picture": "头像.主角一号",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像.主角一号"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43825,7 +44020,12 @@
     "description": "批量嗑药",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_一键嗑药"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43840,7 +44040,12 @@
     "description": "换模型",
     "picture": "模型.老1",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片1"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43855,7 +44060,12 @@
     "description": "换模型",
     "picture": "模型.老2",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片2"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43870,7 +44080,12 @@
     "description": "换模型",
     "picture": "模型.老3",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片3"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43885,7 +44100,12 @@
     "description": "换模型",
     "picture": "模型.老4",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片4"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43900,7 +44120,12 @@
     "description": "换模型",
     "picture": "模型.老5",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片5"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43915,7 +44140,12 @@
     "description": "换模型",
     "picture": "模型.老6",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片6"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43930,7 +44160,12 @@
     "description": "换模型",
     "picture": "模型.老7",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片7"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43945,7 +44180,12 @@
     "description": "换模型",
     "picture": "模型.老8",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片8"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43960,7 +44200,12 @@
     "description": "换模型",
     "picture": "模型.老9",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片9"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43975,7 +44220,12 @@
     "description": "换模型",
     "picture": "模型.老10",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片10"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -43990,7 +44240,12 @@
     "description": "换模型",
     "picture": "模型.老11",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片11"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44005,7 +44260,12 @@
     "description": "换模型",
     "picture": "模型.老12",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片12"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44020,7 +44280,12 @@
     "description": "换模型",
     "picture": "模型.老13",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片13"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44035,7 +44300,12 @@
     "description": "换模型",
     "picture": "模型.老14",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片14"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44050,7 +44320,12 @@
     "description": "换模型",
     "picture": "模型.老15",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片15"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44065,7 +44340,12 @@
     "description": "换模型",
     "picture": "模型.老16",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片16"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44080,7 +44360,12 @@
     "description": "换模型",
     "picture": "模型.老17",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片17"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44095,7 +44380,12 @@
     "description": "换模型",
     "picture": "模型.老18",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片18"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44110,7 +44400,12 @@
     "description": "换模型",
     "picture": "模型.老19",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片19"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44125,7 +44420,12 @@
     "description": "换模型",
     "picture": "模型.老20",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片20"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44140,7 +44440,12 @@
     "description": "换模型",
     "picture": "模型.老21",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片21"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44155,7 +44460,12 @@
     "description": "换模型",
     "picture": "模型.老22",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片22"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44170,7 +44480,12 @@
     "description": "换模型",
     "picture": "模型.老23",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片23"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44185,7 +44500,12 @@
     "description": "换模型",
     "picture": "模型.老24",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片24"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44200,7 +44520,12 @@
     "description": "换模型",
     "picture": "模型.老25",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片25"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44215,7 +44540,12 @@
     "description": "换模型",
     "picture": "模型.老26",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片26"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44230,7 +44560,12 @@
     "description": "换模型",
     "picture": "模型.老27",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片27"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44245,7 +44580,12 @@
     "description": "换模型",
     "picture": "模型.头像1",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片28"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44260,7 +44600,12 @@
     "description": "换模型",
     "picture": "模型.头像2",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片29"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44275,7 +44620,12 @@
     "description": "换模型",
     "picture": "模型.头像3",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片30"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44290,7 +44640,12 @@
     "description": "换模型",
     "picture": "模型.头像4",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片31"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44305,7 +44660,12 @@
     "description": "换模型",
     "picture": "模型.头像5",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片32"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44320,7 +44680,12 @@
     "description": "换模型",
     "picture": "模型.头像6",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片33"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44335,7 +44700,12 @@
     "description": "换模型",
     "picture": "模型.头像7",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片34"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44350,7 +44720,12 @@
     "description": "换模型",
     "picture": "模型.头像8",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片35"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44365,7 +44740,12 @@
     "description": "换模型",
     "picture": "模型.头像9",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片36"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44380,7 +44760,12 @@
     "description": "换模型",
     "picture": "模型.头像10",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片37"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44395,7 +44780,12 @@
     "description": "换模型",
     "picture": "模型.头像11",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片38"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44410,7 +44800,12 @@
     "description": "换模型",
     "picture": "模型.头像12",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片39"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44425,7 +44820,12 @@
     "description": "换模型",
     "picture": "模型.头像13",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片40"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44440,7 +44840,12 @@
     "description": "换模型",
     "picture": "模型.头像14",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片41"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44455,7 +44860,12 @@
     "description": "换模型",
     "picture": "模型.头像15",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片42"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44470,7 +44880,12 @@
     "description": "换模型",
     "picture": "模型.头像16",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片43"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44485,7 +44900,12 @@
     "description": "换模型",
     "picture": "模型.头像17",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片44"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44500,7 +44920,12 @@
     "description": "换模型",
     "picture": "模型.头像18",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片45"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44515,7 +44940,12 @@
     "description": "换模型",
     "picture": "模型.头像19",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片46"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44530,7 +44960,12 @@
     "description": "换模型",
     "picture": "模型.头像20",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片47"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44545,7 +44980,12 @@
     "description": "换模型",
     "picture": "模型.头像21",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片48"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44560,7 +45000,12 @@
     "description": "换模型",
     "picture": "模型.头像22",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片49"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44575,7 +45020,12 @@
     "description": "换模型",
     "picture": "模型.头像23",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片50"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44590,7 +45040,12 @@
     "description": "换模型",
     "picture": "模型.头像24",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片51"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44605,7 +45060,12 @@
     "description": "换模型",
     "picture": "模型.头像25",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片52"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44620,7 +45080,12 @@
     "description": "换模型",
     "picture": "模型.头像26",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片53"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44635,7 +45100,12 @@
     "description": "换模型",
     "picture": "模型.头像27",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片54"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44650,7 +45120,12 @@
     "description": "换模型",
     "picture": "模型.头像28",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片55"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44665,7 +45140,12 @@
     "description": "换模型",
     "picture": "模型.头像29",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片56"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44680,7 +45160,12 @@
     "description": "换模型",
     "picture": "模型.头像30",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片57"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44695,7 +45180,12 @@
     "description": "换模型",
     "picture": "模型.头像31",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片58"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44710,7 +45200,12 @@
     "description": "换模型",
     "picture": "模型.头像32",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片59"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44725,7 +45220,12 @@
     "description": "换模型",
     "picture": "模型.头像33",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片60"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44740,7 +45240,12 @@
     "description": "换模型",
     "picture": "模型.头像34",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片61"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44755,7 +45260,12 @@
     "description": "换模型",
     "picture": "模型.头像35",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片62"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44770,7 +45280,12 @@
     "description": "换模型",
     "picture": "模型.头像36",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片63"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44785,7 +45300,12 @@
     "description": "换模型",
     "picture": "模型.头像37",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片64"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44800,7 +45320,12 @@
     "description": "换模型",
     "picture": "模型.头像38",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片65"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44815,7 +45340,12 @@
     "description": "换模型",
     "picture": "模型.头像39",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片66"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44830,7 +45360,12 @@
     "description": "换模型",
     "picture": "模型.头像40",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片67"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44845,7 +45380,12 @@
     "description": "换模型",
     "picture": "新模型.头像1",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片68"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44860,7 +45400,12 @@
     "description": "换模型",
     "picture": "新模型.头像2",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片69"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44875,7 +45420,12 @@
     "description": "换模型",
     "picture": "新模型.头像3",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片70"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44890,7 +45440,12 @@
     "description": "换模型",
     "picture": "新模型.头像4",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片71"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44905,7 +45460,12 @@
     "description": "换模型",
     "picture": "新模型.头像5",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片72"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44920,7 +45480,12 @@
     "description": "换模型",
     "picture": "新模型.头像6",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片73"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44935,7 +45500,12 @@
     "description": "换模型",
     "picture": "新模型.头像7",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片74"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44950,7 +45520,12 @@
     "description": "换模型",
     "picture": "新模型.头像8",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片75"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44965,7 +45540,12 @@
     "description": "换模型",
     "picture": "新模型.头像9",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片76"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44980,7 +45560,12 @@
     "description": "换模型",
     "picture": "新模型.头像10",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片77"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -44995,7 +45580,12 @@
     "description": "换模型",
     "picture": "新模型.头像11",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片78"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45010,7 +45600,12 @@
     "description": "换模型",
     "picture": "新模型.头像12",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片79"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45025,7 +45620,12 @@
     "description": "换模型",
     "picture": "新模型.头像13",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片80"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45040,7 +45640,12 @@
     "description": "换模型",
     "picture": "新模型.头像14",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片81"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45055,7 +45660,12 @@
     "description": "换模型",
     "picture": "新模型.头像15",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片82"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45070,7 +45680,12 @@
     "description": "换模型",
     "picture": "新模型.头像16",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片83"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45085,7 +45700,12 @@
     "description": "换模型",
     "picture": "新模型.头像17",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片84"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45100,7 +45720,12 @@
     "description": "换模型",
     "picture": "新模型.头像18",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片85"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45115,7 +45740,12 @@
     "description": "换模型",
     "picture": "新模型.头像19",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片86"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45130,7 +45760,12 @@
     "description": "换模型",
     "picture": "新模型.头像20",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片87"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45145,7 +45780,12 @@
     "description": "换模型",
     "picture": "新模型.头像21",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片88"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45160,7 +45800,12 @@
     "description": "换模型",
     "picture": "新模型.头像22",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片89"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45175,7 +45820,12 @@
     "description": "换模型",
     "picture": "新模型.头像23",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片90"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45190,7 +45840,12 @@
     "description": "换模型",
     "picture": "新模型.头像24",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片91"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45205,7 +45860,12 @@
     "description": "换模型",
     "picture": "新模型.头像25",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片92"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45220,7 +45880,12 @@
     "description": "换模型",
     "picture": "新模型.头像26",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片93"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45235,7 +45900,12 @@
     "description": "换模型",
     "picture": "新模型.头像27",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片94"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45250,7 +45920,12 @@
     "description": "换模型",
     "picture": "新模型.露比",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片95"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45265,7 +45940,12 @@
     "description": "换模型",
     "picture": "新模型.薇斯",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片96"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45280,7 +45960,12 @@
     "description": "换模型",
     "picture": "新模型.樱",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片97"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45295,7 +45980,12 @@
     "description": "换模型",
     "picture": "新模型.王白龙",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换装_模型卡片98"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45310,7 +46000,12 @@
     "description": "换头像",
     "picture": "头像.头像1",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片1"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45325,7 +46020,12 @@
     "description": "换头像",
     "picture": "头像.头像2",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片2"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45340,7 +46040,12 @@
     "description": "换头像",
     "picture": "头像.头像3",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片3"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45355,7 +46060,12 @@
     "description": "换头像",
     "picture": "头像.头像4",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片4"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45370,7 +46080,12 @@
     "description": "换头像",
     "picture": "头像.头像5",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片5"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45385,7 +46100,12 @@
     "description": "换头像",
     "picture": "头像.头像6",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片6"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45400,7 +46120,12 @@
     "description": "换头像",
     "picture": "头像.头像7",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片7"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45415,7 +46140,12 @@
     "description": "换头像",
     "picture": "头像.头像8",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片8"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45430,7 +46160,12 @@
     "description": "换头像",
     "picture": "头像.头像9",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片9"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45445,7 +46180,12 @@
     "description": "换头像",
     "picture": "头像.头像10",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片10"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45460,7 +46200,12 @@
     "description": "换头像",
     "picture": "头像.头像11",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片11"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45475,7 +46220,12 @@
     "description": "换头像",
     "picture": "头像.头像12",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片12"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45490,7 +46240,12 @@
     "description": "换头像",
     "picture": "头像.头像13",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片13"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45505,7 +46260,12 @@
     "description": "换头像",
     "picture": "头像.头像14",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片14"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45520,7 +46280,12 @@
     "description": "换头像",
     "picture": "头像.头像15",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片15"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45535,7 +46300,12 @@
     "description": "换头像",
     "picture": "头像.头像16",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片16"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45550,7 +46320,12 @@
     "description": "换头像",
     "picture": "头像.头像17",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片17"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45565,7 +46340,12 @@
     "description": "换头像",
     "picture": "头像.头像18",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片18"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45580,7 +46360,12 @@
     "description": "换头像",
     "picture": "头像.头像19",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片19"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45595,7 +46380,12 @@
     "description": "换头像",
     "picture": "头像.头像20",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片20"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45610,7 +46400,12 @@
     "description": "换头像",
     "picture": "头像.头像21",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片21"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45625,7 +46420,12 @@
     "description": "换头像",
     "picture": "头像.头像22",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片22"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45640,7 +46440,12 @@
     "description": "换头像",
     "picture": "头像.头像23",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片23"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45655,7 +46460,12 @@
     "description": "换头像",
     "picture": "头像.头像24",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片24"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45670,7 +46480,12 @@
     "description": "换头像",
     "picture": "头像.头像25",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片25"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45685,7 +46500,12 @@
     "description": "换头像",
     "picture": "头像.头像26",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片26"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45700,7 +46520,12 @@
     "description": "换头像",
     "picture": "头像.头像27",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片27"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45715,7 +46540,12 @@
     "description": "换头像",
     "picture": "头像.头像28",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片28"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45730,7 +46560,12 @@
     "description": "换头像",
     "picture": "头像.头像29",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片29"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45745,7 +46580,12 @@
     "description": "换头像",
     "picture": "头像.头像30",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片30"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45760,7 +46600,12 @@
     "description": "换头像",
     "picture": "头像.头像31",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片31"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45775,7 +46620,12 @@
     "description": "换头像",
     "picture": "头像.头像32",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片32"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45790,7 +46640,12 @@
     "description": "换头像",
     "picture": "头像.头像33",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片33"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45805,7 +46660,12 @@
     "description": "换头像",
     "picture": "头像.头像34",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片34"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45820,7 +46680,12 @@
     "description": "换头像",
     "picture": "头像.头像35",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片35"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45835,7 +46700,12 @@
     "description": "换头像",
     "picture": "头像.头像36",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片36"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45850,7 +46720,12 @@
     "description": "换头像",
     "picture": "头像.头像37",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片37"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45865,7 +46740,12 @@
     "description": "换头像",
     "picture": "头像.头像38",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片38"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45880,7 +46760,12 @@
     "description": "换头像",
     "picture": "头像.头像39",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片39"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45895,7 +46780,12 @@
     "description": "换头像",
     "picture": "头像.头像40",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片40"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45910,7 +46800,12 @@
     "description": "换头像",
     "picture": "头像.头像41",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片41"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45925,7 +46820,12 @@
     "description": "换头像",
     "picture": "头像.头像42",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片42"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45940,7 +46840,12 @@
     "description": "换头像",
     "picture": "头像.头像43",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片43"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45955,7 +46860,12 @@
     "description": "换头像",
     "picture": "头像.头像44",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片44"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45970,7 +46880,12 @@
     "description": "换头像",
     "picture": "头像.头像45",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片45"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -45985,7 +46900,12 @@
     "description": "换头像",
     "picture": "头像.头像46",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片46"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46000,7 +46920,12 @@
     "description": "换头像",
     "picture": "头像.头像47",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片47"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46015,7 +46940,12 @@
     "description": "换头像",
     "picture": "头像.头像48",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片48"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46030,7 +46960,12 @@
     "description": "换头像",
     "picture": "头像.头像49",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片49"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46045,7 +46980,12 @@
     "description": "换头像",
     "picture": "头像.头像50",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片50"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46060,7 +47000,12 @@
     "description": "换头像",
     "picture": "头像.头像51",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片51"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46075,7 +47020,12 @@
     "description": "换头像",
     "picture": "头像.头像52",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片52"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46090,7 +47040,12 @@
     "description": "换头像",
     "picture": "头像.头像53",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片53"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46105,7 +47060,12 @@
     "description": "换头像",
     "picture": "头像.头像54",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片54"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46120,7 +47080,12 @@
     "description": "换头像",
     "picture": "头像.头像55",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片55"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46135,7 +47100,12 @@
     "description": "换头像",
     "picture": "头像.头像56",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片56"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46150,7 +47120,12 @@
     "description": "换头像",
     "picture": "头像.头像57",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片57"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46165,7 +47140,12 @@
     "description": "换头像",
     "picture": "头像.头像58",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片58"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46180,7 +47160,12 @@
     "description": "换头像",
     "picture": "头像.头像59",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片59"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46195,7 +47180,12 @@
     "description": "换头像",
     "picture": "头像.头像60",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片60"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46210,7 +47200,12 @@
     "description": "换头像",
     "picture": "头像.头像61",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片61"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46225,7 +47220,12 @@
     "description": "换头像",
     "picture": "头像.头像62",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片62"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46240,7 +47240,12 @@
     "description": "换头像",
     "picture": "头像.头像63",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片63"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46255,7 +47260,12 @@
     "description": "换头像",
     "picture": "头像.头像64",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片64"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46270,7 +47280,12 @@
     "description": "换头像",
     "picture": "头像.头像65",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片65"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46285,7 +47300,12 @@
     "description": "换头像",
     "picture": "头像.头像66",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片66"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46300,7 +47320,12 @@
     "description": "换头像",
     "picture": "头像.头像67",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片67"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46315,7 +47340,12 @@
     "description": "换头像",
     "picture": "头像.头像68",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片68"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46330,7 +47360,12 @@
     "description": "换头像",
     "picture": "头像.头像69",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片69"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46345,7 +47380,12 @@
     "description": "换头像",
     "picture": "头像.头像70",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片70"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46360,7 +47400,12 @@
     "description": "换头像",
     "picture": "头像.头像71",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片71"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46375,7 +47420,12 @@
     "description": "换头像",
     "picture": "头像.头像72",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片72"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46390,7 +47440,12 @@
     "description": "换头像",
     "picture": "头像.头像73",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片73"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46405,7 +47460,12 @@
     "description": "换头像",
     "picture": "头像.头像74",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片74"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46420,7 +47480,12 @@
     "description": "换头像",
     "picture": "头像.头像75",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片75"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46435,7 +47500,12 @@
     "description": "换头像",
     "picture": "头像.头像76",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片76"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46450,7 +47520,12 @@
     "description": "换头像",
     "picture": "头像.头像77",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片77"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46465,7 +47540,12 @@
     "description": "换头像",
     "picture": "头像.头像78",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片78"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46480,7 +47560,12 @@
     "description": "换头像",
     "picture": "头像.头像79",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片79"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46495,7 +47580,12 @@
     "description": "换头像",
     "picture": "头像.头像80",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片80"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46510,7 +47600,12 @@
     "description": "换头像",
     "picture": "头像.头像81",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片81"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46525,7 +47620,12 @@
     "description": "换头像",
     "picture": "头像.头像82",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片82"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46540,7 +47640,12 @@
     "description": "换头像",
     "picture": "头像.头像83",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片83"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46555,7 +47660,12 @@
     "description": "换头像",
     "picture": "头像.头像84",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片84"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46570,7 +47680,12 @@
     "description": "换头像",
     "picture": "头像.头像85",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片85"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46585,7 +47700,12 @@
     "description": "换头像",
     "picture": "头像.头像86",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片86"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46600,7 +47720,12 @@
     "description": "换头像",
     "picture": "头像.头像87",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片87"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46615,7 +47740,12 @@
     "description": "换头像",
     "picture": "头像.头像88",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片88"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46630,7 +47760,12 @@
     "description": "换头像",
     "picture": "头像.头像89",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片89"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46645,7 +47780,12 @@
     "description": "换头像",
     "picture": "头像.头像90",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片90"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46660,7 +47800,12 @@
     "description": "换头像",
     "picture": "头像.头像91",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片91"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46675,7 +47820,12 @@
     "description": "换头像",
     "picture": "头像.头像92",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片92"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46690,7 +47840,12 @@
     "description": "换头像",
     "picture": "头像.头像93",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片93"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46705,7 +47860,12 @@
     "description": "换头像",
     "picture": "头像.头像94",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片94"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46720,7 +47880,12 @@
     "description": "换头像",
     "picture": "头像.头像95",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片95"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46735,7 +47900,12 @@
     "description": "换头像",
     "picture": "头像.头像96",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片96"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46750,7 +47920,12 @@
     "description": "换头像",
     "picture": "头像.头像97",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片97"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46765,7 +47940,12 @@
     "description": "换头像",
     "picture": "头像.头像98",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片98"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46780,7 +47960,12 @@
     "description": "换头像",
     "picture": "头像.头像99",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片99"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46795,7 +47980,12 @@
     "description": "换头像",
     "picture": "头像.头像100",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片100"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46810,7 +48000,12 @@
     "description": "换头像",
     "picture": "头像.头像101",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片101"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46825,7 +48020,12 @@
     "description": "换头像",
     "picture": "头像.头像102",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片102"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46840,7 +48040,12 @@
     "description": "换头像",
     "picture": "头像.头像103",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片103"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46855,7 +48060,12 @@
     "description": "换头像",
     "picture": "头像.头像104",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片104"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46870,7 +48080,12 @@
     "description": "换头像",
     "picture": "头像.头像105",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片105"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46885,7 +48100,12 @@
     "description": "换头像",
     "picture": "头像.头像106",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片106"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46900,7 +48120,12 @@
     "description": "换头像",
     "picture": "头像.头像107",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片107"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46915,7 +48140,12 @@
     "description": "换头像",
     "picture": "头像.头像108",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片108"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46930,7 +48160,12 @@
     "description": "换头像",
     "picture": "头像.头像109",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片109"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46945,7 +48180,12 @@
     "description": "换头像",
     "picture": "头像.头像110",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片110"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46960,7 +48200,12 @@
     "description": "换头像",
     "picture": "头像.头像111",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片111"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46975,7 +48220,12 @@
     "description": "换头像",
     "picture": "头像.头像112",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片112"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -46990,7 +48240,12 @@
     "description": "换头像",
     "picture": "头像.头像113",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片113"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47005,7 +48260,12 @@
     "description": "换头像",
     "picture": "头像.头像114",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片114"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47020,7 +48280,12 @@
     "description": "换头像",
     "picture": "头像.头像115",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片115"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47035,7 +48300,12 @@
     "description": "换头像",
     "picture": "头像.头像116",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片116"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47050,7 +48320,12 @@
     "description": "换头像",
     "picture": "头像.头像117",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片117"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47065,7 +48340,12 @@
     "description": "换头像",
     "picture": "头像.头像118",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片118"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47080,7 +48360,12 @@
     "description": "换头像",
     "picture": "头像.头像119",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片119"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47095,7 +48380,12 @@
     "description": "换头像",
     "picture": "头像.头像120",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片120"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47110,7 +48400,12 @@
     "description": "换头像",
     "picture": "头像.头像121",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片121"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47125,7 +48420,12 @@
     "description": "换头像",
     "picture": "头像.头像122",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片122"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47140,7 +48440,12 @@
     "description": "换头像",
     "picture": "头像.头像123",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片123"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47155,7 +48460,12 @@
     "description": "换头像",
     "picture": "头像.头像124",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片124"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47170,7 +48480,12 @@
     "description": "换头像",
     "picture": "头像.头像125",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片125"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47185,7 +48500,12 @@
     "description": "换头像",
     "picture": "头像.头像126",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片126"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47200,7 +48520,12 @@
     "description": "换头像",
     "picture": "头像.头像127",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片127"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47215,7 +48540,12 @@
     "description": "换头像",
     "picture": "头像.头像128",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片128"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47230,7 +48560,12 @@
     "description": "换头像",
     "picture": "头像.头像129",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片129"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47245,7 +48580,12 @@
     "description": "换头像",
     "picture": "头像.头像130",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片130"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47260,7 +48600,12 @@
     "description": "换头像",
     "picture": "头像.头像131",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片131"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47275,7 +48620,12 @@
     "description": "换头像",
     "picture": "头像.头像132",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片132"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47290,7 +48640,12 @@
     "description": "换头像",
     "picture": "头像.头像133",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片133"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47305,7 +48660,12 @@
     "description": "换头像",
     "picture": "头像.头像134",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片134"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47320,7 +48680,12 @@
     "description": "换头像",
     "picture": "头像.头像135",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片135"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47335,7 +48700,12 @@
     "description": "换头像",
     "picture": "头像.头像136",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片136"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47350,7 +48720,12 @@
     "description": "换头像",
     "picture": "头像.头像137",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片137"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47365,7 +48740,12 @@
     "description": "换头像",
     "picture": "头像.头像138",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片138"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47380,7 +48760,12 @@
     "description": "换头像",
     "picture": "头像.头像139",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片139"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47395,7 +48780,12 @@
     "description": "换头像",
     "picture": "头像.头像140",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片140"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47410,7 +48800,12 @@
     "description": "换头像",
     "picture": "头像.头像141",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片141"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47425,7 +48820,12 @@
     "description": "换头像",
     "picture": "头像.头像142",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片142"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47440,7 +48840,12 @@
     "description": "换头像",
     "picture": "头像.头像143",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片143"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47455,7 +48860,12 @@
     "description": "换头像",
     "picture": "头像.头像144",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片144"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47470,7 +48880,12 @@
     "description": "换头像",
     "picture": "头像.头像145",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片145"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47485,7 +48900,12 @@
     "description": "换头像",
     "picture": "头像.头像146",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片146"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47500,7 +48920,12 @@
     "description": "换头像",
     "picture": "头像.头像147",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片147"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47515,7 +48940,12 @@
     "description": "换头像",
     "picture": "头像.头像148",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片148"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47530,7 +48960,12 @@
     "description": "换头像",
     "picture": "头像.头像149",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片149"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47545,7 +48980,12 @@
     "description": "换头像",
     "picture": "头像.头像150",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片150"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47560,7 +49000,12 @@
     "description": "换头像",
     "picture": "头像.头像151",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片151"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47575,7 +49020,12 @@
     "description": "换头像",
     "picture": "头像.头像152",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片152"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47590,7 +49040,12 @@
     "description": "换头像",
     "picture": "头像.头像153",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片153"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47605,7 +49060,12 @@
     "description": "换头像",
     "picture": "头像.头像154",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片154"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47620,7 +49080,12 @@
     "description": "换头像",
     "picture": "头像.头像155",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片155"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47635,7 +49100,12 @@
     "description": "换头像",
     "picture": "头像.头像156",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片156"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47650,7 +49120,12 @@
     "description": "换头像",
     "picture": "头像.头像157",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片157"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47665,7 +49140,12 @@
     "description": "换头像",
     "picture": "头像.头像158",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片158"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47680,7 +49160,12 @@
     "description": "换头像",
     "picture": "头像.头像159",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片159"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47695,7 +49180,12 @@
     "description": "换头像",
     "picture": "头像.头像160",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片160"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47710,7 +49200,12 @@
     "description": "换头像",
     "picture": "头像.头像161",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片161"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47725,7 +49220,12 @@
     "description": "换头像",
     "picture": "头像.头像162",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片162"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47740,7 +49240,12 @@
     "description": "换头像",
     "picture": "头像.头像163",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片163"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47755,7 +49260,12 @@
     "description": "换头像",
     "picture": "头像.头像164",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片164"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47770,7 +49280,12 @@
     "description": "换头像",
     "picture": "头像.头像165",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_换头像_头像卡片165"
+      }
+    ]
   },
   {
     "category": "normal",
@@ -47793,64 +49308,232 @@
     ]
   },
   {
-    "category": "normal",
+    "category": "equipment",
     "id": "拳霸",
     "name": "拳霸",
-    "type": "utility",
+    "type": "equipment",
+    "slotType": "title",
     "consumeOnUse": false,
     "level": 6,
     "price": 1,
     "cooldown": 0,
     "canDrop": false,
-    "description": "拳霸",
+    "description": "【称号】拳霸天下，装备于称号栏：拳掌+40、攻击+150、暴击率+8%、暴击伤害+15%，并附带拳掌增益天赋。",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "title"
+    ],
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "quanzhang",
+        "value": {
+          "op": "add",
+          "delta": 40
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "attack",
+        "value": {
+          "op": "add",
+          "delta": 150
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_chance",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_mult",
+        "value": {
+          "op": "add",
+          "delta": 0.15
+        }
+      },
+      {
+        "type": "grant_talent",
+        "talentId": "拳掌增益"
+      }
+    ]
   },
   {
-    "category": "normal",
+    "category": "equipment",
     "id": "剑仙",
     "name": "剑仙",
-    "type": "utility",
+    "type": "equipment",
+    "slotType": "title",
     "consumeOnUse": false,
     "level": 6,
     "price": 1,
     "cooldown": 0,
     "canDrop": false,
-    "description": "剑仙",
+    "description": "【称号】一代剑仙，装备于称号栏：剑法+40、攻击+150、暴击率+8%、暴击伤害+15%，并附带剑法增益天赋。",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "title"
+    ],
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "jianfa",
+        "value": {
+          "op": "add",
+          "delta": 40
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "attack",
+        "value": {
+          "op": "add",
+          "delta": 150
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_chance",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_mult",
+        "value": {
+          "op": "add",
+          "delta": 0.15
+        }
+      },
+      {
+        "type": "grant_talent",
+        "talentId": "剑法增益"
+      }
+    ]
   },
   {
-    "category": "normal",
+    "category": "equipment",
     "id": "刀魔",
     "name": "刀魔",
-    "type": "utility",
+    "type": "equipment",
+    "slotType": "title",
     "consumeOnUse": false,
     "level": 6,
     "price": 1,
     "cooldown": 0,
     "canDrop": false,
-    "description": "刀魔",
+    "description": "【称号】无双刀魔，装备于称号栏：刀法+40、攻击+150、暴击率+8%、暴击伤害+15%，并附带刀法增益天赋。",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "title"
+    ],
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "daofa",
+        "value": {
+          "op": "add",
+          "delta": 40
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "attack",
+        "value": {
+          "op": "add",
+          "delta": 150
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_chance",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_mult",
+        "value": {
+          "op": "add",
+          "delta": 0.15
+        }
+      },
+      {
+        "type": "grant_talent",
+        "talentId": "刀法增益"
+      }
+    ]
   },
   {
-    "category": "normal",
+    "category": "equipment",
     "id": "兵圣",
     "name": "兵圣",
-    "type": "utility",
+    "type": "equipment",
+    "slotType": "title",
     "consumeOnUse": false,
     "level": 6,
     "price": 1,
     "cooldown": 0,
     "canDrop": false,
-    "description": "兵圣",
+    "description": "【称号】万兵之圣，装备于称号栏：奇门+40、攻击+150、暴击率+8%、暴击伤害+15%，并附带奇门增益天赋。",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "title"
+    ],
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "qimen",
+        "value": {
+          "op": "add",
+          "delta": 40
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "attack",
+        "value": {
+          "op": "add",
+          "delta": 150
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_chance",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_mult",
+        "value": {
+          "op": "add",
+          "delta": 0.15
+        }
+      },
+      {
+        "type": "grant_talent",
+        "talentId": "奇门增益"
+      }
+    ]
   },
   {
     "category": "equipment",
@@ -47870,7 +49553,56 @@
       "weapon"
     ],
     "slotType": "weapon",
-    "affixes": []
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "attack",
+        "value": {
+          "op": "add",
+          "delta": 120
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "crit_chance",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "jianfa",
+        "value": {
+          "op": "add",
+          "delta": 35
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "daofa",
+        "value": {
+          "op": "add",
+          "delta": 35
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "quanzhang",
+        "value": {
+          "op": "add",
+          "delta": 35
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "qimen",
+        "value": {
+          "op": "add",
+          "delta": 35
+        }
+      }
+    ]
   },
   {
     "category": "equipment",
@@ -47890,7 +49622,32 @@
       "armor"
     ],
     "slotType": "armor",
-    "affixes": []
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "defence",
+        "value": {
+          "op": "add",
+          "delta": 120
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "max_hp",
+        "value": {
+          "op": "add",
+          "delta": 1200
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "anti_crit_chance",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      }
+    ]
   },
   {
     "category": "equipment",
@@ -47910,7 +49667,32 @@
       "accessory"
     ],
     "slotType": "accessory",
-    "affixes": []
+    "affixes": [
+      {
+        "type": "stat_modifier",
+        "stat": "shenfa",
+        "value": {
+          "op": "add",
+          "delta": 40
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "movement",
+        "value": {
+          "op": "add",
+          "delta": 1
+        }
+      },
+      {
+        "type": "stat_modifier",
+        "stat": "evasion",
+        "value": {
+          "op": "add",
+          "delta": 0.08
+        }
+      }
+    ]
   },
   {
     "category": "normal",
@@ -48025,7 +49807,12 @@
     "description": "测试属性",
     "picture": "物品.令牌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "万千_属性测试"
+      }
+    ]
   },
   {
     "category": "normal",

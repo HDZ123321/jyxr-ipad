@@ -266,5 +266,5 @@ public sealed class EquipmentRefinementService
     }
 
     private static bool IsRefinableSlot(EquipmentSlotType slotType) =>
-        slotType is EquipmentSlotType.Weapon or EquipmentSlotType.Armor or EquipmentSlotType.Accessory;
+        slotType is EquipmentSlotType.Weapon or EquipmentSlotType.Armor or EquipmentSlotType.Accessory or EquipmentSlotType.Book;
 }

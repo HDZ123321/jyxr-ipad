@@ -13,7 +13,20 @@ public sealed class LegendSkillResolver
     public SkillInstance Resolve(
         IReadOnlyList<LegendSkillDefinition> definitions,
         SkillInstance baseSkill,
-        IRandomService random)
+        IRandomService random,
+        IReadOnlySet<string>? activeBuffIds = null)
+    {
+        IReadOnlyDictionary<string, int>? activeBuffLevels = activeBuffIds is { Count: > 0 }
+            ? activeBuffIds.ToDictionary(static id => id, static _ => int.MaxValue, StringComparer.Ordinal)
+            : null;
+        return Resolve(definitions, baseSkill, random, activeBuffLevels);
+    }
+
+    public SkillInstance Resolve(
+        IReadOnlyList<LegendSkillDefinition> definitions,
+        SkillInstance baseSkill,
+        IRandomService random,
+        IReadOnlyDictionary<string, int>? activeBuffLevels)
     {
         ArgumentNullException.ThrowIfNull(definitions);
         ArgumentNullException.ThrowIfNull(baseSkill);
@@ -21,7 +34,7 @@ public sealed class LegendSkillResolver
 
         foreach (var definition in definitions)
         {
-            if (!CanTrigger(definition, baseSkill))
+            if (!CanTrigger(definition, baseSkill, activeBuffLevels))
             {
                 continue;
             }
@@ -38,7 +51,10 @@ public sealed class LegendSkillResolver
         return baseSkill;
     }
 
-    private static bool CanTrigger(LegendSkillDefinition definition, SkillInstance baseSkill)
+    private static bool CanTrigger(
+        LegendSkillDefinition definition,
+        SkillInstance baseSkill,
+        IReadOnlyDictionary<string, int>? activeBuffLevels)
     {
         if (!string.Equals(definition.StartSkill, baseSkill.Id, StringComparison.Ordinal))
         {
@@ -50,7 +66,7 @@ public sealed class LegendSkillResolver
             return false;
         }
 
-        return definition.Conditions.All(condition => IsConditionSatisfied(baseSkill.Owner, condition));
+        return definition.Conditions.All(condition => IsConditionSatisfied(baseSkill.Owner, condition, activeBuffLevels));
     }
 
     private static double ResolveTriggerChance(LegendSkillDefinition definition, CharacterInstance owner)
@@ -66,7 +82,10 @@ public sealed class LegendSkillResolver
         return Math.Clamp(chance, 0d, 1d);
     }
 
-    private static bool IsConditionSatisfied(CharacterInstance owner, LegendSkillConditionDefinition condition) =>
+    private static bool IsConditionSatisfied(
+        CharacterInstance owner,
+        LegendSkillConditionDefinition condition,
+        IReadOnlyDictionary<string, int>? activeBuffLevels) =>
         condition switch
         {
             RequiredExternalSkillLevelLegendConditionDefinition externalSkill =>
@@ -82,6 +101,10 @@ public sealed class LegendSkillResolver
                     string.Equals(skill.Id, specialSkill.TargetId, StringComparison.Ordinal)),
             RequiredTalentLegendConditionDefinition talent =>
                 owner.HasEffectiveTalent(talent.TargetId),
+            RequiredBuffLegendConditionDefinition buff =>
+                activeBuffLevels is not null &&
+                activeBuffLevels.TryGetValue(buff.TargetId, out var buffLevel) &&
+                (buff.Level <= 0 || buffLevel >= buff.Level),
             _ => throw new NotSupportedException($"Unsupported legend skill condition '{condition.GetType().Name}'.")
         };
 }

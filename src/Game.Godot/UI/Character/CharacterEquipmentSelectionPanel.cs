@@ -134,6 +134,8 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 			EquipmentSlotType.Weapon => "武器",
 			EquipmentSlotType.Armor => "防具",
 			EquipmentSlotType.Accessory => "饰品",
+			EquipmentSlotType.Book => "法宝/经书",
+			EquipmentSlotType.Title => "称号",
 			_ => slotType.ToString(),
 		};
 }

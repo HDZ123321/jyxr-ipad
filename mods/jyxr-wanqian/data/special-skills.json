@@ -18,7 +18,23 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "huatuo_reborn_healing",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "救死扶伤，医者本分也。"
+      ]
+    }
   },
   {
     "id": "一刀两断",
@@ -37,7 +53,23 @@
     },
     "animation": "jian_zhan",
     "audio": "音效.利器4",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "sever_in_two",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "啊！！！！斩！"
+      ]
+    }
   },
   {
     "id": "沉鱼落雁",
@@ -56,7 +88,22 @@
     },
     "animation": "guanghuan_bianfu",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "set_rage",
+        "target": {
+          "type": "target"
+        },
+        "value": 0
+      }
+    ],
+    "speech": {
+      "lines": [
+        "我……美么？"
+      ]
+    }
   },
   {
     "id": "打鸡血",
@@ -84,7 +131,24 @@
         "duration": 5,
         "chance": 100
       }
-    ]
+    ],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "add_rage",
+        "target": {
+          "type": "self"
+        },
+        "value": 2
+      }
+    ],
+    "speech": {
+      "lines": [
+        "啊~~~我的左手正在熊熊燃烧！",
+        "爆发吧，小宇宙!",
+        "来一管新鲜的鸡血！"
+      ]
+    }
   },
   {
     "id": "诗酒飘零",
@@ -112,7 +176,13 @@
         "duration": 3,
         "chance": 100
       }
-    ]
+    ],
+    "intent": "Support",
+    "speech": {
+      "lines": [
+        "美酒过后诗百篇，醉卧长安梦不觉"
+      ]
+    }
   },
   {
     "id": "凌波微步",
@@ -131,7 +201,26 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "飘渺",
+        "level": 8,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "神行",
+        "level": 1,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Support",
+    "speech": {
+      "lines": [
+        "凌波微步，罗袜生尘……"
+      ]
+    }
   },
   {
     "id": "雪遁步行",
@@ -165,7 +254,14 @@
         "duration": 2,
         "chance": 100
       }
-    ]
+    ],
+    "intent": "Support",
+    "speech": {
+      "lines": [
+        "看我雪遁步行！",
+        "血刀门也有轻功，不知道吧？哈哈！"
+      ]
+    }
   },
   {
     "id": "同归剑法",
@@ -184,7 +280,23 @@
     },
     "animation": "huozhu_jin",
     "audio": "音效.利器4",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "mutual_destruction_sword",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "来吧！！看我同归剑法"
+      ]
+    }
   },
   {
     "id": "天地同寿",
@@ -203,7 +315,23 @@
     },
     "animation": "huozhu_jin",
     "audio": "音效.利器4",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "heaven_and_earth_same_lifespan",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "狗贼，我跟你拼了！"
+      ]
+    }
   },
   {
     "id": "笑傲江湖曲",
@@ -224,7 +352,24 @@
     },
     "animation": "guanghuan_orange",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 5,
+        "duration": 3
+      }
+    ],
+    "speech": {
+      "lines": [
+        "铮铮一曲玉石碎，为君且作沧海歌！"
+      ]
+    }
   },
   {
     "id": "笑傲江湖",
@@ -245,7 +390,41 @@
     },
     "animation": "guanghuan_orange",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "百战",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "一曲笑傲惊天下！"
+      ]
+    }
   },
   {
     "id": "襄儿的心愿",
@@ -264,7 +443,23 @@
     },
     "animation": "guanghuan_shengji",
     "audio": "音效.利器4",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "xiang_er_wish_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "神雕大侠！襄儿在呼唤你！"
+      ]
+    }
   },
   {
     "id": "火枪",
@@ -296,7 +491,24 @@
         "duration": 3,
         "chance": 100
       }
-    ]
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "firearm_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "BIU BIU BIU!",
+        "让你瞧瞧红毛鬼子的火器!"
+      ]
+    }
   },
   {
     "id": "火枪术",
@@ -315,7 +527,36 @@
     },
     "animation": "baozha2",
     "audio": "音效.手枪",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "伤害加深",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "缓速",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "firearm_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "吃我一记火枪！"
+      ]
+    }
   },
   {
     "id": "撒石灰",
@@ -334,7 +575,21 @@
     },
     "animation": "heixue",
     "audio": "音效.暗器1",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "致盲",
+        "level": 10,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "speech": {
+      "lines": [
+        "看我的石灰粉！",
+        "弄瞎你!"
+      ]
+    }
   },
   {
     "id": "溜须拍马",
@@ -353,7 +608,20 @@
     },
     "animation": "guanghuan_yellow",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "溜须拍马",
+        "level": 0,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Support",
+    "speech": {
+      "lines": [
+        "各位好汉英明神武，鸟生鱼汤~"
+      ]
+    }
   },
   {
     "id": "易容术",
@@ -374,7 +642,24 @@
     },
     "animation": "guanghuan_yellow",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "易容",
+        "level": 0,
+        "duration": 3
+      }
+    ],
+    "speech": {
+      "lines": [
+        "嘻嘻，待我易容改面，藏于暗处~"
+      ]
+    }
   },
   {
     "id": "过肩摔",
@@ -405,6 +690,17 @@
         "level": 3,
         "duration": 4,
         "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "shoulder_throw",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
       }
     ]
   },
@@ -438,6 +734,17 @@
         "duration": 4,
         "chance": 100
       }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "dragon_tail_sweep",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
     ]
   },
   {
@@ -457,7 +764,21 @@
     },
     "animation": "longjuanfeng_green",
     "audio": "音效.利器4",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "中毒",
+        "level": 20,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "speech": {
+      "lines": [
+        "貂儿，上！",
+        "大坏人呀！"
+      ]
+    }
   },
   {
     "id": "清心普善咒",
@@ -478,7 +799,21 @@
     },
     "animation": "guanghuan_white",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      }
+    ],
+    "speech": {
+      "lines": [
+        "高山流水，韵远流长。"
+      ]
+    }
   },
   {
     "id": "阿碧的歌声",
@@ -499,7 +834,21 @@
     },
     "animation": "guanghuan_white",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      }
+    ],
+    "speech": {
+      "lines": [
+        "吴歌一曲醉芙蓉~"
+      ]
+    }
   },
   {
     "id": "吴侬软语",
@@ -520,7 +869,21 @@
     },
     "animation": "guanghuan_white",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "remove_positive_buffs",
+        "target": {
+          "type": "all_enemies"
+        }
+      }
+    ],
+    "speech": {
+      "lines": [
+        "风轻轻，柳青青，侬的怒气快平息~"
+      ]
+    }
   },
   {
     "id": "甜言蜜语",
@@ -541,7 +904,31 @@
     },
     "animation": "guanghuan_white",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "remove_positive_buffs",
+        "target": {
+          "type": "all_enemies"
+        }
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "虚弱",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "吴侬软语，闻者心醉~"
+      ]
+    }
   },
   {
     "id": "莺声燕语",
@@ -562,7 +949,31 @@
     },
     "animation": "guanghuan_white",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "生命恢复",
+        "level": 2,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "莺声燕语，涤尽尘劳~"
+      ]
+    }
   },
   {
     "id": "武穆兵法",
@@ -583,7 +994,42 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 5,
+        "duration": 3
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "防御强化",
+        "level": 5,
+        "duration": 3
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "神速攻击",
+        "level": 5,
+        "duration": 3
+      }
+    ],
+    "speech": {
+      "lines": [
+        "将在谋，不在勇，吾万人敌"
+      ]
+    }
   },
   {
     "id": "解毒",
@@ -603,7 +1049,23 @@
     },
     "animation": "guanghuan_yellow",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_buff",
+        "target": {
+          "type": "target"
+        },
+        "buffId": "中毒"
+      }
+    ],
+    "speech": {
+      "lines": [
+        "百毒不侵！",
+        "这都是小case"
+      ]
+    }
   },
   {
     "id": "梯云纵",
@@ -631,7 +1093,8 @@
         "duration": 2,
         "chance": 100
       }
-    ]
+    ],
+    "intent": "Support"
   },
   {
     "id": "六合劲",
@@ -657,7 +1120,29 @@
         "duration": 2,
         "chance": 100
       }
-    ]
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "set_rage",
+        "target": {
+          "type": "target"
+        },
+        "value": 0
+      },
+      {
+        "type": "set_action_gauge",
+        "target": {
+          "type": "target"
+        },
+        "value": 0
+      }
+    ],
+    "speech": {
+      "lines": [
+        "看我内功的劲力！"
+      ]
+    }
   },
   {
     "id": "腐尸毒",
@@ -678,7 +1163,23 @@
     },
     "animation": "baozha2",
     "audio": "音效.内功攻击5",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "corpse_poison",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "腐尸毒!"
+      ]
+    }
   },
   {
     "id": "飞星术",
@@ -699,7 +1200,30 @@
     },
     "animation": "aoyi_jianpurple",
     "audio": "音效.利器3",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "random_buff",
+        "target": {
+          "type": "all_units"
+        },
+        "parameters": {
+          "buffId": "中毒",
+          "chance": 1.0,
+          "minimumLevel": 1,
+          "maximumLevel": 10,
+          "minimumDuration": 3,
+          "maximumDuration": 6
+        }
+      }
+    ],
+    "speech": {
+      "lines": [
+        "给我中吧！"
+      ]
+    }
   },
   {
     "id": "如沐春风",
@@ -720,7 +1244,30 @@
     },
     "animation": "flower",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "huatuo_reborn_healing",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      },
+      {
+        "type": "add_mp",
+        "target": {
+          "type": "target"
+        },
+        "value": 800
+      }
+    ],
+    "speech": {
+      "lines": [
+        "如沐春风，元气复原！"
+      ]
+    }
   },
   {
     "id": "百变千幻",
@@ -741,7 +1288,35 @@
     },
     "animation": "guanghuan_yellow",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "易容",
+        "level": 1,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "飘渺",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "千变万化，莫测高深！"
+      ]
+    }
   },
   {
     "id": "生命曲",
@@ -762,7 +1337,32 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "add_hp",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 1500
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "生命恢复",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "生命之曲，生生不息！"
+      ]
+    }
   },
   {
     "id": "真气曲",
@@ -783,7 +1383,32 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "add_mp",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 1200
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "真气涌动",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "真气之曲，源源不绝！"
+      ]
+    }
   },
   {
     "id": "美若黎明",
@@ -804,7 +1429,38 @@
     },
     "animation": "guanghuan_shengji",
     "audio": "音效.闷拳",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "add_hp",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 1000
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "风驰",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "美若黎明，万象更新！"
+      ]
+    }
   },
   {
     "id": "风水要诀易篇",
@@ -825,7 +1481,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "运势",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "神行",
+        "level": 2,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "风水易篇，气运加身！"
+      ]
+    }
   },
   {
     "id": "风水要诀断篇",
@@ -846,7 +1530,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "劫运",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "凋零",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "风水断篇，破敌命数！"
+      ]
+    }
   },
   {
     "id": "天罡",
@@ -867,7 +1579,42 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "百战",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "运势",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "add_rage",
+        "target": {
+          "type": "self"
+        },
+        "value": 2
+      }
+    ],
+    "speech": {
+      "lines": [
+        "天罡主运，气吞山河！"
+      ]
+    }
   },
   {
     "id": "地煞",
@@ -888,7 +1635,45 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "铁壁",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "圣战",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "虚弱",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "地煞主势，镇压八方！"
+      ]
+    }
   },
   {
     "id": "逆转生死",
@@ -909,7 +1694,38 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "add_hp",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 3500
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "圣战",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "逆转生死，起死回生！"
+      ]
+    }
   },
   {
     "id": "逆转轮回",
@@ -928,7 +1744,36 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "定身",
+        "level": 1,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "晕眩",
+        "level": 1,
+        "duration": 1,
+        "chance": 75
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "shoulder_throw",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "逆转轮回，移形换位！"
+      ]
+    }
   },
   {
     "id": "逆转阴阳",
@@ -947,7 +1792,36 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "伤害加深",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "dragon_tail_sweep",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      },
+      {
+        "type": "remove_positive_buffs",
+        "target": {
+          "type": "target"
+        }
+      }
+    ],
+    "speech": {
+      "lines": [
+        "逆转阴阳，乾坤颠倒！"
+      ]
+    }
   },
   {
     "id": "天机九算",
@@ -968,7 +1842,47 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "remove_positive_buffs",
+        "target": {
+          "type": "all_enemies"
+        }
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "运势",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "陨灭",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "天机九算，料敌机先！"
+      ]
+    }
   },
   {
     "id": "博览群书",
@@ -989,7 +1903,35 @@
     },
     "animation": "guanghuan_white",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "百战",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "运势",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "天下武学，尽在胸中！"
+      ]
+    }
   },
   {
     "id": "阴谋家",
@@ -1010,7 +1952,45 @@
     },
     "animation": "huozhu_jin",
     "audio": "音效.闷拳",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "伤害加深",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "剧毒",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "虚弱",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "哼哼，中了我的圈套吧！"
+      ]
+    }
   },
   {
     "id": "胜利契约之力",
@@ -1031,7 +2011,45 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "魔神降临",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "圣战",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "誓约胜利之剑，光辉降临！"
+      ]
+    }
   },
   {
     "id": "碧海潮生曲",
@@ -1052,7 +2070,42 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "set_rage",
+        "target": {
+          "type": "all_enemies"
+        },
+        "value": 0
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "缓速",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "伤害加深",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "碧海潮生，魂牵梦萦！"
+      ]
+    }
   },
   {
     "id": "玲珑璇玑",
@@ -1073,7 +2126,35 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "迅疾",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "神行",
+        "level": 2,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "玲珑璇玑，步步生莲！"
+      ]
+    }
   },
   {
     "id": "拔剑术",
@@ -1092,7 +2173,40 @@
     },
     "animation": "jian_zhan",
     "audio": "音效.利器4",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "伤害加深",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "sever_in_two",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "浪子剑气",
+        "level": 3,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "一剑断水流！"
+      ]
+    }
   },
   {
     "id": "橡胶果实能力",
@@ -1113,7 +2227,45 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.内功攻击5",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "铁壁",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神速攻击",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "橡胶果实，二档全开！"
+      ]
+    }
   },
   {
     "id": "恶魔果实的力量",
@@ -1132,7 +2284,40 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.内功攻击5",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "晕眩",
+        "level": 1,
+        "duration": 1,
+        "chance": 65
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "xiang_er_wish_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "target"
+        },
+        "buffId": "陨灭",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "橡胶机关枪！"
+      ]
+    }
   },
   {
     "id": "酒神冕",
@@ -1153,7 +2338,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.内功攻击5",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "醉酒",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "百战",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "御剑乘风来，除魔天地间！"
+      ]
+    }
   },
   {
     "id": "万向归一",
@@ -1172,7 +2385,36 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "定身",
+        "level": 1,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "id": "伤害加深",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "xiang_er_wish_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "万向归一！"
+      ]
+    }
   },
   {
     "id": "灵魂锁链",
@@ -1191,7 +2433,36 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "诅咒",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "伤害加深",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "corpse_poison",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "灵魂锁链，生死相随！"
+      ]
+    }
   },
   {
     "id": "回梦逐光",
@@ -1210,7 +2481,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "睡眠",
+        "level": 1,
+        "duration": 2,
+        "chance": 85
+      },
+      {
+        "id": "缓速",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "set_rage",
+        "target": {
+          "type": "target"
+        },
+        "value": 0
+      }
+    ],
+    "speech": {
+      "lines": [
+        "回梦逐光，一曲醉魂！"
+      ]
+    }
   },
   {
     "id": "清绝影歌",
@@ -1231,7 +2530,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "飘渺",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "风驰",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "清绝影歌，如影似幻！"
+      ]
+    }
   },
   {
     "id": "梦境光阴",
@@ -1250,7 +2577,38 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "缓速",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "睡眠",
+        "level": 1,
+        "duration": 2,
+        "chance": 50
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "target"
+        },
+        "buffId": "麻痹",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "梦境光阴，光阴如梦！"
+      ]
+    }
   },
   {
     "id": "灵蛇术",
@@ -1271,7 +2629,35 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "剧毒",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "中毒",
+        "level": 10,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "白驼灵蛇，万毒齐发！"
+      ]
+    }
   },
   {
     "id": "兄弟们出来抢劫了",
@@ -1292,7 +2678,42 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "神速攻击",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "add_rage",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 3
+      }
+    ],
+    "speech": {
+      "lines": [
+        "兄弟们，抄家伙上啊！"
+      ]
+    }
   },
   {
     "id": "光明圣火阵",
@@ -1313,7 +2734,41 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "圣战",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "焚我残躯，熊熊圣火！"
+      ]
+    }
   },
   {
     "id": "召唤神雕",
@@ -1332,7 +2787,30 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "xiang_er_wish_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "雕兄，助我一臂之力！"
+      ]
+    }
   },
   {
     "id": "乾坤风火轮",
@@ -1353,7 +2831,55 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "风驰",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神行",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "百战",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "风火轮",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "乾坤风火轮，疾如闪电！"
+      ]
+    }
   },
   {
     "id": "赛亚人状态",
@@ -1374,7 +2900,62 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "魔神降临",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 8,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神速攻击",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "add_rage",
+        "target": {
+          "type": "self"
+        },
+        "value": 4
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "赛亚人形态",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "超级赛亚人，变身！！"
+      ]
+    }
   },
   {
     "id": "灰太狼的炸药",
@@ -1393,7 +2974,36 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "晕眩",
+        "level": 1,
+        "duration": 1,
+        "chance": 60
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "firearm_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "我一定会回来的——轰！"
+      ]
+    }
   },
   {
     "id": "夺魂术",
@@ -1412,7 +3022,36 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "诅咒",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "凋零",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "corpse_poison",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "夺魂摄魄！"
+      ]
+    }
   },
   {
     "id": "破魔之箭",
@@ -1433,7 +3072,35 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "诸般封印",
+        "level": 1,
+        "duration": 2,
+        "chance": 75
+      }
+    ],
+    "speech": {
+      "lines": [
+        "破魔之箭，封魔镇邪！"
+      ]
+    }
   },
   {
     "id": "烈焰断肠",
@@ -1454,7 +3121,35 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "百战",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "伤害加深",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "烈焰分身，焚天煮海！"
+      ]
+    }
   },
   {
     "id": "五毒奇功",
@@ -1475,7 +3170,45 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.内功攻击5",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "剧毒",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "虚弱",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "内伤",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "五毒弥漫，无处可逃！"
+      ]
+    }
   },
   {
     "id": "蛇毒",
@@ -1494,7 +3227,36 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "剧毒",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "伤害加深",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "corpse_poison",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "剧毒攻心！"
+      ]
+    }
   },
   {
     "id": "貂毒",
@@ -1513,7 +3275,36 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "剧毒",
+        "level": 8,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "中毒",
+        "level": 15,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "corpse_poison",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "闪电貂毒，见血封喉！"
+      ]
+    }
   },
   {
     "id": "雕击长空",
@@ -1532,7 +3323,30 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "xiang_er_wish_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "雕击长空！"
+      ]
+    }
   },
   {
     "id": "万化之术",
@@ -1551,7 +3365,36 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "remove_positive_buffs",
+        "target": {
+          "type": "target"
+        }
+      },
+      {
+        "type": "custom_ability",
+        "effectId": "firearm_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "万化之术！"
+      ]
+    }
   },
   {
     "id": "天外飞仙",
@@ -1572,7 +3415,45 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "魔神降临",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "风驰",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神行",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "一剑西来，天外飞仙！"
+      ]
+    }
   },
   {
     "id": "冰之刀",
@@ -1593,7 +3474,45 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "运势",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "冰之刀",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "小冰无敌之飞刀！"
+      ]
+    }
   },
   {
     "id": "重拳术",
@@ -1612,7 +3531,36 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "晕眩",
+        "level": 1,
+        "duration": 1,
+        "chance": 55
+      },
+      {
+        "id": "凋零",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "dragon_tail_sweep",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "重拳破空！"
+      ]
+    }
   },
   {
     "id": "佛印",
@@ -1633,7 +3581,48 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "add_hp",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 1800
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "铁壁",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "佛印",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "观音佛印，普度众生！"
+      ]
+    }
   },
   {
     "id": "岱宗如何1",
@@ -1652,7 +3641,36 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "伤害加深",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "sever_in_two",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "岱宗如何，一击必杀！"
+      ]
+    }
   },
   {
     "id": "飞龙在天",
@@ -1673,7 +3691,55 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "百战",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神速攻击",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "飞龙在天",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "飞龙在天，降龙伏虎！"
+      ]
+    }
   },
   {
     "id": "青字九变",
@@ -1694,7 +3760,45 @@
     },
     "animation": "guanghuan_blue2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "迅疾",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "运势",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "青字九变，变幻无穷！"
+      ]
+    }
   },
   {
     "id": "顺杀",
@@ -1715,7 +3819,45 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "魔神降临",
+        "level": 5,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神速攻击",
+        "level": 6,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神行",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "居合瞬杀！"
+      ]
+    }
   },
   {
     "id": "罗汉伏魔神拳",
@@ -1736,7 +3878,55 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "铁壁",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "百战",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "圣战",
+        "level": 3,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "罗汉伏魔神拳",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "罗汉伏魔，金刚不坏！"
+      ]
+    }
   },
   {
     "id": "罗汉伏魔之阵",
@@ -1757,7 +3947,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "铁壁",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "防御强化",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "罗汉伏魔之阵，固若金汤！"
+      ]
+    }
   },
   {
     "id": "万佛朝宗",
@@ -1778,7 +3996,55 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "魔神降临",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "圣战",
+        "level": 4,
+        "duration": 2,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "陨灭",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "万佛朝宗",
+        "level": 1,
+        "duration": 5,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "大日如来，万佛朝宗！"
+      ]
+    }
   },
   {
     "id": "三阴奇毒",
@@ -1799,7 +4065,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "剧毒",
+        "level": 7,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "凋零",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "三阴奇毒，毒爆天下！"
+      ]
+    }
   },
   {
     "id": "剑胆琴心",
@@ -1820,7 +4114,35 @@
     },
     "animation": "aoyi_fire",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "运势",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "剑胆琴心，百发百中！"
+      ]
+    }
   },
   {
     "id": "诸葛神弩",
@@ -1839,7 +4161,36 @@
     },
     "animation": "baozha2",
     "audio": "音效.手枪",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "重伤",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "伤害加深",
+        "level": 3,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "custom_ability",
+        "effectId": "firearm_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "诸葛神弩，万箭齐发！"
+      ]
+    }
   },
   {
     "id": "天鼓雷音",
@@ -1858,7 +4209,35 @@
     },
     "animation": "guanghuan_bianfu",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "晕眩",
+        "level": 1,
+        "duration": 1,
+        "chance": 65
+      },
+      {
+        "id": "虚弱",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "set_rage",
+        "target": {
+          "type": "target"
+        },
+        "value": 0
+      }
+    ],
+    "speech": {
+      "lines": [
+        "天鼓雷音，震慑群魔！"
+      ]
+    }
   },
   {
     "id": "药王圣手",
@@ -1879,7 +4258,38 @@
     },
     "animation": "guanghuan_shengji",
     "audio": "音效.闷拳",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "remove_negative_buffs",
+        "target": {
+          "type": "all_allies"
+        }
+      },
+      {
+        "type": "add_hp",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 2000
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "生命恢复",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "药王圣手，妙手回春！"
+      ]
+    }
   },
   {
     "id": "我要开音响了",
@@ -1898,7 +4308,66 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [
+      {
+        "id": "陨灭",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "id": "伤害加深",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "魔神降临",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "攻击强化",
+        "level": 8,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "self"
+        },
+        "buffId": "神速攻击",
+        "level": 8,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "custom_ability",
+        "effectId": "xiang_er_wish_damage",
+        "target": {
+          "type": "target"
+        },
+        "parameters": {}
+      }
+    ],
+    "speech": {
+      "lines": [
+        "音响一响，爹妈白养！谁能挡我乔峰！"
+      ]
+    }
   },
   {
     "id": "花容月貌",
@@ -1919,7 +4388,42 @@
     },
     "animation": "guanghuan_bianfu",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Offensive",
+    "effects": [
+      {
+        "type": "set_rage",
+        "target": {
+          "type": "all_enemies"
+        },
+        "value": 0
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "晕眩",
+        "level": 1,
+        "duration": 1,
+        "chance": 50
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_enemies"
+        },
+        "buffId": "虚弱",
+        "level": 4,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "看脸的时代，乖乖束手就擒吧~"
+      ]
+    }
   },
   {
     "id": "大宝剑之力",
@@ -1940,6 +4444,41 @@
     },
     "animation": "guanghuan_yellow2",
     "audio": "音效.恢复类物品",
-    "buffs": []
+    "buffs": [],
+    "intent": "Support",
+    "effects": [
+      {
+        "type": "add_rage",
+        "target": {
+          "type": "all_allies"
+        },
+        "value": 4
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "攻击强化",
+        "level": 6,
+        "duration": 3,
+        "chance": 100
+      },
+      {
+        "type": "apply_buff",
+        "target": {
+          "type": "all_allies"
+        },
+        "buffId": "百战",
+        "level": 5,
+        "duration": 3,
+        "chance": 100
+      }
+    ],
+    "speech": {
+      "lines": [
+        "万千大宝剑出鞘，战意沸腾！"
+      ]
+    }
   }
 ]

@@ -1,0 +1,198 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/1.png" id="1_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/2.png" id="2_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/3.png" id="3_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/4.png" id="4_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/5.png" id="5_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/6.png" id="6_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/7.png" id="7_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/8.png" id="8_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/9.png" id="9_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/10.png" id="10_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/11.png" id="11_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/12.png" id="12_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/13.png" id="13_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/14.png" id="14_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/15.png" id="15_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/16.png" id="16_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/17.png" id="17_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/18.png" id="18_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/19.png" id="19_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/20.png" id="20_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/21.png" id="21_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/22.png" id="22_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/23.png" id="23_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/24.png" id="24_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/25.png" id="25_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/xinmoxing11/26.png" id="26_wq"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.666667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333, 1.500000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_wq"), ExtResource("2_wq"), ExtResource("3_wq"), ExtResource("4_wq"), ExtResource("5_wq"), ExtResource("6_wq"), ExtResource("7_wq"), ExtResource("8_wq"), ExtResource("9_wq"), ExtResource("10_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333, 1.500000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-253.4000, -325.9400), Vector2(-247.8000, -322.5000), Vector2(-238.0000, -319.0600), Vector2(-226.8000, -329.3800), Vector2(-228.2000, -334.5400), Vector2(-240.8000, -326.8000), Vector2(-240.8000, -322.5000), Vector2(-236.6000, -321.6400), Vector2(-242.2000, -327.6600), Vector2(-243.6000, -331.9600)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333, 1.500000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500)]
+}
+
+[sub_resource type="Animation" id="Animation_attack"]
+resource_name = "attack"
+length = 1.500000
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_wq"), ExtResource("12_wq"), ExtResource("13_wq"), ExtResource("14_wq"), ExtResource("15_wq"), ExtResource("16_wq"), ExtResource("17_wq"), ExtResource("18_wq"), ExtResource("19_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-246.4000, -337.5000), Vector2(-277.2000, -335.7000), Vector2(-232.4000, -324.9000), Vector2(-246.4000, -308.7000), Vector2(-238.0000, -313.2000), Vector2(-215.6000, -319.5000), Vector2(-229.6000, -317.7000), Vector2(-197.4000, -332.1000), Vector2(-229.6000, -341.1000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500)]
+}
+
+[sub_resource type="Animation" id="Animation_move"]
+resource_name = "move"
+length = 0.666667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("20_wq"), ExtResource("21_wq"), ExtResource("22_wq"), ExtResource("23_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-278.6000, -270.9000), Vector2(-254.8000, -297.9000), Vector2(-212.8000, -282.6000), Vector2(-233.8000, -261.0000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500)]
+}
+
+[sub_resource type="Animation" id="Animation_hit"]
+resource_name = "hit"
+length = 0.500000
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("24_wq"), ExtResource("25_wq"), ExtResource("26_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(-246.4000, -338.4000), Vector2(-271.6000, -331.2000), Vector2(-292.6000, -308.7000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500), Vector2(0.3500, 0.3500)]
+}
+
+[resource]
+_data = {
+&"idle": SubResource("Animation_idle"),
+&"attack": SubResource("Animation_attack"),
+&"move": SubResource("Animation_move"),
+&"hit": SubResource("Animation_hit")
+}

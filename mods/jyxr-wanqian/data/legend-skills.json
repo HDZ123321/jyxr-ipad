@@ -23,6 +23,10 @@
         "type": "skill",
         "targetId": "罗汉拳",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "罗汉伏魔神拳"
       }
     ],
     "powerExtra": 1.0,
@@ -1453,6 +1457,10 @@
         "type": "skill",
         "targetId": "莲花掌",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "降龙真气"
       }
     ],
     "powerExtra": 12.0,
@@ -1483,6 +1491,10 @@
         "type": "skill",
         "targetId": "铜锤手",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "降龙真气"
       }
     ],
     "powerExtra": 7.0,
@@ -1513,6 +1525,10 @@
         "type": "skill",
         "targetId": "擒龙功",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "降龙真气"
       }
     ],
     "powerExtra": 4.0,
@@ -1543,6 +1559,10 @@
         "type": "skill",
         "targetId": "太祖长拳",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "降龙真气"
       }
     ],
     "powerExtra": 3.0,
@@ -1573,6 +1593,10 @@
         "type": "skill",
         "targetId": "莲花掌",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "飞龙在天"
       }
     ],
     "powerExtra": 12.0,
@@ -1603,6 +1627,10 @@
         "type": "skill",
         "targetId": "铜锤手",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "飞龙在天"
       }
     ],
     "powerExtra": 7.0,
@@ -1633,6 +1661,10 @@
         "type": "skill",
         "targetId": "擒龙功",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "飞龙在天"
       }
     ],
     "powerExtra": 4.0,
@@ -1663,6 +1695,10 @@
         "type": "skill",
         "targetId": "太祖长拳",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "飞龙在天"
       }
     ],
     "powerExtra": 3.0,
@@ -1997,6 +2033,10 @@
         "type": "skill",
         "targetId": "弄伏山拳",
         "level": 15
+      },
+      {
+        "type": "buff",
+        "targetId": "石头"
       }
     ],
     "powerExtra": 20.0,
@@ -2031,6 +2071,10 @@
       {
         "type": "talent",
         "targetId": "流氓神拳"
+      },
+      {
+        "type": "buff",
+        "targetId": "布"
       }
     ],
     "powerExtra": 20.0,
@@ -2065,6 +2109,10 @@
       {
         "type": "talent",
         "targetId": "流氓神拳"
+      },
+      {
+        "type": "buff",
+        "targetId": "剪刀"
       }
     ],
     "powerExtra": 20.0,
@@ -2098,6 +2146,10 @@
       },
       {
         "type": "talent",
+        "targetId": "流氓神拳"
+      },
+      {
+        "type": "buff",
         "targetId": "流氓神拳"
       }
     ],
@@ -2498,6 +2550,10 @@
         "type": "skill",
         "targetId": "佛光普照",
         "level": 20
+      },
+      {
+        "type": "buff",
+        "targetId": "万佛朝宗"
       }
     ],
     "powerExtra": 14.0,
@@ -2533,6 +2589,10 @@
         "type": "skill",
         "targetId": "大洪拳",
         "level": 15
+      },
+      {
+        "type": "buff",
+        "targetId": "万佛朝宗"
       }
     ],
     "powerExtra": 7.0,
@@ -3527,6 +3587,10 @@
         "type": "skill",
         "targetId": "天长掌法",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "佛印"
       }
     ],
     "powerExtra": 16.0,
@@ -3617,6 +3681,11 @@
         "type": "skill",
         "targetId": "五大夫剑法",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "岱宗之剑",
+        "level": 2
       }
     ],
     "powerExtra": 5.0,
@@ -3876,7 +3945,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "风火轮"
+      }
+    ],
     "powerExtra": 2.0,
     "animation": "aoyi_fire",
     "id": "火舞艳阳-火尖枪-2"
@@ -3964,7 +4038,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "赛亚人形态"
+      }
+    ],
     "powerExtra": 13.0,
     "animation": "aoyi_long",
     "id": "界王拳-龙拳裂破"
@@ -4041,7 +4120,13 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "浪子剑气",
+        "level": 3
+      }
+    ],
     "powerExtra": 20.0,
     "animation": "aoyi_long4",
     "id": "九头龙闪-拔刀斩-2"
@@ -4094,7 +4179,13 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "青龙偃月刀",
+        "level": 2
+      }
+    ],
     "powerExtra": 12.0,
     "animation": "aoyi_long4",
     "id": "青龙一刀斩-青龙偃月刀-2"
@@ -4213,6 +4304,11 @@
         "type": "skill",
         "targetId": "铁剑剑法",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "银河九天",
+        "level": 2
       }
     ],
     "powerExtra": 6.0,
@@ -5257,7 +5353,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "冰之刀"
+      }
+    ],
     "powerExtra": 20.0,
     "animation": "aoyi_guangjian",
     "id": "小冰飞刀.例无虚发-小冰飞刀-2"
@@ -5706,6 +5807,11 @@
         "type": "internal_skill",
         "targetId": "神照功",
         "level": 10
+      },
+      {
+        "type": "buff",
+        "targetId": "无影神拳",
+        "level": 2
       }
     ],
     "powerExtra": 16.0,
@@ -5785,7 +5891,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "封印之箭"
+      }
+    ],
     "powerExtra": 10.0,
     "animation": "aoyi_baguajian",
     "id": "五魂封印-封印之箭-2"
@@ -6031,7 +6142,13 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "风无形",
+        "level": 10
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "longjuanfeng2",
     "id": "三分归元气-三分神指"
@@ -6049,7 +6166,13 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "云无相",
+        "level": 10
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "longjuanfeng2",
     "id": "三分归元气-三分神指-2"
@@ -6067,7 +6190,13 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "天霜劲",
+        "level": 10
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "longjuanfeng2",
     "id": "三分归元气-三分神指-3"
@@ -6240,7 +6369,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "金蛇飞舞"
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "aoyi3",
     "id": "金蛇出洞.双蛇飞舞-金蛇剑法"
@@ -6264,7 +6398,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "金蛇连舞"
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "aoyi3",
     "id": "金蛇出洞.双蛇飞舞-金蛇剑法-2"
@@ -6288,7 +6427,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "金蛇飞舞"
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "aoyi3",
     "id": "金蛇出洞.双蛇飞舞-金蛇游身掌"
@@ -6312,7 +6456,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "金蛇连舞"
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "aoyi3",
     "id": "金蛇出洞.双蛇飞舞-金蛇游身掌-2"
@@ -6336,7 +6485,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "金蛇飞舞"
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "aoyi3",
     "id": "金蛇出洞.双蛇飞舞-金蛇锥"
@@ -6360,7 +6514,12 @@
         "chance": 100
       }
     ],
-    "conditions": [],
+    "conditions": [
+      {
+        "type": "buff",
+        "targetId": "金蛇连舞"
+      }
+    ],
     "powerExtra": 0.0,
     "animation": "aoyi3",
     "id": "金蛇出洞.双蛇飞舞-金蛇锥-2"

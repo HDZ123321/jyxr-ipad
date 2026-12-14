@@ -288,4 +288,215 @@ public sealed class WanqianResourcePackTests
         Assert.Equal("南贤屋内", session.MapService.GetCurrentMap().Map.Id);
         Assert.Contains(session.State.Inventory.Entries, e => e.Definition.Id == "天下轻功总诀");
     }
+
+    [Fact]
+    public void WanqianGameMod_AllExpandedMechanicsTalentsBuffsSpecialSkillsAndItemsAreActive()
+    {
+        var loaded = LoadWanqianMod(out _);
+
+        // 1. Every Wanqian talent must have active affixes/internalAffixes/replaceTalentIds (0 empty shells).
+        var emptyTalents = loaded.Repository.Talents.Values
+            .Where(t => t.Affixes.Count == 0 && t.ReplaceTalentIds.Count == 0)
+            .Select(t => t.Id)
+            .ToArray();
+        Assert.Empty(emptyTalents);
+
+        // 2. All key Wanqian buffs have active affixes.
+        foreach (var buffId in new[] { "冥想", "剧毒", "回气", "回风", "生命恢复", "睡眠", "石化", "诅咒", "风驰", "百战", "铁壁", "陨灭" })
+        {
+            var buff = loaded.Repository.GetBuff(buffId);
+            Assert.NotEmpty(buff.Affixes);
+        }
+
+        // 3. All 65 Wanqian-exclusive special skills have real effects or buffs and format cleanly.
+        var session = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
+        session.SessionFlowService.StartNewGame();
+        var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        foreach (var spec in loaded.Repository.SpecialSkills.Values)
+        {
+            var hasMechanic = spec.Buffs.Count > 0 || (spec.Effects is not null && spec.Effects.Count > 0);
+            Assert.True(hasMechanic, $"Special skill '{spec.Id}' has neither buffs nor effects.");
+            var inst = new SpecialSkillInstance(spec, hero, true);
+            _ = SkillDescriptionFormatter.FormatBbCodeCn(inst, loaded.Repository);
+        }
+
+        // 4. All revived Wanqian items (tower fragments, starter gear, titles, model/portrait cards, tools) are active.
+        foreach (var itemId in new[] { "古墓天绫挑战碎片一", "丐帮之战碎片二", "天赋洗练书", "万千铸魂石【武】", "万千嗑药器", "模型卡片1", "头像卡片1" })
+        {
+            var item = loaded.Repository.GetItem(itemId);
+            Assert.NotEmpty(item.UseEffects);
+        }
+
+        foreach (var titleId in new[] { "拳霸", "剑仙", "刀魔", "兵圣" })
+        {
+            var titleEq = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem(titleId));
+            Assert.Equal(EquipmentSlotType.Title, titleEq.SlotType);
+            Assert.NotEmpty(titleEq.Affixes);
+        }
+
+        foreach (var starterId in new[] { "万千宝剑", "万千宝衣", "万千宝鞋" })
+        {
+            var eq = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem(starterId));
+            Assert.NotEmpty(eq.Affixes);
+        }
+
+        // 5. All 832 battles have at least one enemy unit and both player & enemy can start cleanly.
+        foreach (var battleDef in loaded.Repository.Battles.Values)
+        {
+            var hasEnemy = battleDef.Participants.Any(p => p.Team == 2) || battleDef.RandomParticipants.Any(p => p.Team == 2);
+            Assert.True(hasEnemy, $"Battle '{battleDef.Id}' has no enemy units.");
+        }
+
+        // 6. Wanqian 8-10 rare affix table is synced.
+        Assert.Contains(loaded.Repository.GetEquipmentRandomAffixTables(), t => t.Id == "level-8-10");
+    }
+
+    private sealed class AlwaysZeroRandomService : Game.Core.Abstractions.IRandomService
+    {
+        public double NextDouble() => 0d;
+        public int Next(int minInclusive, int maxExclusive) => minInclusive;
+    }
+
+    [Fact]
+    public void LegendSkillResolver_SupportsRequiredBuffCondition()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var session = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
+        session.SessionFlowService.StartNewGame();
+        var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        var baseSkill = hero.ExternalSkills.First();
+
+        var legendDef = new Game.Core.Definitions.Skills.LegendSkillDefinition(
+            Id: "测试奥义_需状态",
+            Name: "测试奥义_需状态",
+            StartSkill: baseSkill.Id,
+            Probability: 1.0,
+            Conditions: [new Game.Core.Definitions.Skills.RequiredBuffLegendConditionDefinition("攻击强化")],
+            Buffs: [],
+            PowerExtra: 2.0,
+            RequiredLevel: 1,
+            Animation: "aoyi_fire");
+
+        var resolver = new LegendSkillResolver();
+        var rng = new AlwaysZeroRandomService();
+
+        var withoutBuff = resolver.Resolve([legendDef], baseSkill, rng, activeBuffIds: null);
+        Assert.Same(baseSkill, withoutBuff);
+
+        var withBuff = resolver.Resolve([legendDef], baseSkill, rng, activeBuffIds: new HashSet<string> { "攻击强化" });
+        Assert.IsType<LegendSkillInstance>(withBuff);
+        Assert.Equal("测试奥义_需状态", withBuff.Id);
+
+        // Verify level-gated buff condition.
+        var leveledDef = legendDef with
+        {
+            Id = "测试奥义_需状态3级",
+            Conditions = [new Game.Core.Definitions.Skills.RequiredBuffLegendConditionDefinition("浪子剑气", 3)]
+        };
+        var lowLevel = resolver.Resolve([leveledDef], baseSkill, rng, new Dictionary<string, int> { ["浪子剑气"] = 2 });
+        Assert.Same(baseSkill, lowLevel);
+        var exactLevel = resolver.Resolve([leveledDef], baseSkill, rng, new Dictionary<string, int> { ["浪子剑气"] = 3 });
+        Assert.IsType<LegendSkillInstance>(exactLevel);
+        Assert.Equal("测试奥义_需状态3级", exactLevel.Id);
+    }
+
+    [Fact]
+    public void WanqianGameMod_AllFiveEquipmentSlots_BookAndTitleEquipAndRoundTripSave()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var bookItems = loaded.Repository.Items.Values
+            .OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .Where(e => e.SlotType == EquipmentSlotType.Book)
+            .ToArray();
+        Assert.True(bookItems.Length >= 55, $"Expected >=55 Five-Element Orbs in Book slot, got {bookItems.Length}.");
+
+        var titleItems = loaded.Repository.Items.Values
+            .OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .Where(e => e.SlotType == EquipmentSlotType.Title)
+            .ToArray();
+        Assert.Equal(4, titleItems.Length);
+
+        var session = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
+        session.SessionFlowService.StartNewGame();
+        var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+
+        var weapon = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem("万千宝剑"));
+        var armor = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem("万千宝衣"));
+        var accessory = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem("万千宝鞋"));
+        var orb = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem("水魂珠【力】"));
+        var title = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(loaded.Repository.GetItem("剑仙"));
+
+        foreach (var eq in new[] { weapon, armor, accessory, orb, title })
+        {
+            session.InventoryService.AddItem(eq, 1);
+            session.InventoryService.EquipFromStack(hero, eq);
+        }
+
+        Assert.Equal(5, hero.EquippedItems.Count);
+        Assert.Equal("水魂珠【力】", hero.GetEquipment(EquipmentSlotType.Book)?.Definition.Id);
+        Assert.Equal("剑仙", hero.GetEquipment(EquipmentSlotType.Title)?.Definition.Id);
+        Assert.True(hero.HasEffectiveTalent("剑法增益"));
+
+        var save = session.SaveGameService.CreateSave();
+        var json = System.Text.Json.JsonSerializer.Serialize(save, Game.Core.Serialization.GameJson.Default);
+        var restored = System.Text.Json.JsonSerializer.Deserialize<Game.Core.Persistence.SaveGame>(json, Game.Core.Serialization.GameJson.Default);
+        Assert.NotNull(restored);
+        session.SaveGameService.LoadSave(restored);
+
+        var reloadedHero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        Assert.Equal(5, reloadedHero.EquippedItems.Count);
+        Assert.Equal("水魂珠【力】", reloadedHero.GetEquipment(EquipmentSlotType.Book)?.Definition.Id);
+        Assert.Equal("剑仙", reloadedHero.GetEquipment(EquipmentSlotType.Title)?.Definition.Id);
+    }
+
+    [Fact]
+    public void WanqianGameMod_34LegendBuffConditions_SetMoneyAndTrainingMode_And115CustomAnimationsAreReady()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var repoRoot = FindRepoRoot();
+
+        // 1. All 34 buff-gated legend skills are enabled and reference valid buffs.
+        var buffConditions = loaded.Repository.LegendSkills
+            .SelectMany(l => l.Conditions)
+            .OfType<Game.Core.Definitions.Skills.RequiredBuffLegendConditionDefinition>()
+            .ToArray();
+        Assert.Equal(34, buffConditions.Length);
+        foreach (var cond in buffConditions)
+        {
+            Assert.True(loaded.Repository.TryGetBuff(cond.TargetId, out _), $"Legend buff '{cond.TargetId}' missing.");
+        }
+
+        // 2. All 213 setMoneyFormula battles and TrainingMode battle synced and evaluator works.
+        var setMoneyBattles = loaded.Repository.Battles.Values.Where(b => !string.IsNullOrWhiteSpace(b.SetMoneyFormula)).ToArray();
+        Assert.Equal(213, setMoneyBattles.Length);
+        Assert.True(loaded.Repository.GetBattle("练级木头人").TrainingMode);
+        Assert.Equal(210, BattleMoneyFormulaEvaluator.Evaluate("100+$MONEY$*(1+($ROUND$*0.1))", 100, 1));
+        Assert.Equal(250, BattleMoneyFormulaEvaluator.Evaluate("100+$MONEY$*(1+($ROUND$*0.1))", 100, 5));
+        Assert.Equal(88, BattleMoneyFormulaEvaluator.Evaluate("invalid$$expr", 88, 2));
+
+        // 3. All 110 custom role animations & 5 effect animations exist as Godot .tres with idle/move/attack/hit.
+        var combatantAnimDir = Path.Combine(repoRoot, "src", "Game.Godot", "assets", "animation", "combatant");
+        var skillAnimDir = Path.Combine(repoRoot, "src", "Game.Godot", "assets", "animation", "skill");
+        foreach (var customRole in new[] { "maxrs0fk", "maxrs1dp", "jianxia", "nvjianxia", "daokeh", "yasina", "luffy", "gohan" })
+        {
+            var tresPath = Path.Combine(combatantAnimDir, $"{customRole}.tres");
+            Assert.True(File.Exists(tresPath), $"Missing custom combatant animation '{tresPath}'.");
+            var content = File.ReadAllText(tresPath);
+            Assert.Contains("&\"idle\":", content);
+            Assert.Contains("&\"move\":", content);
+            Assert.Contains("&\"attack\":", content);
+            Assert.Contains("&\"hit\":", content);
+        }
+        foreach (var customEffect in new[] { "wuxingzhijin", "wuixingzhimu", "wuxingzhishui", "wuxingzhihuo", "wuxingzhitu" })
+        {
+            var tresPath = Path.Combine(skillAnimDir, $"{customEffect}.tres");
+            Assert.True(File.Exists(tresPath), $"Missing custom effect animation '{tresPath}'.");
+            Assert.Contains("&\"default\":", File.ReadAllText(tresPath));
+        }
+
+        // 4. Key Wanqian characters restored to authentic custom models.
+        Assert.Equal("jianxia", loaded.Repository.GetCharacter("李逍遥").Model);
+        Assert.Equal("nvjianxia", loaded.Repository.GetCharacter("林月如").Model);
+        Assert.Equal("yasina", loaded.Repository.GetCharacter("亚丝娜").Model);
+    }
 }

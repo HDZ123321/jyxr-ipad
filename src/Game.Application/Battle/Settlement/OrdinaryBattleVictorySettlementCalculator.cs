@@ -15,7 +15,9 @@ public static class OrdinaryBattleVictorySettlementCalculator
         double goldDropChance,
         int playerTeam = DefaultPlayerTeam,
         int? rewardMemberCount = null,
-        double experienceMultiplier = 1d)
+        double experienceMultiplier = 1d,
+        string? setMoneyFormula = null,
+        int round = 1)
     {
         ArgumentNullException.ThrowIfNull(state);
         ArgumentOutOfRangeException.ThrowIfLessThan(goldDropChance, 0d);
@@ -48,9 +50,10 @@ public static class OrdinaryBattleVictorySettlementCalculator
             : 0;
         var experiencePerMember = (int)Math.Round(baseExperiencePerMember * experienceMultiplier);
 
-        var silver = Math.Max(
+        var baseSilver = Math.Max(
             MinimumSilverReward,
             enemyUnits.Sum(unit => (int)Math.Pow(1.2d, unit.Character.Level)));
+        var silver = BattleMoneyFormulaEvaluator.Evaluate(setMoneyFormula, baseSilver, round);
 
         IReadOnlyList<RewardGrant> rewards = Probability.RollChance(goldDropChance)
             ? [new YuanbaoRewardGrant(1)]

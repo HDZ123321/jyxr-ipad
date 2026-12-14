@@ -1421,6 +1421,9 @@ public sealed partial class JsonContentLoader
                     case RequiredTalentLegendConditionDefinition talent:
                         Ensure(talentIds.Contains(talent.TargetId), $"LegendSkill '{legend.Id}' references missing talent '{talent.TargetId}'.");
                         break;
+                    case RequiredBuffLegendConditionDefinition buff:
+                        Ensure(repository.Buffs.ContainsKey(buff.TargetId), $"LegendSkill '{legend.Id}' references missing buff '{buff.TargetId}'.");
+                        break;
                 }
             }
         }

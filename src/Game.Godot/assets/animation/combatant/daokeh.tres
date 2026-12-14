@@ -1,0 +1,184 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/0.png" id="1_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/1.png" id="2_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/3.png" id="3_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/at1.png" id="4_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/at2.png" id="5_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/at3.png" id="6_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/at5.png" id="7_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/at6.png" id="8_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/move1.png" id="9_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/move2.png" id="10_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/be1.png" id="11_wq"]
+[ext_resource type="Texture2D" path="res://assets/art/wanqian_anim/daokeh/be2.png" id="12_wq"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.166667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_wq"), ExtResource("1_wq"), ExtResource("2_wq"), ExtResource("2_wq"), ExtResource("3_wq"), ExtResource("3_wq"), ExtResource("3_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-70.4000, -128.8000), Vector2(-70.4000, -128.8000), Vector2(-70.4000, -126.4000), Vector2(-70.4000, -126.4000), Vector2(-69.8500, -126.4000), Vector2(-69.8500, -126.4000), Vector2(-69.8500, -126.4000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600)]
+}
+
+[sub_resource type="Animation" id="Animation_attack"]
+resource_name = "attack"
+length = 2.500000
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333, 1.500000, 1.666667, 1.833333, 2.000000, 2.166667, 2.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("4_wq"), ExtResource("4_wq"), ExtResource("4_wq"), ExtResource("5_wq"), ExtResource("5_wq"), ExtResource("6_wq"), ExtResource("6_wq"), ExtResource("7_wq"), ExtResource("7_wq"), ExtResource("7_wq"), ExtResource("8_wq"), ExtResource("8_wq"), ExtResource("8_wq"), ExtResource("4_wq"), ExtResource("4_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333, 1.500000, 1.666667, 1.833333, 2.000000, 2.166667, 2.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-92.4000, -164.7000), Vector2(-92.4000, -164.7000), Vector2(-92.4000, -164.7000), Vector2(-107.0000, -245.6500), Vector2(-107.0000, -245.6500), Vector2(-121.8000, -308.3200), Vector2(-121.8000, -308.3200), Vector2(-94.8500, -233.6800), Vector2(-94.8500, -233.6800), Vector2(-94.8500, -233.6800), Vector2(-45.4500, -225.0000), Vector2(-45.4500, -225.0000), Vector2(-45.4500, -225.0000), Vector2(-92.4000, -164.7000), Vector2(-92.4000, -164.7000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000, 1.166667, 1.333333, 1.500000, 1.666667, 1.833333, 2.000000, 2.166667, 2.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800), Vector2(0.8100, 0.8100), Vector2(0.8100, 0.8100), Vector2(0.8000, 0.8000), Vector2(0.8000, 0.8000), Vector2(0.8200, 0.8200), Vector2(0.8200, 0.8200), Vector2(0.8200, 0.8200), Vector2(0.8000, 0.8000), Vector2(0.8000, 0.8000), Vector2(0.8000, 0.8000), Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800)]
+}
+
+[sub_resource type="Animation" id="Animation_move"]
+resource_name = "move"
+length = 1.166667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_wq"), ExtResource("9_wq"), ExtResource("9_wq"), ExtResource("10_wq"), ExtResource("10_wq"), ExtResource("10_wq"), ExtResource("10_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-74.5000, -190.4400), Vector2(-74.5000, -190.4400), Vector2(-74.5000, -190.4400), Vector2(-59.0000, -193.8000), Vector2(-59.0000, -193.8000), Vector2(-59.0000, -193.8000), Vector2(-59.0000, -193.8000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667, 0.833333, 1.000000),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.8600, 0.8600), Vector2(0.7800, 0.7800), Vector2(0.7800, 0.7800), Vector2(0.7800, 0.7800), Vector2(0.7800, 0.7800)]
+}
+
+[sub_resource type="Animation" id="Animation_hit"]
+resource_name = "hit"
+length = 0.833333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_wq"), ExtResource("11_wq"), ExtResource("12_wq"), ExtResource("12_wq"), ExtResource("12_wq")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-77.0000, -115.2000), Vector2(-77.0000, -115.2000), Vector2(-75.9000, -126.0000), Vector2(-75.9000, -126.0000), Vector2(-75.9000, -126.0000)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite:scale")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.000000, 0.166667, 0.333333, 0.500000, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800), Vector2(0.8800, 0.8800)]
+}
+
+[resource]
+_data = {
+&"idle": SubResource("Animation_idle"),
+&"attack": SubResource("Animation_attack"),
+&"move": SubResource("Animation_move"),
+&"hit": SubResource("Animation_hit")
+}

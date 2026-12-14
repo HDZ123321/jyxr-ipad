@@ -1,4 +1,5 @@
 using Game.Application;
+using Game.Core.Definitions;
 using Game.Core.Model;
 using Game.Core.Model.Character;
 using Godot;
@@ -13,9 +14,13 @@ public partial class CharacterEquipmentTab : Control
 	private JyButton _weaponSlot = null!;
 	private JyButton _armorSlot = null!;
 	private JyButton _accessorySlot = null!;
+	private JyButton _bookSlot = null!;
+	private JyButton _titleSlot = null!;
 	private CharacterEquipmentBox _weaponBox = null!;
 	private CharacterEquipmentBox _armorBox = null!;
 	private CharacterEquipmentBox _accessoryBox = null!;
+	private CharacterEquipmentBox _bookBox = null!;
+	private CharacterEquipmentBox _titleBox = null!;
 
 	private CharacterInstance? _character;
 	public bool IsReadOnly { get; set; }
@@ -25,13 +30,19 @@ public partial class CharacterEquipmentTab : Control
 		_weaponSlot = GetNode<JyButton>("%WeaponSlot");
 		_armorSlot = GetNode<JyButton>("%ArmorSlot");
 		_accessorySlot = GetNode<JyButton>("%AccessorySlot");
+		_bookSlot = GetNode<JyButton>("%BookSlot");
+		_titleSlot = GetNode<JyButton>("%TitleSlot");
 		_weaponBox = GetNode<CharacterEquipmentBox>("%WeaponBox");
 		_armorBox = GetNode<CharacterEquipmentBox>("%ArmorBox");
 		_accessoryBox = GetNode<CharacterEquipmentBox>("%AccessoryBox");
+		_bookBox = GetNode<CharacterEquipmentBox>("%BookBox");
+		_titleBox = GetNode<CharacterEquipmentBox>("%TitleBox");
 
 		ConnectSlot(_weaponSlot, _weaponBox, EquipmentSlotType.Weapon);
 		ConnectSlot(_armorSlot, _armorBox, EquipmentSlotType.Armor);
 		ConnectSlot(_accessorySlot, _accessoryBox, EquipmentSlotType.Accessory);
+		ConnectSlot(_bookSlot, _bookBox, EquipmentSlotType.Book);
+		ConnectSlot(_titleSlot, _titleBox, EquipmentSlotType.Title);
 		Refresh();
 	}
 
@@ -52,6 +63,32 @@ public partial class CharacterEquipmentTab : Control
 		SyncSlot(EquipmentSlotType.Weapon, _weaponBox);
 		SyncSlot(EquipmentSlotType.Armor, _armorBox);
 		SyncSlot(EquipmentSlotType.Accessory, _accessoryBox);
+		SyncSlot(EquipmentSlotType.Book, _bookBox);
+		SyncSlot(EquipmentSlotType.Title, _titleBox);
+		UpdateOptionalSlotVisibility();
+	}
+
+	private void UpdateOptionalSlotVisibility()
+	{
+		var hasBookEquipment = _character?.GetEquipment(EquipmentSlotType.Book) is not null ||
+			HasEquipmentInContentOrInventory(EquipmentSlotType.Book);
+		var hasTitleEquipment = _character?.GetEquipment(EquipmentSlotType.Title) is not null ||
+			HasEquipmentInContentOrInventory(EquipmentSlotType.Title);
+
+		_bookSlot.Visible = hasBookEquipment;
+		_titleSlot.Visible = hasTitleEquipment;
+	}
+
+	private static bool HasEquipmentInContentOrInventory(EquipmentSlotType slotType)
+	{
+		if (Game.State.Inventory.Entries.Any(entry =>
+			entry.Definition is EquipmentDefinition eq && eq.SlotType == slotType))
+		{
+			return true;
+		}
+
+		return Game.ContentRepository.GetItems().Any(item =>
+			item is EquipmentDefinition eq && eq.SlotType == slotType);
 	}
 
 	private void SyncSlot(

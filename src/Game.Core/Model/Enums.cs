@@ -60,6 +60,10 @@ public enum EquipmentSlotType
     Armor,
     [JsonStringEnumMemberName("accessory")]
     Accessory,
+    [JsonStringEnumMemberName("book")]
+    Book,
+    [JsonStringEnumMemberName("title")]
+    Title,
 }
 
 public enum StatType
