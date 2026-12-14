@@ -308,6 +308,34 @@ public sealed partial class BattleEngine
                         detoxify.Values![0],
                         detoxify.Values[1]);
                     break;
+                case ClearAllBuffsItemUseEffectDefinition:
+                    _battleBuffResolver.Remove(state, source, target, static _ => true);
+                    break;
+                case ForceBattleDefeatItemUseEffectDefinition:
+                {
+                    var opponentTeam = state.Units
+                        .Where(unit => unit.Team != source.Team)
+                        .Select(static unit => (int?)unit.Team)
+                        .FirstOrDefault();
+                    state.ForcedOutcome = opponentTeam is { } winningTeam
+                        ? new BattleOutcome(BattleOutcomeKind.Winner, winningTeam)
+                        : BattleOutcome.Draw;
+                    break;
+                }
+                case YaowangEnemyHealItemUseEffectDefinition yaowang:
+                    if (target.Character.HasTalent("药王毒手"))
+                    {
+                        foreach (var enemy in state.Units.Where(unit => unit.IsAlive && unit.Team != target.Team))
+                        {
+                            _recoveryResolver.Apply(
+                                state,
+                                target,
+                                enemy,
+                                BattleRecoveryKind.Hp,
+                                yaowang.Amount);
+                        }
+                    }
+                    break;
             }
         }
     }

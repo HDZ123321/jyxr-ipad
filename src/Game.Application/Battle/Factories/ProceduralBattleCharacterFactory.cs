@@ -244,6 +244,7 @@ internal sealed class ProceduralBattleCharacterFactory
                 TryAddRandomTalent(character, Config.EnemyRandomTalentCrazy1Ids);
                 TryAddRandomTalent(character, Config.EnemyRandomTalentCrazy2Ids);
                 TryAddRandomTalent(character, Config.EnemyRandomTalentCrazy3Ids);
+                Game.Core.Battle.WanqianLuaCombatRules.ApplyWushenCrazyTalents(character, ContentRepository, _session.RandomService);
                 break;
         }
     }
@@ -253,6 +254,7 @@ internal sealed class ProceduralBattleCharacterFactory
         var availableIds = candidateIds
             .Where(candidateId => !character.HasTalent(candidateId))
             .Where(candidateId => IsTalentAllowedForGender(candidateId, character.Gender))
+            .Where(candidateId => ContentRepository.TryGetTalent(candidateId, out _))
             .ToArray();
         if (availableIds.Length == 0)
         {

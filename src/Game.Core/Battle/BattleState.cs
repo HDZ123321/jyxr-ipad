@@ -69,6 +69,8 @@ public sealed class BattleState
 
     public bool HasStarted { get; internal set; }
 
+    public BattleOutcome? ForcedOutcome { get; internal set; }
+
     public BattleExecutionScope? CurrentExecutionScope { get; private set; }
 
     public BattleUnit GetUnit(string unitId)

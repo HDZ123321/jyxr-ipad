@@ -757,6 +757,120 @@ public sealed class WanqianResourcePackTests
         Assert.Equal(Game.Core.Story.StoryCommandResult.Jump("original_新手引导.买到药了"), guideResult);
     }
 
+    [Fact]
+    public async Task WanqianPriority1Parity_BattleRewardsWushenMiniGameBattleItemsAndCraftWork()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(11));
+        session.SessionFlowService.StartNewGame();
+
+        // 1. GameConfig 4x battle exp & Fangyuan vault bonus overrides
+        Assert.Equal(4.0, session.Config.BattleVictoryExpMultiplier);
+        Assert.Equal(3, session.Config.BattleVictoryBonusOverrides.Count);
+
+        var vaultRequest = new OrdinaryBattleRequest("天关.方圆的宝库一", [Party.HeroCharacterId]);
+        var vaultState = session.BattleService.BuildBattleState(vaultRequest);
+        var vaultSettlement = session.BattleService.PreviewVictorySettlement(vaultState, vaultRequest);
+        Assert.True(vaultSettlement.Silver >= 2500, $"Expected Fangyuan Vault 1 bonus silver >= 2500, got {vaultSettlement.Silver}");
+        Assert.Contains(vaultSettlement.Rewards, r => r is YuanbaoRewardGrant y && y.Quantity is >= 5 and <= 10);
+        Assert.Contains(vaultSettlement.Rewards, r => r is StackItemRewardGrant s && s.Item.Id == "九天造化丹" && s.Quantity == 1);
+
+        var base1xSettlement = OrdinaryBattleVictorySettlementCalculator.Calculate(
+            vaultState, 0d, session.Config.BattlePlayerTeam, 1, experienceMultiplier: 1d);
+        Assert.Equal(base1xSettlement.ExperiencePerMember * 4, vaultSettlement.ExperiencePerMember);
+
+        // 2. Crazy-mode 武神之躯 extra 4-pool talents on battle init (battle.lua BATTLE_BeforeInitBattle)
+        var enemyDef = session.ContentRepository.GetCharacter("段誉");
+        var tempEqFactory = new EquipmentInstanceFactory();
+        var wushenChar = CharacterMapper.CreateInitial("wushen_test", enemyDef, tempEqFactory);
+        wushenChar.UnlockedTalents.Add(session.ContentRepository.GetTalent("武神之躯"));
+        var added = WanqianLuaCombatRules.ApplyWushenCrazyTalents(wushenChar, session.ContentRepository, new SeededRandom(19));
+        Assert.Equal(4, added.Count);
+        Assert.Contains(added, id => id is "腹黑术" or "百斩" or "锋芒" or "天煞" or "风之陨");
+        Assert.Contains(added, id => id is "力大无穷" or "疾光迅雷" or "博览群书" or "返本归缘" or "钢筋铁骨" or "不屈意志");
+        Assert.Contains(added, id => id is "真气守护" or "不屈" or "真气涌动" or "百足" or "生机");
+        Assert.Contains(added, id => id is "轮回之舞" or "飞天舞" or "风之舞" or "迷之空虚");
+
+        // 3. Wanqian DodgeAward (qinggong) & WhacAMoleAward (dianxue)
+        var miniHost = new ScriptedMiniGameHost(lightnessSeconds: 30);
+        await session.MiniGameService.RunAsync(miniHost, "qinggong");
+        Assert.True(CountInv(session, "万千大金砖") >= 1);
+
+        var miniHost10 = new ScriptedMiniGameHost(lightnessSeconds: 10);
+        await session.MiniGameService.RunAsync(miniHost10, "qinggong");
+        Assert.True(CountInv(session, "道口烧鸡") >= 1);
+
+        await session.MiniGameService.RunAsync(miniHost, "dianxue");
+        Assert.Equal(
+            ["小金条", "金条", "大金条", "万千铸魂石碎片", "血刀"],
+            miniHost.ObservedStrengthItemIds);
+
+        // 4. Battle item Lua hooks: 白日飞升丸 (force_battle_defeat), clear_all_buffs, yaowang_enemy_heal
+        var hero = session.State.Party.GetMember(Party.HeroCharacterId);
+        hero.UnlockedTalents.Add(session.ContentRepository.GetTalent("药王毒手"));
+        hero.RebuildSnapshot();
+        var foe = CharacterMapper.CreateInitial("foe_item_test", enemyDef, tempEqFactory);
+        var heroUnit = new Game.Core.Battle.BattleUnit("u_hero", hero, team: 1, new GridPosition(1, 1), BattleFacing.Right, hp: 5000, mp: 2000);
+        var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foe, team: 2, new GridPosition(3, 1), BattleFacing.Left, hp: 1000, mp: 1000);
+        var battleState = new Game.Core.Battle.BattleState(
+            new Game.Core.Battle.BattleGrid(11, 4),
+            [heroUnit, foeUnit],
+            new Game.Core.Battle.BattleRuleSettings { PlayerTeam = 1, Difficulty = GameDifficulty.Normal });
+        var engine = new Game.Core.Battle.BattleEngine(buffResolver: id => session.ContentRepository.GetBuff(id));
+        engine.StartBattle(battleState);
+        heroUnit.ActionGauge = 100d;
+        engine.AdvanceUntilNextAction(battleState);
+
+        // 4a. clear_all_buffs + yaowang_enemy_heal
+        heroUnit.TryApplyBuff(new Game.Core.Battle.BattleBuffInstance(session.ContentRepository.GetBuff("中毒"), 2, 3, "u_foe", 1));
+        Assert.NotEmpty(heroUnit.Buffs);
+        foeUnit.TakeDamage(Math.Max(1, foeUnit.Hp / 2));
+        var foeHpBefore = foeUnit.Hp;
+        var clearAndHealItem = new Game.Core.Definitions.NormalItemDefinition
+        {
+            Id = "__test_clear_and_yaowang",
+            Name = "测试净药",
+            Type = ItemType.Consumable,
+            ConsumeOnUse = true,
+            UseEffects =
+            [
+                new Game.Core.Definitions.ClearAllBuffsItemUseEffectDefinition(),
+                new Game.Core.Definitions.YaowangEnemyHealItemUseEffectDefinition(500),
+            ],
+        };
+        var clearRes = engine.UseItem(battleState, heroUnit.Id, clearAndHealItem, heroUnit.Id);
+        Assert.True(clearRes.Success);
+        Assert.Empty(heroUnit.Buffs);
+        Assert.True(foeUnit.Hp > foeHpBefore);
+        Assert.Equal(Game.Core.Battle.BattleOutcomeKind.Ongoing, Game.Core.Battle.BattleOutcomeEvaluator.Evaluate(battleState).Kind);
+
+        // 4b. 白日飞升丸 forces immediate defeat
+        heroUnit.ActionGauge = 100d;
+        foeUnit.ActionGauge = 0d;
+        engine.AdvanceUntilNextAction(battleState);
+        var defeatPill = session.ContentRepository.GetItem("白日飞升丸");
+        var defeatRes = engine.UseItem(battleState, heroUnit.Id, defeatPill, heroUnit.Id);
+        Assert.True(defeatRes.Success);
+        var outcome = Game.Core.Battle.BattleOutcomeEvaluator.Evaluate(battleState);
+        Assert.Equal(Game.Core.Battle.BattleOutcomeKind.Winner, outcome.Kind);
+        Assert.Equal(2, outcome.WinningTeam);
+
+        // 5. craft_fragment & wanqian_status (GameEngine.lua)
+        var craftTarget = session.ContentRepository.GetItems()
+            .OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.Level is >= 1 and <= 5 && e.SlotType is EquipmentSlotType.Weapon or EquipmentSlotType.Armor);
+        var needCrystals = craftTarget.Level * 3;
+        session.InventoryService.AddItem("虚空结晶", needCrystals);
+        var crystalBefore = CountInv(session, "虚空结晶");
+        await session.WanqianCustomUiService.RunCraftFragmentAsync(host, craftTarget.Id);
+        Assert.Equal(crystalBefore - needCrystals, CountInv(session, "虚空结晶"));
+        Assert.True(CountInv(session, craftTarget.Id) >= 1);
+
+        await session.WanqianCustomUiService.RunJianghuSummaryAsync(host);
+        Assert.Contains(host.Dialogues, d => d.Contains("万千群侠世界 3.96") && d.Contains("外功上限：6") && d.Contains("内功上限：4"));
+    }
+
     private static int CountInv(GameSession session, string itemId) =>
         session.State.Inventory.Entries
             .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))
@@ -765,17 +879,40 @@ public sealed class WanqianResourcePackTests
     private sealed class ScriptedChoiceHost : Game.Core.Story.IRuntimeHost
     {
         private readonly Queue<int> _choices = new();
+        public List<string> Dialogues { get; } = [];
         public void EnqueueChoices(params int[] indices)
         {
             foreach (var i in indices) _choices.Enqueue(i);
         }
-        public ValueTask DialogueAsync(Game.Core.Story.DialogueContext dialogue, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+        public ValueTask DialogueAsync(Game.Core.Story.DialogueContext dialogue, CancellationToken cancellationToken)
+        {
+            Dialogues.Add(dialogue.Text);
+            return ValueTask.CompletedTask;
+        }
         public ValueTask<int> ChooseOptionAsync(Game.Core.Story.ChoiceContext choice, CancellationToken cancellationToken) =>
             ValueTask.FromResult(_choices.Count > 0 ? _choices.Dequeue() : choice.Options.Count - 1);
         public ValueTask<Game.Core.Story.BattleOutcome> ResolveBattleAsync(Game.Core.Story.BattleContext battle, CancellationToken cancellationToken) =>
             ValueTask.FromResult(Game.Core.Story.BattleOutcome.Win);
         public ValueTask PlayEffectAsync(string effectId, CancellationToken cancellationToken) => ValueTask.CompletedTask;
         public ValueTask GameOverAsync(CancellationToken cancellationToken) => ValueTask.CompletedTask;
+    }
+
+    private sealed class ScriptedMiniGameHost(int lightnessSeconds) : Game.Core.Story.IRuntimeHost, IMiniGameRuntimeHost
+    {
+        public IReadOnlyList<string> ObservedStrengthItemIds { get; private set; } = [];
+        public ValueTask DialogueAsync(Game.Core.Story.DialogueContext dialogue, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+        public ValueTask<int> ChooseOptionAsync(Game.Core.Story.ChoiceContext choice, CancellationToken cancellationToken) => ValueTask.FromResult(0);
+        public ValueTask<Game.Core.Story.BattleOutcome> ResolveBattleAsync(Game.Core.Story.BattleContext battle, CancellationToken cancellationToken) => ValueTask.FromResult(Game.Core.Story.BattleOutcome.Win);
+        public ValueTask PlayEffectAsync(string effectId, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+        public ValueTask GameOverAsync(CancellationToken cancellationToken) => ValueTask.CompletedTask;
+        public ValueTask<int> RunLightnessTrainingAsync(CancellationToken cancellationToken) => ValueTask.FromResult(lightnessSeconds);
+        public ValueTask<(int Score, IReadOnlyDictionary<string, int> ItemCounts)> RunStrengthTrainingAsync(
+            IReadOnlyList<string> availableItemIds,
+            CancellationToken cancellationToken)
+        {
+            ObservedStrengthItemIds = availableItemIds.ToArray();
+            return ValueTask.FromResult<(int, IReadOnlyDictionary<string, int>)>((10, new Dictionary<string, int>()));
+        }
     }
 
     private sealed class SeededRandom(int seed) : Game.Core.Abstractions.IRandomService

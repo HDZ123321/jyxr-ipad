@@ -904,9 +904,7 @@
     "requirements": [],
     "useEffects": [
       {
-        "type": "reduce_max_resource_ratio",
-        "statId": "max_hp",
-        "ratio": 0.5
+        "type": "force_battle_defeat"
       }
     ]
   },

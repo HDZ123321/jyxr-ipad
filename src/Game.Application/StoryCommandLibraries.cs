@@ -427,6 +427,14 @@ internal sealed class SpecialFlowStoryCommands
     public ValueTask<StoryCommandResult> NewbieGuide(CancellationToken cancellationToken = default) =>
         _session.WanqianCustomUiService.RunNewbieGuideAsync(_host, cancellationToken);
 
+    [StoryCommand("craft_fragment")]
+    public ValueTask<StoryCommandResult> CraftFragment(string itemId = "", CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunCraftFragmentAsync(_host, string.IsNullOrWhiteSpace(itemId) ? null : itemId, cancellationToken);
+
+    [StoryCommand("jianghu_status", "wanqian_status")]
+    public ValueTask<StoryCommandResult> JianghuStatus(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunJianghuSummaryAsync(_host, cancellationToken);
+
     [StoryCommand("tower")]
     public ValueTask<StoryCommandResult> Tower(CancellationToken cancellationToken) =>
         _session.SpecialBattleService.RunTowerAsync(_host, cancellationToken);

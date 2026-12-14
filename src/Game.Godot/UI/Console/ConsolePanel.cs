@@ -83,6 +83,7 @@ public partial class ConsolePanel : JyPanel
 		AppendConsoleLine("帮助", "【队伍/外貌】join <角色> | follow <角色> | leave <角色> | head <角色> <头像ID> | animation <角色> <模型ID>");
 		AppendConsoleLine("帮助", "【剧情/战斗】run_story <剧情ID> | run_battle <战斗ID> | map <地图ID> | shop <商店ID> | xilian | tower | huashan | trial | zhenlong | arena");
 		AppendConsoleLine("帮助", "【进度/周目】cost_day <天> | set_round <周目> | set_difficulty <normal|hard|crazy> | daode <道德> | menpai <门派> | set_flag <名> | nextzhoumu | log \"文本\"");
+		AppendConsoleLine("帮助", "【万千功能】blood_refine | directed_refine | wash_talent | batch_eat_pills | recall_party | decompose_equipment | craft_fragment [物品] | newbie_guide | wanqian_status");
 		AppendConsoleLine("提示", "输入 story help 可打开可视化内置指令速查与快捷调试菜单。");
 		return true;
 	}

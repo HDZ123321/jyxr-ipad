@@ -668,6 +668,51 @@ public static class WanqianLuaCombatRules
             damage: new BattleDamageEvent(actual, false, target.Id)));
     }
 
+    private static readonly string[][] WushenCrazyExtraTalentPools =
+    [
+        ["腹黑术", "百斩", "锋芒", "天煞", "风之陨"],
+        ["力大无穷", "疾光迅雷", "博览群书", "返本归缘", "钢筋铁骨", "不屈意志"],
+        ["真气守护", "不屈", "真气涌动", "百足", "生机"],
+        ["轮回之舞", "飞天舞", "风之舞", "迷之空虚"],
+    ];
+
+    /// <summary>
+    /// Port of battle.lua BATTLE_BeforeInitBattle (L79-90): in Crazy difficulty,
+    /// enemies bearing 武神之躯 receive one additional random talent from each of 4 pools.
+    /// </summary>
+    public static IReadOnlyList<string> ApplyWushenCrazyTalents(
+        Game.Core.Model.Character.CharacterInstance character,
+        IContentRepository repository,
+        IRandomService random)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(repository);
+        ArgumentNullException.ThrowIfNull(random);
+
+        if (!character.HasTalent("武神之躯"))
+        {
+            return [];
+        }
+
+        var added = new List<string>(4);
+        foreach (var pool in WushenCrazyExtraTalentPools)
+        {
+            var candidates = pool
+                .Where(id => !character.HasTalent(id) && repository.TryGetTalent(id, out _))
+                .ToArray();
+            if (candidates.Length == 0)
+            {
+                continue;
+            }
+
+            var picked = candidates[random.Next(0, candidates.Length)];
+            character.UnlockedTalents.Add(repository.GetTalent(picked));
+            added.Add(picked);
+        }
+
+        return added;
+    }
+
     private static void ReviveWithHp(BattleState state, BattleUnit unit, int hpAmount, string speech)
     {
         var restored = unit.RestoreHp(Math.Max(1, hpAmount));

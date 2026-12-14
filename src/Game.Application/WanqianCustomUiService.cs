@@ -567,6 +567,105 @@ public sealed class WanqianCustomUiService
     }
 
     // ------------------------------------------------------------------
+    // 8. 碎片合成 (GameEngine.lua: 碎片合成 - level * 3 crystals -> item)
+    // ------------------------------------------------------------------
+    public async ValueTask<StoryCommandResult> RunCraftFragmentAsync(
+        IRuntimeHost host,
+        string? explicitItemId = null,
+        CancellationToken cancellationToken = default)
+    {
+        var crystalId = Repo.TryGetItem("万千结晶", out _) ? "万千结晶" : "虚空结晶";
+        var crystalCount = GetInventoryItemCount(crystalId);
+
+        ItemDefinition? targetItem = null;
+        if (!string.IsNullOrWhiteSpace(explicitItemId))
+        {
+            var trimmed = explicitItemId.Trim();
+            if (!Repo.TryGetItem(trimmed, out targetItem))
+            {
+                await host.DialogueAsync(new DialogueContext("主角", $"未找到名为【{trimmed}】的物品！"), cancellationToken);
+                return StoryCommandResult.None;
+            }
+        }
+        else
+        {
+            var craftable = Repo.GetItems()
+                .Where(static i => i is EquipmentDefinition eq
+                    && eq.SlotType is not (EquipmentSlotType.Book or EquipmentSlotType.Title)
+                    && eq.Level > 0 && eq.Level != 7)
+                .OrderByDescending(static i => i.Level)
+                .ThenBy(static i => i.Name, StringComparer.Ordinal)
+                .Take(24)
+                .ToList();
+            if (craftable.Count == 0)
+            {
+                await host.DialogueAsync(new DialogueContext("主角", "当前没有可碎片合成的装备。"), cancellationToken);
+                return StoryCommandResult.None;
+            }
+
+            var opts = craftable.Select(i => $"合成【{i.Name}】（Lv.{i.Level}，需{i.Level * 3}个{crystalId}）")
+                .Append("取消")
+                .ToArray();
+            var idx = await ChooseAsync(host, "主角", $"当前持有【{crystalId}】×{crystalCount}，请选择要合成的装备：", opts, cancellationToken);
+            if (idx == craftable.Count)
+            {
+                return StoryCommandResult.None;
+            }
+
+            targetItem = craftable[idx];
+        }
+
+        var isBlockedSlot = targetItem is EquipmentDefinition eqTarget
+            && eqTarget.SlotType is EquipmentSlotType.Book or EquipmentSlotType.Title;
+        if (targetItem.Level == 7 || targetItem.Level <= 0 || targetItem.Type == ItemType.QuestItem || isBlockedSlot)
+        {
+            await host.DialogueAsync(new DialogueContext("主角", "目标物品不可合成!"), cancellationToken);
+            return StoryCommandResult.None;
+        }
+
+        var need = targetItem.Level * 3;
+        if (crystalCount < need)
+        {
+            await host.DialogueAsync(new DialogueContext("主角", $"你的碎片数量不足{need}个!（当前【{crystalId}】×{crystalCount}）"), cancellationToken);
+            return StoryCommandResult.None;
+        }
+
+        _session.InventoryService.RemoveItem(crystalId, need);
+        _session.InventoryService.AddItem(targetItem.Id, 1);
+        await host.DialogueAsync(new DialogueContext("主角", $"这次合成使用了{need}个【{crystalId}】，获得【{targetItem.Name}】×1！"), cancellationToken);
+        return StoryCommandResult.None;
+    }
+
+    // ------------------------------------------------------------------
+    // 9. 万千江湖状态面板 (GameEngine.lua: GameEngine_jianghuContent)
+    // ------------------------------------------------------------------
+    public async ValueTask<StoryCommandResult> RunJianghuSummaryAsync(
+        IRuntimeHost host,
+        CancellationToken cancellationToken = default)
+    {
+        var hero = State.Party.TryGetCharacter(Party.HeroCharacterId, out var h) ? h : State.Party.Members.FirstOrDefault();
+        var heroName = hero?.Name ?? "主角";
+        var round = State.Adventure.Round;
+        var maxHpMp = _session.Config.MaxHpMp + Math.Max(0, round - 1) * _session.Config.MaxHpMpPerRound;
+        var chestCapacity = _session.Config.ChestBaseCapacity + Math.Max(0, round - 1) * _session.Config.ChestPerRoundCapacity;
+        var chestUsed = State.Chest.GetStoredItemCount();
+        var trialCount = State.SpecialBattle.TrialCompletedCharacterIds.Count;
+        var profile = _session.Profile;
+        var highestRound = Math.Max(round, profile.HighestRound);
+
+        var summary = string.Join("\n",
+            "【万千群侠世界 3.96】作者：方圆",
+            $"主角：{heroName}  |  道德：{State.Adventure.Morality}  |  女主好感：{State.Adventure.Favorability}",
+            $"外功上限：{_session.Config.MaxExternalSkillCount}  |  内功上限：{_session.Config.MaxInternalSkillCount}  |  血蓝上限：{maxHpMp}",
+            $"当前周目：{round}  |  最高周目：{highestRound}  |  松鼠箱子：{chestUsed}/{chestCapacity}",
+            $"霹雳堂试炼人数：{trialCount}  |  珍珑棋局通关数：{profile.ZhenlongqijuLevel}",
+            $"累计统计：击杀 {profile.KillCount} | 死亡 {profile.DeathCount} | 存档 {profile.SaveCount} | 通关 {profile.CompletionCount}");
+
+        await host.DialogueAsync(new DialogueContext("江湖档案", summary), cancellationToken);
+        return StoryCommandResult.None;
+    }
+
+    // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
     private async ValueTask<CharacterInstance?> ResolveOrSelectPartyMemberAsync(

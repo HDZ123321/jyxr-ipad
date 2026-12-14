@@ -66,6 +66,9 @@ public sealed record GenderItemRequirementDefinition(
 [JsonDerivedType(typeof(SetGenderItemUseEffectDefinition), "set_gender")]
 [JsonDerivedType(typeof(ReduceMaxResourceRatioItemUseEffectDefinition), "reduce_max_resource_ratio")]
 [JsonDerivedType(typeof(RunStoryItemUseEffectDefinition), "run_story")]
+[JsonDerivedType(typeof(ForceBattleDefeatItemUseEffectDefinition), "force_battle_defeat")]
+[JsonDerivedType(typeof(ClearAllBuffsItemUseEffectDefinition), "clear_all_buffs")]
+[JsonDerivedType(typeof(YaowangEnemyHealItemUseEffectDefinition), "yaowang_enemy_heal")]
 public abstract record ItemUseEffectDefinition;
 
 public sealed record AddBuffItemUseEffectDefinition(
@@ -118,3 +121,10 @@ public sealed record ReduceMaxResourceRatioItemUseEffectDefinition(
 
 public sealed record RunStoryItemUseEffectDefinition(
     string StoryId) : ItemUseEffectDefinition;
+
+public sealed record ForceBattleDefeatItemUseEffectDefinition : ItemUseEffectDefinition;
+
+public sealed record ClearAllBuffsItemUseEffectDefinition : ItemUseEffectDefinition;
+
+public sealed record YaowangEnemyHealItemUseEffectDefinition(
+    int Amount = 5000) : ItemUseEffectDefinition;

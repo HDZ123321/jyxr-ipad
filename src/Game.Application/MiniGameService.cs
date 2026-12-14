@@ -192,7 +192,10 @@ public sealed class MiniGameService
 
     private IReadOnlyList<string> ResolveStrengthTrainingItemCandidates()
     {
-        var itemIds = StrengthTrainingItemIds
+        IReadOnlyList<string> configuredIds = _session.Config.StrengthTrainingItemIds.Count > 0
+            ? _session.Config.StrengthTrainingItemIds
+            : StrengthTrainingItemIds;
+        var itemIds = configuredIds
             .Where(itemId => !UniqueRewardIds.Contains(itemId) || !State.MiniGame.IsUniqueRewardClaimed(itemId))
             .ToArray();
         foreach (var itemId in itemIds)
@@ -236,7 +239,12 @@ public sealed class MiniGameService
 
     private LightnessTrainingReward? ResolveLightnessTrainingReward(int survivedSeconds)
     {
-        var tier = LightnessTrainingRewardTiers.FirstOrDefault(tier => tier.Contains(survivedSeconds));
+        IReadOnlyList<LightnessTrainingRewardTier> activeTiers = _session.Config.LightnessTrainingRewardTiers.Count > 0
+            ? _session.Config.LightnessTrainingRewardTiers
+                .Select(static cfg => new LightnessTrainingRewardTier(cfg.MinSeconds, cfg.MaxSeconds, cfg.ItemIds, cfg.Dialogue))
+                .ToArray()
+            : LightnessTrainingRewardTiers;
+        var tier = activeTiers.FirstOrDefault(tier => tier.Contains(survivedSeconds));
         if (tier is null)
         {
             return null;

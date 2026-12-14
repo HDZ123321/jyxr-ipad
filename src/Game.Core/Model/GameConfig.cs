@@ -28,6 +28,10 @@ public sealed class GameConfig
 	public int MaxHpMpPerRound { get; init; } = 1000;
 	public int MaxLevel { get; init; } = 30;
 	public int BattlePlayerTeam { get; init; } = 1;
+	public double BattleVictoryExpMultiplier { get; init; } = 1d;
+	public List<BattleVictoryBonusOverride> BattleVictoryBonusOverrides { get; init; } = [];
+	public List<LightnessTrainingRewardTierConfig> LightnessTrainingRewardTiers { get; init; } = [];
+	public List<string> StrengthTrainingItemIds { get; init; } = [];
 	public double BattleGoldDropChance { get; init; } = 0.005d;
 	public double OrdinaryBattleDropChance { get; init; } = 0.1d;
 	public double HardModeCanzhangDropRate { get; init; } = 0.015d;
@@ -95,6 +99,20 @@ public sealed class GameConfig
 }
 
 public sealed record EquipmentRandomAffixCountWeight(int Count, int Weight);
+
+public sealed record BattleVictoryBonusOverride(
+	string BattleId,
+	int MinSilver = 0,
+	int MaxSilver = 0,
+	int MinYuanbao = 0,
+	int MaxYuanbao = 0,
+	IReadOnlyList<string>? GuaranteedItemIds = null);
+
+public sealed record LightnessTrainingRewardTierConfig(
+	int MinSeconds,
+	int? MaxSeconds,
+	IReadOnlyList<string> ItemIds,
+	string Dialogue);
 
 public enum ItemRequirementStatSource
 {

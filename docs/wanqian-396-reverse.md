@@ -103,9 +103,15 @@ HostX/HostsX.exe                AutoHotkey 编译的 hosts 修改器（用于屏
   - 将 `storys.story` 中 11 处原折中菜单段落（`血炼装备二`、`终极强化装备二`、`万千大宝剑强化二`、`tianfuxilian`、`外/内/奥义洗练重置`、`我要嗑药了`、`队友全部召回`、`开始打包物品啦`、`万千大背包解压背包`）全部升级为原生动态指令，并新增 `# 新手引导追踪` 入口。
   - 按 `triggerlogic.lua` 在 `GameExpressionEnvironment` 注册 4 个表达式函数：`have_item_in_box`、`in_box_count`、`is_zhujue_name`、`has_nick`。
   - 核查 PC 整合原包确认包含 **0 个视频文件**（`.mp4/.ogv/.webm/.mov/.avi/.mkv/.m4v`），2 处 `VIDEO` 文本旁白属源包资源缺失；`武道大会暂未开放` 为原版联网服占位；`Pet.cs` 在 `roles.xml` 中无任何角色挂载 `pet` 属性。
+- **Phase 3.5：战斗结算、开战天赋、小游戏奖励、战斗道具与碎片合成收尾**
+  - 按 `battle.lua`（`BATTLE_EndBattle`）在 `GameConfig` 与 `BattleSettlementService` 实装 `BattleVictoryExpMultiplier = 4.0`（胜场经验 ×4）及 `BattleVictoryBonusOverrides`（`天关.方圆的宝库一/二/三` 额外银两、5–10 元宝与 `九天造化丹`）。
+  - 按 `battle.lua`（`BATTLE_BeforeInitBattle`）在 `WanqianLuaCombatRules.ApplyWushenCrazyTalents` 与 `ProceduralBattleCharacterFactory` 实装疯狂难度下 `武神之躯` 开战随机附加 4 组额外天赋。
+  - 按 `main.lua`（`DodgeAward` / `WhacAMoleAward`）为 `GameConfig` 与 `MiniGameService` 接入可配置的万千 7 档轻功躲避奖励（含 30 秒 `万千大金砖`）与 5 项打地鼠奖励池（含 `万千铸魂石碎片`、`血刀`）。
+  - 按 `item.lua`（`ITEM_OnItemResultRun`）新增 `force_battle_defeat`、`clear_all_buffs`、`yaowang_enemy_heal` 战斗道具效果，并将 `白日飞升丸` 还原为真正的 `force_battle_defeat` 立即战败。
+  - 按 `GameEngine.lua` 新增 `craft_fragment`（碎片合成）与 `jianghu_status` / `wanqian_status`（万千 3.96 江湖状态档案）命令，并更新控制台 `help` 速查列表。
 
 ## 6. 验证
 
-- `dotnet test engine-free-rpg.slnx`（1,137/1,137 通过：`Game.Expressions.Tests` 42/42 + `Game.Tests` 1,095/1,095，完整覆盖开局 `rollrole` 流程、117 处 `add_in_box`、`should_finish_more_than`、593 天赋/189 Buff/92 特技/311 道具/832 战斗/115 套自定义动画/34 条奥义 Buff 等级条件/5 槽装备存取档/213 场动态银两与练功模式、`WanqianLuaCombatRules` 射程/Buff Tick/攻防公式/免死复活，以及 `WanqianCustomUiService` 全套动态 UI 与 `newbie_guide`）
+- `dotnet test engine-free-rpg.slnx`（1,138/1,138 通过：`Game.Expressions.Tests` 42/42 + `Game.Tests` 1,096/1,096，完整覆盖开局 `rollrole` 流程、117 处 `add_in_box`、`should_finish_more_than`、593 天赋/189 Buff/92 特技/311 道具/832 战斗/115 套自定义动画/34 条奥义 Buff 等级条件/5 槽装备存取档/213 场动态银两与练功模式、4 倍胜场经验与方圆宝库掉落、`武神之躯` 疯狂四天赋、轻功/点穴万千奖励表、`白日飞升丸` 强制战败/清 Buff/药王增益、`WanqianLuaCombatRules` 射程/Buff Tick/攻防公式/免死复活，以及 `WanqianCustomUiService` 全套动态 UI、`craft_fragment`、`wanqian_status` 与 `newbie_guide`）
 - `dotnet build src/Game.Godot/engine-free-rpg.csproj`
 - `tools/ValidateGodotScriptUids.ps1` 与 `tools/CheckAssetCaseSensitivity.ps1`

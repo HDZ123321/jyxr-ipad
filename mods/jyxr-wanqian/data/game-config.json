@@ -368,5 +368,114 @@
   ],
   "initialPartyCharacterIds": [
     "主角"
+  ],
+  "battleVictoryExpMultiplier": 4.0,
+  "battleVictoryBonusOverrides": [
+    {
+      "battleId": "天关.方圆的宝库一",
+      "minSilver": 2500,
+      "maxSilver": 3500,
+      "minYuanbao": 5,
+      "maxYuanbao": 10,
+      "guaranteedItemIds": [
+        "九天造化丹"
+      ]
+    },
+    {
+      "battleId": "天关.方圆的宝库二",
+      "minSilver": 4000,
+      "maxSilver": 5000,
+      "minYuanbao": 5,
+      "maxYuanbao": 10,
+      "guaranteedItemIds": [
+        "九天造化丹"
+      ]
+    },
+    {
+      "battleId": "天关.方圆的宝库三",
+      "minSilver": 2000,
+      "maxSilver": 4000,
+      "minYuanbao": 5,
+      "maxYuanbao": 10,
+      "guaranteedItemIds": [
+        "九天造化丹"
+      ]
+    }
+  ],
+  "lightnessTrainingRewardTiers": [
+    {
+      "minSeconds": 5,
+      "maxSeconds": 9,
+      "itemIds": [
+        "特制鸡腿"
+      ],
+      "dialogue": "干得不错，奖你一点小礼物。"
+    },
+    {
+      "minSeconds": 10,
+      "maxSeconds": 13,
+      "itemIds": [
+        "道口烧鸡"
+      ],
+      "dialogue": "太牛了，少侠我对你的敬意如滔滔江水不绝...一点小礼物，不成敬意。"
+    },
+    {
+      "minSeconds": 14,
+      "maxSeconds": 16,
+      "itemIds": [
+        "大金条"
+      ],
+      "dialogue": "OMG...少侠我好崇拜你哦。"
+    },
+    {
+      "minSeconds": 17,
+      "maxSeconds": 19,
+      "itemIds": [
+        "百珍汤"
+      ],
+      "dialogue": "OMG少侠，你真的是人类么？"
+    },
+    {
+      "minSeconds": 20,
+      "maxSeconds": 24,
+      "itemIds": [
+        "兵魂",
+        "力王",
+        "风驰",
+        "悟心",
+        "轮回",
+        "坚韧",
+        "铁骨",
+        "命魂"
+      ],
+      "dialogue": "...你已经是God Like了。"
+    },
+    {
+      "minSeconds": 25,
+      "maxSeconds": 29,
+      "itemIds": [
+        "基础拳术(一次性)",
+        "基础剑术(一次性)",
+        "基础刀术(一次性)",
+        "基础枪术(一次性)",
+        "金砖"
+      ],
+      "dialogue": "Oh, S**t！你已经超神了！"
+    },
+    {
+      "minSeconds": 30,
+      "maxSeconds": null,
+      "itemIds": [
+        "万千大金砖"
+      ],
+      "dialogue": "登峰造极！万千大金砖归你了！"
+    }
+  ],
+  "strengthTrainingItemIds": [
+    "小金条",
+    "金条",
+    "大金条",
+    "万千铸魂石碎片",
+    "血刀"
   ]
 }
