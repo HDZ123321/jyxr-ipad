@@ -105,6 +105,79 @@ public sealed class ChestService
         return ChestTransactionResult.Succeeded($"取出【{entry.Definition.Name}】 x{quantity}");
     }
 
+    public ChestTransactionResult AddInBox(string itemId, string? upgradeToItemId = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(itemId);
+        var item = _session.ContentRepository.GetItem(itemId);
+
+        if (string.IsNullOrWhiteSpace(upgradeToItemId))
+        {
+            if (ContainsItemInChest(item.Id))
+            {
+                var msg = $"宝箱里已经存在【{item.Name}】，无法重复获取。";
+                _session.Events.Publish(new ToastRequestedEvent(msg));
+                return ChestTransactionResult.Failed(msg);
+            }
+
+            AddItemToChestDirect(item);
+            PublishChanged();
+            var okMsg = $"【{item.Name}】已存入宝箱。";
+            _session.Events.Publish(new ToastRequestedEvent(okMsg, ToastTone.Important));
+            return ChestTransactionResult.Succeeded(okMsg);
+        }
+
+        var nextItem = _session.ContentRepository.GetItem(upgradeToItemId);
+        if (!TryRemoveSingleItemFromChest(item.Id))
+        {
+            var missingMsg = $"宝箱里不存在【{item.Name}】，无法获取本次奖励。";
+            _session.Events.Publish(new ToastRequestedEvent(missingMsg));
+            return ChestTransactionResult.Failed(missingMsg);
+        }
+
+        AddItemToChestDirect(nextItem);
+        PublishChanged();
+        var swappedMsg = $"【{item.Name}】已升级为【{nextItem.Name}】并存入宝箱。";
+        _session.Events.Publish(new ToastRequestedEvent(swappedMsg, ToastTone.Important));
+        return ChestTransactionResult.Succeeded(swappedMsg);
+    }
+
+    private bool ContainsItemInChest(string itemId) =>
+        Chest.Inventory.Entries.Any(entry => string.Equals(entry.Definition.Id, itemId, StringComparison.Ordinal));
+
+    private bool TryRemoveSingleItemFromChest(string itemId)
+    {
+        var entry = Chest.Inventory.Entries.FirstOrDefault(
+            e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal));
+        if (entry is null)
+        {
+            return false;
+        }
+
+        switch (entry)
+        {
+            case StackInventoryEntry stack:
+                Chest.Inventory.RemoveItem(stack.Definition, 1);
+                return true;
+            case EquipmentInstanceInventoryEntry equipment:
+                Chest.Inventory.RemoveEquipmentInstance(equipment.Equipment.Id);
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void AddItemToChestDirect(ItemDefinition item)
+    {
+        if (item is EquipmentDefinition equipment)
+        {
+            var instance = State.EquipmentInstanceFactory.Create(equipment);
+            Chest.Inventory.AddEquipmentInstance(instance);
+            return;
+        }
+
+        Chest.Inventory.AddItem(item, 1);
+    }
+
     public bool CanStore(ItemDefinition item)
     {
         ArgumentNullException.ThrowIfNull(item);

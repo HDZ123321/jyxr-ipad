@@ -1,0 +1,677 @@
+using Game.Core.Abstractions;
+using Game.Core.Affix;
+using Game.Core.Model;
+using Game.Core.Model.Skills;
+
+namespace Game.Core.Battle;
+
+/// <summary>
+/// Authentic Wanqian 3.96 Lua combat rules ported directly from decrypted
+/// skill.lua, buff.lua, AttackLogic.lua (extendTalents3), and battle.lua (BATTLE_Die).
+/// All rules are strictly gated on Wanqian-specific talent/buff/skill IDs so base game behavior is unchanged.
+/// </summary>
+public static class WanqianLuaCombatRules
+{
+    public static int ApplyCastSizeModifiers(BattleUnit source, SkillInstance skill, int baseCastSize)
+    {
+        var size = baseCastSize;
+        var name = skill.Id;
+        var ch = source.Character;
+
+        if (ch.HasEffectiveTalent("百步神拳") && skill.WeaponType == WeaponType.Quanzhang)
+            size += 2;
+        if (ch.HasEffectiveTalent("拳倾天下") && skill.WeaponType == WeaponType.Quanzhang)
+            size += 1;
+        if (source.TryGetBuff("青龙偃月刀") is { Level: >= 2 } && name == "青龙偃月刀")
+            size += 5;
+
+        if (source.HasBuff("罗汉伏魔之阵") && (name == "日月神鞭" || name == "罗汉伏魔圈"))
+            size += 20;
+        else if (ch.HasEffectiveTalent("罗汉伏魔神指") && (name == "拈花指" || name == "佛祖拈花"))
+            size += 6;
+        else if (ch.HasEffectiveTalent("天罡北斗") && name == "三花聚顶掌")
+            size += 1;
+        else if (ch.HasEffectiveTalent("虚空行者") && (name == "虚空剑术" || name == "虚空剑术.万物俱空"))
+            size += 1;
+        else if (ch.HasEffectiveTalent("冰之刀") && (name == "小冰他妈的飞刀" || name == "小冰飞刀"))
+            size += 6;
+        else if (source.HasBuff("青字九针") && name == "青字九打")
+            size += 3;
+        else if (source.HasBuff("一闪") && (name == "居合贯诚" || name == "居合贯诚.御剑术"))
+            size += 7;
+        else if (ch.HasEffectiveTalent("纵横剑气") && name == "百步飞剑")
+            size += 4;
+        else if (ch.HasEffectiveTalent("神威") && name == "奔雷枪术")
+            size += 3;
+        else if (ch.HasEffectiveTalent("神威") && name == "游龙枪术")
+            size -= 1;
+        else if (name == "四季剑法" && source.HasBuff("冰雪化梅") && source.HasBuff("一叶知秋") &&
+                 source.HasBuff("盛夏光年") && source.HasBuff("春暖花开"))
+            size += 3;
+        else if (ch.HasEffectiveTalent("四季如画") && name == "四季剑法")
+            size -= 1;
+        else if (ch.HasEffectiveTalent("弹指神通") && (name == "弹指神通.tjjtds" || name == "弹指神通"))
+            size += 6;
+        else if (ch.HasEffectiveTalent("赤练仙子") && (name == "冰魄银针" || name == "冰针飞舞"))
+            size += 6;
+        else if (ch.HasEffectiveTalent("素心冷月") && (name == "玉蜂群" || name == "玉蜂针"))
+            size += 6;
+        else if (source.HasBuff("天外飞仙") && (name == "天外飞龙.一剑西来" || name == "天外飞龙.天外飞仙"))
+            size += 20;
+        else if (source.TryGetBuff("龙卷雨击") is { } ljyjBuff && name == "龙卷雨击")
+            size += ljyjBuff.Level;
+        else if (ch.HasEffectiveTalent("青龙一刀斩") && name == "青龙偃月刀")
+            size -= 1;
+        else if (ch.HasEffectiveTalent("龙卷雨击") && name == "龙卷雨击")
+            size -= 1;
+        else if (ch.HasEffectiveTalent("浪子剑意") && name == "拔刀斩")
+            size -= 1;
+        else if (ch.HasEffectiveTalent("金蛇真意") && name == "金蛇锥")
+            size += 4;
+        else if (source.HasBuff("封印之箭") && name == "封印之箭")
+            size += 6;
+        else if (ch.HasEffectiveTalent("百步神拳") && name == "猛男冲撞")
+            size -= 2;
+        else if (ch.HasEffectiveTalent("剑圣传人") && (name == "百步飞剑" || name == "百步飞剑.长虹贯日"))
+            size += 6;
+        else if (source.HasBuff("飞龙在天") && name == "降龙十八掌")
+            size += 4;
+        else if (source.HasBuff("赛亚人形态") && name == "龙拳裂破")
+            size += 2;
+        else if (ch.HasEffectiveTalent("三分归元") && name == "三分神指")
+            size -= 1;
+
+        if (name == "三分神指")
+        {
+            if (source.HasBuff("天霜劲")) size += 3;
+            if (source.HasBuff("风无形")) size += 3;
+            if (source.HasBuff("云无相")) size += 3;
+        }
+
+        return Math.Max(0, size);
+    }
+
+    public static void ApplyFormulaModifiers(BattleDamageCalculationContext context, IRandomService random)
+    {
+        var source = context.Source;
+        var target = context.Target;
+        var skill = context.Skill;
+        var name = skill.Id;
+        var srcChar = source.Character;
+        var tgtChar = target.Character;
+
+        if (srcChar.HasEffectiveTalent("不稳定的野球拳") && name == "野球拳")
+        {
+            context.AttackLow = context.AttackLow * 0.5d;
+            if (context.AttackLow < 0d) context.AttackLow = 100000d;
+            context.AttackHigh = 100000d;
+        }
+
+        if (tgtChar.HasEffectiveTalent("青城飞剑") || target.HasBuff("神照护体"))
+        {
+            context.AttackLow = 0d;
+            context.AttackHigh = 0d;
+            return;
+        }
+
+        if (source.Team == target.Team)
+        {
+            return;
+        }
+
+        if (srcChar.HasEffectiveTalent("嗜血") &&
+            (name == "血刀大法奥义.血海无边" || name == "血刀大法" || name == "血刀大法.吸"))
+        {
+            ScaleAttack(context, 1.35d);
+            context.CriticalChance += 0.1d;
+        }
+        else if (srcChar.HasEffectiveTalent("嗜血魔刀") &&
+                 (name == "血刀大法奥义.血海无边" || name == "血刀大法" || name == "血刀大法.吸"))
+        {
+            ScaleAttack(context, 1.35d);
+        }
+
+        if (srcChar.HasEffectiveTalent("风之伤"))
+            context.CriticalChance = (context.CriticalChance + 0.1d) * 1.1d;
+        else if (tgtChar.HasEffectiveTalent("大轮"))
+            context.CriticalChance *= 0.8d;
+
+        if (target.TryGetBuff("百战") is { } bz)
+            context.CriticalChance /= 1d + bz.Level * 0.02d;
+        if (target.TryGetBuff("重伤") is { } zs)
+            context.CriticalChance *= 1d + zs.Level * 0.025d;
+        if (source.TryGetBuff("虚弱") is { } xr)
+            context.CriticalChance /= 1d + xr.Level * 0.02d;
+
+        var isSpecialFormOrLegend = skill is LegendSkillInstance or FormSkillInstance;
+        var critVal = Math.Max(1.0d, context.CriticalMultiplier);
+        var critOverflowFactor = (Math.Max(0d, context.CriticalChance) + critVal) / critVal;
+        var biliBonus = source.GetStat(StatType.Bili) / 3200d;
+        var srcKey = srcChar.Definition.Id;
+        var equippedInternalId = srcChar.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped)?.Definition.Id;
+
+        if (srcChar.HasEffectiveTalent("八方藏刀") && srcKey == "胡斐" && skill.WeaponType == WeaponType.Daofa && isSpecialFormOrLegend)
+        {
+            ScaleAttack(context, 1.05d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("八方藏刀") && srcKey == "胡斐" && skill.WeaponType == WeaponType.Daofa)
+        {
+            ScaleAttack(context, 1.05d);
+        }
+        else if (srcChar.HasEffectiveTalent("钢铁之拳") && skill.WeaponType == WeaponType.Quanzhang && Probability.RollChance(random, 0.3d))
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.TryGetBuff("重剑无锋") is { } cjwf)
+        {
+            if (cjwf.Level >= 2)
+            {
+                ScaleAttack(context, 1.2d * (1d + biliBonus) * critOverflowFactor);
+                context.CriticalChance = 1d;
+            }
+            else if (cjwf.Level == 1)
+            {
+                ScaleAttack(context, 1.2d * (1d + biliBonus));
+            }
+        }
+        else if (srcChar.HasEffectiveTalent("重剑无锋") &&
+                 (name == "玄铁剑法" || name == "重剑无锋.大巧不工" || name == "玄铁剑法.重剑无锋"))
+        {
+            ScaleAttack(context, 1.2d * (1d + biliBonus));
+        }
+        else if (source.TryGetBuff("金刚神柱") is { } jgsz)
+        {
+            if (jgsz.Level >= 2)
+            {
+                ScaleAttack(context, 1.2d * (1d + biliBonus) * critOverflowFactor);
+                context.CriticalChance = 1d;
+            }
+            else if (jgsz.Level == 1)
+            {
+                ScaleAttack(context, 1.2d * (1d + biliBonus));
+            }
+        }
+        else if (srcChar.HasEffectiveTalent("金刚神柱") &&
+                 (name == "无敌风火轮" || name == "金刚神柱" || name == "金刚神柱.一柱通天"))
+        {
+            ScaleAttack(context, 1.2d * (1d + biliBonus));
+        }
+        else if (srcChar.HasEffectiveTalent("阎罗刀") && srcKey == "阎基" && skill.WeaponType == WeaponType.Daofa)
+        {
+            ScaleAttack(context, 1.4d * critOverflowFactor);
+        }
+        else if (srcChar.HasEffectiveTalent("天魔无相") &&
+                 (name == "天魔刀法" || name == "天魔刀法.暗涌" || name == "天魔刀法.影拂" || name == "传说技.天魔解体"))
+        {
+            ScaleAttack(context, 1.15d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("辟邪之剑") && srcKey == "林平之" &&
+                 (name == "辟邪剑法" || name == "葵花望月.阴凛玄煞" || name == "辟邪剑法.剑魔乱舞"))
+        {
+            ScaleAttack(context, 1.15d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("灵峰剑势") && name == "灵峰剑式.夕照雷锋")
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("藏剑") && skill.WeaponType == WeaponType.Jianfa && Probability.RollChance(random, 0.1d))
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("绝情之剑") &&
+                 (name == "风陵剑法" || name == "风陵剑法.一世情伤" || name == "风陵剑法.神伤四载"))
+        {
+            ScaleAttack(context, 1.15d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("三分真元气") && equippedInternalId == "三分归元气")
+        {
+            ScaleAttack(context, 1.15d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("北丐") &&
+                 (name == "打狗棒法" || name == "丐帮绝学.打狗棒法奥义" || name == "打狗棒法.天下无狗"))
+        {
+            ScaleAttack(context, 1.15d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.TryGetBuff("超挡") is { Level: >= 4 } && skill.WeaponType == WeaponType.Quanzhang)
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if ((source.HasBuff("中岳") || source.HasBuff("盛夏光年")) && skill.WeaponType == WeaponType.Jianfa)
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.HasBuff("降龙真气") && name.StartsWith("降龙十八掌", StringComparison.Ordinal))
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("九转归一") && name.StartsWith("九转归一", StringComparison.Ordinal))
+        {
+            ScaleAttack(context, 1.15d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("罗汉伏魔之刃") &&
+                 (name == "燃木刀法" || name == "罗汉伏魔刀" || name == "木生火") &&
+                 Probability.RollChance(random, 0.3d))
+        {
+            ScaleAttack(context, 1.22d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("霸王花") && srcKey == "李文秀" && skill.WeaponType == WeaponType.Qimen && isSpecialFormOrLegend)
+        {
+            ScaleAttack(context, 1.05d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("霸王花") && srcKey == "李文秀" && skill.WeaponType == WeaponType.Qimen)
+        {
+            ScaleAttack(context, 1.05d);
+        }
+        else if (srcChar.HasEffectiveTalent("华山神剑") && skill.WeaponType == WeaponType.Jianfa && isSpecialFormOrLegend)
+        {
+            ScaleAttack(context, 1.05d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("华山神剑") && skill.WeaponType == WeaponType.Jianfa)
+        {
+            ScaleAttack(context, 1.05d);
+        }
+        else if (source.HasBuff("冰之刀") && (name == "小冰飞刀.例无虚发" || name == "小冰他妈的飞刀"))
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.HasBuff("重拳") && skill.WeaponType == WeaponType.Quanzhang)
+        {
+            ScaleAttack(context, 1.8d);
+            context.CriticalChance = 1d;
+        }
+        else if (source.HasBuff("拔剑") && skill.WeaponType == WeaponType.Jianfa)
+        {
+            ScaleAttack(context, 1.8d);
+            context.CriticalChance = 1d;
+        }
+        else if ((srcChar.HasEffectiveTalent("天地唯我独尊") && name == "天山折梅手第六式") ||
+                 (srcChar.HasEffectiveTalent("音律之刀") && name == "凉风起天末.君子意如何") ||
+                 (srcChar.HasEffectiveTalent("罗汉伏魔之心") && name == "伏魔无双"))
+        {
+            ScaleAttack(context, critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.TryGetBuff("金刚葫芦娃") is { } hlw && skill.WeaponType == WeaponType.Quanzhang)
+        {
+            if (hlw.Level == 8)
+            {
+                ScaleAttack(context, 1.5d * critOverflowFactor);
+                context.CriticalChance = 1d;
+            }
+            else if (hlw.Level == 6)
+            {
+                ScaleAttack(context, critOverflowFactor);
+                context.CriticalChance = 1d;
+            }
+        }
+        else if (source.TryGetBuff("岱宗之剑") is { Level: 2 } &&
+                 (name == "岱宗如何" || name == "岱宗如何.一击制敌" || name == "岱宗如何.无形剑刃"))
+        {
+            ScaleAttack(context, 2.0d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.TryGetBuff("天魔解体") is { RemainingTurns: > 96 })
+        {
+            context.CriticalChance = 1d;
+        }
+        else if (source.TryGetBuff("藏剑") is { Level: 2 } && skill.WeaponType == WeaponType.Jianfa)
+        {
+            ScaleAttack(context, 1.7d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (source.TryGetBuff("奇门之意") is { Level: 2 } && skill.WeaponType == WeaponType.Qimen)
+        {
+            ScaleAttack(context, 1.7d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (srcChar.HasEffectiveTalent("紫气东来") && skill.WeaponType == WeaponType.Quanzhang && Probability.RollChance(random, 0.35d))
+        {
+            context.CriticalChance = 1d;
+        }
+        else if (source.HasBuff("断脉剑气"))
+        {
+            context.CriticalChance = 1d;
+        }
+
+        var tgtInternalId = tgtChar.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped)?.Definition.Id;
+        if (tgtChar.HasEffectiveTalent("龙象之体") && tgtInternalId == "龙象般若功")
+        {
+            context.CriticalChance = 0d;
+        }
+
+        if (tgtChar.HasEffectiveTalent("不屈意志"))
+        {
+            context.CriticalChance -= 0.1d;
+        }
+    }
+
+    public static void TryApplyRoundBuffTick(
+        BattleEngine engine,
+        BattleState state,
+        BattleUnit unit,
+        BattleBuffInstance buff,
+        IRandomService random)
+    {
+        using var _ = state.BeginCommand();
+        var level = buff.Level;
+        var round = buff.RemainingTurns;
+
+        switch (buff.Definition.Id)
+        {
+            case "诅咒测试":
+            {
+                var drain = (int)Math.Ceiling(unit.Mp * 0.004d * level) + 150;
+                var actual = unit.DamageMp(Math.Max(0, drain));
+                BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.MpDamaged, unit.Id, detail: $"诅咒测试:{actual}"));
+                break;
+            }
+            case "异种真气":
+                if (round == 1)
+                {
+                    var selfDmg = level * random.Next(3, 6);
+                    ApplyNonLethalTickDamage(state, unit, selfDmg, 10, "异种真气");
+                    foreach (var ally in state.GetLivingUnits())
+                    {
+                        if (ally.Team == unit.Team && ally.Id != unit.Id &&
+                            unit.Position.ManhattanDistanceTo(ally.Position) <= 3)
+                        {
+                            ApplyNonLethalTickDamage(state, ally, level * random.Next(2, 6), 10, "异种真气");
+                        }
+                    }
+                }
+                break;
+            case "万剑归宗":
+                foreach (var enemy in state.GetLivingUnits())
+                {
+                    if (enemy.Team != unit.Team &&
+                        Math.Abs(unit.Position.X - enemy.Position.X) <= 3 &&
+                        Math.Abs(unit.Position.Y - enemy.Position.Y) <= 3)
+                    {
+                        ApplyNonLethalTickDamage(state, enemy, level * random.Next(400, 501), 10, "万剑归宗");
+                    }
+                }
+                break;
+            case "生命恢复":
+            {
+                var heal = Math.Min(80000, (int)Math.Ceiling(unit.MaxHp * 0.015d * level));
+                if (heal > 0)
+                {
+                    engine.ApplyDirectHpRecovery(state, unit, unit, heal);
+                }
+                break;
+            }
+            case "真气涌动":
+            {
+                var restore = Math.Min(80000, (int)Math.Ceiling(Math.Max(0, unit.MaxMp - unit.Mp) * 0.015d * level));
+                if (restore > 0)
+                {
+                    var actual = unit.RestoreMp(restore);
+                    BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.MpRecovered, unit.Id, detail: $"真气涌动:{actual}"));
+                }
+                break;
+            }
+            case "慈悲八方":
+                foreach (var ally in state.GetLivingUnits())
+                {
+                    if (ally.Team == unit.Team && unit.Position.ManhattanDistanceTo(ally.Position) <= 4)
+                    {
+                        var heal = 1000 + (int)Math.Ceiling(ally.MaxHp * random.Next(20, 26) * 0.01d);
+                        engine.ApplyDirectHpRecovery(state, unit, ally, heal);
+                    }
+                }
+                break;
+            case "天魔解体":
+                if (round <= 96)
+                {
+                    if (unit.Hp > 1) unit.TakeDamage(unit.Hp - 1);
+                    if (unit.Mp > 0) unit.DamageMp(unit.Mp);
+                    unit.SetActionGauge(0d);
+                }
+                break;
+            case "生死符":
+                ApplyNonLethalTickDamage(state, unit, (int)Math.Ceiling(random.Next(100, 201) * (double)level), 10, "生死符");
+                if (round == 1)
+                {
+                    foreach (var ally in state.GetLivingUnits())
+                    {
+                        if (ally.Team == unit.Team && ally.Id != unit.Id &&
+                            unit.Position.ManhattanDistanceTo(ally.Position) <= 2)
+                        {
+                            ApplyNonLethalTickDamage(state, ally, level * random.Next(400, 601), 10, "生死符爆");
+                        }
+                    }
+                }
+                break;
+            case "阴毒":
+            {
+                var dmg = (int)Math.Ceiling(random.Next(400, 601) * (double)level);
+                ApplyNonLethalTickDamage(state, unit, dmg, 10, "阴毒");
+                var mpLoss = unit.DamageMp(dmg);
+                BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.MpDamaged, unit.Id, detail: $"阴毒:{mpLoss}"));
+                break;
+            }
+            case "三阴奇毒":
+            {
+                var dmg = (int)Math.Ceiling(random.Next(300, 501) * (double)level);
+                ApplyNonLethalTickDamage(state, unit, dmg, 10, "三阴奇毒");
+                var mpLoss = unit.DamageMp(dmg);
+                BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.MpDamaged, unit.Id, detail: $"三阴奇毒:{mpLoss}"));
+                break;
+            }
+            case "星罗奇毒":
+                foreach (var ally in state.GetLivingUnits())
+                {
+                    if (ally.Team == unit.Team && ally.Id != unit.Id &&
+                        unit.Position.ManhattanDistanceTo(ally.Position) <= 1)
+                    {
+                        ApplyNonLethalTickDamage(state, ally, level * random.Next(200, 301), 10, "星罗奇毒");
+                    }
+                }
+                break;
+            case "酒神冕":
+                if (round == 1)
+                {
+                    foreach (var ally in state.GetLivingUnits())
+                    {
+                        if (ally.Team == unit.Team && ally.Id != unit.Id &&
+                            unit.Position.ManhattanDistanceTo(ally.Position) <= 23)
+                        {
+                            var dmg = level * random.Next(200, 301);
+                            ApplyNonLethalTickDamage(state, ally, dmg, 10, "酒神冕爆");
+                            ally.DamageMp(dmg);
+                        }
+                    }
+                }
+                if (round <= 96)
+                {
+                    if (unit.Hp > 0) unit.TakeDamage(unit.Hp);
+                    unit.SetActionGauge(0d);
+                }
+                break;
+            case "冥想":
+            {
+                var restore = 50 * level;
+                if (restore > 0)
+                {
+                    var actual = unit.RestoreMp(restore);
+                    BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.MpRecovered, unit.Id, detail: $"冥想:{actual}"));
+                }
+                break;
+            }
+        }
+    }
+
+    public static void TryPreventDefeatOrRevive(
+        BattleState state,
+        BattleUnit attacker,
+        BattleUnit defender,
+        IRandomService random)
+    {
+        if (defender.IsAlive || defender.HasBuff("灵术"))
+        {
+            return;
+        }
+
+        using var _ = state.BeginCommand();
+
+        var defChar = defender.Character;
+        var atkChar = attacker.Character;
+        var jingsuan = 1d;
+
+        if (defender.TryGetBuff("运势") is { } ys)
+            jingsuan *= 1d + ys.Level * 0.01d;
+        if (attacker.TryGetBuff("劫运") is { } jy)
+            jingsuan /= 1d + jy.Level * 0.016d;
+        if (defChar.HasEffectiveTalent("精算"))
+            jingsuan += 0.15d;
+        if (defChar.HasEffectiveTalent("道心"))
+            jingsuan += 0.2d;
+        if (defChar.HasEffectiveTalent("返本归缘"))
+            jingsuan += 0.03d;
+        if (atkChar.HasEffectiveTalent("小叫花"))
+            jingsuan -= 0.06d;
+        if (atkChar.HasEffectiveTalent("嗜血魔刀") || atkChar.HasEffectiveTalent("岱宗如何"))
+            jingsuan = 0d;
+
+        var shengji = defChar.HasEffectiveTalent("生机") ? 0.1d : 0d;
+
+        if (jingsuan > 0d)
+        {
+            if (defChar.HasEffectiveTalent("百足") && Probability.RollChance(random, 0.15d * jingsuan))
+            {
+                ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "屹立不倒");
+            }
+            else if (defChar.HasEffectiveTalent("佛心") && Probability.RollChance(random, 0.15d * jingsuan))
+            {
+                ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "佛祖保佑我！");
+            }
+            else if (defChar.HasEffectiveTalent("武神之躯") && Probability.RollChance(random, 0.33d * jingsuan))
+            {
+                ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "屹立不倒");
+            }
+            else if (defChar.HasEffectiveTalent("九阳真气") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
+                     Probability.RollChance(random, 0.3d * jingsuan))
+            {
+                ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "九阳护体");
+            }
+            else if (defChar.HasEffectiveTalent("先天真气") && Probability.RollChance(random, 0.3d * jingsuan))
+            {
+                defender.DamageMp((int)Math.Ceiling(defender.MaxHp * 0.1d));
+                ReviveWithHp(state, defender, (int)Math.Ceiling(defender.MaxHp * (0.1d + shengji)), "先天真气，生生不息");
+            }
+            else if (defChar.HasEffectiveTalent("蛤蟆吐纳") && Probability.RollChance(random, 0.3d * jingsuan))
+            {
+                defender.DamageMp((int)Math.Ceiling(defender.MaxHp * 0.1d));
+                ReviveWithHp(state, defender, (int)Math.Ceiling(defender.MaxHp * (0.1d + shengji)), "蛤蟆吐纳术");
+            }
+            else if (defChar.HasEffectiveTalent("真气守护") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
+                     Probability.RollChance(random, 0.4d * jingsuan))
+            {
+                defender.DamageMp((int)Math.Ceiling(defender.MaxMp * 0.2d));
+                ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "真气护体");
+            }
+            else if (defChar.HasEffectiveTalent("北冥有鱼") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
+                     Probability.RollChance(random, 0.15d * jingsuan))
+            {
+                defender.DamageMp((int)Math.Ceiling(defender.MaxMp * 0.2d));
+                ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "北冥护体");
+            }
+        }
+
+        if (!defender.IsAlive)
+        {
+            if (defChar.HasEffectiveTalent("真气涌动") && defender.GetAbilityUsageCount("wq_revive_zqyd") == 0)
+            {
+                defender.RecordAbilityUsage("wq_revive_zqyd");
+                ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxMp * 0.5d)), "真气涌动");
+            }
+            else if (defChar.HasEffectiveTalent("不屈") && defender.GetAbilityUsageCount("wq_revive_buqu") < 2 && defender.Rage >= 5)
+            {
+                // Original Lua uses Balls (0-100) >= 50 -> 5 rage bars in Godot scale (MaxRage = 10)
+                var ratio = Math.Clamp(defender.Rage * 0.05d, 0.25d, 0.5d);
+                defender.SetRage(0);
+                defender.RecordAbilityUsage("wq_revive_buqu");
+                defender.RestoreMp((int)Math.Ceiling(defender.MaxMp * ratio));
+                ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxHp * ratio)), "不屈意志");
+            }
+            else if (defChar.HasEffectiveTalent("生死轮回") && defender.GetAbilityUsageCount("wq_revive_sslh") == 0)
+            {
+                defender.RecordAbilityUsage("wq_revive_sslh");
+                defender.RemoveBuffs(static _ => true);
+                defender.RestoreMp(defender.MaxMp);
+                ReviveWithHp(state, defender, defender.MaxHp, "天道轮回，生生不息");
+            }
+            else if (defChar.HasEffectiveTalent("神照护体") &&
+                     defChar.Definition.Id == "狄云" &&
+                     defChar.GetInternalSkills().Any(static s => s.IsEquipped && s.Definition.Id == "神照功") &&
+                     defender.GetAbilityUsageCount("wq_revive_szht") < 2)
+            {
+                defender.RecordAbilityUsage("wq_revive_szht");
+                defender.RemoveBuffs(static _ => true);
+                defender.RestoreMp(defender.MaxMp);
+                ReviveWithHp(state, defender, defender.MaxHp, "劳资有神罩着，哈哈哈哈");
+            }
+        }
+
+        if (!defender.IsAlive && atkChar.HasEffectiveTalent("风之斩") && attacker.IsAlive)
+        {
+            attacker.SetActionGauge(attacker.ActionGauge + 100d);
+        }
+    }
+
+    private static void ScaleAttack(BattleDamageCalculationContext context, double factor)
+    {
+        context.AttackLow *= factor;
+        context.AttackHigh *= factor;
+    }
+
+    private static void ApplyNonLethalTickDamage(
+        BattleState state,
+        BattleUnit target,
+        int amount,
+        int minRemainingHp,
+        string detail)
+    {
+        if (amount <= 0 || target.Hp <= minRemainingHp)
+        {
+            return;
+        }
+
+        var capped = Math.Min(amount, target.Hp - minRemainingHp);
+        if (capped <= 0)
+        {
+            return;
+        }
+
+        var actual = target.TakeDamage(capped);
+        BattleEngine.AddMessage(state, new BattleFact(
+            BattleFactKind.Damaged,
+            target.Id,
+            detail: detail,
+            damage: new BattleDamageEvent(actual, false, target.Id)));
+    }
+
+    private static void ReviveWithHp(BattleState state, BattleUnit unit, int hpAmount, string speech)
+    {
+        var restored = unit.RestoreHp(Math.Max(1, hpAmount));
+        BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.DefeatPrevented, unit.Id, detail: $"revive:{restored}"));
+        BattleSpeechRuntime.TryEmit(state, unit, speech);
+    }
+}

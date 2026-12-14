@@ -124,6 +124,15 @@ internal sealed class BattleDamageResolver(BattleEngine engine)
 
                 if (!takenContext.Target.IsAlive)
                 {
+                    WanqianLuaCombatRules.TryPreventDefeatOrRevive(
+                        state,
+                        takenContext.Source,
+                        takenContext.Target,
+                        engine.RandomService);
+                }
+
+                if (!takenContext.Target.IsAlive)
+                {
                     state.AddMessage(new BattleFact(
                         BattleFactKind.UnitDefeated,
                         takenContext.Target.Id,

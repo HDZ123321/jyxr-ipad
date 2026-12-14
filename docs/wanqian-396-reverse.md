@@ -38,10 +38,12 @@ HostX/HostsX.exe                AutoHotkey 编译的 hosts 修改器（用于屏
 - 派生源为小写 `MD5(wanqian.xml).ToLower()`；
 - 使用同一组 `Key`（24 字节过滤）/ `IV`（16 字节前缀）执行 AES-192-CBC-PKCS7，**无 `Crypt64` 平假名编码**，直接解出 `<user_defined_animations>`（含 115 组动画）。
 
-### 2.3 `lua/*.lua`（12 个文件）与远端密钥校验机制
+### 2.3 `lua/*.lua`（12/12 已完整解密）
 
-- `LoadingUI` 在 `CommonSettings.GET_MOD_KEY("wanqian") == 1` 时计算 22 个非 `'0'` XML 文件 MD5 并拼接 `text2`，请求 `http://<host>/wanqian/scripts/<CRC32(text2)>.htm` 获取服务器下发的 Base64 密钥 `text3` 写入 `SaveManager` 缓存，且整合包 `log.txt` 已记录 `2024-02-15` 因 `hosts` 屏蔽校验服务报错 `[string "jygame/main.lua"]:1: unexpected symbol near '!'`。
-- 离线遍历 29 组本地候选基串及其 `k=1..10` CRC32 碰撞后均未通过 AES-192-CBC PKCS7 校验，确认打包时采用服务器 `.htm` 下发的随机 `text3`；Lua 层逻辑（`hecheng`、`addInBox`、属性触发器、`NLI/NLS` 秘籍等）已结合反编译交互接口与 XML 数据全量等价移植。
+- `LoadingUI` 在 `CommonSettings.GET_MOD_KEY("wanqian") == 1` 时，按 `index.xml` 对 21 个非 `'0'` 的 `Scripts/*.xml` 计算大写 MD5 拼接，再用 **`JyGame.CRC32`（初值 `0xFFFFFFFF`，查表位于 `Assembly-CSharp.dll` 偏移 `0xE9B0`）** 求得 `CRC32 = 2564620839`，请求 `http://www.wxssws.com/wanqian/scripts/2564620839.htm` 获取服务器下发的 Base64，解码得到 `text3 = "9f0825e54601ae0c6d4cbf7ae28d11dc"`。
+- `LuaManager` 随后拉取 `http://www.wxssws.com` 首页正文 UTF-8 并做标准 Base64，再以同一 `CRC32(0xFFFFFFFF)` 算得 `3224179375`，将 `str(3224179375) + Base64(text3).lower()` 截断至 32 字节构成 `ARR3 = "3224179375owywodi1ztu0njaxywuwyz"`；按相同规则派生 24 字节 AES-192-CBC `Key` + 16 字节 `IV`，解密后再经平假名 `Crypt64` 解码即还原全部明文 Lua 源码。
+- 离线复现脚本见 [`tools/wanqian-reverse/decrypt_wanqian_lua.py`](../tools/wanqian-reverse/decrypt_wanqian_lua.py)，已对全部 12 个加密脚本（总计 15,132 行）完成 **CRC32 与 PKCS7 100% 双校验解密**：
+  - `battle.lua`（7,034 行）、`AttackLogic.lua`（5,671 行）、`GameEngine.lua`（1,050 行）、`rollrole.lua`（281 行）、`buff.lua`（268 行）、`item.lua`（252 行）、`main.lua`（187 行）、`main.lua000`（187 行）、`skill.lua`（110 行）、`triggerlogic.lua`（73 行）、`AI.lua`（12 行，空桩返回 `nil`/`0`）、`test.lua`（7 行）。
 
 ## 3. 已解密数据规模与完整移植 (`mods/jyxr-wanqian`)
 
@@ -54,7 +56,7 @@ HostX/HostsX.exe                AutoHotkey 编译的 hosts 修改器（用于屏
 | `internal_skills.xml` | 99 | `data/internal-skills.json` |
 | `special_skills.xml` | 92 | `data/special-skills.json` |
 | `aoyis.xml` | 211 | `data/legend-skills.json`（修复缺失 `startSkill` 映射、过滤不兼容旧式 `buff` 条件与多余 `level` 字段） |
-| `items.xml` | 2,115 + 1 | `data/items.json`（完整支持万千 `type=11` 道具/剧情触发 `run_story`/`万千宝剑` 装备、`type=12` 五行珠饰品、`type=13` `NLI/NLS` 一次性及门派秘籍、斗转星移技能书自动校正，并内置 `控制台密卷` 随身速查道具） |
+| `items.xml` | 2,115 + 1 | `data/items.json`（完整支持万千 `type=11` 道具/剧情触发 `run_story`/`万千宝剑` 装备、`type=12` 五行珠饰品、`type=13` 448 本 `NLS/NLI`（417 本不消耗、`NLS1/NLI1` 31 本一次性）门派秘籍、`测试血蓝` 对齐 `item.lua` +300/+300，并内置 `控制台密卷` 随身速查道具） |
 | `battles.xml` | 811 + 21 兜底 | `data/battles.json`（补齐音乐前缀、无量/襄阳未完支线缺失战斗与我方站位 `team=1`，并将越界/重叠站位归一化到 `11x4`） |
 | `maps.xml` + `maps1.xml` | 2 大地图 + 285 小地图 | `data/maps/large.json` & `small.json`（纳入 `武界之战大地图` 为 `large` 地图、修复无名地点/typo、`真无量秘洞` 48 处补全 `战` 后缀、移除 `南贤屋内` 开局前过早判定的 `story_completed('新手出生')`） |
 | `shops.xml` | 92 | `data/shops.json` |
@@ -63,8 +65,8 @@ HostX/HostsX.exe                AutoHotkey 编译的 hosts 修改器（用于屏
 | `grow_templates.xml` | 39 | `data/grow-templates.json` |
 | `globaltrigger.xml` | 79 | `data/world-triggers.json`（多条件同目标触发器按 `#2..#38` 消重） |
 | `resource_suggesttips.xml` | 45 | `data/game-tips.json` |
-| `resource.xml` | 2,162 资源 / 54 Buff / 592 天赋 | `data/resources.json` / `buffs.json` / `talents.json`（继承 `jyxr-base` 结构化 `affixes`、补充 14 个隐藏万千 Buff 与 19 个缺失天赋、`刚柔并济` 映射为 `绝户虎爪手`） |
-| `storys.xml` / `CG` / `PY` | 5,830 段 | `data/stories/storys.story` / `storysCG.story` / `storysPY.story`（修正拼写错别字、展开 194 处 `hecheng` 合成为 DSL 条件分支、重排 `<result>` 条件在前确保 `StoryCompiler` 全部通过） |
+| `resource.xml` + `lua/*.lua` | 2,162 资源 / 189 Buff / 593 天赋 | `data/resources.json` / `buffs.json` / `talents.json`（继承 `jyxr-base` 结构化 `affixes`、全量补齐 115 个 Lua 动态 Buff 至 189 个、按 `AttackLogic.lua` 校准 48 个核心攻防天赋、`刚柔并济` 映射为 `绝户虎爪手`） |
+| `storys.xml` / `CG` / `PY` + `rollrole.lua` | 5,830 段 + 开局建角 | `data/stories/starting-quiz.story` / `storys.story` / `storysCG.story` / `storysPY.story`（1:1 移植开局答题/选模/改名/选头像/摇属性、117 处 `add_in_box` 直投跨周目箱、展开 194 处 `hecheng` 合成为 DSL 分支、清理残余降级跳转） |
 | 美术与音频资产 | 2,404 文件 | `assets/`（整合万千独有资源 + 继承所需底包资产 + 生成 `ui/black.png`，并通过大小写校验） |
 
 ## 4. 扩展机制全量补齐与深度回归审计
@@ -82,8 +84,28 @@ HostX/HostsX.exe                AutoHotkey 编译的 hosts 修改器（用于屏
   - **五槽装备系统（第四槽五行珠 `Book` + 第五槽独立称号 `Title`）**：扩展 `EquipmentSlotType`、角色装备界面 `CharacterEquipmentTab` / `equipment_tab.tscn`（原生接入 `zbk_jingshu.png` 并自适应显隐扩展槽）、洗练服务（支持五行珠洗练）与 `item-tags.json` 筛选；55 件 `type=12` 五行珠独立迁入 `book` 槽，4 件称号（`拳霸/剑仙/刀魔/兵圣`）升级为可穿戴切换的 `title` 称号装备。
   - **战斗动态银两公式与练功模式**：`BattleDefinition` 新增 `SetMoneyFormula` 与 `TrainingMode`，实现 `BattleMoneyFormulaEvaluator` 并在 `OrdinaryBattleVictorySettlementCalculator` / `BattleSettlementService` 中接入 213 场战斗的 `100+$MONEY$*(1+($ROUND$*0.1))` 结算公式；`练级木头人` 启用 `trainingMode: true`，战斗结束自动保留全部武学/人物经验并恢复队伍状态。
 
-## 5. 验证
+## 5. 基于 12 个解密 Lua 源码的原生机制全量还原（Phase 1 - 3）
 
-- `dotnet test engine-free-rpg.slnx`（1,132/1,132 通过，覆盖 593 天赋/74 Buff/92 特技/311 道具/832 战斗/115 套自定义动画/34 条奥义 Buff 等级条件/5 槽装备存取档/213 场动态银两与练功模式）
+在 12 份服务端加密 `lua/*.lua` 全部解出明文后，对照真实源码分三阶段彻底消除了原先的盲猜近似与剧情降级：
+
+- **Phase 1：开局建角、`addInBox` 直投跨周目箱与剧情残余修复**
+  - 按 `rollrole.lua` 1:1 编写 `mods/jyxr-wanqian/data/stories/starting-quiz.story`（`音乐.七秀`、`地图.桃花岛`、6666 银两与 5 件初始道具、7 道万千特色问答、5 套开局自定义建模、难度与无悔选择、周目奖励与试炼之地奖励、改名 `烟雨随风`、选头像、摇属性、`jump 新手出生`），`game-config.json` 将 `initialStorySegmentId` 设为 `开局答题` 并把 `ROLLROLE_HeadList` 24 张开局头像置顶。
+  - 在 `StoryState` / `StoryStateRecord` 新增向后兼容的 `CompletedStoryCounts` 计数持久化，在 `GameExpressionEnvironment` 注册 `story_completed_count` 与 `should_finish_more_than`，恢复 `storys.story` 全部 4 处 `should_finish_more_than` 判定。
+  - 在 `ChestService` 新增 `AddInBox(itemId, upgradeToItemId)`（支持单参去重直投与双参 `旧#新` 升级替换）并暴露 `[StoryCommand("add_in_box", "add_to_chest")]`，将 `storys.story`（79 处）与 `storysCG.story`（38 处）共计 **117 处 `addInBox`** 全部升级为跨周目箱直投。
+  - 修正 `MINUS_MAXPOINTS`（六维各 `-7` 替代 `scale_stats 0.3`），恢复 `仪琳8 -> 仪琳8五岳` 与 `丐帮弟兄1 -> 丐帮不练` 分支，并清理 `storys.story` / `storysPY.story` 全部 13 处冗余注释跳转。
+- **Phase 2：`main.lua` 全局规则、`WanqianLuaCombatRules` 战斗内核与 189 Buff 校准**
+  - 按 `main.lua` 同步 `mods/jyxr-wanqian/data/game-config.json` 全局参数（`roundEnemyAttackAddRatio = 0.0`、`roundEnemyDefenceAddRatio = 0.0`、`defaultMaxBattleSpTime = 3999`、`chestBaseCapacity = 48`、`chestPerRoundCapacity = 16`、`maxExternalSkillCount = 6`、`maxInternalSkillCount = 4`、`maxAttribute = 500`、`maxHpMpPerRound = 1730`、`ignoreSkillBookLevelLimit = true`、难度残章爆率与真龙奖励池、`randomBattleMusics` 与 `enemyRandomTalentIds`）。
+  - 验证全部 448 本 `NLS/NLI/NLS1/NLI1` 秘籍消耗标记（417 本不消耗 / 31 本一次性）及外 6 内 4 上限语义，并将 `测试血蓝` 修正为 `type: "booster"`（+300 血 / +300 蓝，对齐 `item.lua`）。
+  - 新增 `src/Game.Core/Battle/WanqianLuaCombatRules.cs` 并接入 `BattleSkillTargeting`、`BattleEngine.Effects` 与 `BattleDamageResolver`：完整落地 `skill.lua` 36 条射程修饰（并去除 `talents.json` 5 处重复 `skill_targeting_modifier` 避免叠加）、`buff.lua` 14 条周期结算（含可重入 `state.BeginCommand()`）、`AttackLogic.lua`（`AttackLogic_extendTalents3`）伤害倍率/免伤/暴击/免暴公式，以及 `battle.lua`（`BATTLE_Die`）全套免死复活概率链与 `风之斩` 击杀集气。
+  - `mods/jyxr-wanqian/data/buffs.json` 由 74 个扩充至 **189 个 Buff**（补齐全部 115 个 Lua 动态 Buff，并移除已交由 `WanqianLuaCombatRules` 接管的 3 个重复周期回复词条），按 `AttackLogic.lua` 校准 48 个核心万千攻防天赋数值。
+- **Phase 3：`GameEngine.lua` 原生动态 UI、新手引导追踪与表达式函数**
+  - 新增 `src/Game.Application/WanqianCustomUiService.cs` 并接入 `GameSession` 与 `StoryCommandLibraries`，暴露 9 个动态交互命令：`blood_refine`（血炼装备词条进化）、`directed_refine`（外功/内功/奥义分槽定向洗练）、`wash_talent`（全天赋池动态洗练）、`batch_eat_pills`（动态筛选批量嗑药）、`recall_party`（全离队队友动态召回）、`decompose_equipment`（装备分解）、`pack_bag_item` / `unpack_bag_item`（大背包压缩打包/解包）、`newbie_guide`（`newbie.xml` 6 项新手任务进度面板与地图定位指引）。
+  - 将 `storys.story` 中 11 处原折中菜单段落（`血炼装备二`、`终极强化装备二`、`万千大宝剑强化二`、`tianfuxilian`、`外/内/奥义洗练重置`、`我要嗑药了`、`队友全部召回`、`开始打包物品啦`、`万千大背包解压背包`）全部升级为原生动态指令，并新增 `# 新手引导追踪` 入口。
+  - 按 `triggerlogic.lua` 在 `GameExpressionEnvironment` 注册 4 个表达式函数：`have_item_in_box`、`in_box_count`、`is_zhujue_name`、`has_nick`。
+  - 核查 PC 整合原包确认包含 **0 个视频文件**（`.mp4/.ogv/.webm/.mov/.avi/.mkv/.m4v`），2 处 `VIDEO` 文本旁白属源包资源缺失；`武道大会暂未开放` 为原版联网服占位；`Pet.cs` 在 `roles.xml` 中无任何角色挂载 `pet` 属性。
+
+## 6. 验证
+
+- `dotnet test engine-free-rpg.slnx`（1,137/1,137 通过：`Game.Expressions.Tests` 42/42 + `Game.Tests` 1,095/1,095，完整覆盖开局 `rollrole` 流程、117 处 `add_in_box`、`should_finish_more_than`、593 天赋/189 Buff/92 特技/311 道具/832 战斗/115 套自定义动画/34 条奥义 Buff 等级条件/5 槽装备存取档/213 场动态银两与练功模式、`WanqianLuaCombatRules` 射程/Buff Tick/攻防公式/免死复活，以及 `WanqianCustomUiService` 全套动态 UI 与 `newbie_guide`）
 - `dotnet build src/Game.Godot/engine-free-rpg.csproj`
 - `tools/ValidateGodotScriptUids.ps1` 与 `tools/CheckAssetCaseSensitivity.ps1`

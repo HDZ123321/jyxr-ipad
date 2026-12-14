@@ -63,6 +63,7 @@ public sealed partial class BattleEngine
         var damageCalculation = _damageCalculator.CreateSkillDamageContext(
             new BattleDamageContext(source, target, skill, state.RuleSettings));
         ConfigureDamageCalculationHooks(state, source, target, skill, damageCalculation);
+        WanqianLuaCombatRules.ApplyFormulaModifiers(damageCalculation, _random);
         var result = _damageCalculator.CalculateSkillDamage(damageCalculation);
         var damageMultiplier = BattleDamageRules.GetSkillDamageMultiplier(source, target);
         var resolvedDamageAmount = (int)Math.Floor(result.Amount * damageMultiplier);
@@ -357,6 +358,9 @@ public sealed partial class BattleEngine
                 break;
             case BattleContentIds.Charge:
                 ApplyChargeTick(state, unit, buff);
+                break;
+            default:
+                WanqianLuaCombatRules.TryApplyRoundBuffTick(this, state, unit, buff, _random);
                 break;
         }
     }

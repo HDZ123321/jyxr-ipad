@@ -1129,7 +1129,6 @@ jump original_新手地图.送镖进入
     jump original_新手地图.接镖劫匪1
   if chance(0.5)
     jump original_新手地图.接镖劫匪2
-  // jump original_新手地图.接镖完成
   jump original_新手地图.接镖完成
 - 不接
 

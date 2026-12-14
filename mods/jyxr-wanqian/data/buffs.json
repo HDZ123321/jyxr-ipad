@@ -55,44 +55,8 @@
   {
     "id": "冥想",
     "name": "冥想",
-    "description": "每回合回复内力值",
-    "isDebuff": false,
-    "affixes": [
-      {
-        "type": "hook",
-        "timing": "BeforeActionStart",
-        "effects": [
-          {
-            "type": "add_mp",
-            "target": {
-              "type": "self"
-            },
-            "value": 200
-          }
-        ]
-      },
-      {
-        "type": "hook",
-        "timing": "BeforeRecoveryResolved",
-        "effects": [
-          {
-            "type": "modify_recovery",
-            "op": "increase",
-            "delta": 0.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
-          },
-          {
-            "type": "context_recovery_kind",
-            "kind": "mp"
-          }
-        ]
-      }
-    ]
+    "description": "每回合恢复50*等级内力",
+    "isDebuff": false
   },
   {
     "id": "刀封印",
@@ -948,69 +912,13 @@
     "id": "生命恢复",
     "name": "生命恢复",
     "isDebuff": false,
-    "description": "气血滋养，持续恢复生命。",
-    "affixes": [
-      {
-        "type": "hook",
-        "timing": "BeforeActionStart",
-        "effects": [
-          {
-            "type": "add_hp",
-            "target": {
-              "type": "self"
-            },
-            "value": 280
-          }
-        ]
-      },
-      {
-        "type": "hook",
-        "timing": "BeforeRecoveryResolved",
-        "effects": [
-          {
-            "type": "modify_recovery",
-            "op": "increase",
-            "delta": 0.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
-          },
-          {
-            "type": "context_recovery_kind",
-            "kind": "hp"
-          }
-        ]
-      }
-    ]
+    "description": "每回合恢复1.5%*等级最大气血（单次上限80000）"
   },
   {
     "id": "真气涌动",
     "name": "真气涌动",
     "isDebuff": false,
-    "description": "真气充盈，攻击与内力威能提升。",
-    "affixes": [
-      {
-        "type": "buff_level_stat_modifier",
-        "stat": "attack",
-        "mulPerLevel": 0.06
-      },
-      {
-        "type": "hook",
-        "timing": "BeforeActionStart",
-        "effects": [
-          {
-            "type": "add_mp",
-            "target": {
-              "type": "self"
-            },
-            "value": 160
-          }
-        ]
-      }
-    ]
+    "description": "每回合恢复1.5%*等级已损失内力（单次上限80000）"
   },
   {
     "id": "运势",
@@ -1604,5 +1512,897 @@
         "addPerLevel": 0.04
       }
     ]
+  },
+  {
+    "id": "一叶知秋",
+    "name": "一叶知秋",
+    "description": "万千群侠增益/架势状态：一叶知秋",
+    "isDebuff": false
+  },
+  {
+    "id": "一闪",
+    "name": "一闪",
+    "description": "万千群侠增益/架势状态：一闪",
+    "isDebuff": false
+  },
+  {
+    "id": "万剑归宗",
+    "name": "万剑归宗",
+    "description": "每回合对周围3格敌方造成剑气伤害",
+    "isDebuff": false
+  },
+  {
+    "id": "万化之力",
+    "name": "万化之力",
+    "description": "万千群侠增益/架势状态：万化之力",
+    "isDebuff": false
+  },
+  {
+    "id": "三阴奇毒",
+    "name": "三阴奇毒",
+    "description": "每回合扣除气血与内力",
+    "isDebuff": true
+  },
+  {
+    "id": "中岳",
+    "name": "中岳",
+    "description": "万千群侠增益/架势状态：中岳",
+    "isDebuff": false
+  },
+  {
+    "id": "九转归一",
+    "name": "九转归一",
+    "description": "万千群侠增益/架势状态：九转归一",
+    "isDebuff": false
+  },
+  {
+    "id": "五毒奇功",
+    "name": "五毒奇功",
+    "description": "万千群侠增益/架势状态：五毒奇功",
+    "isDebuff": false
+  },
+  {
+    "id": "傲寒之刀",
+    "name": "傲寒之刀",
+    "description": "万千群侠增益/架势状态：傲寒之刀",
+    "isDebuff": false
+  },
+  {
+    "id": "先天打击",
+    "name": "先天打击",
+    "description": "万千群侠增益/架势状态：先天打击",
+    "isDebuff": false
+  },
+  {
+    "id": "先天罡气",
+    "name": "先天罡气",
+    "description": "万千群侠增益/架势状态：先天罡气",
+    "isDebuff": false
+  },
+  {
+    "id": "冰心",
+    "name": "冰心",
+    "description": "万千架势状态：攻击伤害提高25%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "冰雪化梅",
+    "name": "冰雪化梅",
+    "description": "万千群侠增益/架势状态：冰雪化梅",
+    "isDebuff": false
+  },
+  {
+    "id": "冰雪飞舞",
+    "name": "冰雪飞舞",
+    "description": "万千群侠增益/架势状态：冰雪飞舞",
+    "isDebuff": false
+  },
+  {
+    "id": "剑气打击",
+    "name": "剑气打击",
+    "description": "万千群侠增益/架势状态：剑气打击",
+    "isDebuff": false
+  },
+  {
+    "id": "剑胆琴心",
+    "name": "剑胆琴心",
+    "description": "万千架势状态：攻击伤害提高30%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "北岳",
+    "name": "北岳",
+    "description": "万千群侠增益/架势状态：北岳",
+    "isDebuff": false
+  },
+  {
+    "id": "北斗七星剑阵",
+    "name": "北斗七星剑阵",
+    "description": "万千群侠增益/架势状态：北斗七星剑阵",
+    "isDebuff": false
+  },
+  {
+    "id": "千机变",
+    "name": "千机变",
+    "description": "万千群侠增益/架势状态：千机变",
+    "isDebuff": false
+  },
+  {
+    "id": "博览群书",
+    "name": "博览群书",
+    "description": "万千群侠增益/架势状态：博览群书",
+    "isDebuff": false
+  },
+  {
+    "id": "厚土",
+    "name": "厚土",
+    "description": "五行厚土状态：受到伤害降低20%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "双剑合击",
+    "name": "双剑合击",
+    "description": "万千群侠增益/架势状态：双剑合击",
+    "isDebuff": false
+  },
+  {
+    "id": "合体",
+    "name": "合体",
+    "description": "万千群侠增益/架势状态：合体",
+    "isDebuff": false
+  },
+  {
+    "id": "唯我独尊",
+    "name": "唯我独尊",
+    "description": "万千架势状态：攻击伤害提高30%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "嘲讽",
+    "name": "嘲讽",
+    "description": "万千群侠增益/架势状态：嘲讽",
+    "isDebuff": false
+  },
+  {
+    "id": "回梦逐光",
+    "name": "回梦逐光",
+    "description": "万千群侠增益/架势状态：回梦逐光",
+    "isDebuff": false
+  },
+  {
+    "id": "土印",
+    "name": "土印",
+    "description": "万千群侠负面状态：土印",
+    "isDebuff": true
+  },
+  {
+    "id": "土封",
+    "name": "土封",
+    "description": "万千群侠负面状态：土封",
+    "isDebuff": true
+  },
+  {
+    "id": "地煞",
+    "name": "地煞",
+    "description": "万千群侠负面状态：地煞",
+    "isDebuff": true
+  },
+  {
+    "id": "外方",
+    "name": "外方",
+    "description": "万千群侠增益/架势状态：外方",
+    "isDebuff": false
+  },
+  {
+    "id": "天地打击",
+    "name": "天地打击",
+    "description": "万千群侠增益/架势状态：天地打击",
+    "isDebuff": false
+  },
+  {
+    "id": "天外飞仙",
+    "name": "天外飞仙",
+    "description": "万千群侠增益/架势状态：天外飞仙",
+    "isDebuff": false
+  },
+  {
+    "id": "天峰",
+    "name": "天峰",
+    "description": "万千群侠增益/架势状态：天峰",
+    "isDebuff": false
+  },
+  {
+    "id": "天魔解体",
+    "name": "天魔解体",
+    "description": "天魔解体状态：持续期间必定暴击，散功后气血归1",
+    "isDebuff": false
+  },
+  {
+    "id": "天齐",
+    "name": "天齐",
+    "description": "万千群侠增益/架势状态：天齐",
+    "isDebuff": false
+  },
+  {
+    "id": "太恒",
+    "name": "太恒",
+    "description": "万千群侠增益/架势状态：太恒",
+    "isDebuff": false
+  },
+  {
+    "id": "太极之心",
+    "name": "太极之心",
+    "description": "万千群侠增益/架势状态：太极之心",
+    "isDebuff": false
+  },
+  {
+    "id": "太极剑意",
+    "name": "太极剑意",
+    "description": "万千群侠增益/架势状态：太极剑意",
+    "isDebuff": false
+  },
+  {
+    "id": "太白",
+    "name": "太白",
+    "description": "万千群侠增益/架势状态：太白",
+    "isDebuff": false
+  },
+  {
+    "id": "奇门之意",
+    "name": "奇门之意",
+    "description": "万千群侠增益/架势状态：奇门之意",
+    "isDebuff": false
+  },
+  {
+    "id": "奇门阵法",
+    "name": "奇门阵法",
+    "description": "万千群侠增益/架势状态：奇门阵法",
+    "isDebuff": false
+  },
+  {
+    "id": "守势",
+    "name": "守势",
+    "description": "万千群侠增益/架势状态：守势",
+    "isDebuff": false
+  },
+  {
+    "id": "截天手",
+    "name": "截天手",
+    "description": "万千群侠增益/架势状态：截天手",
+    "isDebuff": false
+  },
+  {
+    "id": "截手九式",
+    "name": "截手九式",
+    "description": "万千群侠增益/架势状态：截手九式",
+    "isDebuff": false
+  },
+  {
+    "id": "打击",
+    "name": "打击",
+    "description": "万千群侠增益/架势状态：打击",
+    "isDebuff": false
+  },
+  {
+    "id": "拔剑",
+    "name": "拔剑",
+    "description": "蓄势拔剑状态：下一次剑法伤害大幅提升且必定暴击",
+    "isDebuff": false
+  },
+  {
+    "id": "斗转星移",
+    "name": "斗转星移",
+    "description": "万千群侠增益/架势状态：斗转星移",
+    "isDebuff": false
+  },
+  {
+    "id": "断脉剑气",
+    "name": "断脉剑气",
+    "description": "万千架势状态：必定暴击且伤害提高30%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "无形无相",
+    "name": "无形无相",
+    "description": "万千群侠增益/架势状态：无形无相",
+    "isDebuff": false
+  },
+  {
+    "id": "无敌命中",
+    "name": "无敌命中",
+    "description": "万千群侠增益/架势状态：无敌命中",
+    "isDebuff": false
+  },
+  {
+    "id": "星罗奇毒",
+    "name": "星罗奇毒",
+    "description": "每回合对1格内友军造成剧毒伤害",
+    "isDebuff": true
+  },
+  {
+    "id": "春暖花开",
+    "name": "春暖花开",
+    "description": "万千群侠增益/架势状态：春暖花开",
+    "isDebuff": false
+  },
+  {
+    "id": "格挡",
+    "name": "格挡",
+    "description": "万千群侠增益/架势状态：格挡",
+    "isDebuff": false
+  },
+  {
+    "id": "气拳",
+    "name": "气拳",
+    "description": "万千群侠增益/架势状态：气拳",
+    "isDebuff": false
+  },
+  {
+    "id": "泰山剑气",
+    "name": "泰山剑气",
+    "description": "万千群侠增益/架势状态：泰山剑气",
+    "isDebuff": false
+  },
+  {
+    "id": "测试",
+    "name": "测试",
+    "description": "万千群侠增益/架势状态：测试",
+    "isDebuff": false
+  },
+  {
+    "id": "灰太狼的炸药",
+    "name": "灰太狼的炸药",
+    "description": "万千群侠负面状态：灰太狼的炸药",
+    "isDebuff": true
+  },
+  {
+    "id": "灵术",
+    "name": "灵术",
+    "description": "灵术封印：受影响期间无法触发免死与复活",
+    "isDebuff": true
+  },
+  {
+    "id": "灵魂锁链",
+    "name": "灵魂锁链",
+    "description": "灵魂锁链联动状态",
+    "isDebuff": false
+  },
+  {
+    "id": "灼伤",
+    "name": "灼伤",
+    "description": "万千群侠负面状态：灼伤",
+    "isDebuff": true
+  },
+  {
+    "id": "炸药桶",
+    "name": "炸药桶",
+    "description": "万千群侠负面状态：炸药桶",
+    "isDebuff": true
+  },
+  {
+    "id": "烈火真气",
+    "name": "烈火真气",
+    "description": "万千群侠增益/架势状态：烈火真气",
+    "isDebuff": false
+  },
+  {
+    "id": "玄武",
+    "name": "玄武",
+    "description": "万千群侠增益/架势状态：玄武",
+    "isDebuff": false
+  },
+  {
+    "id": "玲珑璇玑",
+    "name": "玲珑璇玑",
+    "description": "万千群侠增益/架势状态：玲珑璇玑",
+    "isDebuff": false
+  },
+  {
+    "id": "生死符",
+    "name": "生死符",
+    "description": "每回合扣除气血，结束时对周围2格友军爆发伤害",
+    "isDebuff": true
+  },
+  {
+    "id": "电火雷光",
+    "name": "电火雷光",
+    "description": "万千群侠增益/架势状态：电火雷光",
+    "isDebuff": false
+  },
+  {
+    "id": "盛夏光年",
+    "name": "盛夏光年",
+    "description": "万千群侠增益/架势状态：盛夏光年",
+    "isDebuff": false
+  },
+  {
+    "id": "相知",
+    "name": "相知",
+    "description": "万千群侠增益/架势状态：相知",
+    "isDebuff": false
+  },
+  {
+    "id": "破兵式",
+    "name": "破兵式",
+    "description": "万千群侠增益/架势状态：破兵式",
+    "isDebuff": false
+  },
+  {
+    "id": "破刀式",
+    "name": "破刀式",
+    "description": "万千群侠增益/架势状态：破刀式",
+    "isDebuff": false
+  },
+  {
+    "id": "破到天荒地老",
+    "name": "破到天荒地老",
+    "description": "万千群侠增益/架势状态：破到天荒地老",
+    "isDebuff": false
+  },
+  {
+    "id": "破剑式",
+    "name": "破剑式",
+    "description": "万千群侠增益/架势状态：破剑式",
+    "isDebuff": false
+  },
+  {
+    "id": "破掌式",
+    "name": "破掌式",
+    "description": "万千群侠增益/架势状态：破掌式",
+    "isDebuff": false
+  },
+  {
+    "id": "破气式",
+    "name": "破气式",
+    "description": "万千群侠增益/架势状态：破气式",
+    "isDebuff": false
+  },
+  {
+    "id": "神威",
+    "name": "神威",
+    "description": "万千群侠增益/架势状态：神威",
+    "isDebuff": false
+  },
+  {
+    "id": "神照护体",
+    "name": "神照护体",
+    "description": "神照护体状态：免疫伤害",
+    "isDebuff": false
+  },
+  {
+    "id": "秀水",
+    "name": "秀水",
+    "description": "万千群侠增益/架势状态：秀水",
+    "isDebuff": false
+  },
+  {
+    "id": "笑傲江湖",
+    "name": "笑傲江湖",
+    "description": "万千架势状态：攻击伤害提高30%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "纯阳之木",
+    "name": "纯阳之木",
+    "description": "万千群侠增益/架势状态：纯阳之木",
+    "isDebuff": false
+  },
+  {
+    "id": "纵横剑气",
+    "name": "纵横剑气",
+    "description": "万千群侠增益/架势状态：纵横剑气",
+    "isDebuff": false
+  },
+  {
+    "id": "罗汉伏魔之阵",
+    "name": "罗汉伏魔之阵",
+    "description": "万千群侠增益/架势状态：罗汉伏魔之阵",
+    "isDebuff": false
+  },
+  {
+    "id": "耀金",
+    "name": "耀金",
+    "description": "万千群侠负面状态：耀金",
+    "isDebuff": true
+  },
+  {
+    "id": "胆怯",
+    "name": "胆怯",
+    "description": "万千群侠负面状态：胆怯",
+    "isDebuff": true
+  },
+  {
+    "id": "葵花望月",
+    "name": "葵花望月",
+    "description": "万千架势状态：攻击伤害提高20%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "藏剑",
+    "name": "藏剑",
+    "description": "万千群侠增益/架势状态：藏剑",
+    "isDebuff": false
+  },
+  {
+    "id": "血毒",
+    "name": "血毒",
+    "description": "万千群侠负面状态：血毒",
+    "isDebuff": true
+  },
+  {
+    "id": "解体",
+    "name": "解体",
+    "description": "万千群侠增益/架势状态：解体",
+    "isDebuff": false
+  },
+  {
+    "id": "超挡",
+    "name": "超挡",
+    "description": "万千架势状态：提升特技与拳掌输出，4级以上拳掌必爆",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2,
+            "deltaPerBuffLevel": 0.1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "连击",
+    "name": "连击",
+    "description": "万千群侠增益/架势状态：连击",
+    "isDebuff": false
+  },
+  {
+    "id": "连击之术",
+    "name": "连击之术",
+    "description": "万千群侠增益/架势状态：连击之术",
+    "isDebuff": false
+  },
+  {
+    "id": "逆转阴阳",
+    "name": "逆转阴阳",
+    "description": "万千群侠增益/架势状态：逆转阴阳",
+    "isDebuff": false
+  },
+  {
+    "id": "醉八仙",
+    "name": "醉八仙",
+    "description": "万千群侠增益/架势状态：醉八仙",
+    "isDebuff": false
+  },
+  {
+    "id": "重剑无锋",
+    "name": "重剑无锋",
+    "description": "万千群侠增益/架势状态：重剑无锋",
+    "isDebuff": false
+  },
+  {
+    "id": "重拳",
+    "name": "重拳",
+    "description": "蓄势重拳状态：下一次拳掌伤害大幅提升且必定暴击",
+    "isDebuff": false
+  },
+  {
+    "id": "金刚神柱",
+    "name": "金刚神柱",
+    "description": "万千群侠增益/架势状态：金刚神柱",
+    "isDebuff": false
+  },
+  {
+    "id": "金刚葫芦娃",
+    "name": "金刚葫芦娃",
+    "description": "万千群侠增益/架势状态：金刚葫芦娃",
+    "isDebuff": false
+  },
+  {
+    "id": "铁璧",
+    "name": "铁璧",
+    "description": "万千群侠增益/架势状态：铁璧",
+    "isDebuff": false
+  },
+  {
+    "id": "铁血大旗",
+    "name": "铁血大旗",
+    "description": "万千架势状态：每级提升15%伤害",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.0,
+            "deltaPerBuffLevel": 0.15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "锐金",
+    "name": "锐金",
+    "description": "五行锐金状态：攻击伤害提高25%",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "阴毒",
+    "name": "阴毒",
+    "description": "每回合扣除大量气血与内力",
+    "isDebuff": true
+  },
+  {
+    "id": "陷阵之志",
+    "name": "陷阵之志",
+    "description": "万千群侠增益/架势状态：陷阵之志",
+    "isDebuff": false
+  },
+  {
+    "id": "雪山飞狐",
+    "name": "雪山飞狐",
+    "description": "万千群侠增益/架势状态：雪山飞狐",
+    "isDebuff": false
+  },
+  {
+    "id": "雪神咒",
+    "name": "雪神咒",
+    "description": "万千群侠增益/架势状态：雪神咒",
+    "isDebuff": false
+  },
+  {
+    "id": "青城飞剑",
+    "name": "青城飞剑",
+    "description": "万千群侠负面状态：青城飞剑",
+    "isDebuff": true
+  },
+  {
+    "id": "青字九变",
+    "name": "青字九变",
+    "description": "万千群侠增益/架势状态：青字九变",
+    "isDebuff": false
+  },
+  {
+    "id": "青字九针",
+    "name": "青字九针",
+    "description": "万千群侠增益/架势状态：青字九针",
+    "isDebuff": false
+  },
+  {
+    "id": "鬼魅",
+    "name": "鬼魅",
+    "description": "万千群侠增益/架势状态：鬼魅",
+    "isDebuff": false
+  },
+  {
+    "id": "黯然销魂",
+    "name": "黯然销魂",
+    "description": "万千群侠增益/架势状态：黯然销魂",
+    "isDebuff": false
+  },
+  {
+    "id": "龙卷雨击",
+    "name": "龙卷雨击",
+    "description": "万千群侠增益/架势状态：龙卷雨击",
+    "isDebuff": false
+  },
+  {
+    "id": "龙战",
+    "name": "龙战",
+    "description": "万千群侠增益/架势状态：龙战",
+    "isDebuff": false
+  },
+  {
+    "id": "龙战于野",
+    "name": "龙战于野",
+    "description": "万千群侠增益/架势状态：龙战于野",
+    "isDebuff": false
+  },
+  {
+    "id": "异种真气",
+    "name": "异种真气",
+    "description": "结束时爆发对自身与3格内友军造成伤害",
+    "isDebuff": true
+  },
+  {
+    "id": "慈悲八方",
+    "name": "慈悲八方",
+    "description": "每回合恢复周围4格友军1000+20%~25%最大气血",
+    "isDebuff": false
+  },
+  {
+    "id": "诅咒测试",
+    "name": "诅咒测试",
+    "description": "每回合扣除内力",
+    "isDebuff": true
+  },
+  {
+    "id": "酒神冕",
+    "name": "酒神冕",
+    "description": "结束时对全场友军爆发伤害并力竭",
+    "isDebuff": true
   }
 ]

@@ -54,6 +54,7 @@ public sealed class GameSession
         RewardGrantService = new RewardGrantService(this);
         ShopService = new ShopService(this);
         EquipmentRefinementService = new EquipmentRefinementService(this);
+        WanqianCustomUiService = new WanqianCustomUiService(this);
         BattleService = new BattleService(this);
         SpecialBattleService = new SpecialBattleService(this);
         MiniGameService = new MiniGameService(this);
@@ -86,6 +87,7 @@ public sealed class GameSession
     public RewardGrantService RewardGrantService { get; }
     public ShopService ShopService { get; }
     public EquipmentRefinementService EquipmentRefinementService { get; }
+    public WanqianCustomUiService WanqianCustomUiService { get; }
     public BattleService BattleService { get; }
     public SpecialBattleService SpecialBattleService { get; }
     public MiniGameService MiniGameService { get; }

@@ -16,14 +16,6 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.8
-          }
-        ],
         "conditions": [
           {
             "type": "context_unit_role",
@@ -31,13 +23,17 @@
           },
           {
             "type": "chance",
-            "value": 0.25
+            "value": 0.1
           }
         ],
-        "floatText": {
-          "text": "一刀两段!",
-          "style": "Critical"
-        }
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.8
+          }
+        ]
       }
     ]
   },
@@ -1454,18 +1450,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
             "delta": 0.68
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
           }
         ]
       }
@@ -2284,30 +2280,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.15
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnHitConfirmed",
         "effects": [
           {
@@ -2353,6 +2325,24 @@
           {
             "type": "chance",
             "value": 0.2
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.15
           }
         ]
       }
@@ -2575,24 +2565,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.18
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "qimen"
-            ]
+            "delta": 1.4
           }
         ]
       }
@@ -2837,24 +2821,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 0.85
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnDamageTaken",
         "effects": [
           {
@@ -2878,6 +2844,24 @@
           "text": "凝气化形!",
           "style": "Beneficial"
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.85
+          }
+        ]
       }
     ]
   },
@@ -3030,24 +3014,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.18
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "daofa"
-            ]
+            "delta": 1.4
           }
         ]
       }
@@ -3144,24 +3122,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.18
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "jianfa"
-            ]
+            "delta": 1.4
           }
         ]
       }
@@ -3610,18 +3582,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
             "delta": 1.08
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
           }
         ]
       }
@@ -5665,30 +5637,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "jianfa"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "BeforeActionStart",
         "effects": [
           {
@@ -5697,6 +5645,24 @@
               "type": "self"
             },
             "buffId": "剑封印"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
           }
         ]
       }
@@ -6031,30 +5997,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "daofa"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "BeforeActionStart",
         "effects": [
           {
@@ -6063,6 +6005,24 @@
               "type": "self"
             },
             "buffId": "刀封印"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
           }
         ]
       }
@@ -6668,30 +6628,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "jianfa"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnHitConfirmed",
         "effects": [
           {
@@ -6710,6 +6646,24 @@
           {
             "type": "chance",
             "value": 0.2
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
           }
         ]
       }
@@ -6957,24 +6911,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.18
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "qimen"
-            ]
+            "delta": 1.3
           }
         ]
       }
@@ -7348,18 +7296,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 0.9
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
+            "delta": 0.95
           }
         ]
       }
@@ -8435,15 +8383,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "skill_targeting_modifier",
-        "field": "cast_size",
-        "value": {
-          "op": "add",
-          "delta": 2
-        },
-        "sourceSkillId": "弹指神通"
       }
     ]
   },
@@ -9251,18 +9190,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.35
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
+            "delta": 1.36
           }
         ]
       }
@@ -9359,6 +9298,12 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
@@ -9366,27 +9311,7 @@
             "op": "more",
             "delta": 1.05
           }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
-          }
         ]
-      },
-      {
-        "type": "skill_targeting_modifier",
-        "field": "cast_size",
-        "value": {
-          "op": "add",
-          "delta": 1
-        }
       }
     ]
   },
@@ -9508,24 +9433,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.18
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
+            "delta": 1.4
           }
         ]
       }
@@ -10857,30 +10776,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.15
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnHitConfirmed",
         "effects": [
           {
@@ -10907,6 +10802,24 @@
           },
           {
             "type": "damage_positive"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.15
           }
         ]
       }
@@ -11015,30 +10928,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.22
+          }
+        ]
       }
     ]
   },
@@ -11048,24 +10961,6 @@
     "point": 75,
     "description": "减免15%，受到攻击概率封印目标，根据对方兵器",
     "affixes": [
-      {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 0.85
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
-          }
-        ]
-      },
       {
         "type": "hook",
         "timing": "OnDamageTaken",
@@ -11090,6 +10985,24 @@
             "value": 0.12
           }
         ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.85
+          }
+        ]
       }
     ]
   },
@@ -11102,18 +11015,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.15
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
+            "delta": 1.3
           }
         ]
       }
@@ -11128,18 +11041,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.15
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
+            "delta": 1.2
           }
         ]
       }
@@ -11152,30 +11065,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.28
+          }
+        ]
       }
     ]
   },
@@ -11198,30 +11111,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.25
+          }
+        ]
       }
     ]
   },
@@ -11232,30 +11145,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.3
+          }
+        ]
       }
     ]
   },
@@ -11268,18 +11181,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.15
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
+            "delta": 1.4
           }
         ]
       }
@@ -11368,30 +11281,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.45
+          }
+        ]
       }
     ]
   },
@@ -11402,30 +11315,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.23
+          }
+        ]
       }
     ]
   },
@@ -12982,6 +12895,24 @@
             "role": "source"
           }
         ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.1
+          }
+        ]
       }
     ]
   },
@@ -13033,24 +12964,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 0.8
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnDamageTaken",
         "effects": [
           {
@@ -13071,6 +12984,24 @@
           {
             "type": "chance",
             "value": 0.12
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.8
           }
         ]
       }
@@ -13139,6 +13070,28 @@
           },
           {
             "type": "damage_positive"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          },
+          {
+            "type": "chance",
+            "value": 0.4
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 2.0
           }
         ]
       }
@@ -13437,6 +13390,24 @@
           "op": "add",
           "delta": 0.55
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.15
+          }
+        ]
       }
     ]
   },
@@ -13449,6 +13420,12 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
@@ -13456,27 +13433,7 @@
             "op": "more",
             "delta": 1.2
           }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
-          }
         ]
-      },
-      {
-        "type": "skill_targeting_modifier",
-        "field": "cast_size",
-        "value": {
-          "op": "add",
-          "delta": 1
-        }
       }
     ]
   },
@@ -13948,18 +13905,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
             "delta": 0.82
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
           }
         ]
       }
@@ -14145,18 +14102,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
-            "delta": 1.06
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
+            "delta": 1.05
           }
         ]
       }
@@ -15047,24 +15004,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.1
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "BeforeDefeated",
         "effects": [
           {
@@ -15077,6 +15016,24 @@
               "floatText": "精明护体",
               "speech": "早有防备！"
             }
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.1
           }
         ]
       }
@@ -15169,15 +15126,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "skill_targeting_modifier",
-        "field": "cast_size",
-        "value": {
-          "op": "add",
-          "delta": 4
-        },
-        "sourceSkillId": "玉蜂针"
       }
     ]
   },
@@ -15262,30 +15210,6 @@
         "effects": [
           {
             "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
             "field": "critical_chance",
             "op": "override",
             "delta": 1.0
@@ -15305,6 +15229,24 @@
           {
             "type": "chance",
             "value": 0.35
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
           }
         ]
       }
@@ -15604,30 +15546,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "quanzhang"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "BeforeActionStart",
         "effects": [
           {
@@ -15636,6 +15554,24 @@
               "type": "self"
             },
             "buffId": "拳掌封印"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
           }
         ]
       }
@@ -16523,30 +16459,30 @@
     "description": "战神之力",
     "affixes": [
       {
-        "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.25
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
         "type": "stat_modifier",
         "stat": "defence",
         "value": {
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.2
+          }
+        ]
       }
     ]
   },
@@ -17530,15 +17466,6 @@
             ]
           }
         ]
-      },
-      {
-        "type": "skill_targeting_modifier",
-        "field": "cast_size",
-        "value": {
-          "op": "add",
-          "delta": 4
-        },
-        "sourceSkillId": "冰魄银针"
       }
     ]
   },
@@ -18849,6 +18776,24 @@
           "op": "more",
           "delta": 1.08
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.93
+          }
+        ]
       }
     ]
   },
@@ -18956,6 +18901,24 @@
           "op": "add",
           "delta": 3500
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.83
+          }
+        ]
       }
     ]
   },
@@ -19047,18 +19010,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
             "delta": 0.75
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
           }
         ]
       }
@@ -19980,18 +19943,18 @@
       {
         "type": "hook",
         "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
         "effects": [
           {
             "type": "modify_damage_context",
             "field": "final_damage",
             "op": "more",
             "delta": 0.7
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
           }
         ]
       }
@@ -20005,30 +19968,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.2
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          },
-          {
-            "type": "context_skill_weapon_type",
-            "weaponTypes": [
-              "qimen"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "BeforeActionStart",
         "effects": [
           {
@@ -20037,6 +19976,24 @@
               "type": "self"
             },
             "buffId": "奇门封印"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.2
           }
         ]
       }
@@ -20125,6 +20082,24 @@
           "op": "more",
           "delta": 1.15
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.86
+          }
+        ]
       }
     ]
   },
@@ -20543,24 +20518,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 1.12
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "source"
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnDamageDealt",
         "effects": [
           {
@@ -20574,6 +20531,24 @@
         "conditions": [
           {
             "type": "damage_positive"
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.12
           }
         ]
       }
@@ -21010,6 +20985,24 @@
           "op": "add",
           "delta": 0.5
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "source"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 1.5
+          }
+        ]
       }
     ]
   },
@@ -21435,6 +21428,24 @@
           "op": "more",
           "delta": 1.25
         }
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.8
+          }
+        ]
       }
     ]
   },
@@ -21780,24 +21791,6 @@
     "affixes": [
       {
         "type": "hook",
-        "timing": "BeforeDamageCalculation",
-        "effects": [
-          {
-            "type": "modify_damage_context",
-            "field": "final_damage",
-            "op": "more",
-            "delta": 0.8
-          }
-        ],
-        "conditions": [
-          {
-            "type": "context_unit_role",
-            "role": "target"
-          }
-        ]
-      },
-      {
-        "type": "hook",
         "timing": "OnDamageTaken",
         "effects": [
           {
@@ -21815,6 +21808,24 @@
           {
             "type": "chance",
             "value": 0.35
+          }
+        ]
+      },
+      {
+        "type": "hook",
+        "timing": "BeforeDamageCalculation",
+        "conditions": [
+          {
+            "type": "context_unit_role",
+            "role": "target"
+          }
+        ],
+        "effects": [
+          {
+            "type": "modify_damage_context",
+            "field": "final_damage",
+            "op": "more",
+            "delta": 0.8
           }
         ]
       }

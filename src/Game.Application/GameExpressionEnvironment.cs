@@ -147,6 +147,31 @@ internal sealed class StoryQueryFunctions
     [ExpressionFunction("story_completed", "should_finish")]
     public bool StoryCompleted(string id) => _session.State.Story.IsStoryCompleted(id);
 
+    [ExpressionFunction("story_completed_count")]
+    public int StoryCompletedCount(string id) => _session.State.Story.GetStoryCompletedCount(id);
+
+    [ExpressionFunction("should_finish_more_than")]
+    public bool StoryCompletedMoreThan(string id, int count) =>
+        _session.State.Story.GetStoryCompletedCount(id) > count;
+
+    [ExpressionFunction("have_item_in_box")]
+    public bool HaveItemInBox(string itemId) =>
+        _session.State.Chest.Inventory.Entries.Any(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal));
+
+    [ExpressionFunction("in_box_count")]
+    public int InBoxCount(string itemId) =>
+        _session.State.Chest.Inventory.Entries
+            .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))
+            .Sum(static e => e is Game.Core.Model.StackInventoryEntry s ? s.Quantity : 1);
+
+    [ExpressionFunction("is_zhujue_name")]
+    public bool IsProtagonistName(string name) =>
+        _session.State.Party.Members.FirstOrDefault(static m => m.Definition.Id == "主角")?.Name == name;
+
+    [ExpressionFunction("has_nick")]
+    public bool HasAchievementNick(string nick) =>
+        _session.Profile.IsAchievementUnlocked(nick);
+
     [ExpressionFunction("last_story_is", "follow_story")]
     public bool LastStoryIs(string id) =>
         string.Equals(_session.State.Story.LastStoryId, id, StringComparison.Ordinal);

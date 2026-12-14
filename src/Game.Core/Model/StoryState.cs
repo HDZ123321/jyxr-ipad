@@ -7,6 +7,7 @@ public sealed class StoryState
 {
     private readonly Dictionary<string, ExpressionValue> _variables = new(StringComparer.Ordinal);
     private readonly HashSet<string> _completedStoryIds = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _completedStoryCounts = new(StringComparer.Ordinal);
     private readonly Dictionary<string, StoryTimeKeyState> _timeKeys = new(StringComparer.Ordinal);
 
     public IReadOnlyDictionary<string, ExpressionValue> Variables => _variables;
@@ -36,6 +37,21 @@ public sealed class StoryState
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(storyId);
             state._completedStoryIds.Add(storyId);
+            state._completedStoryCounts[storyId] = 1;
+        }
+
+        if (record.CompletedStoryCounts is not null)
+        {
+            foreach (var (storyId, count) in record.CompletedStoryCounts)
+            {
+                if (string.IsNullOrWhiteSpace(storyId) || count <= 0)
+                {
+                    continue;
+                }
+
+                state._completedStoryIds.Add(storyId);
+                state._completedStoryCounts[storyId] = count;
+            }
         }
 
         foreach (var timeKeyRecord in record.TimeKeys ?? [])
@@ -118,10 +134,21 @@ public sealed class StoryState
         return _completedStoryIds.Contains(storyId);
     }
 
+    public int GetStoryCompletedCount(string storyId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(storyId);
+        return _completedStoryCounts.TryGetValue(storyId, out var count)
+            ? count
+            : (_completedStoryIds.Contains(storyId) ? 1 : 0);
+    }
+
     public void MarkCompleted(string storyId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(storyId);
         _completedStoryIds.Add(storyId);
+        _completedStoryCounts[storyId] = _completedStoryCounts.TryGetValue(storyId, out var count)
+            ? count + 1
+            : 1;
     }
 
     public void SetLastStory(string? storyId)
@@ -144,7 +171,12 @@ public sealed class StoryState
             _timeKeys.Values
                 .OrderBy(static timeKey => timeKey.Key, StringComparer.Ordinal)
                 .Select(static timeKey => timeKey.ToRecord())
-                .ToArray());
+                .ToArray(),
+            _completedStoryCounts.Count == 0
+                ? null
+                : _completedStoryCounts
+                    .OrderBy(static entry => entry.Key, StringComparer.Ordinal)
+                    .ToDictionary(static entry => entry.Key, static entry => entry.Value, StringComparer.Ordinal));
 }
 
 public sealed class StoryTimeKeyState

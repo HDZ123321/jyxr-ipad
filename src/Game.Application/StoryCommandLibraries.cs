@@ -41,6 +41,10 @@ internal sealed class InventoryCurrencyStoryCommands
         return ChangeItem(itemIds[_session.RandomService.Next(0, itemIds.Count)], quantity, cancellationToken);
     }
 
+    [StoryCommand("add_in_box", "add_to_chest")]
+    public void AddInBox(string itemId, string upgradeToItemId = "") =>
+        _session.ChestService.AddInBox(itemId, string.IsNullOrWhiteSpace(upgradeToItemId) ? null : upgradeToItemId);
+
     [StoryCommand("change_silver", "get_money")]
     public void ChangeSilver(int delta)
     {
@@ -386,6 +390,42 @@ internal sealed class SpecialFlowStoryCommands
     [StoryCommand("refine", "xilian")]
     public ValueTask<StoryCommandResult> Refine(CancellationToken cancellationToken) =>
         _session.EquipmentRefinementService.RunAsync(_host, cancellationToken);
+
+    [StoryCommand("blood_refine")]
+    public ValueTask<StoryCommandResult> BloodRefine(string mode = "aa", CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunBloodRefineAsync(_host, mode, cancellationToken);
+
+    [StoryCommand("directed_refine")]
+    public ValueTask<StoryCommandResult> DirectedRefine(string slotKind = "external", string characterId = "", CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunDirectedRefineAsync(_host, slotKind, characterId, cancellationToken);
+
+    [StoryCommand("wash_talent")]
+    public ValueTask<StoryCommandResult> WashTalent(string characterId = "", CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunDynamicTalentWashAsync(_host, characterId, cancellationToken);
+
+    [StoryCommand("batch_eat_pills")]
+    public ValueTask<StoryCommandResult> BatchEatPills(string characterId = "", CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunBatchEatPillsAsync(_host, characterId, cancellationToken);
+
+    [StoryCommand("recall_party")]
+    public ValueTask<StoryCommandResult> RecallParty(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunDynamicPartyRecallAsync(_host, cancellationToken);
+
+    [StoryCommand("decompose_equipment")]
+    public ValueTask<StoryCommandResult> DecomposeEquipment(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunDecomposeEquipmentAsync(_host, cancellationToken);
+
+    [StoryCommand("pack_bag_item")]
+    public ValueTask<StoryCommandResult> PackBagItem(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunPackBagItemAsync(_host, cancellationToken);
+
+    [StoryCommand("unpack_bag_item")]
+    public ValueTask<StoryCommandResult> UnpackBagItem(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunUnpackBagItemAsync(_host, cancellationToken);
+
+    [StoryCommand("newbie_guide")]
+    public ValueTask<StoryCommandResult> NewbieGuide(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunNewbieGuideAsync(_host, cancellationToken);
 
     [StoryCommand("tower")]
     public ValueTask<StoryCommandResult> Tower(CancellationToken cancellationToken) =>

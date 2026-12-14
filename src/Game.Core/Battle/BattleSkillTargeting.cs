@@ -16,6 +16,7 @@ public static class BattleSkillTargeting
             skill.SourceSkillId,
             SkillTargetingField.CastSize,
             skill.CastSize);
+        castSize = WanqianLuaCombatRules.ApplyCastSizeModifiers(source, skill, castSize);
         return ApplyBlindPenalty(source, castSize);
     }
 

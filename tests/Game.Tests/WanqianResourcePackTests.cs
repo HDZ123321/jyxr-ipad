@@ -55,8 +55,9 @@ public sealed class WanqianResourcePackTests
     {
         var repoRoot = FindRepoRoot();
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("新手出生", loaded.Config.InitialStorySegmentId);
+        Assert.Equal("开局答题", loaded.Config.InitialStorySegmentId);
         Assert.True(loaded.Config.ConsoleEnabled);
+        Assert.True(loaded.Repository.TryGetStorySegment("开局答题", out _));
         Assert.True(loaded.Repository.TryGetStorySegment("新手出生", out _));
         Assert.True(loaded.Repository.TryGetStorySegment("help", out _));
         Assert.True(loaded.Repository.TryGetStorySegment("控制台指令", out _));
@@ -301,8 +302,8 @@ public sealed class WanqianResourcePackTests
             .ToArray();
         Assert.Empty(emptyTalents);
 
-        // 2. All key Wanqian buffs have active affixes.
-        foreach (var buffId in new[] { "冥想", "剧毒", "回气", "回风", "生命恢复", "睡眠", "石化", "诅咒", "风驰", "百战", "铁壁", "陨灭" })
+        // 2. All key Wanqian affix-driven buffs have active affixes (冥想/生命恢复/真气涌动 run via WanqianLuaCombatRules.TryApplyRoundBuffTick).
+        foreach (var buffId in new[] { "剧毒", "回气", "回风", "睡眠", "石化", "诅咒", "风驰", "百战", "铁壁", "陨灭", "锐金", "厚土", "笑傲江湖" })
         {
             var buff = loaded.Repository.GetBuff(buffId);
             Assert.NotEmpty(buff.Affixes);
@@ -498,5 +499,289 @@ public sealed class WanqianResourcePackTests
         Assert.Equal("jianxia", loaded.Repository.GetCharacter("李逍遥").Model);
         Assert.Equal("nvjianxia", loaded.Repository.GetCharacter("林月如").Model);
         Assert.Equal("yasina", loaded.Repository.GetCharacter("亚丝娜").Model);
+    }
+
+    [Fact]
+    public void WanqianPhase1OpeningCreationAndStoryFixes_LoadAndValidate()
+    {
+        var repoRoot = FindRepoRoot();
+        var loaded = LoadWanqianMod(out _);
+
+        // 1. Opening character creation restored from rollrole.lua
+        Assert.Equal("开局答题", loaded.Config.InitialStorySegmentId);
+        Assert.True(loaded.Repository.TryGetStorySegment("开局答题", out _));
+        Assert.True(loaded.Repository.TryGetStorySegment("周目奖励", out _));
+        Assert.True(loaded.Repository.TryGetStorySegment("试炼之地奖励", out _));
+        Assert.Equal("头像.主角", loaded.Config.SelectablePortraitIds[0]);
+        Assert.Contains("头像.主角二十", loaded.Config.SelectablePortraitIds);
+
+        // 2. Story degradation cleanup & 117 add_in_box calls verified
+        var storiesDir = Path.Combine(repoRoot, "mods", "jyxr-wanqian", "data", "stories");
+        var storysTxt = File.ReadAllText(Path.Combine(storiesDir, "storys.story"));
+        var storysCgTxt = File.ReadAllText(Path.Combine(storiesDir, "storysCG.story"));
+        var storysPyTxt = File.ReadAllText(Path.Combine(storiesDir, "storysPY.story"));
+
+        Assert.DoesNotContain("__wq_never_true__", storysTxt, StringComparison.Ordinal);
+        Assert.DoesNotContain("scale_stats('主角', 0.3)", storysTxt, StringComparison.Ordinal);
+        Assert.DoesNotContain("// jump ", storysTxt, StringComparison.Ordinal);
+        Assert.DoesNotContain("// map(", storysTxt, StringComparison.Ordinal);
+        Assert.DoesNotContain("// jump ", storysPyTxt, StringComparison.Ordinal);
+        Assert.Contains("should_finish_more_than('奇遇7神器萧剑', 2)", storysTxt, StringComparison.Ordinal);
+
+        var addInBoxMatches = System.Text.RegularExpressions.Regex.Matches(
+            storysTxt + "\n" + storysCgTxt,
+            @"add_in_box\('([^']+)'(?:,\s*'([^']+)')?\)");
+        Assert.Equal(117, addInBoxMatches.Count);
+        foreach (System.Text.RegularExpressions.Match m in addInBoxMatches)
+        {
+            Assert.NotNull(loaded.Repository.GetItem(m.Groups[1].Value));
+            if (m.Groups[2].Success)
+            {
+                Assert.NotNull(loaded.Repository.GetItem(m.Groups[2].Value));
+            }
+        }
+    }
+
+    [Fact]
+    public void StoryCompletedCountAndAddInBox_WorkEndToEnd()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var session = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
+        session.SessionFlowService.StartNewGame();
+
+        // Story completion count + persistence roundtrip
+        Assert.Equal(0, session.State.Story.GetStoryCompletedCount("奇遇7神器萧剑"));
+        session.State.Story.MarkCompleted("奇遇7神器萧剑");
+        session.State.Story.MarkCompleted("奇遇7神器萧剑");
+        session.State.Story.MarkCompleted("奇遇7神器萧剑");
+        Assert.Equal(3, session.State.Story.GetStoryCompletedCount("奇遇7神器萧剑"));
+
+        var restored = Game.Core.Model.StoryState.Restore(session.State.Story.ToRecord());
+        Assert.Equal(3, restored.GetStoryCompletedCount("奇遇7神器萧剑"));
+
+        // ChestService.AddInBox single-item deposit (with duplicate guard) & two-item upgrade swap
+        var first = session.ChestService.AddInBox("血炼石");
+        Assert.True(first.Success);
+        var duplicate = session.ChestService.AddInBox("血炼石");
+        Assert.False(duplicate.Success);
+        var swap = session.ChestService.AddInBox("血炼石", "虚空结晶");
+        Assert.True(swap.Success);
+        Assert.DoesNotContain(session.State.Chest.Inventory.Entries, e => e.Definition.Id == "血炼石");
+        Assert.Contains(session.State.Chest.Inventory.Entries, e => e.Definition.Id == "虚空结晶");
+    }
+
+    [Fact]
+    public void WanqianPhase2MainLuaConfigAnd185Buffs_AreCalibrated()
+    {
+        var loaded = LoadWanqianMod(out _);
+
+        // 1. main.lua exact config parity
+        Assert.Equal(0d, loaded.Config.RoundEnemyAttackAddRatio);
+        Assert.Equal(0d, loaded.Config.RoundEnemyDefenceAddRatio);
+        Assert.Equal(3999, loaded.Config.DefaultMaxBattleSpTime);
+        Assert.Equal(48, loaded.Config.ChestBaseCapacity);
+        Assert.Equal(16, loaded.Config.ChestPerRoundCapacity);
+        Assert.Equal(6, loaded.Config.MaxExternalSkillCount);
+        Assert.Equal(4, loaded.Config.MaxInternalSkillCount);
+        Assert.Equal(500, loaded.Config.MaxAttribute);
+        Assert.Equal(13d, loaded.Config.CanzhangMaxHardSkill);
+        Assert.Equal(12d, loaded.Config.CanzhangMaxHardInternalSkill);
+        Assert.True(loaded.Config.IgnoreSkillBookLevelLimit);
+        Assert.Equal(5, loaded.Config.EnemyRandomTalentCrazy1Ids.Count);
+        Assert.Contains("五行之金", loaded.Config.EnemyRandomTalentCrazy1Ids);
+
+        // 2. All 185 buffs loaded (including newly synced Wanqian Lua buffs)
+        Assert.True(loaded.Repository.Buffs.Count >= 185, $"Expected >=185 buffs, got {loaded.Repository.Buffs.Count}");
+        foreach (var bid in new[] { "万剑归宗", "生死符", "阴毒", "三阴奇毒", "星罗奇毒", "慈悲八方", "天魔解体", "神照护体", "罗汉伏魔之阵", "天外飞仙", "灵术", "锐金", "厚土", "重拳", "拔剑" })
+        {
+            Assert.True(loaded.Repository.TryGetBuff(bid, out _), $"Missing Lua buff '{bid}'");
+        }
+
+        // 3. 测试血蓝 calibrated as out-of-battle booster (+300/+300)
+        var testHpMp = loaded.Repository.GetItem("测试血蓝");
+        Assert.Equal(ItemType.Booster, testHpMp.Type);
+    }
+
+    [Fact]
+    public void WanqianLuaCombatRules_RangeFormulaBuffTicksAndRevive_WorkEndToEnd()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var session = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
+        session.SessionFlowService.StartNewGame();
+        var heroChar = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        heroChar.SetExternalSkillState(loaded.Repository.GetExternalSkill("基础拳术"), 10, 0, true);
+        heroChar.SetExternalSkillState(loaded.Repository.GetExternalSkill("三分神指"), 10, 0, true);
+        heroChar.LearnTalent(loaded.Repository.GetTalent("百步神拳"));
+        heroChar.LearnTalent(loaded.Repository.GetTalent("生死轮回"));
+
+        var session2 = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
+        session2.SessionFlowService.StartNewGame();
+        var enemyChar = session2.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        enemyChar.LearnTalent(loaded.Repository.GetTalent("风之斩"));
+
+        var heroUnit = new BattleUnit("hero", heroChar, team: 1, new GridPosition(2, 2));
+        var enemyUnit = new BattleUnit("enemy", enemyChar, team: 2, new GridPosition(4, 2));
+        var grid = new BattleGrid(11, 5);
+        var state = new BattleState(grid, [heroUnit, enemyUnit]);
+
+        // 1. skill.lua CastSize modifier: 百步神拳 (+2 on Quanzhang) + 三分神指 buff synergy
+        var punch = heroChar.GetExternalSkills().Single(s => s.Definition.Id == "基础拳术");
+        var basePunchCast = punch.CastSize;
+        Assert.Equal(basePunchCast + 2, BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, punch));
+
+        var sanfen = heroChar.GetExternalSkills().Single(s => s.Definition.Id == "三分神指");
+        var beforeSanfenCast = BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, sanfen);
+        heroUnit.TryApplyBuff(new BattleBuffInstance(loaded.Repository.GetBuff("天霜劲"), 1, 3, heroUnit.Id, 1));
+        Assert.Equal(beforeSanfenCast + 3, BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, sanfen));
+
+        // 2. AttackLogic_extendTalents3 formula modifier: 神照护体 zeroes damage; 重拳 *1.8 + 100% crit
+        var calc = new BattleDamageCalculator();
+        var ctx = calc.CreateSkillDamageContext(new BattleDamageContext(heroUnit, enemyUnit, punch));
+        enemyUnit.TryApplyBuff(new BattleBuffInstance(loaded.Repository.GetBuff("神照护体"), 1, 2, enemyUnit.Id, 1));
+        WanqianLuaCombatRules.ApplyFormulaModifiers(ctx, new SeededRandom(1));
+        Assert.Equal(0d, ctx.AttackLow);
+        Assert.Equal(0d, ctx.AttackHigh);
+
+        enemyUnit.RemoveBuffs(static b => b.Definition.Id == "神照护体");
+        var ctx2 = calc.CreateSkillDamageContext(new BattleDamageContext(heroUnit, enemyUnit, punch));
+        var baseLow = ctx2.AttackLow;
+        heroUnit.TryApplyBuff(new BattleBuffInstance(loaded.Repository.GetBuff("重拳"), 1, 2, heroUnit.Id, 1));
+        WanqianLuaCombatRules.ApplyFormulaModifiers(ctx2, new SeededRandom(1));
+        Assert.True(Math.Abs(ctx2.AttackLow - baseLow * 1.8d) < 1e-6);
+        Assert.Equal(1d, ctx2.CriticalChance);
+
+        // 3. buff.lua tick: 万剑归宗 damages enemy within Chebyshev <= 3 (leaving at least 10 HP)
+        var engine = new BattleEngine(buffResolver: id => loaded.Repository.GetBuff(id));
+        var enemyHpBefore = enemyUnit.Hp;
+        var wjgzBuff = new BattleBuffInstance(loaded.Repository.GetBuff("万剑归宗"), 1, 2, heroUnit.Id, 1);
+        WanqianLuaCombatRules.TryApplyRoundBuffTick(engine, state, heroUnit, wjgzBuff, new SeededRandom(42));
+        Assert.True(enemyUnit.Hp < enemyHpBefore && enemyUnit.Hp >= 10);
+
+        // 4. BATTLE_Die revive: 生死轮回 full-HP revives once, then 2nd lethal kills and 风之斩 grants +100 ActionGauge
+        heroUnit.TakeDamage(heroUnit.Hp);
+        Assert.False(heroUnit.IsAlive);
+        WanqianLuaCombatRules.TryPreventDefeatOrRevive(state, enemyUnit, heroUnit, new SeededRandom(42));
+        Assert.True(heroUnit.IsAlive);
+        Assert.Equal(heroUnit.MaxHp, heroUnit.Hp);
+
+        var gaugeBeforeKill = enemyUnit.ActionGauge;
+        heroUnit.TakeDamage(heroUnit.Hp);
+        WanqianLuaCombatRules.TryPreventDefeatOrRevive(state, enemyUnit, heroUnit, new SeededRandom(42));
+        Assert.False(heroUnit.IsAlive);
+        Assert.Equal(gaugeBeforeKill + 100d, enemyUnit.ActionGauge);
+    }
+
+    [Fact]
+    public async Task WanqianPhase3DynamicUiServices_BloodDirectedTalentBatchRecallPackNewbie_WorkEndToEnd()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(7));
+        session.SessionFlowService.StartNewGame();
+        var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        hero.SetExternalSkillState(loaded.Repository.GetExternalSkill("基础拳术"), 10, 0, true);
+        hero.SetInternalSkillState(loaded.Repository.GetInternalSkill("基本内功"), 10, 0);
+        hero.LearnTalent(loaded.Repository.GetTalent("暴躁"));
+        hero.LearnTalent(loaded.Repository.GetTalent("筋脉紊乱"));
+
+        // 1. Blood refine adds real affix slot to low-level equipment and consumes 血炼石
+        var eqDef = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.Level <= 7 && e.SlotType == EquipmentSlotType.Weapon);
+        session.InventoryService.AddItem(eqDef, 1);
+        session.InventoryService.AddItem("血炼石", 1);
+        host.EnqueueChoices(0); // select equipment
+        await session.WanqianCustomUiService.RunBloodRefineAsync(host, "aa");
+        Assert.Equal(0, CountInv(session, "血炼石"));
+        var evolved = session.State.Inventory.Entries.OfType<EquipmentInstanceInventoryEntry>()
+            .Single(e => e.Definition.Id == eqDef.Id);
+        Assert.True(evolved.Equipment.ExtraAffixes.Count >= 1);
+
+        // 2. Directed external refine binds chosen external skill bonus and consumes 万千铸魂石【武】
+        session.InventoryService.AddItem("万千铸魂石【武】", 1);
+        var punchSkillIdx = hero.GetExternalSkills().Select((s, i) => (s.Definition.Id, i)).Single(x => x.Id == "基础拳术").i;
+        host.EnqueueChoices(0, punchSkillIdx); // equipment 0, skill 基础拳术
+        await session.WanqianCustomUiService.RunDirectedRefineAsync(host, "external", hero.Id);
+        Assert.Equal(0, CountInv(session, "万千铸魂石【武】"));
+        Assert.Contains(evolved.Equipment.ExtraAffixes, a => a is Game.Core.Affix.SkillBonusModifierAffix s && s.SkillId == "基础拳术");
+
+        // 3. Dynamic talent wash removes selected talent (blocks 筋脉紊乱)
+        session.InventoryService.AddItem("天赋洗练书", 2);
+        var bzaoIndex = hero.UnlockedTalents.Select((t, i) => (t.Id, i)).Single(x => x.Id == "暴躁").i;
+        host.EnqueueChoices(bzaoIndex);
+        await session.WanqianCustomUiService.RunDynamicTalentWashAsync(host, hero.Id);
+        Assert.False(hero.HasTalent("暴躁"));
+        Assert.Equal(1, CountInv(session, "天赋洗练书"));
+
+        var jmwlIndex = hero.UnlockedTalents.Select((t, i) => (t.Id, i)).Single(x => x.Id == "筋脉紊乱").i;
+        host.EnqueueChoices(jmwlIndex);
+        await session.WanqianCustomUiService.RunDynamicTalentWashAsync(host, hero.Id);
+        Assert.True(hero.HasTalent("筋脉紊乱")); // protected!
+        Assert.Equal(1, CountInv(session, "天赋洗练书"));
+
+        // 4. Batch eat pills consumes multiple 千珍汤
+        session.InventoryService.AddItem("千珍汤", 5);
+        var hpBefore = hero.GetBaseStat(StatType.MaxHp);
+        host.EnqueueChoices(0, 1); // select 千珍汤, select 5颗
+        await session.WanqianCustomUiService.RunBatchEatPillsAsync(host, hero.Id);
+        Assert.Equal(0, CountInv(session, "千珍汤"));
+        Assert.True(hero.GetBaseStat(StatType.MaxHp) > hpBefore);
+
+        // 5. Pack & Unpack round-trip
+        session.InventoryService.AddItem("小还丹", 12);
+        var packIdx = session.State.Inventory.Entries.OfType<StackInventoryEntry>()
+            .Where(e => e.Quantity > 0 && e.Definition is not Game.Core.Definitions.EquipmentDefinition && e.Definition.Type != ItemType.QuestItem)
+            .OrderByDescending(static e => e.Quantity)
+            .Take(20)
+            .Select((e, i) => (e.Definition.Id, i))
+            .Single(x => x.Id == "小还丹").i;
+        host.EnqueueChoices(packIdx);
+        await session.WanqianCustomUiService.RunPackBagItemAsync(host);
+        Assert.Equal(0, CountInv(session, "小还丹"));
+
+        host.EnqueueChoices(0);
+        await session.WanqianCustomUiService.RunUnpackBagItemAsync(host);
+        Assert.Equal(12, CountInv(session, "小还丹"));
+
+        // 6. Dynamic party recall restores left companion
+        session.PartyService.Join("郭襄");
+        session.PartyService.Leave("郭襄");
+        Assert.False(session.PartyService.ContainsActiveMemberId("郭襄"));
+        host.EnqueueChoices(0); // recall all
+        await session.WanqianCustomUiService.RunDynamicPartyRecallAsync(host);
+        Assert.True(session.PartyService.ContainsActiveMemberId("郭襄"));
+
+        // 7. Newbie guide tracker detects completed task and jumps to callback
+        session.State.Story.MarkCompleted("original_新手引导.买药继续");
+        host.EnqueueChoices(0); // trigger callback for task 1
+        var guideResult = await session.WanqianCustomUiService.RunNewbieGuideAsync(host);
+        Assert.Equal(Game.Core.Story.StoryCommandResult.Jump("original_新手引导.买到药了"), guideResult);
+    }
+
+    private static int CountInv(GameSession session, string itemId) =>
+        session.State.Inventory.Entries
+            .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))
+            .Sum(static e => e is StackInventoryEntry s ? s.Quantity : 1);
+
+    private sealed class ScriptedChoiceHost : Game.Core.Story.IRuntimeHost
+    {
+        private readonly Queue<int> _choices = new();
+        public void EnqueueChoices(params int[] indices)
+        {
+            foreach (var i in indices) _choices.Enqueue(i);
+        }
+        public ValueTask DialogueAsync(Game.Core.Story.DialogueContext dialogue, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+        public ValueTask<int> ChooseOptionAsync(Game.Core.Story.ChoiceContext choice, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(_choices.Count > 0 ? _choices.Dequeue() : choice.Options.Count - 1);
+        public ValueTask<Game.Core.Story.BattleOutcome> ResolveBattleAsync(Game.Core.Story.BattleContext battle, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(Game.Core.Story.BattleOutcome.Win);
+        public ValueTask PlayEffectAsync(string effectId, CancellationToken cancellationToken) => ValueTask.CompletedTask;
+        public ValueTask GameOverAsync(CancellationToken cancellationToken) => ValueTask.CompletedTask;
+    }
+
+    private sealed class SeededRandom(int seed) : Game.Core.Abstractions.IRandomService
+    {
+        private readonly Random _rng = new(seed);
+        public double NextDouble() => _rng.NextDouble();
+        public int Next(int minInclusive, int maxExclusive) => _rng.Next(minInclusive, maxExclusive);
     }
 }
