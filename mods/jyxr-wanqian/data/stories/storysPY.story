@@ -892,7 +892,6 @@ advance_days(3)
 - 去砍柴
   jump original_长安一梦.部落长老砍柴
 - 没事
-- 4
   jump original_长安一梦.部落长老没事
 
 # original_长安一梦.部落长老放牧
@@ -983,6 +982,7 @@ jump original_新手引导.买药继续
 change_item('小还丹', 5)
 商人：嘿嘿，小意思。小兄弟可要成为一代大侠哦，这个游戏很好玩的哦。
 主角：一定一定！
+jump original_新手引导.买到药了
 
 # original_新手引导.买到药了
 主角：呼呼，[color=yellow]任务完成了[/color]，回去[color=red]南贤居[/color]复命吧。
@@ -993,6 +993,7 @@ change_stat('主角', 'maxhp', 100)
 change_stat('主角', 'maxmp', 100)
 南贤：吃药很重要的！打不过的敌人记得多吃药！
 主角：......哦。
+jump original_新手引导.任务打人
 
 # original_新手引导.任务打人
 南贤：[color=red]新的任务[/color]来了！这样吧，你去帮我把[color=red]洛阳[/color]城里那个不听话的[color=yellow]小孩[/color]教训一下！
@@ -1036,6 +1037,7 @@ jump original_新手引导.教训小孩成功
 music('音乐.城市3')
 主角：（抹抹汗）呼，终于教训了这个小鬼一顿...
 小孩：...坏叔叔
+jump original_新手引导.教训小孩复命
 
 # original_新手引导.教训小孩复命
 主角：[color=yellow]任务完成了[/color]，这下子可以回去[color=red]南贤居[/color]复命了...
@@ -1046,6 +1048,7 @@ music('音乐.城市3')
 南贤：那当然，有人的地方就是江湖！
 主角：...哦。
 maxlevel('基本内功', 1)
+jump original_新手引导结束
 
 # original_新手引导.任务打人黑帮
 主角：当哥真的武功全失啊？我要去教训黑老大！
@@ -1076,6 +1079,7 @@ music('音乐.武侠流水')
 主角：大哥我错了，大哥我上有老，下有小，大哥我也是出来混口饭吃的啊~
 黑老大：这次就放过你，下次再来惹事看我不劈死你。
 主角：是是是，大哥海涵，大哥海涵...
+jump original_新手引导.教训黑老大复命
 
 # original_新手引导.教训黑老大复命
 主角：居然很羞辱地被黑老大欺负了，回[color=red]南贤居[/color]报告一下情况吧...
@@ -1090,6 +1094,7 @@ music('音乐.武侠流水')
 南贤：总之，等自己实力更强了，再去挑战之前无法战胜的对手吧。
 主角：哦...
 maxlevel('基本内功', 1)
+jump original_新手引导结束
 
 # original_新手引导.买药去啊
 南贤：还愣着干啥？快去买药啊。

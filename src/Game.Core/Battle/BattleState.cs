@@ -71,6 +71,12 @@ public sealed class BattleState
 
     public BattleOutcome? ForcedOutcome { get; internal set; }
 
+    internal int LuaExtraAttackDepth { get; set; }
+
+    internal int LuaExtraAttackCountInCast { get; set; }
+
+    internal GridPosition? LuaCurrentSkillTarget { get; set; }
+
     public BattleExecutionScope? CurrentExecutionScope { get; private set; }
 
     public BattleUnit GetUnit(string unitId)
@@ -98,6 +104,18 @@ public sealed class BattleState
 
     public IReadOnlyList<BattleUnit> GetLivingUnits() =>
         _units.Where(static unit => unit.IsAlive).ToList();
+
+    internal bool TryAddUnit(BattleUnit unit)
+    {
+        ArgumentNullException.ThrowIfNull(unit);
+        if (!Grid.IsWalkable(unit.Position) || IsOccupied(unit.Position))
+        {
+            return false;
+        }
+        _units.Add(unit);
+        unit.BindProjectionResolver(ProjectionResolver);
+        return true;
+    }
 
     internal void AddMessage(BattleMessage message)
     {

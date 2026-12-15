@@ -465,7 +465,7 @@
     "id": "武界已通证明#38",
     "action": "story('武界已通证明')",
     "repeatMode": "once",
-    "when": "story_completed('四十二周目五岳无量人1')"
+    "when": "story_completed('四十二周目轮回至尊42周1')"
   },
   {
     "id": "同福天数判断",

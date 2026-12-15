@@ -1,5 +1,6 @@
 using Game.Core.Affix;
 using Game.Core.Definitions;
+using Game.Core.Definitions.Skills;
 using Game.Core.Model;
 using Game.Core.Model.Skills;
 
@@ -116,11 +117,41 @@ public sealed partial class BattleEngine
             detail: resolvedSkill.Id,
             skillCast: skillCastInfo);
         AddMessage(state, battleEvent);
-        _skillExecutor.Execute(
-            state,
-            unit,
-            targets,
-            BattleSkillExecutionPlanFactory.Create(resolvedSkill));
+        state.LuaCurrentSkillTarget = target;
+        state.LuaExtraAttackCountInCast = 0;
+        var handledLuaSpecialDamage = false;
+        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+        {
+            ExecuteWanqianBeforeSkillAnimation(state, unit, resolvedSkill, target, targets.Count);
+            if (resolvedSpecialSkill is not null)
+            {
+                handledLuaSpecialDamage = ExecuteWanqianSpecialSkill(state, unit, resolvedSpecialSkill, targets, target);
+            }
+        }
+        if (handledLuaSpecialDamage && resolvedSpecialSkill is not null)
+        {
+            foreach (var spTarget in targets)
+            {
+                ApplySkillBuffs(state, unit, spTarget, resolvedSpecialSkill.Buffs);
+            }
+            if (resolvedSpecialSkill.Definition.Intent == SpecialSkillIntent.Offensive)
+            {
+                TryGainRageFromAttack(state, unit, targets);
+            }
+        }
+        else
+        {
+            _skillExecutor.Execute(
+                state,
+                unit,
+                targets,
+                BattleSkillExecutionPlanFactory.Create(resolvedSkill));
+        }
+        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+        {
+            ExecuteWanqianAfterSkillAnimation(state, unit, resolvedSkill, target, targets.Count);
+        }
+        state.LuaCurrentSkillTarget = null;
         TriggerHooks(state, HookTiming.AfterSkillCast, unit, context =>
         {
             context.Source = unit;

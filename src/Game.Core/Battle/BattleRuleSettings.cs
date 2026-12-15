@@ -21,4 +21,6 @@ public sealed record BattleRuleSettings
     public bool EnableDifficultyDamageScaling { get; init; }
 
     public bool EnableDifficultyItemCooldownRules { get; init; }
+
+    public bool EnableWanqianLuaCombatHooks { get; init; }
 }

@@ -55,6 +55,8 @@ public sealed class BattleUnit
 
     public BattleAiType AiType { get; private set; }
 
+    internal WanqianLua.WanqianUnitLuaData LuaData { get; } = new();
+
     public int MaxHp => ResolveMaxHp();
 
     public int Hp { get; private set; }
@@ -211,6 +213,18 @@ public sealed class BattleUnit
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(skillId);
         LastUsedSkillId = skillId;
+    }
+
+    internal void SetPositionDirect(GridPosition position) => Position = position;
+
+    internal void AdjustHpDirect(int targetHp) => Hp = Math.Clamp(targetHp, 0, MaxHp);
+
+    internal void AdjustMpDirect(int targetMp) => Mp = Math.Clamp(targetMp, 0, MaxMp);
+
+    internal void ReviveWithResources(int hp, int mp)
+    {
+        Hp = Math.Clamp(hp, 1, MaxHp);
+        Mp = Math.Clamp(mp, 0, MaxMp);
     }
 
     public int TakeDamage(int amount)
@@ -398,10 +412,10 @@ public sealed class BattleUnit
         where TKey : notnull => buckets.TryGetValue(key, out var bucket) ? bucket : ModifierBucket.Empty;
 
     private int ResolveMaxHp() =>
-        ResolvePositiveStat(StatType.MaxHp, 1);
+        Math.Max(1, ResolvePositiveStat(StatType.MaxHp, 1) + LuaData.TempMaxHpBonus);
 
     private int ResolveMaxMp() =>
-        ResolvePositiveStat(StatType.MaxMp, 0);
+        Math.Max(0, ResolvePositiveStat(StatType.MaxMp, 0) + LuaData.TempMaxMpBonus);
 
     private int ResolvePositiveStat(StatType statType, int fallback)
     {

@@ -28,6 +28,7 @@ public sealed class GameConfig
 	public int MaxHpMpPerRound { get; init; } = 1000;
 	public int MaxLevel { get; init; } = 30;
 	public int BattlePlayerTeam { get; init; } = 1;
+	public bool EnableWanqianLuaCombatHooks { get; init; }
 	public double BattleVictoryExpMultiplier { get; init; } = 1d;
 	public List<BattleVictoryBonusOverride> BattleVictoryBonusOverrides { get; init; } = [];
 	public List<LightnessTrainingRewardTierConfig> LightnessTrainingRewardTiers { get; init; } = [];

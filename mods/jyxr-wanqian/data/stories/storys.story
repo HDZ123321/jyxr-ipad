@@ -12378,7 +12378,6 @@ remove_item('虚空结晶', 4)
   if item_count('虚空结晶') >= 1
     jump 元神换天赋虚空
 - 不想换
-- 3
   jump 不想换了武学奇才了
 
 # 开启虚空结界8周后
@@ -13224,8 +13223,6 @@ set_model('主角', 'maxrs2ssxs')
   if silver >= 2000000 and yuanbao >= 200 and item_count('造型变化书') >= 1
     jump 同学星华
 - 突然不想做了
-  jump 好同学不整
-- 3
   jump 好同学不整
 
 # 同学破碎
@@ -21109,8 +21106,6 @@ music('音乐.忧雅情怀')
 - 宫商羽徵叫
   jump 长歌门_入门3
 - 宫商羽徵角
-  jump 长歌门_入门2
-- 3
   jump 长歌门_入门2
 
 # 长歌门_入门2
@@ -43939,7 +43934,7 @@ change_silver(-66666)
 方圆：恭喜发财红包拿来
 
 # 队友令牌出松鼠旅馆
-if item_count('武轮之令【2020专属】') >= 1 and item_count('武轮之令【2020专属】') >= 1
+if item_count('武轮之令【2020专属】') >= 1 and in_box_count('武轮之令【2020专属】') >= 1
   jump 判断作弊2
 if item_count('武轮之令【2020专属】') >= 1
   jump 队友令牌出松鼠旅馆1
@@ -43962,9 +43957,9 @@ if item_count('万千火神珠【2024专属】') >= 2
   jump 判断作弊2
 if item_count('万千木玄珠【2024专属】') >= 2
   jump 判断作弊2
-if item_count('武轮之令【2020专属】') >= 1 and item_count('武轮之令【2020专属】') >= 1
+if item_count('武轮之令【2020专属】') >= 1 and in_box_count('武轮之令【2020专属】') >= 1
   jump 判断作弊2
-if item_count('万千之魂【2020专属】') >= 1 and item_count('万千之魂【2020专属】') >= 1
+if item_count('万千之魂【2020专属】') >= 1 and in_box_count('万千之魂【2020专属】') >= 1
   jump 判断作弊2
 jump 无作弊测试
 
@@ -44301,7 +44296,7 @@ if item_count('万千之证明') == 0 and round >= 3 and story_completed('装备
   旁白：随时可再来领取单机福利。
 
 # 系统_领奖2024
-if item_count('万千金源珠【2024专属】') == 0 and item_count('万千之魂【2024专属】') == 0 and item_count('万千水魂珠【2024专属】') == 0 and item_count('万千土圣珠【2024专属】') == 0 and item_count('万千火神珠【2024专属】') == 0 and item_count('万千木玄珠【2024专属】') == 0 and item_count('万千五行珠福袋【2024专属】') == 0 and item_count('万千神之大宝剑【2024专属】') == 0 and item_count('千面之令【2024专属】') == 0
+if item_count('万千金源珠【2024专属】') == 0 and item_count('万千大宝剑之魂【2024专属】') == 0 and item_count('万千水魂珠【2024专属】') == 0 and item_count('万千土圣珠【2024专属】') == 0 and item_count('万千火神珠【2024专属】') == 0 and item_count('万千木玄珠【2024专属】') == 0 and item_count('万千五行珠福袋【2024专属】') == 0 and item_count('万千神之大宝剑【2024专属】') == 0 and item_count('千面之令【2024专属】') == 0
   jump 2024春节福利送大礼
 
 # 2024春节福利送大礼

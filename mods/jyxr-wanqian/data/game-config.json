@@ -477,5 +477,6 @@
     "大金条",
     "万千铸魂石碎片",
     "血刀"
-  ]
+  ],
+  "enableWanqianLuaCombatHooks": true
 }

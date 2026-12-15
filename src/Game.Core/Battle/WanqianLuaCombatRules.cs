@@ -713,6 +713,12 @@ public static class WanqianLuaCombatRules
         return added;
     }
 
+    public static bool IsCompiledLuaTalent(string talentId) =>
+        !string.IsNullOrWhiteSpace(talentId) && WanqianLua.WanqianLuaCombatEngine.CompiledTalentIds.Contains(talentId);
+
+    public static bool IsCompiledLuaBuff(string buffId) =>
+        !string.IsNullOrWhiteSpace(buffId) && WanqianLua.WanqianLuaCombatEngine.CompiledBuffIds.Contains(buffId);
+
     private static void ReviveWithHp(BattleState state, BattleUnit unit, int hpAmount, string speech)
     {
         var restored = unit.RestoreHp(Math.Max(1, hpAmount));

@@ -109,9 +109,18 @@ HostX/HostsX.exe                AutoHotkey 编译的 hosts 修改器（用于屏
   - 按 `main.lua`（`DodgeAward` / `WhacAMoleAward`）为 `GameConfig` 与 `MiniGameService` 接入可配置的万千 7 档轻功躲避奖励（含 30 秒 `万千大金砖`）与 5 项打地鼠奖励池（含 `万千铸魂石碎片`、`血刀`）。
   - 按 `item.lua`（`ITEM_OnItemResultRun`）新增 `force_battle_defeat`、`clear_all_buffs`、`yaowang_enemy_heal` 战斗道具效果，并将 `白日飞升丸` 还原为真正的 `force_battle_defeat` 立即战败。
   - 按 `GameEngine.lua` 新增 `craft_fragment`（碎片合成）与 `jianghu_status` / `wanqian_status`（万千 3.96 江湖状态档案）命令，并更新控制台 `help` 速查列表。
+- **Phase 3.6：新手任务闭环与全库同类剧情/地图/触发器断链修复**
+  - 修复 `maps/small.json` 全部 9 处因 `in_newbie_task` 退化为 `"when": "false"` 的新手任务地图事件（洛阳商店/小孩、衡阳黑老大、南贤居南贤 6 项）及 `storysPY.story` 缺失的 6 处 `newbie.xml` 完成自动 `jump` 回调，并兼容老存档自购 5 颗 `小还丹` 后回南贤居直接交任务，彻底打通「买药 → 复命 → 教训小孩/黑老大 → 复命 → 门派选择」闭环。
+  - 修复 `storys.story` 中 `队友令牌出松鼠旅馆` 与 `判断作弊1` 因 `in_bag` 误转为重复 `item_count` 导致正常持 1 块 `武轮之令【2020专属】`/`万千之魂【2020专属】` 必触发 `判断作弊2` 强制结束游戏的严重误判（改为背包+箱子同时持有 `item_count >= 1 and in_box_count >= 1`）。
+  - 修复 `maps/small.json` 中 `西夏酒楼 / 贾飞` 前置条件拼写错（`金盆洗手大会.悲戚` -> `金盆洗手.悲戚`）、`真无量秘洞`/`真真无量秘洞` 全部 18 处高周目 BOSS 门控漏写 `胜` 后缀、`无量山洞 / 五岳无量人` 重复死条件与 `时光襄阳北森 / 这是出口` 遮蔽事件。
+  - 修复 `world-triggers.json` 的 42 周目 `武界已通证明#38` 断链（`四十二周目五岳无量人1` -> `四十二周目轮回至尊42周1`）、`storys.story`/`storysPY.story` 4 处越界幽灵数字选项（`- 3`/`- 4`）以及 `系统_领奖2024` 缺失物品名（`万千之魂【2024专属】` -> `万千大宝剑之魂【2024专属】`）。
+- **Phase 4：全部 5 大深度战斗 Lua 钩子（11,935 行）全量原生编译至 NativeAOT C#（12/12 Lua 100% 实装）**
+  - 在 `src/Game.Core/Battle/WanqianLua/` 构建零反射、NativeAOT 安全的 `LuaVal` + `WanqianLuaBattleRuntime` 代理层，1:1 映射 `SpritesTable`、`ModTalents[0..60]`、`Attributes`/`AttributesFinal`、`Addbuff3`/`DeleteBuff`、`SetPos`、重入限深 `:Attack(...)`、`summoningMagic` 动态召唤、`resurrectionRole` 复活、`SetCD`、`duoduangongji` 多段打击、彩字飘字与台词气泡。
+  - 将原版 `AttackLogic.lua` 与 `battle.lua` 全部 5 大深度战斗钩子函数逐行编译为原生 C#（共 17,217 行：`AttackLogic_extendSpecialSkill`、`AttackLogic_extendTalents`、`AttackLogic_extendTalents2`、`BATTLE_BeforeRoleAction`、`BATTLE_AfterSkillAnimation`、`BATTLE_BeforeSkillAnimation`），通过 `enableWanqianLuaCombatHooks: true` 隔离门控接入 `BattleEngine`（`jyxr-base` 零影响）。
+  - 对齐去重：剥离 `mods/jyxr-wanqian/data/talents.json` 中 312 个已由编译 Lua 原生接管的万千天赋的 438 条旧近似 `hook` 词条与 `buffs.json` 中 15 个万千 Buff 的 15 条重复 `hook` 词条，杜绝静态近似与原生 Lua 双重叠加，同时保留全部 `stat_modifier`/`trait`/基础词条。
 
 ## 6. 验证
 
-- `dotnet test engine-free-rpg.slnx`（1,138/1,138 通过：`Game.Expressions.Tests` 42/42 + `Game.Tests` 1,096/1,096，完整覆盖开局 `rollrole` 流程、117 处 `add_in_box`、`should_finish_more_than`、593 天赋/189 Buff/92 特技/311 道具/832 战斗/115 套自定义动画/34 条奥义 Buff 等级条件/5 槽装备存取档/213 场动态银两与练功模式、4 倍胜场经验与方圆宝库掉落、`武神之躯` 疯狂四天赋、轻功/点穴万千奖励表、`白日飞升丸` 强制战败/清 Buff/药王增益、`WanqianLuaCombatRules` 射程/Buff Tick/攻防公式/免死复活，以及 `WanqianCustomUiService` 全套动态 UI、`craft_fragment`、`wanqian_status` 与 `newbie_guide`）
+- `dotnet test engine-free-rpg.slnx`（1,140/1,140 通过：`Game.Expressions.Tests` 42/42 + `Game.Tests` 1,098/1,098，完整覆盖开局 `rollrole` 流程、新手引导全链与旧档兼容、117 处 `add_in_box`、`should_finish_more_than`、593 天赋/189 Buff/92 特技/311 道具/832 战斗/115 套自定义动画/34 条奥义 Buff 等级条件/5 槽装备存取档/213 场动态银两与练功模式、4 倍胜场经验与方圆宝库掉落、`武神之躯` 疯狂四天赋、轻功/点穴万千奖励表、`白日飞升丸` 强制战败/清 Buff/药王增益、`WanqianLuaCombatRules` 与全量 11,935 行编译态 `WanqianLuaCombatEngine`（5 大深度战斗钩子实测），以及 `WanqianCustomUiService` 全套动态 UI、`craft_fragment`、`wanqian_status`、`newbie_guide` 与全库剧情/地图/触发器完整性校验）
 - `dotnet build src/Game.Godot/engine-free-rpg.csproj`
 - `tools/ValidateGodotScriptUids.ps1` 与 `tools/CheckAssetCaseSensitivity.ps1`

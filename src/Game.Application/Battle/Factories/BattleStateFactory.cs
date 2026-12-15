@@ -232,6 +232,7 @@ internal sealed class BattleStateFactory
             EnableRoundEnemyAttackDefenceScaling = enableRoundEnemyAttackDefenceScaling,
             EnableDifficultyDamageScaling = true,
             EnableDifficultyItemCooldownRules = true,
+            EnableWanqianLuaCombatHooks = Config.EnableWanqianLuaCombatHooks,
         };
     }
 

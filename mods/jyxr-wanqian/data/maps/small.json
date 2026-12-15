@@ -140,7 +140,7 @@
             "action": "story('original_新手引导.教训小孩开始')",
             "image": null,
             "description": null,
-            "when": "false",
+            "when": "story_completed('original_新手引导.任务打人小孩') && !story_completed('original_新手引导.教训小孩成功') && !story_completed('original_门派选择')",
             "repeatMode": "once"
           },
           {
@@ -254,7 +254,7 @@
             "action": "story('original_新手引导.买药')",
             "image": null,
             "description": null,
-            "when": "false",
+            "when": "story_completed('original_新手引导.任务买药') && !story_completed('original_新手引导.买药继续') && !story_completed('original_门派选择')",
             "repeatMode": "once"
           },
           {
@@ -1640,7 +1640,7 @@
             "action": "story('original_新手引导.教训黑老大开始')",
             "image": null,
             "description": null,
-            "when": "false",
+            "when": "story_completed('original_新手引导.任务打人黑帮') && !story_completed('original_新手引导.教训黑老大负') && !story_completed('original_门派选择')",
             "repeatMode": "once"
           },
           {
@@ -2152,7 +2152,7 @@
             "action": "story('original_山庄风云.再见贾飞')",
             "image": null,
             "description": null,
-            "when": "story_completed('original_山庄风云.金盆洗手大会.悲戚') && !in_team('贾飞') && chance(0.4)",
+            "when": "story_completed('original_山庄风云.金盆洗手.悲戚') && !in_team('贾飞') && chance(0.4)",
             "repeatMode": "once"
           }
         ]
@@ -6018,14 +6018,6 @@
             "description": null,
             "when": "round >= 100 && chance(0.3)",
             "repeatMode": "once"
-          },
-          {
-            "id": "2",
-            "action": "story('五岳无量人2')",
-            "image": null,
-            "description": null,
-            "when": "round >= 100 && !story_completed('五岳无量人1') && chance(0.3)",
-            "repeatMode": "once"
           }
         ]
       },
@@ -9681,28 +9673,28 @@
             "action": "story('original_新手引导.买药去啊')",
             "image": "头像.南贤",
             "description": null,
-            "when": "false"
+            "when": "story_completed('original_新手引导.任务买药') && !story_completed('original_新手引导.买药继续') && !story_completed('original_新手引导.买药完成') && item_count('小还丹') < 5 && !story_completed('original_门派选择')"
           },
           {
             "id": "2",
             "action": "story('original_新手引导.教训小孩去啊')",
             "image": "头像.南贤",
             "description": null,
-            "when": "false"
+            "when": "story_completed('original_新手引导.任务打人小孩') && !story_completed('original_新手引导.教训小孩成功') && !story_completed('original_新手引导.教训小孩完成') && !story_completed('original_门派选择')"
           },
           {
             "id": "3",
             "action": "story('original_新手引导.教训黑老大去啊')",
             "image": "头像.南贤",
             "description": null,
-            "when": "false"
+            "when": "story_completed('original_新手引导.任务打人黑帮') && !story_completed('original_新手引导.教训黑老大负') && !story_completed('original_新手引导.教训黑老大完成') && !story_completed('original_门派选择')"
           },
           {
             "id": "4",
             "action": "story('original_新手引导.买药完成')",
             "image": "头像.南贤",
             "description": null,
-            "when": "false",
+            "when": "(story_completed('original_新手引导.买药继续') || (story_completed('original_新手引导.任务买药') && item_count('小还丹') >= 5)) && !story_completed('original_新手引导.买药完成') && !story_completed('original_门派选择')",
             "repeatMode": "once"
           },
           {
@@ -9710,7 +9702,7 @@
             "action": "story('original_新手引导.教训小孩完成')",
             "image": "头像.南贤",
             "description": null,
-            "when": "false",
+            "when": "story_completed('original_新手引导.教训小孩成功') && !story_completed('original_新手引导.教训小孩完成') && !story_completed('original_门派选择')",
             "repeatMode": "once"
           },
           {
@@ -9718,7 +9710,7 @@
             "action": "story('original_新手引导.教训黑老大完成')",
             "image": "头像.南贤",
             "description": null,
-            "when": "false",
+            "when": "story_completed('original_新手引导.教训黑老大负') && !story_completed('original_新手引导.教训黑老大完成') && !story_completed('original_门派选择')",
             "repeatMode": "once"
           },
           {
@@ -20417,7 +20409,7 @@
             "action": "story('神全真高手战')",
             "image": "头像.周伯通",
             "description": "下个周目见",
-            "when": "round == 5 && story_completed('神华山高手') && chance(0.8)",
+            "when": "round == 5 && story_completed('神华山高手胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20433,7 +20425,7 @@
             "action": "story('神血刀高手战')",
             "image": "头像.血刀弟子",
             "description": "下个周目见",
-            "when": "round == 6 && story_completed('神嵩山高手') && chance(0.8)",
+            "when": "round == 6 && story_completed('神嵩山高手胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20449,7 +20441,7 @@
             "action": "story('神大轮高手战')",
             "image": "头像.达尔巴",
             "description": "see you next round",
-            "when": "round == 7 && story_completed('神古墓高手') && chance(0.8)",
+            "when": "round == 7 && story_completed('神古墓高手胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20465,7 +20457,7 @@
             "action": "story('神之华山2战')",
             "image": "头像.华山弟子",
             "description": "下个周目见哦",
-            "when": "round == 8 && story_completed('神之华山1') && chance(0.8)",
+            "when": "round == 8 && story_completed('神之华山1胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20481,7 +20473,7 @@
             "action": "story('神之全真1战')",
             "image": "头像.周伯通",
             "description": "下个周目见哦",
-            "when": "round == 9 && story_completed('神之华山3') && chance(0.8)",
+            "when": "round == 9 && story_completed('神之华山3胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20497,7 +20489,7 @@
             "action": "story('神之全真3战')",
             "image": "头像.周伯通",
             "description": "下个周目见哦",
-            "when": "round == 10 && story_completed('神之全真2') && chance(0.8)",
+            "when": "round == 10 && story_completed('神之全真2胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20513,7 +20505,7 @@
             "action": "story('神之嵩山2战')",
             "image": "头像.嵩山弟子",
             "description": "下个周目见哦",
-            "when": "round == 11 && story_completed('神之嵩山1') && chance(0.8)",
+            "when": "round == 11 && story_completed('神之嵩山1胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20529,7 +20521,7 @@
             "action": "story('神之血刀1战')",
             "image": "头像.血刀弟子",
             "description": "下个周目见哦",
-            "when": "round == 12 && story_completed('神之嵩山3') && chance(0.8)",
+            "when": "round == 12 && story_completed('神之嵩山3胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -20545,7 +20537,7 @@
             "action": "story('神之血刀3战')",
             "image": "头像.血刀弟子",
             "description": "下个周目见哦",
-            "when": "round == 13 && story_completed('神之血刀2') && chance(0.8)",
+            "when": "round == 13 && story_completed('神之血刀2胜') && chance(0.8)",
             "repeatMode": "once"
           }
         ]
@@ -21532,7 +21524,7 @@
             "action": "story('神之古墓2战')",
             "image": "头像.李莫愁",
             "description": "下个周目见",
-            "when": "round == 14 && story_completed('神之古墓1') && chance(0.8)",
+            "when": "round == 14 && story_completed('神之古墓1胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21548,7 +21540,7 @@
             "action": "story('神之大轮1战')",
             "image": "头像.达尔巴",
             "description": "下个周目见",
-            "when": "round == 15 && story_completed('神之古墓3') && chance(0.8)",
+            "when": "round == 15 && story_completed('神之古墓3胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21564,7 +21556,7 @@
             "action": "story('神之大轮3战')",
             "image": "头像.达尔巴",
             "description": "亲爱的你再见",
-            "when": "round == 16 && story_completed('神之大轮2') && chance(0.8)",
+            "when": "round == 16 && story_completed('神之大轮2胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21580,7 +21572,7 @@
             "action": "story('超神华山2战')",
             "image": "头像.华山弟子",
             "description": "点你真会死的",
-            "when": "round == 17 && story_completed('超神华山1') && chance(0.8)",
+            "when": "round == 17 && story_completed('超神华山1胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21596,7 +21588,7 @@
             "action": "story('超神全真1战')",
             "image": "头像.周伯通",
             "description": "点他你就死",
-            "when": "round == 18 && story_completed('超神华山3') && chance(0.8)",
+            "when": "round == 18 && story_completed('超神华山3胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21612,7 +21604,7 @@
             "action": "story('超神全真3战')",
             "image": "头像.周伯通",
             "description": "下个周目见哦",
-            "when": "round == 19 && story_completed('超神全真2') && chance(0.8)",
+            "when": "round == 19 && story_completed('超神全真2胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21628,7 +21620,7 @@
             "action": "story('超神嵩山2战')",
             "image": "头像.嵩山弟子",
             "description": "点他你又死",
-            "when": "round == 20 && story_completed('超神嵩山1') && chance(0.8)",
+            "when": "round == 20 && story_completed('超神嵩山1胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21644,7 +21636,7 @@
             "action": "story('超神血刀1战')",
             "image": "头像.血刀弟子",
             "description": "点他你就死",
-            "when": "round == 21 && story_completed('超神嵩山3') && chance(0.8)",
+            "when": "round == 21 && story_completed('超神嵩山3胜') && chance(0.8)",
             "repeatMode": "once"
           },
           {
@@ -21660,7 +21652,7 @@
             "action": "story('超神血刀3战')",
             "image": "头像.血刀弟子",
             "description": "下个周目见哦",
-            "when": "round == 22 && story_completed('超神血刀2') && chance(0.8)",
+            "when": "round == 22 && story_completed('超神血刀2胜') && chance(0.8)",
             "repeatMode": "once"
           }
         ]
@@ -30835,12 +30827,6 @@
           {
             "id": "1",
             "action": "map('时光襄阳北行')",
-            "image": null,
-            "description": null
-          },
-          {
-            "id": "2",
-            "action": "map('时光襄阳北森')",
             "image": null,
             "description": null
           }

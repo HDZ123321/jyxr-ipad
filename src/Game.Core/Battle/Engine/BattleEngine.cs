@@ -31,6 +31,10 @@ public sealed partial class BattleEngine
     private readonly LegendSkillResolver _legendSkillResolver;
     private readonly Func<string, IReadOnlyList<LegendSkillDefinition>> _legendSkillsProvider;
     private readonly IRandomService _random;
+    private readonly Func<string, BuffDefinition?>? _tryBuffResolver;
+    private readonly Func<string, BuffDefinition>? _rawBuffResolver;
+    private readonly Func<string, CharacterDefinition?>? _characterResolver;
+    private int _summonSerial;
 
     public BattleEngine(
         BattleDamageCalculator? damageCalculator = null,
@@ -42,7 +46,9 @@ public sealed partial class BattleEngine
         Func<SkillInstance, int>? skillMaxLevelResolver = null,
         Func<CharacterInstance, GrowTemplateDefinition>? characterGrowTemplateResolver = null,
         Func<CharacterInstance, int>? characterMaxLevelResolver = null,
-        Func<BattleUnit, bool>? battleExperienceEligibilityResolver = null)
+        Func<BattleUnit, bool>? battleExperienceEligibilityResolver = null,
+        Func<string, BuffDefinition?>? tryBuffResolver = null,
+        Func<string, CharacterDefinition?>? characterResolver = null)
     {
         _damageCalculator = damageCalculator ?? new BattleDamageCalculator();
         _damageResolver = new BattleDamageResolver(this);
@@ -53,6 +59,9 @@ public sealed partial class BattleEngine
         _legendSkillResolver = legendSkillResolver ?? new LegendSkillResolver();
         _legendSkillsProvider = legendSkillsProvider ?? EmptyLegendSkillProvider;
         _random = random ?? SharedRandomService.Instance;
+        _tryBuffResolver = tryBuffResolver;
+        _rawBuffResolver = buffResolver;
+        _characterResolver = characterResolver;
         _hookRunner = new BattleHookRunner(this, _hookExecutor, _random);
         _battleBuffResolver = new BattleBuffResolver(
             (state, timing, unit, configure) => TriggerHooks(state, timing, unit, configure),
@@ -137,6 +146,28 @@ public sealed partial class BattleEngine
     internal static void AddMessage(BattleState state, BattleMessage message) => state.AddMessage(message);
 
     internal IRandomService RandomService => _random;
+
+    internal BuffDefinition? TryResolveBuff(string buffId)
+    {
+        if (string.IsNullOrWhiteSpace(buffId)) return null;
+        if (_tryBuffResolver is not null) return _tryBuffResolver(buffId);
+        if (_rawBuffResolver is null) return null;
+        try { return _rawBuffResolver(buffId); }
+        catch (KeyNotFoundException) { return null; }
+        catch (InvalidOperationException) { return null; }
+    }
+
+    internal BattleUnit? TrySummonLuaUnit(BattleState state, string roleKey, GridPosition position, int team)
+    {
+        if (_characterResolver is null || string.IsNullOrWhiteSpace(roleKey)) return null;
+        if (!state.Grid.IsWalkable(position) || state.IsOccupied(position)) return null;
+        var def = _characterResolver(roleKey);
+        if (def is null) return null;
+        var id = $"lua_summon_{++_summonSerial}_{def.Id}";
+        var instance = CharacterMapper.CreateInitial(id, def, new EquipmentInstanceFactory());
+        var unit = new BattleUnit(id, instance, team, position);
+        return state.TryAddUnit(unit) ? unit : null;
+    }
 
     private sealed class SharedRandomService : IRandomService
     {

@@ -28,7 +28,9 @@ internal sealed class BattleFlowContext : IBattleFlowContext
 				GameRoot.ContentRepository.GetGrowTemplate(
 					character.GrowTemplateId ?? CharacterExperienceProgression.DefaultGrowTemplateId),
 			characterMaxLevelResolver: _ => GameRoot.Config.MaxLevel,
-			battleExperienceEligibilityResolver: unit => unit.Team == PlayerTeam);
+			battleExperienceEligibilityResolver: unit => unit.Team == PlayerTeam,
+			tryBuffResolver: buffId => GameRoot.ContentRepository.TryGetBuff(buffId, out var buff) ? buff : null,
+			characterResolver: charId => GameRoot.ContentRepository.TryGetCharacter(charId, out var ch) ? ch : null);
 		_battleAgent = new BasicEnemyBattleAgent(
 			new BattleTurnCandidateGenerator(Engine),
 			new BattleAiPolicyResolver(GameRoot.SkillMaxLevelPolicy.GetMaxLevel));

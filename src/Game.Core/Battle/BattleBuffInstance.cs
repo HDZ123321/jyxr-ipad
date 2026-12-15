@@ -78,4 +78,10 @@ public sealed class BattleBuffInstance
     }
 
     internal void ConsumeRound() => RemainingTurns--;
+
+    internal void SetLevelAndTurns(int level, int remainingTurns)
+    {
+        Level = Math.Max(0, level);
+        RemainingTurns = Math.Max(0, remainingTurns);
+    }
 }

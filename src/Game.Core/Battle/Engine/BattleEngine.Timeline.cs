@@ -64,6 +64,16 @@ public sealed partial class BattleEngine
             return null;
         }
 
+        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+        {
+            ExecuteWanqianBeforeRoleAction(state, unit);
+            if (!unit.IsAlive)
+            {
+                state.CurrentAction = null;
+                return null;
+            }
+        }
+
         AddMessage(state, new BattleFact(BattleFactKind.ActionStarted, unit.Id));
         return context;
     }

@@ -67,21 +67,157 @@ public sealed partial class BattleEngine
         var result = _damageCalculator.CalculateSkillDamage(damageCalculation);
         var damageMultiplier = BattleDamageRules.GetSkillDamageMultiplier(source, target);
         var resolvedDamageAmount = (int)Math.Floor(result.Amount * damageMultiplier);
+        var isCritical = result.IsCritical;
+        WanqianLua.WanqianLuaBattleContext? luaCtx = null;
+        WanqianLua.WanqianLuaAttackResultProxy? luaResult = null;
+        WanqianLua.WanqianLuaSkillProxy? luaSkill = null;
+        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+        {
+            luaCtx = new WanqianLua.WanqianLuaBattleContext(this, state, state.LuaCurrentSkillTarget ?? target.Position, skill);
+            luaResult = new WanqianLua.WanqianLuaAttackResultProxy(luaCtx, resolvedDamageAmount, 0d, isCritical);
+            luaSkill = new WanqianLua.WanqianLuaSkillProxy(skill, luaResult);
+            WanqianLua.WanqianLuaCombatEngine.AttackLogic_extendTalents(
+                luaCtx,
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(source)),
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(target)),
+                WanqianLua.LuaVal.FromObject(luaSkill),
+                WanqianLua.LuaVal.FromObject(luaCtx.Field),
+                WanqianLua.LuaVal.FromObject(luaResult));
+            resolvedDamageAmount = Math.Clamp((int)Math.Round(luaResult.Hp), 0, 10_000_000);
+            isCritical = luaResult.Critical;
+            if (luaResult.Mp > 0d && target.IsAlive)
+            {
+                var mpDmg = target.DamageMp((int)Math.Round(luaResult.Mp));
+                if (mpDmg > 0) AddMessage(state, new BattleFact(BattleFactKind.MpDamaged, target.Id, detail: mpDmg.ToString()));
+            }
+            if (luaResult.CostBall > 0 && target.Rage > 0)
+            {
+                target.SetRage(Math.Max(0, target.Rage - luaResult.CostBall));
+            }
+        }
         var damageApplication = _damageResolver.Apply(
             state,
             source,
             target,
             resolvedDamageAmount,
             skill,
-            result.IsCritical,
+            isCritical,
             lifestealRateBonus: damageCalculation.AdditionalLifestealRate);
 
+        if (luaCtx is not null && luaResult is not null && luaSkill is not null)
+        {
+            luaResult.Hp = damageApplication.ActualAmount;
+            luaSkill.AttackResultHp = damageApplication.ActualAmount;
+            WanqianLua.WanqianLuaCombatEngine.AttackLogic_extendTalents2(
+                luaCtx,
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(source)),
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(damageApplication.Target)),
+                WanqianLua.LuaVal.FromObject(luaSkill),
+                WanqianLua.LuaVal.FromObject(luaCtx.Field),
+                WanqianLua.LuaVal.FromObject(luaResult));
+        }
+
+        var suppressBuffs = hitCheck.SuppressHitEffects || damageApplication.SuppressHitEffects || (luaResult?.ClearDebuffsRequested ?? false);
         return new BattleSkillHitResolution(
             damageApplication.Target,
             true,
             damageApplication.ActualAmount,
-            result.IsCritical,
-            hitCheck.SuppressHitEffects || damageApplication.SuppressHitEffects);
+            isCritical,
+            suppressBuffs);
+    }
+
+    internal void ExecuteWanqianBeforeRoleAction(BattleState state, BattleUnit unit)
+    {
+        var luaCtx = new WanqianLua.WanqianLuaBattleContext(this, state);
+        WanqianLua.WanqianLuaCombatEngine.BATTLE_BeforeRoleAction(
+            luaCtx,
+            WanqianLua.LuaVal.FromObject(luaCtx.Field),
+            WanqianLua.LuaVal.FromObject(luaCtx.Wrap(unit)));
+    }
+
+    internal void ExecuteWanqianBeforeSkillAnimation(BattleState state, BattleUnit unit, SkillInstance skill, GridPosition target, int hitCount)
+    {
+        var luaCtx = new WanqianLua.WanqianLuaBattleContext(this, state, target, skill);
+        var luaSkill = new WanqianLua.WanqianLuaSkillProxy(skill);
+        WanqianLua.WanqianLuaCombatEngine.BATTLE_BeforeSkillAnimation(
+            luaCtx,
+            WanqianLua.LuaVal.FromObject(luaCtx.Field),
+            WanqianLua.LuaVal.FromObject(luaCtx.Wrap(unit)),
+            WanqianLua.LuaVal.FromObject(luaSkill),
+            hitCount);
+    }
+
+    internal void ExecuteWanqianAfterSkillAnimation(BattleState state, BattleUnit unit, SkillInstance skill, GridPosition target, int hitCount)
+    {
+        var luaCtx = new WanqianLua.WanqianLuaBattleContext(this, state, target, skill);
+        var luaSkill = new WanqianLua.WanqianLuaSkillProxy(skill);
+        WanqianLua.WanqianLuaCombatEngine.BATTLE_AfterSkillAnimation(
+            luaCtx,
+            WanqianLua.LuaVal.FromObject(luaCtx.Field),
+            WanqianLua.LuaVal.FromObject(luaCtx.Wrap(unit)),
+            WanqianLua.LuaVal.FromObject(luaSkill),
+            hitCount);
+    }
+
+    internal bool ExecuteWanqianSpecialSkill(BattleState state, BattleUnit source, SpecialSkillInstance skill, IReadOnlyList<BattleUnit> targets, GridPosition targetPos)
+    {
+        var luaCtx = new WanqianLua.WanqianLuaBattleContext(this, state, targetPos, skill);
+        var effectiveTargets = targets.Count > 0 ? targets : [source];
+        var handledAnyDamage = false;
+        foreach (var target in effectiveTargets)
+        {
+            if (!target.IsAlive) continue;
+            var luaResult = new WanqianLua.WanqianLuaAttackResultProxy(luaCtx, 0d, 0d, false);
+            var luaSkill = new WanqianLua.WanqianLuaSkillProxy(skill, luaResult);
+            WanqianLua.WanqianLuaCombatEngine.AttackLogic_extendSpecialSkill(
+                luaCtx,
+                WanqianLua.LuaVal.FromObject(luaResult),
+                WanqianLua.LuaVal.FromObject(luaSkill),
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(source)),
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(target)),
+                WanqianLua.LuaVal.FromObject(luaCtx.Field));
+            var hpAmount = (int)Math.Round(luaResult.Hp);
+            if (hpAmount > 0 && state.AreEnemies(source, target))
+            {
+                handledAnyDamage = true;
+                _damageResolver.Apply(state, source, target, Math.Clamp(hpAmount, 0, 10_000_000), skill, luaResult.Critical);
+            }
+            else if (hpAmount < 0 && !state.AreEnemies(source, target))
+            {
+                handledAnyDamage = true;
+                _recoveryResolver.Apply(state, source, target, BattleRecoveryKind.Hp, Math.Clamp(-hpAmount, 0, 10_000_000));
+            }
+        }
+        return handledAnyDamage;
+    }
+
+    internal void ExecuteLuaExtraAttack(BattleState state, BattleUnit attacker, SkillInstance skill, GridPosition targetPos)
+    {
+        const int maxExtraDepth = 2;
+        const int maxExtraPerCast = 24;
+        if (state.LuaExtraAttackDepth >= maxExtraDepth || state.LuaExtraAttackCountInCast >= maxExtraPerCast)
+        {
+            return;
+        }
+        if (!attacker.IsAlive || !state.Grid.Contains(targetPos))
+        {
+            return;
+        }
+        var directTarget = state.GetUnitAt(targetPos);
+        if (directTarget is null || !directTarget.IsAlive || !state.AreEnemies(attacker, directTarget))
+        {
+            return;
+        }
+        state.LuaExtraAttackDepth++;
+        state.LuaExtraAttackCountInCast++;
+        try
+        {
+            ApplySkillDamage(state, attacker, directTarget, skill);
+        }
+        finally
+        {
+            state.LuaExtraAttackDepth--;
+        }
     }
 
     private BattleSkillHitCheck ResolveSkillHit(
