@@ -1,0 +1,612 @@
+name: Build Windows & Android (Wanqian 3.96)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_platforms:
+        description: "构建目标平台"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - both
+          - windows-only
+          - android-only
+      bundle_mode:
+        description: "内置 MOD 打包策略"
+        required: true
+        default: "base-and-wanqian"
+        type: choice
+        options:
+          - base-and-wanqian
+          - base-and-light-addons
+          - all-mods
+          - base-only
+      android_package_id:
+        description: "Android 包名（默认 com.jyxr.wanqian，可与官方原版共存）"
+        required: true
+        default: "com.jyxr.wanqian"
+        type: string
+      godot_version:
+        description: "Godot .NET 版本号"
+        required: true
+        default: "4.7.2-stable"
+        type: string
+      run_tests:
+        description: "导出前运行 .NET 单元测试"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_VERSION: "10.0.x"
+
+jobs:
+  build-windows:
+    name: Build Windows x64 Client (Lite + Full)
+    if: ${{ github.event.inputs.target_platforms != 'android-only' }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Resolve build parameters
+        id: params
+        shell: pwsh
+        run: |
+          $godotVersion = "${{ github.event.inputs.godot_version }}"
+          if (-not $godotVersion) { $godotVersion = "4.7.2-stable" }
+          $bundleMode = "${{ github.event.inputs.bundle_mode }}"
+          if (-not $bundleMode) { $bundleMode = "base-and-wanqian" }
+          $templateDir = ($godotVersion -replace '-', '.') + ".mono"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "godot_version=$godotVersion"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "template_dir=$templateDir"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "bundle_mode=$bundleMode"
+          Write-Host "Windows build: godot=$godotVersion template=$templateDir bundle_mode=$bundleMode"
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Run .NET unit tests
+        if: ${{ github.event.inputs.run_tests != 'false' }}
+        shell: pwsh
+        run: |
+          dotnet test tests/Game.Expressions.Tests/Game.Expressions.Tests.csproj -c Release
+          dotnet test tests/Game.Tests/Game.Tests.csproj -c Release
+
+      - name: Cache Godot Windows Mono & Export Templates
+        uses: actions/cache@v4
+        with:
+          path: C:/godot-ci-cache/${{ steps.params.outputs.godot_version }}
+          key: godot-mono-win64-${{ steps.params.outputs.godot_version }}
+
+      - name: Download and install Godot .NET Win64 & export templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $gv = "${{ steps.params.outputs.godot_version }}"
+          $td = "${{ steps.params.outputs.template_dir }}"
+          $cacheDir = "C:/godot-ci-cache/$gv"
+          New-Item -ItemType Directory -Force $cacheDir | Out-Null
+
+          $editorZip = "$cacheDir/Godot_v${gv}_mono_win64.zip"
+          $templatesTpz = "$cacheDir/Godot_v${gv}_mono_export_templates.tpz"
+
+          if (-not (Test-Path $editorZip)) {
+            Write-Host "Downloading Godot $gv Mono Win64..."
+            curl.exe -fL --retry 3 --retry-delay 5 `
+              "https://github.com/godotengine/godot/releases/download/$gv/Godot_v${gv}_mono_win64.zip" `
+              -o $editorZip
+          }
+          if (-not (Test-Path $templatesTpz)) {
+            Write-Host "Downloading Godot $gv Mono export templates..."
+            curl.exe -fL --retry 3 --retry-delay 5 `
+              "https://github.com/godotengine/godot/releases/download/$gv/Godot_v${gv}_mono_export_templates.tpz" `
+              -o $templatesTpz
+          }
+
+          $godotInstallDir = "$env:RUNNER_TEMP/godot-win"
+          if (Test-Path $godotInstallDir) { Remove-Item -Recurse -Force $godotInstallDir }
+          7z x $editorZip "-o$godotInstallDir" -y | Out-Null
+
+          $godotBin = Get-ChildItem -Path $godotInstallDir -Recurse -Filter "*_console.exe" | Select-Object -First 1
+          if (-not $godotBin) {
+            $godotBin = Get-ChildItem -Path $godotInstallDir -Recurse -Filter "Godot*.exe" | Select-Object -First 1
+          }
+          if (-not $godotBin) { throw "Godot executable not found after extracting $editorZip" }
+          Add-Content -Path $env:GITHUB_ENV -Value "GODOT_BIN=$($godotBin.FullName)"
+          & $godotBin.FullName --version
+
+          $destTemplates = Join-Path $env:APPDATA "Godot\export_templates\$td"
+          if (Test-Path $destTemplates) { Remove-Item -Recurse -Force $destTemplates }
+          New-Item -ItemType Directory -Force $destTemplates | Out-Null
+
+          $tempUnpack = "$env:RUNNER_TEMP/godot-templates"
+          if (Test-Path $tempUnpack) { Remove-Item -Recurse -Force $tempUnpack }
+          7z x $templatesTpz "-o$tempUnpack" -y | Out-Null
+
+          $srcTemplates = if (Test-Path "$tempUnpack/templates") { "$tempUnpack/templates" } else { $tempUnpack }
+          Copy-Item -Path "$srcTemplates/*" -Destination $destTemplates -Recurse -Force
+          Get-ChildItem $destTemplates | Select-Object Name, Length
+
+      - name: Prepare Godot C# solution & export Windows x64 Release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $projectDir = "src/Game.Godot"
+          if (-not (Test-Path "$projectDir/engine-free-rpg.sln")) {
+            dotnet new sln --name engine-free-rpg --format sln --output $projectDir
+            dotnet sln "$projectDir/engine-free-rpg.sln" add "$projectDir/engine-free-rpg.csproj"
+          }
+
+          New-Item -ItemType Directory -Force "export/windows/stage" | Out-Null
+          New-Item -ItemType Directory -Force "export/windows/dist" | Out-Null
+
+          $PSNativeCommandUseErrorActionPreference = $false
+          $ErrorActionPreference = "Continue"
+          Write-Host "Importing Godot resources..."
+          & $env:GODOT_BIN --headless --path $projectDir --import *> "export/windows/godot-import.log"
+
+          Write-Host "Exporting Windows Base Release..."
+          $outExe = "../../export/windows/stage/金庸群侠传XR.exe"
+          & $env:GODOT_BIN --headless --path $projectDir --export-release "Windows Base" $outExe *> "export/windows/godot-export.log"
+          $exportCode = $LASTEXITCODE
+          Get-Content "export/windows/godot-export.log" | Select-Object -Last 60
+          $ErrorActionPreference = "Stop"
+          if ($exportCode -ne 0) { throw "Godot Windows export failed with exit code $exportCode" }
+
+          $exePath = "export/windows/stage/金庸群侠传XR.exe"
+          if (-not (Test-Path $exePath)) { throw "Exported EXE not found at $exePath" }
+          $exeSize = (Get-Item $exePath).Length
+          Write-Host "Exported EXE size: $([math]::Round($exeSize / 1MB, 2)) MB"
+          if ($exeSize -lt 50MB) { throw "Exported EXE unexpectedly small ($exeSize bytes); embedded PCK may be missing." }
+          Get-ChildItem "export/windows/stage" -Recurse | Select-Object FullName, Length | Format-Table -AutoSize
+
+      - name: Package Windows Lite & Full ZIPs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $bundleMode = "${{ steps.params.outputs.bundle_mode }}"
+          $distDir = (Resolve-Path "export/windows/dist").Path
+
+          # 1. Lite package (client only with all base art + 115 Wanqian animations embedded)
+          $liteStage = "$env:RUNNER_TEMP/win-lite/JYXR-Wanqian396-Windows-Lite"
+          if (Test-Path $liteStage) { Remove-Item -Recurse -Force $liteStage }
+          New-Item -ItemType Directory -Force $liteStage | Out-Null
+          Copy-Item -Path "export/windows/stage/*" -Destination $liteStage -Recurse -Force
+          New-Item -ItemType Directory -Force "$liteStage/mods" | Out-Null
+          Set-Content -Path "$liteStage/使用说明.txt" -Encoding UTF8 -Value @(
+            "《金庸群侠传XR · 万千群侠传 3.96》Windows 轻量客户端（v1.1.0-wq396）",
+            "",
+            "1. 本客户端已内置全部基础美术与 115 套万千角色战斗动画，以及全部 12 个解码 Lua 的原生 C# 战斗引擎。",
+            "2. 如您已有 mods 文件夹，直接复制到本目录的 mods/ 下；或直接双击「金庸群侠传XR.exe」后点击右下角「导入 ZIP」选择 jyxr-wanqian-3.96-mod.zip 即可。",
+            "3. 游戏内打开系统菜单即可使用内置控制台。"
+          )
+          $liteZip = Join-Path $distDir "JYXR-Wanqian396-Windows-Lite.zip"
+          if (Test-Path $liteZip) { Remove-Item -Force $liteZip }
+          Push-Location "$env:RUNNER_TEMP/win-lite"
+          7z a -tzip -mx=1 -mcu=on $liteZip "JYXR-Wanqian396-Windows-Lite" | Out-Null
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) { throw "Failed to pack Windows Lite ZIP" }
+
+          # 2. Full package (ready-to-play bundle with mods/ pre-populated)
+          $fullStage = "$env:RUNNER_TEMP/win-full/JYXR-Wanqian396-Windows"
+          if (Test-Path $fullStage) { Remove-Item -Recurse -Force $fullStage }
+          New-Item -ItemType Directory -Force "$fullStage/mods" | Out-Null
+          Copy-Item -Path "export/windows/stage/*" -Destination $fullStage -Recurse -Force
+
+          function Copy-BundledMod([string]$ModId) {
+            if (Test-Path "mods/$ModId") {
+              Write-Host "  + Including mod: $ModId"
+              Copy-Item -Path "mods/$ModId" -Destination "$fullStage/mods/$ModId" -Recurse -Force
+            }
+          }
+
+          switch ($bundleMode) {
+            "base-only" {
+              Copy-BundledMod "jyxr-base"
+            }
+            "base-and-light-addons" {
+              Copy-BundledMod "jyxr-base"
+              Copy-BundledMod "jyxr-maze-direct-exits"
+              Copy-BundledMod "jyxr-xuanming-shenzhang"
+            }
+            "all-mods" {
+              Get-ChildItem "mods" -Directory | Where-Object { Test-Path (Join-Path $_.FullName "mod.json") } | ForEach-Object { Copy-BundledMod $_.Name }
+            }
+            default {
+              Copy-BundledMod "jyxr-base"
+              Copy-BundledMod "jyxr-maze-direct-exits"
+              Copy-BundledMod "jyxr-xuanming-shenzhang"
+              Copy-BundledMod "jyxr-wanqian"
+            }
+          }
+
+          Get-ChildItem "$fullStage/mods" -Recurse -Force -Include ".DS_Store",".gdignore",".nomedia",".gitignore" | Remove-Item -Force -ErrorAction SilentlyContinue
+          Set-Content -Path "$fullStage/使用说明.txt" -Encoding UTF8 -Value @(
+            "《金庸群侠传XR · 万千群侠传 3.96》Windows 完整整合版（v1.1.0-wq396）",
+            "",
+            "1. 解压本压缩包到任意不含特殊符号的目录，直接双击「金庸群侠传XR.exe」即可开玩。",
+            "2. 已内置《万千群侠传 3.96》完整 MOD 与《金庸群侠传XR 原版复刻》，无需额外导入 base.pck。",
+            "3. 后续如有新 MOD，可点击启动器右下角「导入 ZIP」直接更新。"
+          )
+          $fullZip = Join-Path $distDir "JYXR-Wanqian396-Windows-Full.zip"
+          if (Test-Path $fullZip) { Remove-Item -Force $fullZip }
+          Push-Location "$env:RUNNER_TEMP/win-full"
+          7z a -tzip -mx=1 -mcu=on $fullZip "JYXR-Wanqian396-Windows" | Out-Null
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) { throw "Failed to pack Windows Full ZIP" }
+
+          foreach ($zipFile in @($liteZip, $fullZip)) {
+            $hash = (Get-FileHash -Algorithm SHA256 $zipFile).Hash.ToLowerInvariant()
+            $name = Split-Path $zipFile -Leaf
+            Set-Content -Path "$zipFile.sha256" -Encoding ASCII -NoNewline -Value "$hash  $name`n"
+            Write-Host "Packed $name ($([math]::Round((Get-Item $zipFile).Length / 1MB, 2)) MB) sha256=$hash"
+          }
+
+      - name: Upload Windows builds to GitHub Release (windows-ci-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = "windows-ci-latest"
+          $files = @(
+            "export/windows/dist/JYXR-Wanqian396-Windows-Full.zip",
+            "export/windows/dist/JYXR-Wanqian396-Windows-Full.zip.sha256",
+            "export/windows/dist/JYXR-Wanqian396-Windows-Lite.zip",
+            "export/windows/dist/JYXR-Wanqian396-Windows-Lite.zip.sha256"
+          )
+          $fullSha = ((Get-Content "export/windows/dist/JYXR-Wanqian396-Windows-Full.zip.sha256") -split '\s+')[0]
+          $liteSha = ((Get-Content "export/windows/dist/JYXR-Wanqian396-Windows-Lite.zip.sha256") -split '\s+')[0]
+          $notes = @"
+          Automated Windows x64 build from commit ``$($env:GITHUB_SHA)`` (Run ``$($env:GITHUB_RUN_ID)``, bundle_mode=``${{ steps.params.outputs.bundle_mode }}``).
+
+          - Full ZIP SHA-256: ``$fullSha``
+          - Lite ZIP SHA-256: ``$liteSha``
+          "@
+
+          $PSNativeCommandUseErrorActionPreference = $false
+          gh release view $tag *> $null
+          $releaseExists = ($LASTEXITCODE -eq 0)
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($releaseExists) {
+            gh release upload $tag @files --clobber
+            gh release edit $tag --target $env:GITHUB_SHA --notes $notes
+          } else {
+            gh release create $tag @files --prerelease --target $env:GITHUB_SHA --title "Windows x64 Client (Latest CI Build)" --notes $notes
+          }
+
+      - name: Upload Windows build logs on failure
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-logs
+          path: |
+            export/windows/godot-import.log
+            export/windows/godot-export.log
+          if-no-files-found: ignore
+          retention-days: 3
+
+  build-android:
+    name: Build Android ARM64 APK (Lite + Full)
+    if: ${{ github.event.inputs.target_platforms != 'windows-only' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Resolve build parameters
+        id: params
+        shell: bash
+        run: |
+          GODOT_VERSION="${{ github.event.inputs.godot_version || '4.7.2-stable' }}"
+          BUNDLE_MODE="${{ github.event.inputs.bundle_mode || 'base-and-wanqian' }}"
+          ANDROID_PKG="${{ github.event.inputs.android_package_id || 'com.jyxr.wanqian' }}"
+          TEMPLATE_DIR="${GODOT_VERSION/-/.}.mono"
+          echo "godot_version=${GODOT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "template_dir=${TEMPLATE_DIR}" >> "$GITHUB_OUTPUT"
+          echo "bundle_mode=${BUNDLE_MODE}" >> "$GITHUB_OUTPUT"
+          echo "android_package_id=${ANDROID_PKG}" >> "$GITHUB_OUTPUT"
+          echo "Android build: godot=${GODOT_VERSION} template=${TEMPLATE_DIR} bundle_mode=${BUNDLE_MODE} pkg=${ANDROID_PKG}"
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install .NET Android workload
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet --info
+          dotnet workload install android --skip-manifest-update || dotnet workload install android
+          dotnet workload list
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK API 36 & build-tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
+          if [ -z "${SDKMANAGER}" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses >/dev/null || true
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.1" "platform-tools"
+          ls -la "${SDK_ROOT}/platforms" "${SDK_ROOT}/build-tools"
+
+      - name: Cache Godot Linux Mono & Export Templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot-ci/${{ steps.params.outputs.godot_version }}
+          key: godot-mono-linux-android-${{ steps.params.outputs.godot_version }}
+
+      - name: Download and install Godot .NET Linux & export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_VERSION="${{ steps.params.outputs.godot_version }}"
+          TEMPLATE_DIR="${{ steps.params.outputs.template_dir }}"
+          CACHE_DIR="$HOME/.cache/godot-ci/${GODOT_VERSION}"
+          mkdir -p "${CACHE_DIR}"
+
+          EDITOR_ZIP="${CACHE_DIR}/Godot_v${GODOT_VERSION}_mono_linux_x86_64.zip"
+          TEMPLATES_TPZ="${CACHE_DIR}/Godot_v${GODOT_VERSION}_mono_export_templates.tpz"
+
+          if [ ! -f "${EDITOR_ZIP}" ]; then
+            echo "Downloading Godot ${GODOT_VERSION} Mono Linux x86_64..."
+            curl -fL --retry 3 --retry-delay 5 \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_mono_linux_x86_64.zip" \
+              -o "${EDITOR_ZIP}"
+          fi
+          if [ ! -f "${TEMPLATES_TPZ}" ]; then
+            echo "Downloading Godot ${GODOT_VERSION} Mono export templates..."
+            curl -fL --retry 3 --retry-delay 5 \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_mono_export_templates.tpz" \
+              -o "${TEMPLATES_TPZ}"
+          fi
+
+          GODOT_INSTALL_DIR="$RUNNER_TEMP/godot-linux"
+          rm -rf "${GODOT_INSTALL_DIR}"
+          mkdir -p "${GODOT_INSTALL_DIR}"
+          unzip -q -o "${EDITOR_ZIP}" -d "${GODOT_INSTALL_DIR}"
+
+          GODOT_BIN="$(find "${GODOT_INSTALL_DIR}" -maxdepth 2 -type f -name 'Godot*linux*x86_64*' | head -n 1)"
+          chmod +x "${GODOT_BIN}"
+          echo "GODOT_BIN=${GODOT_BIN}" >> "$GITHUB_ENV"
+          "${GODOT_BIN}" --version
+
+          DEST_TEMPLATES="$HOME/.local/share/godot/export_templates/${TEMPLATE_DIR}"
+          rm -rf "${DEST_TEMPLATES}"
+          mkdir -p "${DEST_TEMPLATES}"
+          TEMP_UNPACK="$RUNNER_TEMP/godot_templates"
+          rm -rf "${TEMP_UNPACK}"
+          mkdir -p "${TEMP_UNPACK}"
+          unzip -q -o "${TEMPLATES_TPZ}" -d "${TEMP_UNPACK}"
+          if [ -d "${TEMP_UNPACK}/templates" ]; then
+            cp -R "${TEMP_UNPACK}/templates/." "${DEST_TEMPLATES}/"
+          else
+            cp -R "${TEMP_UNPACK}/." "${DEST_TEMPLATES}/"
+          fi
+          echo "ANDROID_SOURCE_TEMPLATE=${DEST_TEMPLATES}/android_source.zip" >> "$GITHUB_ENV"
+          ls -lh "${DEST_TEMPLATES}/android_source.zip"
+
+          # Configure Godot EditorSettings so headless Android export locates SDK and JDK cleanly
+          mkdir -p "$HOME/.config/godot"
+          for cfg in "$HOME/.config/godot/editor_settings-4.7.tres" "$HOME/.config/godot/editor_settings-4.tres"; do
+            cat > "${cfg}" << EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_HOME}"
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          EOF
+          done
+
+      - name: Prepare solution, Android package ID, and release signing keystore
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT_DIR="src/Game.Godot"
+          if [ ! -f "${PROJECT_DIR}/engine-free-rpg.sln" ]; then
+            dotnet new sln --name engine-free-rpg --format sln --output "${PROJECT_DIR}"
+            dotnet sln "${PROJECT_DIR}/engine-free-rpg.sln" add "${PROJECT_DIR}/engine-free-rpg.csproj"
+          fi
+
+          # Patch android_source_template and package ID in export_presets.cfg
+          python3 - "${PROJECT_DIR}/export_presets.cfg" "${ANDROID_SOURCE_TEMPLATE}" "${{ steps.params.outputs.android_package_id }}" << 'PYEOF'
+          import re, sys
+          path, tpl_path, pkg_id = sys.argv[1], sys.argv[2], sys.argv[3]
+          text = open(path, 'r', encoding='utf-8').read()
+          text, c1 = re.subn(r'(gradle_build/android_source_template=")[^"]*(")', rf'\g<1>{tpl_path}\g<2>', text, count=1)
+          assert c1 == 1, "Failed to set android_source_template"
+          text, c2 = re.subn(r'(package/unique_name=")[^"]*(")', rf'\g<1>{pkg_id}\g<2>', text, count=1)
+          assert c2 == 1, "Failed to set package/unique_name"
+          open(path, 'w', encoding='utf-8').write(text)
+          PYEOF
+
+          KEYSTORE_PATH="$RUNNER_TEMP/jyxr-wanqian-release.keystore"
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_PATH}"
+            KS_USER="${ANDROID_KEYSTORE_USER:-jyxr}"
+            KS_PASS="${ANDROID_KEYSTORE_PASSWORD:-android}"
+          else
+            keytool -genkeypair -keystore "${KEYSTORE_PATH}" \
+              -storepass jyxrwanqian -keypass jyxrwanqian \
+              -alias jyxrwanqian \
+              -dname "CN=JYXR Wanqian 3.96, OU=Community, O=JYXR, C=CN" \
+              -keyalg RSA -keysize 2048 -validity 10000 -noprompt
+            KS_USER="jyxrwanqian"
+            KS_PASS="jyxrwanqian"
+          fi
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=${KEYSTORE_PATH}" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=${KS_USER}" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=${KS_PASS}" >> "$GITHUB_ENV"
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+
+      - name: Import Godot assets and export Android Lite APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p export/android/dist
+          echo "Importing Godot resources..."
+          "${GODOT_BIN}" --headless --path src/Game.Godot --import 2>&1 | tee export/android/godot-import.log || true
+
+          echo "Exporting Android Lite APK (all art + 115 Wanqian animations embedded)..."
+          "${GODOT_BIN}" --headless --path src/Game.Godot \
+            --install-android-build-template \
+            --export-release "Android Base" \
+            "../../export/android/dist/JYXR-Wanqian396-Android-Lite.apk" 2>&1 | tee export/android/godot-export-lite.log
+
+          if [ ! -f "export/android/dist/JYXR-Wanqian396-Android-Lite.apk" ]; then
+            echo "::error::Android Lite APK was not generated"
+            exit 1
+          fi
+          ls -lh export/android/dist/JYXR-Wanqian396-Android-Lite.apk
+
+      - name: Prepare embedded bundled-mods.zip and export Android Full APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Tune Gradle JVM heap for 800MB+ full APK packaging
+          if [ -f "export/android-build/gradle.properties" ]; then
+            sed -i 's/org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g/' export/android-build/gradle.properties || true
+            grep -q 'org.gradle.jvmargs=' export/android-build/gradle.properties || echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g' >> export/android-build/gradle.properties
+          fi
+
+          STAGE_MODS="$RUNNER_TEMP/android-bundled-mods"
+          rm -rf "${STAGE_MODS}"
+          mkdir -p "${STAGE_MODS}"
+          BUNDLE_MODE="${{ steps.params.outputs.bundle_mode }}"
+          MANIFEST_LIST=""
+
+          copy_mod() {
+            local mod_id="$1"
+            if [ -d "mods/${mod_id}" ]; then
+              echo "  + Staging mod for APK: ${mod_id}"
+              cp -R "mods/${mod_id}" "${STAGE_MODS}/${mod_id}"
+              MANIFEST_LIST+="${mod_id}"$'\n'
+            fi
+          }
+
+          case "${BUNDLE_MODE}" in
+            base-only)
+              copy_mod "jyxr-base"
+              ;;
+            base-and-light-addons)
+              copy_mod "jyxr-base"
+              copy_mod "jyxr-maze-direct-exits"
+              copy_mod "jyxr-xuanming-shenzhang"
+              ;;
+            all-mods)
+              for dir in mods/*/; do
+                [ -f "${dir}/mod.json" ] && copy_mod "$(basename "${dir}")"
+              done
+              ;;
+            *)
+              copy_mod "jyxr-base"
+              copy_mod "jyxr-maze-direct-exits"
+              copy_mod "jyxr-xuanming-shenzhang"
+              copy_mod "jyxr-wanqian"
+              ;;
+          esac
+
+          find "${STAGE_MODS}" \( -name '.DS_Store' -o -name '.gdignore' -o -name '.nomedia' -o -name '.gitignore' \) -delete
+          find "${STAGE_MODS}" -type d -name '.git' -exec rm -rf {} +
+
+          mkdir -p src/Game.Godot/bundled_mods
+          printf '%s' "${MANIFEST_LIST}" > src/Game.Godot/bundled_mods/bundled-mods.manifest.txt
+          OUT_ZIP="$(pwd)/src/Game.Godot/bundled_mods/bundled-mods.zip"
+          rm -f "${OUT_ZIP}"
+          (cd "${STAGE_MODS}" && zip -r -1 -q "${OUT_ZIP}" .)
+
+          ls -lh src/Game.Godot/bundled_mods/
+
+          echo "Exporting Android Full APK (with embedded bundled-mods.zip)..."
+          "${GODOT_BIN}" --headless --path src/Game.Godot \
+            --export-release "Android Base" \
+            "../../export/android/dist/JYXR-Wanqian396-Android-Full.apk" 2>&1 | tee export/android/godot-export-full.log
+
+          rm -rf src/Game.Godot/bundled_mods
+          if [ ! -f "export/android/dist/JYXR-Wanqian396-Android-Full.apk" ]; then
+            echo "::error::Android Full APK was not generated"
+            exit 1
+          fi
+          ls -lh export/android/dist/
+
+      - name: Verify APK signatures and compute SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKSIGNER="$(find "${ANDROID_HOME}/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          echo "Using apksigner: ${APKSIGNER}"
+          for apk in export/android/dist/JYXR-Wanqian396-Android-Lite.apk export/android/dist/JYXR-Wanqian396-Android-Full.apk; do
+            "${APKSIGNER}" verify --print-certs "${apk}"
+            (cd "$(dirname "${apk}")" && sha256sum "$(basename "${apk}")") | tee "${apk}.sha256"
+          done
+          # Verify bundled-mods.zip is present inside Full APK
+          unzip -l export/android/dist/JYXR-Wanqian396-Android-Full.apk | grep -E 'bundled-mods\.(zip|manifest\.txt)'
+
+      - name: Upload Android APKs to GitHub Release (android-ci-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="android-ci-latest"
+          FULL_APK="export/android/dist/JYXR-Wanqian396-Android-Full.apk"
+          LITE_APK="export/android/dist/JYXR-Wanqian396-Android-Lite.apk"
+          FULL_SHA="$(awk '{print $1}' "${FULL_APK}.sha256")"
+          LITE_SHA="$(awk '{print $1}' "${LITE_APK}.sha256")"
+          NOTES="Automated Android ARM64 APK build from commit \`${GITHUB_SHA}\` (Run \`${GITHUB_RUN_ID}\`, pkg=\`${{ steps.params.outputs.android_package_id }}\`, bundle_mode=\`${{ steps.params.outputs.bundle_mode }}\`).\n\n- Full APK SHA-256: \`${FULL_SHA}\`\n- Lite APK SHA-256: \`${LITE_SHA}\`"
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${FULL_APK}" "${FULL_APK}.sha256" "${LITE_APK}" "${LITE_APK}.sha256" --clobber
+            gh release edit "${TAG}" --target "${GITHUB_SHA}" --notes "$(printf '%b' "${NOTES}")"
+          else
+            gh release create "${TAG}" "${FULL_APK}" "${FULL_APK}.sha256" "${LITE_APK}" "${LITE_APK}.sha256" \
+              --prerelease \
+              --target "${GITHUB_SHA}" \
+              --title "Android ARM64 APK (Latest CI Build)" \
+              --notes "$(printf '%b' "${NOTES}")"
+          fi
+
+      - name: Upload Android build logs on failure
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-logs
+          path: |
+            export/android/godot-import.log
+            export/android/godot-export-lite.log
+            export/android/godot-export-full.log
+          if-no-files-found: ignore
+          retention-days: 3

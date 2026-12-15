@@ -25,6 +25,7 @@ mono_crash.*.json
 
 # Android generated project and signing secrets
 /src/Game.Godot/android/
+/src/Game.Godot/bundled_mods/
 *.jks
 *.keystore
 **/keystore.properties

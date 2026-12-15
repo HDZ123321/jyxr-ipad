@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using Game.Application.Mods;
 
 namespace Game.Tests;
@@ -183,6 +184,46 @@ public sealed class BundledModInstallerTests : IDisposable
         Assert.Equal(BundledModInstallStatus.AlreadyInitialized, afterDeletion.Status);
         Assert.Empty(afterDeletion.InstalledModIds);
         Assert.False(Directory.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian")));
+    }
+
+    [Fact]
+    public void InitializesAndUpgradesBundledModsFromArchiveWhileRespectingManualDeletion()
+    {
+        var staging = Path.Combine(_root, "archive-src");
+        CreateValidMod(Path.Combine(staging, "jyxr-base"), "jyxr-base", "game");
+        CreateValidMod(Path.Combine(staging, "jyxr-wanqian"), "jyxr-wanqian", "game");
+        CreateValidMod(Path.Combine(staging, "addon-a"), "addon-a", "addon", ["jyxr-base"]);
+        var zipPath = Path.Combine(_root, "bundled-mods.zip");
+        ZipFile.CreateFromDirectory(staging, zipPath);
+
+        // Scenario 1: Existing official base user gets newly bundled Wanqian + addon without overwriting base.
+        var dataRoot = ProjectDataRoot.FromPath(Path.Combine(_root, "android-existing"));
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base"), "jyxr-base", "game");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base", "user-note.txt"), "keep-me");
+
+        Assert.True(BundledModInstaller.NeedsArchiveInitialization(["jyxr-base", "jyxr-wanqian", "addon-a"], dataRoot));
+        using (var fs = File.OpenRead(zipPath))
+        {
+            var result = BundledModInstaller.EnsureInitializedFromArchive(fs, dataRoot);
+            Assert.Equal(BundledModInstallStatus.Installed, result.Status);
+            Assert.Contains("jyxr-wanqian", result.InstalledModIds);
+            Assert.Contains("addon-a", result.InstalledModIds);
+            Assert.DoesNotContain("jyxr-base", result.InstalledModIds);
+        }
+
+        Assert.True(File.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base", "user-note.txt")));
+        Assert.True(File.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "mod.json")));
+        Assert.False(BundledModInstaller.NeedsArchiveInitialization(["jyxr-base", "jyxr-wanqian", "addon-a"], dataRoot));
+
+        // Scenario 2: Manual deletion is respected on subsequent launches.
+        Directory.Delete(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian"), recursive: true);
+        Assert.False(BundledModInstaller.NeedsArchiveInitialization(["jyxr-base", "jyxr-wanqian", "addon-a"], dataRoot));
+        using (var fs = File.OpenRead(zipPath))
+        {
+            var second = BundledModInstaller.EnsureInitializedFromArchive(fs, dataRoot);
+            Assert.Equal(BundledModInstallStatus.AlreadyInitialized, second.Status);
+            Assert.Empty(second.InstalledModIds);
+        }
     }
 
     private static void CreateValidMod(

@@ -10,6 +10,8 @@ public partial class ModLauncherPanel : Control
 	private const string ClientAuthor = "虹乡俗人";
 	private const string ClientVersionSetting = "application/config/version";
 	private const string StoragePermission = "android.permission.MANAGE_EXTERNAL_STORAGE";
+	private const string BundledModsArchiveResourcePath = "res://bundled_mods/bundled-mods.zip";
+	private const string BundledModsManifestResourcePath = "res://bundled_mods/bundled-mods.manifest.txt";
 	private readonly IDiagnosticLogger _logger = new GodotDiagnosticLogger(GD.Print, GD.PushWarning, GD.PushError);
 
 	private ModShowcasePage _showcasePage = null!;
@@ -48,7 +50,7 @@ public partial class ModLauncherPanel : Control
 		var clientVersion = ProjectSettings.GetSetting(ClientVersionSetting).AsString();
 		_clientVersionLabel.Text = $"XR 客户端 v{clientVersion} · 重制：{ClientAuthor} · 原作：汉家松鼠";
 		_startLoadoutButton.Pressed += OnStartPressed;
-		var showImportButton = OS.HasFeature("android") || OS.HasFeature("ios");
+		const bool showImportButton = true;
 		_importModButton.Visible = showImportButton;
 		ConfigureFooterLayout(showImportButton);
 		_importModButton.Pressed += OnImportPressed;
@@ -61,7 +63,7 @@ public partial class ModLauncherPanel : Control
 			? "权限：需要开启“允许管理所有文件”，才能读取 MOD 和保存游戏数据。"
 			: OS.HasFeature("ios") || OS.HasFeature("web_ios")
 				? "文件共享：可在 iPadOS「文件」App →「我的 iPad」→「金庸群侠传XR」中直接管理 mods 与 userdata，或点击右下角「导入 ZIP」导入第三方 MOD。"
-				: "权限：确认当前用户可以读取 MOD 目录和其中的文件。";
+				: "权限：确认当前用户可以读取 MOD 目录和其中的文件，也可点击右下角「导入 ZIP」一键导入或更新 MOD。";
 		_modSetupMessage =
 			$"未找到可用的 MOD，请依次检查：\n\n" +
 			$"版本：当前客户端 v{clientVersion}，请使用与该客户端匹配的 MOD 和资源包。\n\n" +
@@ -109,60 +111,124 @@ public partial class ModLauncherPanel : Control
 
 	private async Task InitializeBundledModsAndRefreshAsync()
 	{
+		if (_isBusy)
+		{
+			return;
+		}
+
 		try
 		{
-			if (!HasStoragePermission() || BundledModInstaller.HasAnyInstalledMod(_projectDataRoot))
+			if (!HasStoragePermission())
 			{
 				OnRefreshRequested();
 				return;
 			}
 
+			// 1. Prefer filesystem bundled_mods directory (iOS .app/bundled_mods or desktop sibling bundled_mods).
 			var probe = ProjectDataRootResolver.ProbeBundledModsDirectory(_projectDataRoot);
-			if (probe.ResolvedPath is null)
+			if (probe.ResolvedPath is not null)
 			{
-				var probedSummary = probe.ProbedPaths.Count > 0
-					? string.Join(", ", probe.ProbedPaths)
-					: "(none)";
-				_logger.Warning($"Bundled mods directory not found. Probed: {probedSummary}. Error: {probe.DiagnosticError ?? "none"}");
-				OnRefreshRequested();
-				if (!string.IsNullOrWhiteSpace(probe.DiagnosticError))
+				if (!BundledModInstaller.HasPendingBundledMods(probe.ResolvedPath, _projectDataRoot))
 				{
-					_showcasePage.ShowLoadError($"探测内置 MOD 目录失败：{probe.DiagnosticError}");
+					RefreshMods();
+					return;
 				}
-				else if (OS.HasFeature("ios"))
+
+				_logger.Info($"Resolved bundled mods directory: {probe.ResolvedPath}");
+				SetBusy(true, "首次启动：正在初始化内置基础 MOD，请稍候…");
+				await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+				var result = await Task.Run(() => BundledModInstaller.EnsureInitialized(
+					probe.ResolvedPath,
+					_projectDataRoot,
+					message => _logger.Info(message)));
+				if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
 				{
-					_showcasePage.ShowLoadError(
-						$"未找到应用内置 MOD 目录（bundled_mods）。已探测：{string.Join("；", probe.ProbedPaths.Take(4))}");
+					return;
+				}
+
+				SetBusy(false);
+				if (RefreshMods())
+				{
+					if (result.Status == BundledModInstallStatus.Installed && result.InstalledModIds.Count > 0)
+					{
+						_showcasePage.ShowMessage(
+							$"已自动初始化内置 MOD：{string.Join("、", result.InstalledModIds)}",
+							isError: false);
+					}
+					else if (result.Status == BundledModInstallStatus.NoBundledMods)
+					{
+						_showcasePage.ShowLoadError(
+							$"内置 MOD 目录中未找到有效的 mod.json：{probe.ResolvedPath}");
+					}
 				}
 				return;
 			}
 
-			_logger.Info($"Resolved bundled mods directory: {probe.ResolvedPath}");
-			SetBusy(true, "首次启动：正在初始化内置基础 MOD，请稍候…");
-			await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
-			var result = await Task.Run(() => BundledModInstaller.EnsureInitialized(
-				probe.ResolvedPath,
-				_projectDataRoot,
-				message => _logger.Info(message)));
-			if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+			// 2. Fallback to embedded bundled-mods.zip inside res:// (used by full Android APK builds).
+			if (GodotFileAccess.FileExists(BundledModsArchiveResourcePath))
 			{
-				return;
-			}
+				var needsArchiveInit = true;
+				if (GodotFileAccess.FileExists(BundledModsManifestResourcePath))
+				{
+					using var manifestFile = GodotFileAccess.Open(BundledModsManifestResourcePath, GodotFileAccess.ModeFlags.Read);
+					if (manifestFile is not null)
+					{
+						var manifestIds = manifestFile.GetAsText()
+							.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+						needsArchiveInit = BundledModInstaller.NeedsArchiveInitialization(manifestIds, _projectDataRoot);
+					}
+				}
+				else if (BundledModInstaller.HasAnyInstalledMod(_projectDataRoot))
+				{
+					needsArchiveInit = false;
+				}
 
-			SetBusy(false);
-			if (RefreshMods())
-			{
-				if (result.Status == BundledModInstallStatus.Installed && result.InstalledModIds.Count > 0)
+				if (!needsArchiveInit)
+				{
+					RefreshMods();
+					return;
+				}
+
+				_logger.Info($"Resolved embedded bundled mods archive: {BundledModsArchiveResourcePath}");
+				SetBusy(true, "首次启动：正在解压内置 MOD（万千群侠传 3.96），请稍候…");
+				await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+				var archiveResult = await Task.Run(InstallEmbeddedBundledArchive);
+				if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+				{
+					return;
+				}
+
+				SetBusy(false);
+				if (RefreshMods() &&
+					archiveResult.Status == BundledModInstallStatus.Installed &&
+					archiveResult.InstalledModIds.Count > 0)
 				{
 					_showcasePage.ShowMessage(
-						$"已自动初始化内置 MOD：{string.Join("、", result.InstalledModIds)}",
+						$"已自动初始化内置 MOD：{string.Join("、", archiveResult.InstalledModIds)}",
 						isError: false);
 				}
-				else if (result.Status == BundledModInstallStatus.NoBundledMods)
-				{
-					_showcasePage.ShowLoadError(
-						$"内置 MOD 目录中未找到有效的 mod.json：{probe.ResolvedPath}");
-				}
+				return;
+			}
+
+			if (BundledModInstaller.HasAnyInstalledMod(_projectDataRoot))
+			{
+				RefreshMods();
+				return;
+			}
+
+			var probedSummary = probe.ProbedPaths.Count > 0
+				? string.Join(", ", probe.ProbedPaths)
+				: "(none)";
+			_logger.Warning($"Bundled mods directory not found. Probed: {probedSummary}. Error: {probe.DiagnosticError ?? "none"}");
+			OnRefreshRequested();
+			if (!string.IsNullOrWhiteSpace(probe.DiagnosticError))
+			{
+				_showcasePage.ShowLoadError($"探测内置 MOD 目录失败：{probe.DiagnosticError}");
+			}
+			else if (OS.HasFeature("ios"))
+			{
+				_showcasePage.ShowLoadError(
+					$"未找到应用内置 MOD 目录（bundled_mods）。已探测：{string.Join("；", probe.ProbedPaths.Take(4))}");
 			}
 		}
 		catch (Exception exception)
@@ -177,11 +243,49 @@ public partial class ModLauncherPanel : Control
 		}
 	}
 
+	private BundledModInstallResult InstallEmbeddedBundledArchive()
+	{
+		using var source = GodotFileAccess.Open(BundledModsArchiveResourcePath, GodotFileAccess.ModeFlags.Read)
+			?? throw new IOException($"无法读取内置 MOD 压缩包：{GodotFileAccess.GetOpenError()}");
+		Directory.CreateDirectory(_projectDataRoot.LauncherDirectoryPath);
+		var tempArchivePath = Path.Combine(_projectDataRoot.LauncherDirectoryPath, $"bundled-{Guid.NewGuid():N}.zip");
+		using var archive = new FileStream(
+			tempArchivePath,
+			FileMode.CreateNew,
+			System.IO.FileAccess.ReadWrite,
+			FileShare.None,
+			bufferSize: 81920,
+			FileOptions.DeleteOnClose);
+		while (true)
+		{
+			var buffer = source.GetBuffer(1024 * 1024);
+			if (buffer.Length == 0) break;
+			archive.Write(buffer);
+		}
+		if (source.GetError() is not (Error.Ok or Error.FileEof))
+		{
+			throw new IOException("读取内置 MOD 压缩包失败。");
+		}
+		archive.Position = 0;
+		return BundledModInstaller.EnsureInitializedFromArchive(
+			archive,
+			_projectDataRoot,
+			message => _logger.Info(message));
+	}
+
 	public override void _Notification(int what)
 	{
 		if (what == NotificationApplicationFocusIn && IsNodeReady() && !_isBusy && _waitingForStoragePermission)
 		{
-			RefreshMods();
+			if (HasStoragePermission())
+			{
+				_waitingForStoragePermission = false;
+				_ = InitializeBundledModsAndRefreshAsync();
+			}
+			else
+			{
+				RefreshMods();
+			}
 		}
 	}
 
@@ -201,7 +305,8 @@ public partial class ModLauncherPanel : Control
 		_waitingForStoragePermission = true;
 		if (OS.RequestPermission(StoragePermission))
 		{
-			RefreshMods();
+			_waitingForStoragePermission = false;
+			_ = InitializeBundledModsAndRefreshAsync();
 		}
 	}
 

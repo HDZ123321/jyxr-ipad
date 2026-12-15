@@ -1,3 +1,5 @@
+using System.IO.Compression;
+
 namespace Game.Application.Mods;
 
 public enum BundledModInstallStatus
@@ -231,6 +233,279 @@ public static class BundledModInstaller
         }
 
         return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
+    }
+
+    public static bool HasPendingBundledMods(
+        string? bundledModsDirectoryPath,
+        ProjectDataRoot projectDataRoot)
+    {
+        ArgumentNullException.ThrowIfNull(projectDataRoot);
+        if (string.IsNullOrWhiteSpace(bundledModsDirectoryPath) || !Directory.Exists(bundledModsDirectoryPath))
+        {
+            return false;
+        }
+
+        var sourceModDirectories = Directory.EnumerateDirectories(bundledModsDirectoryPath)
+            .Where(static dir =>
+                !Path.GetFileName(dir).StartsWith('.') &&
+                ModFilePathResolver.ResolveFile(dir, ModManifest.FileName) is not null)
+            .ToArray();
+
+        if (sourceModDirectories.Length == 0)
+        {
+            return false;
+        }
+
+        if (!HasAnyInstalledMod(projectDataRoot))
+        {
+            return sourceModDirectories.Any(dir =>
+                !Directory.Exists(Path.Combine(projectDataRoot.ModsDirectoryPath, Path.GetFileName(dir))));
+        }
+
+        var initializedHistory = LoadInitializedHistory(projectDataRoot);
+        var existingModIds = new HashSet<string>(
+            new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var sourceModDirectory in sourceModDirectories)
+        {
+            var folderName = Path.GetFileName(sourceModDirectory);
+            var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
+            if (Directory.Exists(targetModDirectory) || initializedHistory.Contains(folderName))
+            {
+                continue;
+            }
+
+            var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
+            if (manifest is null ||
+                manifest.Type != ModType.Addon ||
+                existingModIds.Contains(manifest.Id) ||
+                initializedHistory.Contains(manifest.Id))
+            {
+                continue;
+            }
+
+            if (manifest.ResolvedDependencies.All(dep => existingModIds.Contains(dep)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static bool NeedsArchiveInitialization(
+        IEnumerable<string> bundledModIds,
+        ProjectDataRoot projectDataRoot)
+    {
+        ArgumentNullException.ThrowIfNull(bundledModIds);
+        ArgumentNullException.ThrowIfNull(projectDataRoot);
+
+        var ids = bundledModIds
+            .Select(static id => id.Trim())
+            .Where(static id => id.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        if (ids.Length == 0)
+        {
+            return false;
+        }
+
+        if (!HasAnyInstalledMod(projectDataRoot))
+        {
+            return true;
+        }
+
+        var initializedHistory = LoadInitializedHistory(projectDataRoot);
+        var existingModIds = new HashSet<string>(
+            new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var id in ids)
+        {
+            if (initializedHistory.Contains(id) || existingModIds.Contains(id))
+            {
+                continue;
+            }
+
+            if (!Directory.Exists(Path.Combine(projectDataRoot.ModsDirectoryPath, id)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static BundledModInstallResult EnsureInitializedFromArchive(
+        Stream archiveStream,
+        ProjectDataRoot projectDataRoot,
+        Action<string>? logInfo = null)
+    {
+        ArgumentNullException.ThrowIfNull(archiveStream);
+        ArgumentNullException.ThrowIfNull(projectDataRoot);
+
+        Directory.CreateDirectory(projectDataRoot.ModsDirectoryPath);
+        var hasInstalledGameMod = HasAnyInstalledMod(projectDataRoot);
+        var initializedHistory = LoadInitializedHistory(projectDataRoot);
+        var existingModIds = hasInstalledGameMod
+            ? new HashSet<string>(
+                new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
+                StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        using var archive = new ZipArchive(archiveStream, ZipArchiveMode.Read, leaveOpen: true);
+
+        // Discover top-level MOD folders inside the archive by locating <folder>/mod.json entries.
+        var candidateFolders = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in archive.Entries)
+        {
+            var normalized = entry.FullName.Replace('\\', '/');
+            var parts = normalized.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 2 &&
+                !parts[0].StartsWith('.') &&
+                string.Equals(parts[1], ModManifest.FileName, StringComparison.OrdinalIgnoreCase))
+            {
+                candidateFolders.Add(parts[0]);
+            }
+        }
+
+        if (candidateFolders.Count == 0)
+        {
+            return hasInstalledGameMod
+                ? new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, [])
+                : new BundledModInstallResult(BundledModInstallStatus.NoBundledMods, []);
+        }
+
+        var foldersToExtract = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var folder in candidateFolders)
+        {
+            var targetDir = Path.Combine(projectDataRoot.ModsDirectoryPath, folder);
+            if (Directory.Exists(targetDir) || existingModIds.Contains(folder))
+            {
+                continue;
+            }
+
+            if (hasInstalledGameMod && initializedHistory.Contains(folder))
+            {
+                continue;
+            }
+
+            foldersToExtract.Add(folder);
+        }
+
+        if (foldersToExtract.Count == 0)
+        {
+            return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
+        }
+
+        var stagingRoot = Path.Combine(
+            projectDataRoot.ModsDirectoryPath,
+            $".installing-archive-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(stagingRoot);
+
+        try
+        {
+            foreach (var entry in archive.Entries)
+            {
+                var normalized = entry.FullName.Replace('\\', '/');
+                var parts = normalized.TrimEnd('/').Split('/');
+                if (parts.Length == 0 || !foldersToExtract.Contains(parts[0]))
+                {
+                    continue;
+                }
+
+                if (parts.Any(part => part is "" or "." or ".." ||
+                                      part.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || part.Contains(':')) ||
+                    ((entry.ExternalAttributes >> 16) & 0xF000) == 0xA000)
+                {
+                    throw new InvalidDataException($"内置 MOD 压缩包包含不安全的路径：{entry.FullName}");
+                }
+
+                if (parts.Skip(1).Any(part => SkippedDirectoryNames.Contains(part)))
+                {
+                    continue;
+                }
+
+                var fileName = parts[^1];
+                if (!normalized.EndsWith('/') && SkippedFileNames.Contains(fileName))
+                {
+                    continue;
+                }
+
+                var targetPath = Path.GetFullPath(Path.Combine(stagingRoot, Path.Combine(parts)));
+                if (!targetPath.StartsWith(stagingRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                {
+                    throw new InvalidDataException($"内置 MOD 压缩包路径超出范围：{entry.FullName}");
+                }
+
+                if (normalized.EndsWith('/'))
+                {
+                    Directory.CreateDirectory(targetPath);
+                    continue;
+                }
+
+                Directory.CreateDirectory(Path.GetDirectoryName(targetPath)!);
+                using var input = entry.Open();
+                using var output = new FileStream(targetPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920);
+                input.CopyTo(output, 81920);
+            }
+
+            // Install Game mods before Addons so addon dependency checks succeed in a single pass.
+            var stagedMods = foldersToExtract
+                .Select(folder => (Folder: folder, Dir: Path.Combine(stagingRoot, folder)))
+                .Where(static item => Directory.Exists(item.Dir))
+                .Select(item => (item.Folder, item.Dir, Manifest: TryLoadBundledManifest(projectDataRoot, item.Dir)))
+                .Where(static item => item.Manifest is not null)
+                .OrderBy(static item => item.Manifest!.Type == ModType.Game ? 0 : 1)
+                .ThenBy(static item => item.Folder, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            var installedModIds = new List<string>(stagedMods.Length);
+            foreach (var (folder, stagedDir, manifest) in stagedMods)
+            {
+                if (manifest is null)
+                {
+                    continue;
+                }
+
+                var targetDir = Path.Combine(projectDataRoot.ModsDirectoryPath, folder);
+                if (Directory.Exists(targetDir) || existingModIds.Contains(manifest.Id))
+                {
+                    continue;
+                }
+
+                if (hasInstalledGameMod && initializedHistory.Contains(manifest.Id))
+                {
+                    continue;
+                }
+
+                if (manifest.Type == ModType.Addon &&
+                    !manifest.ResolvedDependencies.All(dep => existingModIds.Contains(dep)))
+                {
+                    continue;
+                }
+
+                Directory.Move(stagedDir, targetDir);
+                installedModIds.Add(folder);
+                existingModIds.Add(manifest.Id);
+                initializedHistory.Add(folder);
+                initializedHistory.Add(manifest.Id);
+                logInfo?.Invoke($"Initialized bundled archive mod '{folder}' to '{targetDir}'.");
+            }
+
+            if (installedModIds.Count > 0)
+            {
+                SaveInitializedHistory(projectDataRoot, initializedHistory);
+                return new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds);
+            }
+
+            return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
+        }
+        finally
+        {
+            TryDeleteDirectory(stagingRoot);
+        }
     }
 
     private static void InstallBundledModDirectory(
