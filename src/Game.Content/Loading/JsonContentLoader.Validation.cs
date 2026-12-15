@@ -31,12 +31,12 @@ public sealed partial class JsonContentLoader
             ["skill_hard"] = ExpressionValueKind.Number,
         };
 
-    private static void ValidateRepository(InMemoryContentRepository repository)
+    private static void ValidateRepository(InMemoryContentRepository repository, GameConfig? config = null)
     {
         ValidateResources(repository);
         ValidateMediaReferences(repository);
         ValidateCharacters(repository);
-        ValidateBattles(repository);
+        ValidateBattles(repository, config);
         ValidateBattleHookAffixes(repository);
         ValidateScopedBattleEffects(repository);
         ValidateSkillBuffs(repository);
@@ -537,8 +537,14 @@ public sealed partial class JsonContentLoader
             $"SpecialSkill '{skill.Id}' speech speaker must be owner.");
     }
 
-    private static void ValidateBattles(InMemoryContentRepository repository)
+    private static void ValidateBattles(InMemoryContentRepository repository, GameConfig? config)
     {
+        var gridWidth = config is { BattleGridWidth: > 0 } ? config.BattleGridWidth : 11;
+        var gridHeight = config is { BattleGridHeight: > 0 } ? config.BattleGridHeight : 4;
+        var blockedCells = config?.BattleGridBlockedCells is { Count: > 0 }
+            ? config.BattleGridBlockedCells.ToHashSet()
+            : null;
+
         foreach (var battle in repository.Battles.Values)
         {
             var occupiedPositions = new HashSet<GridPosition>();
@@ -547,6 +553,9 @@ public sealed partial class JsonContentLoader
                 ValidateBattlePosition(
                     participant.Position,
                     occupiedPositions,
+                    gridWidth,
+                    gridHeight,
+                    blockedCells,
                     $"Battle '{battle.Id}' participant");
             }
 
@@ -555,6 +564,9 @@ public sealed partial class JsonContentLoader
                 ValidateBattlePosition(
                     participant.Position,
                     occupiedPositions,
+                    gridWidth,
+                    gridHeight,
+                    blockedCells,
                     $"Battle '{battle.Id}' random participant");
 
                 Ensure(participant.Tier >= 0,
@@ -570,10 +582,15 @@ public sealed partial class JsonContentLoader
     private static void ValidateBattlePosition(
         GridPosition position,
         ISet<GridPosition> occupiedPositions,
+        int gridWidth,
+        int gridHeight,
+        IReadOnlySet<GridPosition>? blockedCells,
         string ownerName)
     {
-        Ensure(position.X >= 0 && position.X < 11 && position.Y >= 0 && position.Y < 4,
-            $"{ownerName} position ({position.X}, {position.Y}) exceeds battle grid size 11x4.");
+        Ensure(position.X >= 0 && position.X < gridWidth && position.Y >= 0 && position.Y < gridHeight,
+            $"{ownerName} position ({position.X}, {position.Y}) exceeds battle grid size {gridWidth}x{gridHeight}.");
+        Ensure(blockedCells is null || !blockedCells.Contains(position),
+            $"{ownerName} position ({position.X}, {position.Y}) is on a blocked battle grid cell.");
         Ensure(occupiedPositions.Add(position),
             $"{ownerName} position ({position.X}, {position.Y}) overlaps another participant.");
     }

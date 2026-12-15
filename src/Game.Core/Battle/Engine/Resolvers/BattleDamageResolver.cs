@@ -122,7 +122,7 @@ internal sealed class BattleDamageResolver(BattleEngine engine)
                     context.IsCritical = takenContext.IsCritical;
                 });
 
-                if (!takenContext.Target.IsAlive)
+                if (!takenContext.Target.IsAlive && state.RuleSettings.EnableWanqianLuaCombatHooks)
                 {
                     WanqianLuaCombatRules.TryPreventDefeatOrRevive(
                         state,

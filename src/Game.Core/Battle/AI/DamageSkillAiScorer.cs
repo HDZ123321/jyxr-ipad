@@ -21,6 +21,21 @@ public sealed class DamageSkillAiScorer : IBattleSkillAiScorer
     {
         ArgumentNullException.ThrowIfNull(context);
 
+        if (context.State.RuleSettings.EnableWanqianLuaCombatHooks &&
+            WanqianLuaCombatRules.IsAiPriorityCombatSkill(context.Skill.Id))
+        {
+            var priorityEnemyHits = context.Targets.Count(target => context.State.AreEnemies(context.Source, target));
+            if (priorityEnemyHits > 0)
+            {
+                return new BattleSkillAiEvaluation(
+                    EnemyDamage: WanqianLuaCombatRules.AiPriorityDamageValue + priorityEnemyHits * 1000,
+                    AllyDamage: 0,
+                    EnemyKills: priorityEnemyHits,
+                    AllyKills: 0,
+                    EnemyHitCount: priorityEnemyHits);
+            }
+        }
+
         var enemyDamage = 0;
         var allyDamage = 0;
         var enemyKills = 0;

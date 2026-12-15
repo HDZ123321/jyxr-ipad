@@ -26,8 +26,13 @@ public sealed class GameConfig
 	public int AbsoluteSkillMaxLevel { get; init; } = 20;
 	public int MaxHpMp { get; init; } = 10000;
 	public int MaxHpMpPerRound { get; init; } = 1000;
+	public int MaxHpMpPerRoundGrowthPerRound { get; init; }
 	public int MaxLevel { get; init; } = 30;
 	public int BattlePlayerTeam { get; init; } = 1;
+	public int BattleGridWidth { get; init; } = 11;
+	public int BattleGridHeight { get; init; } = 4;
+	public List<GridPosition> BattleGridBlockedCells { get; init; } = [];
+	public int MaxBattleRage { get; init; } = Character.CharacterInstance.MaxBattleRage;
 	public bool EnableWanqianLuaCombatHooks { get; init; }
 	public double BattleVictoryExpMultiplier { get; init; } = 1d;
 	public List<BattleVictoryBonusOverride> BattleVictoryBonusOverrides { get; init; } = [];
@@ -38,6 +43,7 @@ public sealed class GameConfig
 	public double HardModeCanzhangDropRate { get; init; } = 0.015d;
 	public double CrazyModeCanzhangDropRate { get; init; } = 0.03d;
 	public double CrazyModeCanzhangDropRatePerRound { get; init; } = 0.005d;
+	public int? CrazyModeCanzhangBaseDropRateCutoffRound { get; init; }
 	public double CanzhangMaxHardSkill { get; init; } = 8d;
 	public double CanzhangMaxHardInternalSkill { get; init; } = 8d;
 	public double CanzhangDropRateInternalRate { get; init; } = 2d;

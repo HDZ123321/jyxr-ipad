@@ -309,14 +309,16 @@ public sealed class WanqianResourcePackTests
             Assert.True(buff.Affixes.Count > 0 || WanqianLuaCombatRules.IsCompiledLuaBuff(buffId), $"Buff '{buffId}' has neither affixes nor compiled Lua behavior.");
         }
 
-        // 3. All 65 Wanqian-exclusive special skills have real effects or buffs and format cleanly.
+        // 3. All 65 Wanqian-exclusive special skills have real effects/buffs OR are natively executed by compiled Lua, and format cleanly.
         var session = new GameSession(new GameState(), loaded.Repository, config: loaded.Config);
         session.SessionFlowService.StartNewGame();
         var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
         foreach (var spec in loaded.Repository.SpecialSkills.Values)
         {
-            var hasMechanic = spec.Buffs.Count > 0 || (spec.Effects is not null && spec.Effects.Count > 0);
-            Assert.True(hasMechanic, $"Special skill '{spec.Id}' has neither buffs nor effects.");
+            var hasMechanic = spec.Buffs.Count > 0 ||
+                (spec.Effects is not null && spec.Effects.Count > 0) ||
+                WanqianLuaCombatRules.IsCompiledLuaSpecialSkill(spec.Id);
+            Assert.True(hasMechanic, $"Special skill '{spec.Id}' has neither buffs, effects, nor compiled Lua handler.");
             var inst = new SpecialSkillInstance(spec, hero, true);
             _ = SkillDescriptionFormatter.FormatBbCodeCn(inst, loaded.Repository);
         }
@@ -627,12 +629,12 @@ public sealed class WanqianResourcePackTests
         // 1. skill.lua CastSize modifier: 百步神拳 (+2 on Quanzhang) + 三分神指 buff synergy
         var punch = heroChar.GetExternalSkills().Single(s => s.Definition.Id == "基础拳术");
         var basePunchCast = punch.CastSize;
-        Assert.Equal(basePunchCast + 2, BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, punch));
+        Assert.Equal(basePunchCast + 2, BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, punch, enableWanqianLuaCombatHooks: true));
 
         var sanfen = heroChar.GetExternalSkills().Single(s => s.Definition.Id == "三分神指");
-        var beforeSanfenCast = BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, sanfen);
+        var beforeSanfenCast = BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, sanfen, enableWanqianLuaCombatHooks: true);
         heroUnit.TryApplyBuff(new BattleBuffInstance(loaded.Repository.GetBuff("天霜劲"), 1, 3, heroUnit.Id, 1));
-        Assert.Equal(beforeSanfenCast + 3, BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, sanfen));
+        Assert.Equal(beforeSanfenCast + 3, BattleSkillTargeting.ResolveEffectiveCastSize(heroUnit, sanfen, enableWanqianLuaCombatHooks: true));
 
         // 2. AttackLogic_extendTalents3 formula modifier: 神照护体 zeroes damage; 重拳 *1.8 + 100% crit
         var calc = new BattleDamageCalculator();
@@ -1236,6 +1238,656 @@ public sealed class WanqianResourcePackTests
             Assert.True(foes.Any(f => f.HasBuff("晕眩")), "Expected 天鼓雷音 BATTLE_BeforeSkillAnimation to apply 晕眩 to nearby foes.");
             Assert.True(heroUnit.Hp > hpBeforeCast, $"Expected 赚便宜 BATTLE_AfterSkillAnimation to heal hero ({heroUnit.Hp} > {hpBeforeCast}).");
         }
+    }
+
+    [Fact]
+    public async Task WanqianP0ConflictFixes_RageScaleSpecialDedupePolarityBaseIsolationResurrectPillAndPackPersistence()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var repo = loaded.Repository;
+        var eqFactory = new EquipmentInstanceFactory();
+        var wqRules = new Game.Core.Battle.BattleRuleSettings
+        {
+            Difficulty = GameDifficulty.Crazy,
+            Round = 2,
+            PlayerTeam = 1,
+            MaxRage = loaded.Config.MaxBattleRage,
+            EnableWanqianLuaCombatHooks = true,
+        };
+
+        BattleEngine CreateP0Engine(int seed) => new(
+            random: new SeededRandom(seed),
+            buffResolver: id => repo.GetBuff(id),
+            tryBuffResolver: id => repo.TryGetBuff(id, out var b) ? b : null,
+            characterResolver: id => repo.TryGetCharacter(id, out var c) ? c : null,
+            legendSkillsProvider: id => repo.GetLegendSkillsFor(id));
+
+        // P0-1: MaxBattleRage = 100, high-rage special skills (15 / 50) castable, 不屈 requires >= 50 rage (0.005 * Balls)
+        Assert.Equal(100, loaded.Config.MaxBattleRage);
+        {
+            var heroChar = CharacterMapper.CreateInitial("p0_rage_hero", repo.GetCharacter("主角"), eqFactory);
+            heroChar.AddBaseStat(StatType.MaxHp, 10000);
+            heroChar.AddBaseStat(StatType.MaxMp, 10000);
+            var audioSpec = new SpecialSkillInstance(repo.GetSpecialSkill("我要开音响了"), heroChar, true);
+            var fruitSpec = new SpecialSkillInstance(repo.GetSpecialSkill("恶魔果实的力量"), heroChar, true);
+            heroChar.SpecialSkills.Add(audioSpec);
+            heroChar.SpecialSkills.Add(fruitSpec);
+            heroChar.RebuildSnapshot();
+
+            var foeChar = CharacterMapper.CreateInitial("p0_rage_foe", repo.GetCharacter("段誉"), eqFactory);
+            foeChar.AddBaseStat(StatType.MaxHp, 50000);
+            foeChar.RebuildSnapshot();
+
+            var heroUnit = new Game.Core.Battle.BattleUnit("u_hero", heroChar, 1, new GridPosition(2, 1), BattleFacing.Right, hp: 10000, mp: 10000, rage: 80, maxRage: 100);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 2, new GridPosition(3, 1), BattleFacing.Left, hp: 50000, mp: 2000, rage: 0, maxRage: 100);
+            heroUnit.ActionGauge = 100d;
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [heroUnit, foeUnit], wqRules);
+            Assert.Equal(100, heroUnit.MaxRageLimit);
+            Assert.Equal(80, heroUnit.Rage);
+
+            var engine = CreateP0Engine(11);
+            engine.StartBattle(state);
+            engine.AdvanceUntilNextAction(state);
+
+            var castAudio = engine.CastSkill(state, heroUnit.Id, audioSpec, heroUnit.Position);
+            Assert.True(castAudio.Success, $"我要开音响了 (costRage=50) failed: {castAudio.Failure}");
+            var xlzqBuff = heroUnit.TryGetBuff("降龙真气");
+            Assert.NotNull(xlzqBuff);
+            Assert.Equal(30, xlzqBuff!.Level); // 80 - 50 cost = 30 converted into 降龙真气
+            Assert.InRange(heroUnit.Rage, 0, 2); // zeroed by Lua, then +0..2 normal hit rage gain
+            Assert.False(foeUnit.HasBuff("伤害加深"), "Expected no leftover fake JSON buff 伤害加深 on 我要开音响了.");
+
+            // Verify 降龙真气 zeroes Balls at next turn start per battle.lua L164, then verify 恶魔果实的力量 (costRage=15) castable at 20 rage
+            heroUnit.ActionGauge = 100d;
+            foeUnit.ActionGauge = 0d;
+            engine.AdvanceUntilNextAction(state);
+            Assert.Equal(0, heroUnit.Rage);
+            heroUnit.SetRage(20);
+            var castFruit = engine.CastSkill(state, heroUnit.Id, fruitSpec, heroUnit.Position);
+            Assert.True(castFruit.Success, $"恶魔果实的力量 (costRage=15) failed: {castFruit.Failure}");
+            Assert.InRange(heroUnit.Rage, 5, 7); // 20 - 15 cost = 5, plus 0..2 normal hit rage gain
+
+            // Verify 不屈 under MaxRage=100: 49 rage does NOT revive, 60 rage revives with 30% HP
+            var buquChar = CharacterMapper.CreateInitial("p0_buqu", repo.GetCharacter("主角"), eqFactory);
+            buquChar.AddBaseStat(StatType.MaxHp, 10000);
+            buquChar.UnlockedTalents.Add(repo.GetTalent("不屈"));
+            buquChar.RebuildSnapshot();
+            var buquUnit = new Game.Core.Battle.BattleUnit("u_buqu", buquChar, 1, new GridPosition(2, 2), BattleFacing.Right, hp: 10000, mp: 1000, rage: 49, maxRage: 100);
+            var buquState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [buquUnit, foeUnit], wqRules);
+            buquUnit.TakeDamage(buquUnit.Hp);
+            WanqianLuaCombatRules.TryPreventDefeatOrRevive(buquState, foeUnit, buquUnit, new SeededRandom(1));
+            Assert.False(buquUnit.IsAlive, "不屈 must not revive below 50 rage when MaxRageLimit=100.");
+            buquUnit.SetRage(60);
+            WanqianLuaCombatRules.TryPreventDefeatOrRevive(buquState, foeUnit, buquUnit, new SeededRandom(1));
+            Assert.True(buquUnit.IsAlive, "不屈 must revive at 60 rage (>= 50).");
+            Assert.Equal((int)Math.Ceiling(buquUnit.MaxHp * 0.30d), buquUnit.Hp);
+            Assert.Equal(0, buquUnit.Rage);
+        }
+
+        // P0-2: Deduplicated Wanqian Lua special skills (no fake JSON buffs/effects) & AttackLogic_extendTalents2 fires on special skills
+        {
+            var firearm = repo.GetSpecialSkill("火枪术");
+            Assert.Empty(firearm.Buffs);
+            Assert.True(firearm.Effects is null || firearm.Effects.Count == 0);
+            Assert.True(WanqianLuaCombatRules.IsCompiledLuaSpecialSkill("火枪术"));
+            Assert.True(WanqianLuaCombatRules.IsCompiledLuaSpecialSkill("药王圣手"));
+
+            var healerChar = CharacterMapper.CreateInitial("p0_yw_healer", repo.GetCharacter("主角"), eqFactory);
+            healerChar.AddBaseStat(StatType.Fuyuan, 500);
+            healerChar.AddBaseStat(StatType.MaxMp, 5000);
+            var ywSpec = new SpecialSkillInstance(repo.GetSpecialSkill("药王圣手"), healerChar, true);
+            healerChar.SpecialSkills.Add(ywSpec);
+            healerChar.RebuildSnapshot();
+
+            var allyChar = CharacterMapper.CreateInitial("p0_yw_ally", repo.GetCharacter("段誉"), eqFactory);
+            var foeChar = CharacterMapper.CreateInitial("p0_yw_foe", repo.GetCharacter("段誉"), eqFactory);
+            var healerUnit = new Game.Core.Battle.BattleUnit("u_healer", healerChar, 1, new GridPosition(2, 1), BattleFacing.Right, hp: 5000, mp: 5000);
+            var allyUnit = new Game.Core.Battle.BattleUnit("u_ally", allyChar, 1, new GridPosition(3, 1), BattleFacing.Right, hp: 5000, mp: 2000);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 2, new GridPosition(8, 1), BattleFacing.Left, hp: 5000, mp: 2000);
+            allyUnit.TryApplyBuff(new Game.Core.Battle.BattleBuffInstance(repo.GetBuff("攻击强化"), 1, 3, allyUnit.Id, 0));
+            healerUnit.ActionGauge = 100d;
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [healerUnit, allyUnit, foeUnit], wqRules);
+            var engine = CreateP0Engine(17);
+            engine.StartBattle(state);
+            engine.AdvanceUntilNextAction(state);
+
+            var castYw = engine.CastSkill(state, healerUnit.Id, ywSpec, healerUnit.Position);
+            Assert.True(castYw.Success, $"药王圣手 cast failed: {castYw.Failure}");
+            var atkBuff = allyUnit.TryGetBuff("攻击强化");
+            Assert.NotNull(atkBuff);
+            Assert.True(atkBuff!.Level > 1, $"Expected 药王圣手 AttackLogic_extendTalents2 to upgrade ally 攻击强化 level (got {atkBuff.Level}).");
+        }
+
+        // P0-3: 4 buff polarities aligned with main.lua BUFF_LIST (IsDebuff == false)
+        foreach (var positiveId in new[] { "陨灭", "灵术", "炸药桶", "青城飞剑" })
+        {
+            Assert.False(repo.GetBuff(positiveId).IsDebuff, $"Buff '{positiveId}' must have isDebuff=false per main.lua BUFF_LIST.");
+        }
+
+        // P0-4: Base-game isolation gate (EnableWanqianLuaCombatHooks=false suppresses WanqianLuaCombatRules)
+        {
+            var baseHeroChar = CharacterMapper.CreateInitial("p0_iso_hero", repo.GetCharacter("主角"), eqFactory);
+            baseHeroChar.UnlockedTalents.Add(repo.GetTalent("百步神拳"));
+            var fistSkill = new ExternalSkillInstance(repo.GetExternalSkill("基础拳术"), baseHeroChar, true);
+            fistSkill.SetState(10, 0, true);
+            baseHeroChar.ExternalSkills.Add(fistSkill);
+            baseHeroChar.RebuildSnapshot();
+            var baseUnit = new Game.Core.Battle.BattleUnit("u_iso", baseHeroChar, 1, new GridPosition(2, 1));
+            var baseCastSize = Game.Core.Battle.BattleSkillTargeting.ResolveEffectiveCastSize(baseUnit, fistSkill, enableWanqianLuaCombatHooks: false);
+            var wqCastSize = Game.Core.Battle.BattleSkillTargeting.ResolveEffectiveCastSize(baseUnit, fistSkill, enableWanqianLuaCombatHooks: true);
+            Assert.Equal(baseCastSize + 2, wqCastSize);
+        }
+
+        // P0-5: resurrectionRole 6th arg "灵体" grants TempTalent (not missing buff)
+        {
+            var casterChar = CharacterMapper.CreateInitial("p0_res_caster", repo.GetCharacter("主角"), eqFactory);
+            casterChar.AddBaseStat(StatType.MaxMp, 5000);
+            var pactSpec = new SpecialSkillInstance(repo.GetSpecialSkill("胜利契约之力"), casterChar, true);
+            casterChar.SpecialSkills.Add(pactSpec);
+            casterChar.RebuildSnapshot();
+            var fallenChar = CharacterMapper.CreateInitial("p0_res_ally", repo.GetCharacter("段誉"), eqFactory);
+            var foeChar = CharacterMapper.CreateInitial("p0_res_foe", repo.GetCharacter("段誉"), eqFactory);
+            var casterUnit = new Game.Core.Battle.BattleUnit("u_caster", casterChar, 1, new GridPosition(2, 1), BattleFacing.Right, hp: 5000, mp: 5000);
+            var fallenUnit = new Game.Core.Battle.BattleUnit("u_fallen", fallenChar, 1, new GridPosition(3, 1), BattleFacing.Right, hp: 1000, mp: 1000);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 2, new GridPosition(8, 1), BattleFacing.Left, hp: 5000, mp: 2000);
+            fallenUnit.TakeDamage(fallenUnit.Hp);
+            Assert.False(fallenUnit.IsAlive);
+            casterUnit.ActionGauge = 100d;
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [casterUnit, fallenUnit, foeUnit], wqRules);
+            var engine = CreateP0Engine(23);
+            engine.StartBattle(state);
+            engine.AdvanceUntilNextAction(state);
+
+            var castPact = engine.CastSkill(state, casterUnit.Id, pactSpec, casterUnit.Position);
+            Assert.True(castPact.Success, $"胜利契约之力 cast failed: {castPact.Failure}");
+            Assert.True(fallenUnit.IsAlive, "Expected 胜利契约之力 to revive fallen ally.");
+            Assert.True(fallenUnit.HasLuaTempTalent("灵体"), "Expected 胜利契约之力 resurrectionRole 6th arg to grant TempTalent '灵体'.");
+        }
+
+        // P0-6: 万千嗑药器 routes directly to 我要嗑药了 (batch_eat_pills) & legacy 万千_一键嗑药 also uses batch_eat_pills
+        {
+            var pillTool = repo.GetItem("万千嗑药器");
+            var runStory = Assert.IsType<Game.Core.Definitions.RunStoryItemUseEffectDefinition>(Assert.Single(pillTool.UseEffects));
+            Assert.Equal("我要嗑药了", runStory.StoryId);
+
+            var host = new ScriptedChoiceHost();
+            var session = new GameSession(new GameState(), repo, host, config: loaded.Config);
+            host.Session = session;
+            session.SessionFlowService.StartNewGame();
+            session.InventoryService.AddItem("千珍汤", 3);
+            host.EnqueueChoices(0, 1); // pick 千珍汤, then pick 全部服用 (3)
+            var beforeHp = session.State.Party.Members[0].GetBaseStat(StatType.MaxHp);
+            await session.StoryService.ExecuteAsync("我要嗑药了");
+            Assert.True(session.State.Party.Members[0].GetBaseStat(StatType.MaxHp) > beforeHp);
+            Assert.Equal(0, CountInv(session, "千珍汤"));
+        }
+
+        // P0-7: Packed bag items (__wq_pack_*) survive StartNextRound() into New Game+
+        {
+            var host = new ScriptedChoiceHost();
+            var session = new GameSession(new GameState(), repo, host, config: loaded.Config);
+            host.Session = session;
+            session.SessionFlowService.StartNewGame();
+            session.InventoryService.AddItem("虚空结晶", 12);
+            host.EnqueueChoices(0); // pack 虚空结晶
+            await session.WanqianCustomUiService.RunPackBagItemAsync(host);
+            Assert.Equal(0, CountInv(session, "虚空结晶"));
+
+            session.SessionFlowService.StartNextRound();
+            Assert.Equal(2, session.State.Adventure.Round);
+
+            host.EnqueueChoices(0); // unpack 虚空结晶 in Round 2
+            await session.WanqianCustomUiService.RunUnpackBagItemAsync(host);
+            Assert.Equal(12, CountInv(session, "虚空结晶"));
+        }
+    }
+
+    [Fact]
+    public void WanqianP1FidelityFixes_FusionFormulasAiWeightsCloneAoeSpBeggingBuffsAndDynamicConfig_WorkEndToEnd()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var repo = loaded.Repository;
+        var eqFactory = new EquipmentInstanceFactory();
+        var wqRules = new Game.Core.Battle.BattleRuleSettings
+        {
+            Difficulty = GameDifficulty.Crazy,
+            Round = 2,
+            PlayerTeam = 1,
+            MaxRage = loaded.Config.MaxBattleRage,
+            EnableWanqianLuaCombatHooks = true,
+        };
+
+        BattleEngine CreateP1Engine(int seed) => new(
+            random: new SeededRandom(seed),
+            buffResolver: id => repo.GetBuff(id),
+            tryBuffResolver: id => repo.TryGetBuff(id, out var b) ? b : null,
+            characterResolver: id => repo.TryGetCharacter(id, out var c) ? c : null,
+            legendSkillsProvider: id => repo.GetLegendSkillsFor(id));
+
+        // P1-1a: All 5 AttackLogic_extendTalents3 multi-school fusion formulas
+        {
+            var cases = new (string TalentId, string SkillId, int Level, double[] Vars, string InternalId)[]
+            {
+                ("金蛇真意", "金蛇剑法", 10, [140d, 130d, 120d], "九阴神功"),
+                ("邪眼", "邪王炎杀剑", 10, [135d, 145d], "九阳神功"),
+                ("寒冰烈火真意", "寒冰神掌", 10, [150d, 140d, 160d], "九阴神功"),
+                ("奇门剑法", "烟雨剑法", 10, [145d, 130d, 125d], "九阴神功"),
+                ("三分归元", "天霜拳", 12, [155d, 140d, 135d, 130d], "三分归元气"),
+            };
+
+            var foeChar = CharacterMapper.CreateInitial("p1_fusion_foe", repo.GetCharacter("段誉"), eqFactory);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 2, new GridPosition(4, 1));
+            var calc = new Game.Core.Battle.BattleDamageCalculator(new SeededRandom(11));
+
+            foreach (var (talentId, skillId, skillLevel, vars, internalId) in cases)
+            {
+                var ch = CharacterMapper.CreateInitial($"p1_fus_{talentId}", repo.GetCharacter("主角"), eqFactory);
+                ch.AddBaseStat(StatType.Bili, 300);
+                ch.AddBaseStat(StatType.Quanzhang, 260);
+                ch.AddBaseStat(StatType.Jianfa, 280);
+                ch.AddBaseStat(StatType.Qimen, 240);
+                ch.UnlockedTalents.Add(repo.GetTalent(talentId));
+                var intr = new InternalSkillInstance(repo.GetInternalSkill(internalId), ch) { Level = 10 };
+                ch.InternalSkills.Add(intr);
+                ch.EquipInternalSkill(internalId);
+                var ext = new ExternalSkillInstance(repo.GetExternalSkill(skillId), ch, true) { Level = skillLevel };
+                ch.ExternalSkills.Add(ext);
+                ch.RebuildSnapshot();
+
+                var unit = new Game.Core.Battle.BattleUnit($"u_{talentId}", ch, 1, new GridPosition(2, 1));
+                var baselineCtx = calc.CreateSkillDamageContext(new Game.Core.Battle.BattleDamageContext(unit, foeUnit, ext, wqRules));
+                var baselineLow = baselineCtx.AttackLow;
+
+                for (var i = 0; i < vars.Length; i++)
+                {
+                    unit.SetLuaVariable(i, vars[i]);
+                }
+
+                var fusionCtx = calc.CreateSkillDamageContext(new Game.Core.Battle.BattleDamageContext(unit, foeUnit, ext, wqRules));
+                WanqianLuaCombatRules.ApplyFormulaModifiers(fusionCtx, new SeededRandom(11));
+
+                Assert.True(fusionCtx.AttackLow > 10d && fusionCtx.AttackHigh >= fusionCtx.AttackLow,
+                    $"Expected fusion formula for {talentId}/{skillId} to compute valid attack range.");
+                Assert.NotEqual(baselineLow, fusionCtx.AttackLow);
+            }
+        }
+
+        // P1-1b: isAttackAnalog AI priority boosts for 13 special skills + 10 combat skills (strictly gated by EnableWanqianLuaCombatHooks)
+        {
+            var aiChar = CharacterMapper.CreateInitial("p1_ai_unit", repo.GetCharacter("主角"), eqFactory);
+            aiChar.AddBaseStat(StatType.MaxMp, 5000);
+            aiChar.AddBaseStat(StatType.Bili, 300);
+            var basicSkill = new ExternalSkillInstance(repo.GetExternalSkill("基础拳术"), aiChar, true) { Level = 10 };
+            aiChar.ExternalSkills.Add(basicSkill);
+            var wuduSpec = new SpecialSkillInstance(repo.GetSpecialSkill("五毒奇功"), aiChar, true);
+            aiChar.SpecialSkills.Add(wuduSpec);
+            aiChar.RebuildSnapshot();
+
+            var foeChar = CharacterMapper.CreateInitial("p1_ai_foe", repo.GetCharacter("段誉"), eqFactory);
+            var aiUnit = new Game.Core.Battle.BattleUnit("u_ai", aiChar, 2, new GridPosition(3, 1), hp: 5000, mp: 5000);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 1, new GridPosition(4, 1), hp: 5000, mp: 2000);
+
+            var engine = CreateP1Engine(29);
+            var agent = new Game.Core.Battle.BasicEnemyBattleAgent(
+                new Game.Core.Battle.BattleTurnCandidateGenerator(engine),
+                new Game.Core.Battle.BattleAiPolicyResolver(static _ => 20));
+
+            var wqState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [aiUnit, foeUnit], wqRules);
+            var wqPlan = agent.Decide(wqState, aiUnit.Id);
+            Assert.Equal(Game.Core.Battle.BattleMainActionKind.CastSkill, wqPlan.MainAction.Kind);
+            Assert.Equal("五毒奇功", wqPlan.MainAction.SkillId);
+
+            // Base-game isolation: EnableWanqianLuaCombatHooks=false must NOT prioritize 五毒奇功
+            var baseRules = new Game.Core.Battle.BattleRuleSettings { EnableWanqianLuaCombatHooks = false };
+            var baseState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [aiUnit, foeUnit], baseRules);
+            var basePlan = agent.Decide(baseState, aiUnit.Id);
+            Assert.NotEqual("五毒奇功", basePlan.MainAction.SkillId);
+
+            // Priority internal form skill (纯阳无极童子功: unlockLevel=20, rageCost=5)
+            var intrChar = CharacterMapper.CreateInitial("p1_ai_intr", repo.GetCharacter("主角"), eqFactory);
+            intrChar.AddBaseStat(StatType.MaxMp, 5000);
+            var extFist = new ExternalSkillInstance(repo.GetExternalSkill("基础拳术"), intrChar, true) { Level = 10 };
+            intrChar.ExternalSkills.Add(extFist);
+            var chunyang = new InternalSkillInstance(repo.GetInternalSkill("纯阳无极功"), intrChar) { Level = 20 };
+            intrChar.InternalSkills.Add(chunyang);
+            intrChar.EquipInternalSkill("纯阳无极功");
+            intrChar.RebuildSnapshot();
+            var intrUnit = new Game.Core.Battle.BattleUnit("u_intr_ai", intrChar, 2, new GridPosition(3, 1), hp: 5000, mp: 5000, rage: 10, maxRage: 100);
+            var foeUnit2 = new Game.Core.Battle.BattleUnit("u_foe2", foeChar, 1, new GridPosition(4, 1), hp: 5000, mp: 2000);
+            var intrState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [intrUnit, foeUnit2], wqRules);
+            var intrPlan = agent.Decide(intrState, intrUnit.Id);
+            Assert.Equal("纯阳无极童子功", intrPlan.MainAction.SkillId);
+        }
+
+        // P1-2a: CloneEquipment / CloneInternalSkills / CloneSkills / Attributes write / OverrideAnimation + nearest-tile summon via 万化之术 (千面人 -> ally spawns 千面分身 and clones ally)
+        {
+            var mimicDef = repo.GetCharacter("千面人");
+            var mimicChar = CharacterMapper.CreateInitial("p1_mimic", mimicDef, eqFactory);
+            mimicChar.AddBaseStat(StatType.MaxMp, 5000);
+            if (!mimicChar.SpecialSkills.Any(s => s.Id == "万化之术"))
+            {
+                mimicChar.SpecialSkills.Add(new SpecialSkillInstance(repo.GetSpecialSkill("万化之术"), mimicChar, true));
+            }
+            var wanhua = mimicChar.SpecialSkills.First(s => s.Id == "万化之术");
+            mimicChar.RebuildSnapshot();
+
+            var targetChar = CharacterMapper.CreateInitial("p1_target", repo.GetCharacter("段誉"), eqFactory);
+            targetChar.Model = "gohan2";
+            targetChar.AddBaseStat(StatType.Jianfa, 333);
+            var swordDef = repo.GetItems().OfType<Game.Core.Definitions.EquipmentDefinition>().First(e => e.SlotType == EquipmentSlotType.Weapon);
+            targetChar.EquippedItems[EquipmentSlotType.Weapon] = new EquipmentInstance("p1_src_sword", swordDef);
+            var targetExt = new ExternalSkillInstance(repo.GetExternalSkill("独孤九剑"), targetChar, true) { Level = 12 };
+            targetChar.ExternalSkills.Add(targetExt);
+            var targetInt = new InternalSkillInstance(repo.GetInternalSkill("九阴神功"), targetChar) { Level = 11 };
+            targetChar.InternalSkills.Add(targetInt);
+            targetChar.EquipInternalSkill("九阴神功");
+            targetChar.RebuildSnapshot();
+
+            var foeChar = CharacterMapper.CreateInitial("p1_mimic_foe", repo.GetCharacter("段誉"), eqFactory);
+            var mimicUnit = new Game.Core.Battle.BattleUnit("u_mimic", mimicChar, 1, new GridPosition(2, 1), hp: 5000, mp: 5000);
+            var targetUnit = new Game.Core.Battle.BattleUnit("u_target", targetChar, 1, new GridPosition(4, 1), hp: 5000, mp: 5000);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 2, new GridPosition(8, 1), hp: 5000, mp: 5000);
+            mimicUnit.ActionGauge = 100d;
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [mimicUnit, targetUnit, foeUnit], wqRules);
+            var engine = CreateP1Engine(31);
+            engine.StartBattle(state);
+            engine.AdvanceUntilNextAction(state);
+
+            // Casting 万化之术 on same-team ally triggers AL L4945-4995: summons 千面分身 onto nearest empty tile and clones ally onto it
+            var castRes = engine.CastSkill(state, mimicUnit.Id, wanhua, targetUnit.Position);
+            Assert.True(castRes.Success, $"万化之术 failed: {castRes.Failure}");
+            var summonedClone = state.Units.FirstOrDefault(u => u.Character.Definition.Id == "千面分身");
+            Assert.NotNull(summonedClone);
+            var cloneChar = summonedClone!.Character;
+            Assert.Equal("gohan2", summonedClone.OverrideAnimation);
+            Assert.Equal(targetChar.GetBaseStat(StatType.Jianfa), cloneChar.GetBaseStat(StatType.Jianfa));
+            Assert.True(cloneChar.EquippedItems.TryGetValue(EquipmentSlotType.Weapon, out var clonedEq));
+            Assert.Equal(swordDef.Id, clonedEq!.Definition.Id);
+            Assert.NotEqual("p1_src_sword", clonedEq.Id);
+            Assert.Equal("九阴神功", cloneChar.EquippedInternalSkillId);
+            Assert.Contains(cloneChar.ExternalSkills, s => s.Id == "独孤九剑" && s.Level == 12);
+        }
+
+        // P1-2b: ExecuteLuaExtraAttack applies full AOE footprint + ApplySkillBuffs
+        {
+            var atkChar = CharacterMapper.CreateInitial("p1_aoe_atk", repo.GetCharacter("主角"), eqFactory);
+            atkChar.AddBaseStat(StatType.Bili, 300);
+            var debuff = new Game.Core.Definitions.Skills.SkillBuffDefinition("重伤", 3, 3, 100);
+            debuff.Resolve(repo);
+            var aoeSkillDef = new Game.Core.Definitions.Skills.ExternalSkillDefinition
+            {
+                Id = "p1_aoe_extra_test",
+                Name = "测试范围追击",
+                Type = WeaponType.Quanzhang,
+                PowerBase = 10d,
+                PowerStep = 1d,
+                Targeting = new Game.Core.Definitions.Skills.SkillTargetingDefinition
+                {
+                    CastSize = 3,
+                    ImpactType = Game.Core.Definitions.Skills.SkillImpactType.Square,
+                    ImpactSize = 2,
+                },
+                Buffs = [debuff],
+            };
+            var aoeSkill = new ExternalSkillInstance(aoeSkillDef, atkChar, true) { Level = 10 };
+            atkChar.ExternalSkills.Add(aoeSkill);
+            atkChar.RebuildSnapshot();
+
+            var foe1Char = CharacterMapper.CreateInitial("p1_aoe_f1", repo.GetCharacter("主角"), eqFactory);
+            foe1Char.AddBaseStat(StatType.MaxHp, 50000);
+            foe1Char.RebuildSnapshot();
+            var foe2Char = CharacterMapper.CreateInitial("p1_aoe_f2", repo.GetCharacter("主角"), eqFactory);
+            foe2Char.AddBaseStat(StatType.MaxHp, 50000);
+            foe2Char.RebuildSnapshot();
+            var atkUnit = new Game.Core.Battle.BattleUnit("u_atk", atkChar, 1, new GridPosition(2, 1), hp: 5000, mp: 5000);
+            var foe1 = new Game.Core.Battle.BattleUnit("u_f1", foe1Char, 2, new GridPosition(4, 1));
+            var foe2 = new Game.Core.Battle.BattleUnit("u_f2", foe2Char, 2, new GridPosition(5, 1));
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [atkUnit, foe1, foe2], wqRules);
+            var engine = CreateP1Engine(37);
+            using (state.BeginCommand())
+            {
+                engine.ExecuteLuaExtraAttack(state, atkUnit, aoeSkill, foe1.Position);
+            }
+            Assert.True(foe1.IsAlive && foe1.Hp < foe1.MaxHp, "Expected direct target in AOE extra attack to take damage.");
+            Assert.True(foe2.IsAlive && foe2.Hp < foe2.MaxHp, "Expected adjacent enemy inside AOE footprint to also take damage.");
+            Assert.True(foe2.HasBuff("重伤"), "Expected AOE extra attack to apply skill debuff '重伤' to splashed target.");
+        }
+
+        // P1-2c: Sp clamp (acting <= 200 for extra turns, non-acting <= 100 per BattleSprite.cs)
+        {
+            var c1 = CharacterMapper.CreateInitial("p1_sp_1", repo.GetCharacter("主角"), eqFactory);
+            var c2 = CharacterMapper.CreateInitial("p1_sp_2", repo.GetCharacter("段誉"), eqFactory);
+            var u1 = new Game.Core.Battle.BattleUnit("u_sp1", c1, 1, new GridPosition(2, 1));
+            var u2 = new Game.Core.Battle.BattleUnit("u_sp2", c2, 2, new GridPosition(6, 1));
+            u1.ActionGauge = 100d;
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [u1, u2], wqRules);
+            var engine = CreateP1Engine(41);
+            engine.StartBattle(state);
+            engine.AdvanceUntilNextAction(state);
+            var luaCtx = new Game.Core.Battle.WanqianLua.WanqianLuaBattleContext(engine, state);
+            luaCtx.Wrap(u1).SetProp("Sp", 260d);
+            luaCtx.Wrap(u2).SetProp("Sp", 260d);
+            Assert.Equal(200d, u1.ActionGauge);
+            Assert.Equal(100d, u2.ActionGauge);
+        }
+
+        // P1-2d: 小叫花 begging silver persists via BattleState.LuaSilverDelta -> BattleCarryoverService
+        {
+            var session = new GameSession(new GameState(), repo, config: loaded.Config);
+            session.SessionFlowService.StartNewGame();
+            var silverBefore = session.State.Currency.Silver;
+
+            var beggarChar = CharacterMapper.CreateInitial("p1_beggar", repo.GetCharacter("主角"), eqFactory);
+            beggarChar.UnlockedTalents.Add(repo.GetTalent("小叫花"));
+            beggarChar.RebuildSnapshot();
+            var hitterChar = CharacterMapper.CreateInitial("p1_hitter", repo.GetCharacter("段誉"), eqFactory);
+            var hitSkill = new ExternalSkillInstance(repo.GetExternalSkill("基础拳术"), hitterChar, true) { Level = 1 };
+            hitterChar.ExternalSkills.Add(hitSkill);
+            hitterChar.RebuildSnapshot();
+
+            var beggarUnit = new Game.Core.Battle.BattleUnit("u_beggar", beggarChar, 1, new GridPosition(2, 1), hp: 10000, mp: 2000);
+            var hitterUnit = new Game.Core.Battle.BattleUnit("u_hitter", hitterChar, 2, new GridPosition(3, 1), hp: 10000, mp: 2000);
+            hitterUnit.ActionGauge = 100d;
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [beggarUnit, hitterUnit], wqRules);
+            var engine = CreateP1Engine(43);
+            engine.StartBattle(state);
+            engine.AdvanceUntilNextAction(state);
+            var castRes = engine.CastSkill(state, hitterUnit.Id, hitSkill, beggarUnit.Position);
+            Assert.True(castRes.Success);
+            Assert.InRange(state.LuaSilverDelta, 20, 50);
+            var earned = state.LuaSilverDelta;
+
+            session.BattleService.ApplyPlayerBattleCarryover(state);
+            Assert.Equal(silverBefore + earned, session.State.Currency.Silver);
+            Assert.Equal(0, state.LuaSilverDelta);
+            session.BattleService.ApplyPlayerBattleCarryover(state);
+            Assert.Equal(silverBefore + earned, session.State.Currency.Silver);
+        }
+
+        // P1-2e: buff.lua 青城飞剑 / 地煞 forced defeat, 酒神冕 UnitDefeated + revive, and unified FuhuoCount (生死轮回 + 神照护体 <= 2)
+        {
+            var swordChar = CharacterMapper.CreateInitial("p1_qcfj", repo.GetCharacter("主角"), eqFactory);
+            var foeChar = CharacterMapper.CreateInitial("p1_qcfj_foe", repo.GetCharacter("段誉"), eqFactory);
+            var swordUnit = new Game.Core.Battle.BattleUnit("u_qcfj", swordChar, 1, new GridPosition(2, 1), hp: 5000);
+            var foeUnit = new Game.Core.Battle.BattleUnit("u_foe", foeChar, 2, new GridPosition(6, 1), hp: 5000);
+            var qcfjBuff = new Game.Core.Battle.BattleBuffInstance(repo.GetBuff("青城飞剑"), 1, 99, swordUnit.Id, 0);
+            swordUnit.TryApplyBuff(qcfjBuff);
+            var state = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [swordUnit, foeUnit], wqRules);
+            var engine = CreateP1Engine(47);
+            WanqianLuaCombatRules.TryApplyRoundBuffTick(engine, state, swordUnit, qcfjBuff, new SeededRandom(47));
+            Assert.Equal(new Game.Core.Battle.BattleOutcome(Game.Core.Battle.BattleOutcomeKind.Winner, 2), Game.Core.Battle.BattleOutcomeEvaluator.Evaluate(state));
+
+            // 地煞: when all allies carry 地煞, forced defeat triggers
+            var dsUnit = new Game.Core.Battle.BattleUnit("u_ds", swordChar, 1, new GridPosition(2, 1), hp: 5000);
+            var dsFoe = new Game.Core.Battle.BattleUnit("u_ds_foe", foeChar, 2, new GridPosition(6, 1), hp: 5000);
+            var dsBuff = new Game.Core.Battle.BattleBuffInstance(repo.GetBuff("地煞"), 5, 88, dsFoe.Id, 0);
+            dsUnit.TryApplyBuff(dsBuff);
+            var dsState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [dsUnit, dsFoe], wqRules);
+            WanqianLuaCombatRules.TryApplyRoundBuffTick(engine, dsState, dsUnit, dsBuff, new SeededRandom(47));
+            Assert.Equal(new Game.Core.Battle.BattleOutcome(Game.Core.Battle.BattleOutcomeKind.Winner, 2), Game.Core.Battle.BattleOutcomeEvaluator.Evaluate(dsState));
+
+            // 酒神冕 round <= 96 kills unit and emits UnitDefeated fact
+            var wineUnit = new Game.Core.Battle.BattleUnit("u_wine", foeChar, 2, new GridPosition(6, 1), hp: 5000);
+            var wineOther = new Game.Core.Battle.BattleUnit("u_w1", swordChar, 1, new GridPosition(2, 1), hp: 5000);
+            var wineBuff = new Game.Core.Battle.BattleBuffInstance(repo.GetBuff("酒神冕"), 1, 96, wineOther.Id, 0);
+            wineUnit.TryApplyBuff(wineBuff);
+            var wineState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [wineOther, wineUnit], wqRules);
+            using (var cmd = wineState.BeginCommand())
+            {
+                WanqianLuaCombatRules.TryApplyRoundBuffTick(engine, wineState, wineUnit, wineBuff, new SeededRandom(47));
+                Assert.False(wineUnit.IsAlive);
+                Assert.Contains(cmd.Messages.OfType<Game.Core.Battle.BattleFact>(), f => f.Kind == Game.Core.Battle.BattleFactKind.UnitDefeated && f.UnitId == wineUnit.Id);
+            }
+
+            // Unified FuhuoCount: 狄云 with both 生死轮回 & 神照护体 + 神照功 revives at most 2 times total (FuhuoCount 0->1->2, 3rd lethal kills)
+            var diyunChar = CharacterMapper.CreateInitial("p1_diyun", repo.GetCharacter("狄云"), eqFactory);
+            diyunChar.UnlockedTalents.Add(repo.GetTalent("生死轮回"));
+            diyunChar.UnlockedTalents.Add(repo.GetTalent("神照护体"));
+            var szg = new InternalSkillInstance(repo.GetInternalSkill("神照功"), diyunChar) { Level = 10 };
+            diyunChar.InternalSkills.Add(szg);
+            diyunChar.EquipInternalSkill("神照功");
+            diyunChar.RebuildSnapshot();
+            var diyunUnit = new Game.Core.Battle.BattleUnit("u_diyun", diyunChar, 1, new GridPosition(2, 1), hp: 5000, mp: 5000);
+            var killerUnit = new Game.Core.Battle.BattleUnit("u_killer", foeChar, 2, new GridPosition(4, 1), hp: 5000);
+            var revState = new Game.Core.Battle.BattleState(new Game.Core.Battle.BattleGrid(11, 4), [diyunUnit, killerUnit], wqRules);
+
+            for (var death = 1; death <= 2; death++)
+            {
+                diyunUnit.TakeDamage(diyunUnit.Hp);
+                WanqianLuaCombatRules.TryPreventDefeatOrRevive(revState, killerUnit, diyunUnit, new SeededRandom(53));
+                Assert.True(diyunUnit.IsAlive, $"Expected revive #{death} to succeed.");
+            }
+            diyunUnit.TakeDamage(diyunUnit.Hp);
+            WanqianLuaCombatRules.TryPreventDefeatOrRevive(revState, killerUnit, diyunUnit, new SeededRandom(53));
+            Assert.False(diyunUnit.IsAlive, "Expected 3rd death to fail once shared FuhuoCount reaches 2.");
+        }
+
+        // P1-3: main.lua global config + dynamic MAX_HPMP_PER_ROUND + CRAZY_MODE_CANZHANG_DROPRATE cutoff
+        {
+            Assert.Equal("地图.主角之家", loaded.Config.MainMenuBackground);
+            Assert.Equal(["五行之水", "五行之金", "五行之木", "五行之土", "五行之火"], loaded.Config.EnemyRandomTalentCrazy1Ids);
+            Assert.Equal(["破魔之力", "轻功高超", "精算", "斗转星移决"], loaded.Config.EnemyRandomTalentCrazy2Ids);
+            Assert.Equal(["断刃", "剑封", "碎脉", "兵印"], loaded.Config.EnemyRandomTalentCrazy3Ids);
+
+            Assert.Equal(10000, new CharacterResourceLimitPolicy(loaded.Config, round: 1).GetMaxHpMp());
+            Assert.Equal(11760, new CharacterResourceLimitPolicy(loaded.Config, round: 2).GetMaxHpMp());
+            Assert.Equal(28000, new CharacterResourceLimitPolicy(loaded.Config, round: 10).GetMaxHpMp());
+            // Base-game default config remains linear (10000 + (round - 1) * 1000)
+            Assert.Equal(19000, new CharacterResourceLimitPolicy(new GameConfig(), round: 10).GetMaxHpMp());
+
+            Assert.Equal(0.30d, OrdinaryBattleLootGenerator.ResolveExternalSkillFragmentDropChance(loaded.Config, GameDifficulty.Crazy, round: 1), 6);
+            Assert.Equal(0.38d, OrdinaryBattleLootGenerator.ResolveExternalSkillFragmentDropChance(loaded.Config, GameDifficulty.Crazy, round: 9), 6);
+            Assert.Equal(0.09d, OrdinaryBattleLootGenerator.ResolveExternalSkillFragmentDropChance(loaded.Config, GameDifficulty.Crazy, round: 10), 6);
+            Assert.Equal(0.19d, OrdinaryBattleLootGenerator.ResolveExternalSkillFragmentDropChance(loaded.Config, GameDifficulty.Crazy, round: 20), 6);
+            // Base-game default config has no cutoff
+            Assert.Equal(0.03d + 9 * 0.005d, OrdinaryBattleLootGenerator.ResolveExternalSkillFragmentDropChance(new GameConfig(), GameDifficulty.Crazy, round: 10), 6);
+        }
+    }
+
+    [Fact]
+    public void WanqianP2BattlefieldGrid_21x9BlockedCellsAll832BattlesBuildAndBaseIsolation()
+    {
+        var loaded = LoadWanqianMod(out _);
+        var repo = loaded.Repository;
+        var cfg = loaded.Config;
+
+        // 1. Config & base-game isolation check
+        Assert.Equal(21, cfg.BattleGridWidth);
+        Assert.Equal(9, cfg.BattleGridHeight);
+        var expectedBlocked = new HashSet<GridPosition>
+        {
+            new(20, 0), new(20, 1), new(20, 2),
+            new(19, 2), new(19, 1), new(19, 0),
+            new(18, 0), new(17, 0),
+        };
+        Assert.Equal(expectedBlocked.Count, cfg.BattleGridBlockedCells.Count);
+        Assert.Equal(expectedBlocked, cfg.BattleGridBlockedCells.ToHashSet());
+
+        var defaultCfg = new GameConfig();
+        Assert.Equal(11, defaultCfg.BattleGridWidth);
+        Assert.Equal(4, defaultCfg.BattleGridHeight);
+        Assert.Empty(defaultCfg.BattleGridBlockedCells);
+
+        // 2. Build ALL 832 battles via real BattleStateFactory on the 21x9 grid
+        var session = new GameSession(new GameState(), repo, config: cfg);
+        session.SessionFlowService.StartNewGame();
+        var partyIds = session.State.Party.Members.Select(static m => m.Id).ToArray();
+        var allBattles = repo.GetBattles();
+        Assert.Equal(832, allBattles.Count);
+
+        var expandedBattleCount = 0;
+        foreach (var battleDef in allBattles)
+        {
+            var hasExpanded = battleDef.Participants.Any(p => p.Position.X >= 11 || p.Position.Y >= 4) ||
+                              battleDef.RandomParticipants.Any(p => p.Position.X >= 11 || p.Position.Y >= 4);
+            if (hasExpanded) expandedBattleCount++;
+
+            // Ensure required characters exist in party for BuildBattleState if needed
+            var selected = new List<string>(partyIds);
+            foreach (var reqId in battleDef.RequiredCharacterIds)
+            {
+                if (!session.State.Party.TryGetCharacter(reqId, out _) && repo.TryGetCharacter(reqId, out _))
+                {
+                    session.PartyService.Join(reqId);
+                }
+                if (!selected.Contains(reqId, StringComparer.Ordinal))
+                {
+                    selected.Add(reqId);
+                }
+            }
+            // Some battles have no player slot if only fixed team-1 roles exist; pass party slots safely
+            var battleState = session.BattleService.BuildBattleState(new OrdinaryBattleRequest(battleDef.Id, selected));
+            Assert.Equal(21, battleState.Grid.Width);
+            Assert.Equal(9, battleState.Grid.Height);
+            Assert.Equal(8, battleState.Grid.Blocked.Count);
+
+            var occupied = new HashSet<GridPosition>();
+            foreach (var unit in battleState.Units)
+            {
+                Assert.True(battleState.Grid.IsWalkable(unit.Position),
+                    $"Battle '{battleDef.Id}' unit '{unit.Id}' spawned on non-walkable tile {unit.Position}.");
+                Assert.True(occupied.Add(unit.Position),
+                    $"Battle '{battleDef.Id}' has duplicate unit position {unit.Position}.");
+            }
+        }
+        Assert.True(expandedBattleCount >= 750, $"Expected >=750 restored 21x9 battles, got {expandedBattleCount}.");
+
+        // 3. Verify blocked 8 cells cannot be walked onto or targeted by skills, and Lua systemtable sees 21x9
+        var testState = session.BattleService.BuildBattleState(new OrdinaryBattleRequest("测试战斗", partyIds));
+        var engine = new BattleEngine(
+            random: new SeededRandom(77),
+            buffResolver: id => repo.GetBuff(id),
+            tryBuffResolver: id => repo.TryGetBuff(id, out var b) ? b : null,
+            characterResolver: id => repo.TryGetCharacter(id, out var c) ? c : null,
+            legendSkillsProvider: id => repo.GetLegendSkillsFor(id));
+
+        foreach (var blocked in expectedBlocked)
+        {
+            Assert.False(testState.Grid.IsWalkable(blocked));
+            Assert.False(Game.Core.Battle.BattleSkillTargeting.CanCastAt(new GridPosition(16, 0), blocked, 10, true, testState.Grid));
+        }
+
+        var luaCtx = new Game.Core.Battle.WanqianLua.WanqianLuaBattleContext(engine, testState);
+        Assert.Equal(21, luaCtx.SystemTable.GetProp("BATTLE_MOVEBLOCK_MAX_X").AsInt());
+        Assert.Equal(9, luaCtx.SystemTable.GetProp("BATTLE_MOVEBLOCK_MAX_Y").AsInt());
+
+        // 4. Verify AI decision on 21x9 13-unit battle completes cleanly & fast
+        engine.StartBattle(testState);
+        var actRes = engine.AdvanceUntilNextAction(testState);
+        Assert.True(actRes.Success);
+        var acting = actRes.Value!;
+        var reachable = engine.GetReachablePositions(testState, acting.Id);
+        Assert.DoesNotContain(reachable.Keys, pos => expectedBlocked.Contains(pos));
+
+        var agent = new Game.Core.Battle.BasicEnemyBattleAgent(
+            new Game.Core.Battle.BattleTurnCandidateGenerator(engine),
+            new Game.Core.Battle.BattleAiPolicyResolver(static _ => 20));
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var plan = agent.Decide(testState, acting.Id);
+        sw.Stop();
+        Assert.NotNull(plan);
+        Assert.True(testState.Grid.IsWalkable(plan.MoveDestination));
+        Assert.True(sw.ElapsedMilliseconds < 2000, $"21x9 AI decision took too long: {sw.ElapsedMilliseconds}ms");
     }
 
     private static int CountInv(GameSession session, string itemId) =>

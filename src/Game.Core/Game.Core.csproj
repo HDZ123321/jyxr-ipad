@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Game.Expressions\Game.Expressions.csproj" />
+    <InternalsVisibleTo Include="Game.Tests" />
   </ItemGroup>
 
 </Project>

@@ -63,7 +63,10 @@ public sealed partial class BattleEngine
         var damageCalculation = _damageCalculator.CreateSkillDamageContext(
             new BattleDamageContext(source, target, skill, state.RuleSettings));
         ConfigureDamageCalculationHooks(state, source, target, skill, damageCalculation);
-        WanqianLuaCombatRules.ApplyFormulaModifiers(damageCalculation, _random);
+        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+        {
+            WanqianLuaCombatRules.ApplyFormulaModifiers(damageCalculation, _random);
+        }
         var result = _damageCalculator.CalculateSkillDamage(damageCalculation);
         var damageMultiplier = BattleDamageRules.GetSkillDamageMultiplier(source, target);
         var resolvedDamageAmount = (int)Math.Floor(result.Amount * damageMultiplier);
@@ -163,7 +166,7 @@ public sealed partial class BattleEngine
     {
         var luaCtx = new WanqianLua.WanqianLuaBattleContext(this, state, targetPos, skill);
         var effectiveTargets = targets.Count > 0 ? targets : [source];
-        var handledAnyDamage = false;
+        var handledAnyEffect = WanqianLua.WanqianLuaCombatEngine.CompiledSpecialSkillIds.Contains(skill.Id);
         foreach (var target in effectiveTargets)
         {
             if (!target.IsAlive) continue;
@@ -177,18 +180,34 @@ public sealed partial class BattleEngine
                 WanqianLua.LuaVal.FromObject(luaCtx.Wrap(target)),
                 WanqianLua.LuaVal.FromObject(luaCtx.Field));
             var hpAmount = (int)Math.Round(luaResult.Hp);
+            var actualTarget = target;
             if (hpAmount > 0 && state.AreEnemies(source, target))
             {
-                handledAnyDamage = true;
-                _damageResolver.Apply(state, source, target, Math.Clamp(hpAmount, 0, 10_000_000), skill, luaResult.Critical);
+                handledAnyEffect = true;
+                var applied = _damageResolver.Apply(state, source, target, Math.Clamp(hpAmount, 0, 10_000_000), skill, luaResult.Critical);
+                actualTarget = applied.Target;
+                luaResult.Hp = applied.ActualAmount;
+                luaSkill.AttackResultHp = applied.ActualAmount;
             }
             else if (hpAmount < 0 && !state.AreEnemies(source, target))
             {
-                handledAnyDamage = true;
+                handledAnyEffect = true;
                 _recoveryResolver.Apply(state, source, target, BattleRecoveryKind.Hp, Math.Clamp(-hpAmount, 0, 10_000_000));
             }
+            if (luaResult.Mp > 0d && actualTarget.IsAlive)
+            {
+                var mpDmg = actualTarget.DamageMp((int)Math.Round(luaResult.Mp));
+                if (mpDmg > 0) AddMessage(state, new BattleFact(BattleFactKind.MpDamaged, actualTarget.Id, detail: mpDmg.ToString()));
+            }
+            WanqianLua.WanqianLuaCombatEngine.AttackLogic_extendTalents2(
+                luaCtx,
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(source)),
+                WanqianLua.LuaVal.FromObject(luaCtx.Wrap(actualTarget)),
+                WanqianLua.LuaVal.FromObject(luaSkill),
+                WanqianLua.LuaVal.FromObject(luaCtx.Field),
+                WanqianLua.LuaVal.FromObject(luaResult));
         }
-        return handledAnyDamage;
+        return handledAnyEffect;
     }
 
     internal void ExecuteLuaExtraAttack(BattleState state, BattleUnit attacker, SkillInstance skill, GridPosition targetPos)
@@ -203,16 +222,40 @@ public sealed partial class BattleEngine
         {
             return;
         }
-        var directTarget = state.GetUnitAt(targetPos);
-        if (directTarget is null || !directTarget.IsAlive || !state.AreEnemies(attacker, directTarget))
+
+        var impactSize = BattleSkillTargeting.ResolveEffectiveImpactSize(attacker, skill);
+        var impactedPositions = ResolveImpactPositions(attacker.Position, targetPos, skill.ImpactType, impactSize)
+            .Where(state.Grid.Contains)
+            .ToHashSet();
+        var targets = BattleSkillTargeting.ResolveEffectiveTargets(state, attacker, skill, impactedPositions)
+            .Where(target => target.IsAlive && state.AreEnemies(attacker, target))
+            .ToArray();
+        if (targets.Length == 0)
         {
-            return;
+            var directTarget = state.GetUnitAt(targetPos);
+            if (directTarget is null || !directTarget.IsAlive || !state.AreEnemies(attacker, directTarget))
+            {
+                return;
+            }
+            targets = [directTarget];
         }
+
         state.LuaExtraAttackDepth++;
         state.LuaExtraAttackCountInCast++;
         try
         {
-            ApplySkillDamage(state, attacker, directTarget, skill);
+            foreach (var target in targets)
+            {
+                if (!attacker.IsAlive || !target.IsAlive)
+                {
+                    continue;
+                }
+                var hit = ApplySkillDamage(state, attacker, target, skill);
+                if (!hit.SuppressHitEffects && hit.Target.IsAlive)
+                {
+                    ApplySkillBuffs(state, attacker, hit.Target, skill.Buffs);
+                }
+            }
         }
         finally
         {
@@ -524,7 +567,10 @@ public sealed partial class BattleEngine
                 ApplyChargeTick(state, unit, buff);
                 break;
             default:
-                WanqianLuaCombatRules.TryApplyRoundBuffTick(this, state, unit, buff, _random);
+                if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+                {
+                    WanqianLuaCombatRules.TryApplyRoundBuffTick(this, state, unit, buff, _random);
+                }
                 break;
         }
     }

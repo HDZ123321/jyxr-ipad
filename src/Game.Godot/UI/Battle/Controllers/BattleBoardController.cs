@@ -15,8 +15,15 @@ internal sealed class BattleBoardController(
     Func<BattleState?> stateProvider,
     Func<IReadOnlyDictionary<GridPosition, int>> reachablePositionsProvider)
 {
-    private const int CellWidth = 144;
-    private const int CellHeight = 144;
+    private const int ClassicCellWidth = 144;
+    private const int ClassicCellHeight = 144;
+    private const int ClassicCellGap = 6;
+    private static readonly Vector2 ClassicBoardOffset = new(237f, 242f);
+    private const int ExpandedCellGap = 4;
+    private const int ExpandedMaxBoardWidth = 1760;
+    private const int ExpandedMaxBoardHeight = 680;
+    private const float ViewportDesignWidth = 1920f;
+    private const float ExpandedBoardTopY = 172f;
     private static readonly Color DefaultCellColor = new(0.2f, 0.2f, 0.2f, 0.2f);
     private static readonly Color MoveColor = new(0.2f, 0.6f, 1f, 0.35f);
     private static readonly Color ActingColor = new(1f, 1f, 0.2f, 0.5f);
@@ -30,6 +37,15 @@ internal sealed class BattleBoardController(
         var state = stateProvider();
         if (state is null) return;
 
+        var layout = ResolveBoardLayout(state.Grid.Width, state.Grid.Height);
+        board.ConfigureLayout(
+            state.Grid.Width,
+            state.Grid.Height,
+            layout.CellWidth,
+            layout.CellHeight,
+            layout.CellGap,
+            layout.BoardPosition,
+            layout.UnitScale);
         RefreshUnits(state);
         RenderInteraction(interaction);
     }
@@ -38,6 +54,7 @@ internal sealed class BattleBoardController(
     {
         var state = stateProvider();
         if (state is null) return;
+        var layout = ResolveBoardLayout(state.Grid.Width, state.Grid.Height);
         var highlights = ResolveHighlights(state, interaction);
         var cells = presenter.CreateCells(state, board.PresentedUnitPositions)
             .Select(cell => new BattleBoardCellVisual(
@@ -47,8 +64,56 @@ internal sealed class BattleBoardController(
                 CanClick(cell.Position, highlights),
                 HasOverlay(cell, highlights)))
             .ToArray();
-        board.RenderGrid(state.Grid.Width, state.Grid.Height, CellWidth, CellHeight, 6, cells);
+        board.Position = layout.BoardPosition;
+        board.RenderGrid(
+            state.Grid.Width,
+            state.Grid.Height,
+            layout.CellWidth,
+            layout.CellHeight,
+            layout.CellGap,
+            cells,
+            layout.UnitScale);
     }
+
+    private static BoardLayout ResolveBoardLayout(int gridWidth, int gridHeight)
+    {
+        if (gridWidth <= 11 && gridHeight <= 4)
+        {
+            return new BoardLayout(
+                ClassicCellWidth,
+                ClassicCellHeight,
+                ClassicCellGap,
+                ClassicBoardOffset,
+                1f);
+        }
+
+        var cellWidth = Math.Clamp(
+            (ExpandedMaxBoardWidth - Math.Max(0, gridWidth - 1) * ExpandedCellGap) / Math.Max(1, gridWidth),
+            36,
+            ClassicCellWidth);
+        var cellHeight = Math.Clamp(
+            (ExpandedMaxBoardHeight - Math.Max(0, gridHeight - 1) * ExpandedCellGap) / Math.Max(1, gridHeight),
+            36,
+            ClassicCellHeight);
+        var totalWidth = gridWidth * cellWidth + Math.Max(0, gridWidth - 1) * ExpandedCellGap;
+        var totalHeight = gridHeight * cellHeight + Math.Max(0, gridHeight - 1) * ExpandedCellGap;
+        var offsetX = (ViewportDesignWidth - totalWidth) * 0.5f;
+        var offsetY = ExpandedBoardTopY + Math.Max(0f, (ExpandedMaxBoardHeight - totalHeight) * 0.5f);
+        var unitScale = Math.Clamp(Math.Min(cellWidth, cellHeight) / (float)ClassicCellWidth * 1.18f, 0.50f, 1f);
+        return new BoardLayout(
+            cellWidth,
+            cellHeight,
+            ExpandedCellGap,
+            new Vector2(offsetX, offsetY),
+            unitScale);
+    }
+
+    private readonly record struct BoardLayout(
+        int CellWidth,
+        int CellHeight,
+        int CellGap,
+        Vector2 BoardPosition,
+        float UnitScale);
 
     private void RefreshUnits(BattleState state)
     {
@@ -58,7 +123,9 @@ internal sealed class BattleBoardController(
             unit.Character.Name,
             unit.Position,
             unit.Facing,
-            AssetResolver.LoadCombatantAnimation(unit.Character),
+            (!string.IsNullOrWhiteSpace(unit.OverrideAnimation)
+                ? AssetResolver.LoadCombatantAnimation(unit.OverrideAnimation)
+                : null) ?? AssetResolver.LoadCombatantAnimation(unit.Character),
             unit.Id == actingUnitId,
             unit.IsAlive,
             unit.Team == playerTeam,
@@ -70,7 +137,8 @@ internal sealed class BattleBoardController(
             (int)Math.Round(unit.ActionGauge, MidpointRounding.AwayFromZero),
             AssetResolver.LoadTexture(unit.Character.Portrait),
             unit.ActiveBuffs.Select(static buff => new BattleBoardBuffVisual(
-                buff.Definition.Name, buff.Definition.IsDebuff, buff.Level, buff.RemainingTurns)).ToArray()))
+                buff.Definition.Name, buff.Definition.IsDebuff, buff.Level, buff.RemainingTurns)).ToArray(),
+            unit.MaxRageLimit))
             .ToArray());
     }
 
@@ -95,7 +163,7 @@ internal sealed class BattleBoardController(
         SkillInstance skill,
         GridPosition? hoveredPosition)
     {
-        var castSize = BattleSkillTargeting.ResolveEffectiveCastSize(unit, skill);
+        var castSize = BattleSkillTargeting.ResolveEffectiveCastSize(unit, skill, state.RuleSettings.EnableWanqianLuaCombatHooks);
         var impactSize = BattleSkillTargeting.ResolveEffectiveImpactSize(unit, skill);
         var targets = BattleSkillTargeting.EnumerateCastTargets(
             unit.Position,

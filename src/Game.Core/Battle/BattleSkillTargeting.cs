@@ -7,7 +7,7 @@ namespace Game.Core.Battle;
 
 public static class BattleSkillTargeting
 {
-    public static int ResolveEffectiveCastSize(BattleUnit source, SkillInstance skill)
+    public static int ResolveEffectiveCastSize(BattleUnit source, SkillInstance skill, bool enableWanqianLuaCombatHooks = false)
     {
         ArgumentNullException.ThrowIfNull(source);
         ArgumentNullException.ThrowIfNull(skill);
@@ -16,7 +16,10 @@ public static class BattleSkillTargeting
             skill.SourceSkillId,
             SkillTargetingField.CastSize,
             skill.CastSize);
-        castSize = WanqianLuaCombatRules.ApplyCastSizeModifiers(source, skill, castSize);
+        if (enableWanqianLuaCombatHooks)
+        {
+            castSize = WanqianLuaCombatRules.ApplyCastSizeModifiers(source, skill, castSize);
+        }
         return ApplyBlindPenalty(source, castSize);
     }
 
@@ -109,7 +112,7 @@ public static class BattleSkillTargeting
         BattleGrid grid)
     {
         ArgumentNullException.ThrowIfNull(grid);
-        return grid.Contains(targetPosition) &&
+        return grid.IsWalkable(targetPosition) &&
                sourcePosition.ManhattanDistanceTo(targetPosition) <= castSize &&
                (sourcePosition != targetPosition || canCastAtSelf);
     }

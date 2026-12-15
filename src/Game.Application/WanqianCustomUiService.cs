@@ -19,7 +19,7 @@ public sealed class WanqianCustomUiService
 {
     private const string SuccessEffectId = "音效.装备";
     private const string UpgradeEffectId = "音效.升级";
-    private const string PackedBagVarPrefix = "__wq_pack_";
+    internal const string PackedBagVarPrefix = "__wq_pack_";
     private static readonly string[] EatMorePillIds = ["千珍汤", "万珍汤", "百珍汤", "王母蟠桃", "蛇胆"];
 
     private static readonly (string Name, string Description, string LocationHint, string FinishStoryId, string CallbackStoryId)[] NewbieTasks =
@@ -646,7 +646,7 @@ public sealed class WanqianCustomUiService
         var hero = State.Party.TryGetCharacter(Party.HeroCharacterId, out var h) ? h : State.Party.Members.FirstOrDefault();
         var heroName = hero?.Name ?? "主角";
         var round = State.Adventure.Round;
-        var maxHpMp = _session.Config.MaxHpMp + Math.Max(0, round - 1) * _session.Config.MaxHpMpPerRound;
+        var maxHpMp = new CharacterResourceLimitPolicy(_session).GetMaxHpMp();
         var chestCapacity = _session.Config.ChestBaseCapacity + Math.Max(0, round - 1) * _session.Config.ChestPerRoundCapacity;
         var chestUsed = State.Chest.GetStoredItemCount();
         var trialCount = State.SpecialBattle.TrialCompletedCharacterIds.Count;

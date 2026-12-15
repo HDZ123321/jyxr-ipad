@@ -12,6 +12,74 @@ namespace Game.Core.Battle;
 /// </summary>
 public static class WanqianLuaCombatRules
 {
+    public const int AiPriorityDamageValue = 100_000_000;
+
+    private static readonly HashSet<string> AiPrioritySpecialSkillIds = new(StringComparer.Ordinal)
+    {
+        "五毒奇功",
+        "万向归一",
+        "万化之术",
+        "逆转轮回",
+        "逆转阴阳",
+        "灵魂锁链",
+        "火枪术",
+        "溜须拍马",
+        "灰太狼的炸药",
+        "召唤神雕",
+        "闪电貂",
+        "灵蛇术",
+        "夺魂术",
+    };
+
+    private static readonly HashSet<string> AiSelfCastPrioritySpecialSkillIds = new(StringComparer.Ordinal)
+    {
+        "五毒奇功",
+        "灵蛇术",
+    };
+
+    private static readonly HashSet<string> AiPriorityCombatSkillIds = new(StringComparer.Ordinal)
+    {
+        "八荒六合唯我独尊",
+        "无妄",
+        "无双剑气",
+        "纯阳无极童子功",
+        "神照护体",
+        "似水流年",
+        "大日如来",
+        "相知",
+        "断脉剑气",
+        "葵花望月",
+    };
+
+    public static bool IsAiPrioritySpecialSkill(string skillId) =>
+        !string.IsNullOrWhiteSpace(skillId) && AiPrioritySpecialSkillIds.Contains(skillId);
+
+    public static bool IsAiSelfCastPrioritySpecialSkill(string skillId) =>
+        !string.IsNullOrWhiteSpace(skillId) && AiSelfCastPrioritySpecialSkillIds.Contains(skillId);
+
+    public static bool IsAiPriorityCombatSkill(string skillId) =>
+        !string.IsNullOrWhiteSpace(skillId) && AiPriorityCombatSkillIds.Contains(skillId);
+
+    private static bool HasTalent(BattleUnit unit, string talentId) =>
+        unit.Character.HasEffectiveTalent(talentId) || unit.HasLuaTempTalent(talentId);
+
+    private static int GetLuaSkillType(SkillInstance skill) => skill.SkillKind switch
+    {
+        SkillKind.Special => 5,
+        SkillKind.Internal => 4,
+        _ => skill.WeaponType switch
+        {
+            WeaponType.Quanzhang => 0,
+            WeaponType.Jianfa => 1,
+            WeaponType.Daofa => 2,
+            WeaponType.Qimen => 3,
+            _ => 0,
+        },
+    };
+
+    private static double SafeDiv(double numerator, double denominator) =>
+        Math.Abs(denominator) < 1e-6d ? 1d : numerator / denominator;
+
     public static int ApplyCastSizeModifiers(BattleUnit source, SkillInstance skill, int baseCastSize)
     {
         var size = baseCastSize;
@@ -118,6 +186,8 @@ public static class WanqianLuaCombatRules
         {
             return;
         }
+
+        ApplyMultiSchoolFusionFormulas(context, source, skill, name);
 
         if (srcChar.HasEffectiveTalent("嗜血") &&
             (name == "血刀大法奥义.血海无边" || name == "血刀大法" || name == "血刀大法.吸"))
@@ -445,6 +515,29 @@ public static class WanqianLuaCombatRules
                     unit.SetActionGauge(0d);
                 }
                 break;
+            case "青城飞剑":
+            {
+                var hasOtherTeammate = state.GetLivingUnits()
+                    .Any(other => other.Team == unit.Team && !string.Equals(other.Id, unit.Id, StringComparison.Ordinal));
+                if (!hasOtherTeammate)
+                {
+                    state.ForcedOutcome = ResolveOpponentVictoryOutcome(state, unit.Team);
+                }
+                break;
+            }
+            case "地煞":
+            {
+                var hasFreeTeammate = state.GetLivingUnits()
+                    .Any(other =>
+                        other.Team == unit.Team &&
+                        !string.Equals(other.Id, unit.Id, StringComparison.Ordinal) &&
+                        !other.HasBuff("地煞"));
+                if (!hasFreeTeammate)
+                {
+                    state.ForcedOutcome = ResolveOpponentVictoryOutcome(state, unit.Team);
+                }
+                break;
+            }
             case "生死符":
                 ApplyNonLethalTickDamage(state, unit, (int)Math.Ceiling(random.Next(100, 201) * (double)level), 10, "生死符");
                 if (round == 1)
@@ -501,8 +594,25 @@ public static class WanqianLuaCombatRules
                 }
                 if (round <= 96)
                 {
-                    if (unit.Hp > 0) unit.TakeDamage(unit.Hp);
+                    if (unit.Hp > 0)
+                    {
+                        var lethal = unit.TakeDamage(unit.Hp);
+                        BattleEngine.AddMessage(state, new BattleFact(
+                            BattleFactKind.Damaged,
+                            unit.Id,
+                            detail: "酒神冕",
+                            damage: new BattleDamageEvent(lethal, false, unit.Id)));
+                    }
                     unit.SetActionGauge(0d);
+                    if (!unit.IsAlive)
+                    {
+                        TryPreventDefeatOrRevive(state, unit, unit, random);
+                        if (!unit.IsAlive)
+                        {
+                            BattleEngine.AddMessage(state, new BattleFact(BattleFactKind.UnitDefeated, unit.Id, detail: "酒神冕"));
+                            state.ScopedEffects.NotifyUnitDefeated(state, unit);
+                        }
+                    }
                 }
                 break;
             case "冥想":
@@ -597,22 +707,31 @@ public static class WanqianLuaCombatRules
 
         if (!defender.IsAlive)
         {
-            if (defChar.HasEffectiveTalent("真气涌动") && defender.GetAbilityUsageCount("wq_revive_zqyd") == 0)
+            if (defChar.HasEffectiveTalent("真气涌动") && defender.GetLuaVariable(8) == 0d)
             {
+                defender.SetLuaVariable(8, 1d);
                 defender.RecordAbilityUsage("wq_revive_zqyd");
                 ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxMp * 0.5d)), "真气涌动");
             }
-            else if (defChar.HasEffectiveTalent("不屈") && defender.GetAbilityUsageCount("wq_revive_buqu") < 2 && defender.Rage >= 5)
+            else if (defChar.HasEffectiveTalent("不屈") && defender.GetLuaVariable(9) < 2d)
             {
-                // Original Lua uses Balls (0-100) >= 50 -> 5 rage bars in Godot scale (MaxRage = 10)
-                var ratio = Math.Clamp(defender.Rage * 0.05d, 0.25d, 0.5d);
-                defender.SetRage(0);
-                defender.RecordAbilityUsage("wq_revive_buqu");
-                defender.RestoreMp((int)Math.Ceiling(defender.MaxMp * ratio));
-                ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxHp * ratio)), "不屈意志");
+                // Original battle.lua L6981-6994: requires Balls >= 50, restores Balls * 0.005 (25%..50%)
+                var requiredRage = defender.MaxRageLimit >= 50 ? 50 : 5;
+                if (defender.Rage >= requiredRage)
+                {
+                    var ratio = defender.MaxRageLimit >= 50
+                        ? Math.Clamp(defender.Rage * 0.005d, 0.25d, 0.5d)
+                        : Math.Clamp(defender.Rage * 0.05d, 0.25d, 0.5d);
+                    defender.SetRage(0);
+                    defender.SetLuaVariable(9, defender.GetLuaVariable(9) + 1d);
+                    defender.RecordAbilityUsage("wq_revive_buqu");
+                    defender.RestoreMp((int)Math.Ceiling(defender.MaxMp * ratio));
+                    ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxHp * ratio)), "不屈意志");
+                }
             }
-            else if (defChar.HasEffectiveTalent("生死轮回") && defender.GetAbilityUsageCount("wq_revive_sslh") == 0)
+            else if (defChar.HasEffectiveTalent("生死轮回") && defender.LuaData.FuhuoCount == 0)
             {
+                defender.LuaData.FuhuoCount++;
                 defender.RecordAbilityUsage("wq_revive_sslh");
                 defender.RemoveBuffs(static _ => true);
                 defender.RestoreMp(defender.MaxMp);
@@ -621,8 +740,9 @@ public static class WanqianLuaCombatRules
             else if (defChar.HasEffectiveTalent("神照护体") &&
                      defChar.Definition.Id == "狄云" &&
                      defChar.GetInternalSkills().Any(static s => s.IsEquipped && s.Definition.Id == "神照功") &&
-                     defender.GetAbilityUsageCount("wq_revive_szht") < 2)
+                     defender.LuaData.FuhuoCount <= 1)
             {
+                defender.LuaData.FuhuoCount++;
                 defender.RecordAbilityUsage("wq_revive_szht");
                 defender.RemoveBuffs(static _ => true);
                 defender.RestoreMp(defender.MaxMp);
@@ -640,6 +760,232 @@ public static class WanqianLuaCombatRules
     {
         context.AttackLow *= factor;
         context.AttackHigh *= factor;
+    }
+
+    /// <summary>
+    /// Port of AttackLogic.lua AttackLogic_extendTalents3 (L5267-5413):
+    /// 5 multi-school fusion formulas driven by AttackLogic_extendTalents SetVariable(0..3).
+    /// </summary>
+    private static void ApplyMultiSchoolFusionFormulas(
+        BattleDamageCalculationContext context,
+        BattleUnit source,
+        SkillInstance skill,
+        string name)
+    {
+        var var0 = source.GetLuaVariable(0);
+        if (var0 <= 1d)
+        {
+            return;
+        }
+
+        var srcChar = source.Character;
+        var equippedInternal = srcChar.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped);
+        var at = Math.Abs((equippedInternal?.AttackRatio ?? 0d) + 1d);
+        var at2 = Math.Abs(((equippedInternal?.AttackRatio ?? 0d) * 0.5d) + 1d);
+        var yang = Math.Abs((equippedInternal?.Yang ?? 0) / 100d);
+        var yin = Math.Abs((equippedInternal?.Yin ?? 0) / 100d);
+        var finalBili = source.GetStat(StatType.Bili);
+        var bili = Math.Abs(finalBili / 400d + 1.5d);
+        var luaSkillType = GetLuaSkillType(skill);
+        var eqCritVal = source.GetStat(StatType.CritChance);
+        var absSuit = Math.Abs(skill.Affinity);
+
+        if (HasTalent(source, "金蛇真意"))
+        {
+            if (name is "金蛇剑法" or "金蛇游身掌" or "金蛇锥" or "金蛇出洞.群蛇乱舞")
+            {
+                var baseQz = srcChar.GetBaseStat(StatType.Quanzhang);
+                var baseJf = srcChar.GetBaseStat(StatType.Jianfa);
+                var baseQm = srcChar.GetBaseStat(StatType.Qimen);
+                var finalQz = source.GetStat(StatType.Quanzhang);
+                var finalJf = source.GetStat(StatType.Jianfa);
+                var finalQm = source.GetStat(StatType.Qimen);
+                var xx = ((baseQz + baseQm + baseJf) / 3d) * 0.001d;
+                var biqix = (finalQz + finalJf + finalQm - baseQz - baseQm - baseJf) * 0.001d;
+                var jsjf = var0;
+                var jszf = source.GetLuaVariable(1);
+                var jsz = source.GetLuaVariable(2);
+                var quanz = Math.Abs((finalQz + finalJf + finalQm - baseJf - baseQm) / 800d + 2d);
+                var jianf = Math.Abs((finalQz + finalJf + finalQm - baseQz - baseQm) / 800d + 2d);
+                var qim = Math.Abs((finalQz + finalJf + finalQm - baseJf - baseQz) / 800d + 2d);
+                var pQz = 1d + source.GetWeaponBonusValue(WeaponType.Quanzhang, 0d);
+                var pJf = 1d + source.GetWeaponBonusValue(WeaponType.Jianfa, 0d);
+                var pQm = 1d + source.GetWeaponBonusValue(WeaponType.Qimen, 0d);
+                var pSum = pQz + pJf + pQm - 2d;
+                var quanfaup = SafeDiv(pSum, pQz);
+                var jianfaup = SafeDiv(pSum, pJf);
+                var qimenup = SafeDiv(pSum, pQm);
+
+                if (luaSkillType == 1 && yang >= yin)
+                {
+                    context.AttackLow = 10d + Math.Abs(jianfaup * jianf * bili * at2 * skill.Power * 1.35d * 8d * jsjf * 0.01d * (1d + yang));
+                    context.AttackHigh = 10d + Math.Abs(jianfaup * jianf * bili * at * skill.Power * 1.35d * 8d * jsjf * 0.01d * (1d + yang));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqix + xx);
+                }
+                else if (luaSkillType == 1 && yang <= yin)
+                {
+                    context.AttackLow = 10d + Math.Abs(jianfaup * jianf * bili * at2 * skill.Power * 1.35d * 8d * jsjf * 0.01d * (1d + yin));
+                    context.AttackHigh = 10d + Math.Abs(jianfaup * jianf * bili * at * skill.Power * 1.35d * 8d * jsjf * 0.01d * (1d + yin));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqix + xx);
+                }
+                else if (luaSkillType == 0)
+                {
+                    context.AttackLow = 10d + Math.Abs(quanfaup * quanz * bili * at2 * skill.Power * 1.35d * 8d * jszf * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(quanfaup * quanz * bili * at * skill.Power * 1.35d * 8d * jszf * 0.01d * (1d + yin * absSuit));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqix + xx);
+                }
+                else if (luaSkillType == 3)
+                {
+                    context.AttackLow = 10d + Math.Abs(qimenup * qim * bili * at2 * skill.Power * 1.35d * 8d * jsz * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(qimenup * qim * bili * at * skill.Power * 1.35d * 8d * jsz * 0.01d * (1d + yin * absSuit));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqix + xx);
+                }
+            }
+        }
+        else if (HasTalent(source, "邪眼"))
+        {
+            if (name is "邪王炎杀拳" or "邪王炎杀剑" or "炎杀黑龙波")
+            {
+                var baseQz = srcChar.GetBaseStat(StatType.Quanzhang);
+                var baseJf = srcChar.GetBaseStat(StatType.Jianfa);
+                var finalQz = source.GetStat(StatType.Quanzhang);
+                var finalJf = source.GetStat(StatType.Jianfa);
+                var xx = ((baseQz + baseJf) / 2d) * 0.001d;
+                var biqic = (finalQz + finalJf - baseQz - baseJf) * 0.001d;
+                var xq = var0;
+                var xj = source.GetLuaVariable(1);
+                var quanz = Math.Abs((finalQz + finalJf - baseJf) / 800d + 2d);
+                var jianf = Math.Abs((finalQz + finalJf - baseQz) / 800d + 2d);
+                var pQz = 1d + source.GetWeaponBonusValue(WeaponType.Quanzhang, 0d);
+                var pJf = 1d + source.GetWeaponBonusValue(WeaponType.Jianfa, 0d);
+                var pSum = pQz + pJf - 1d;
+                var quanfaup = SafeDiv(pSum, pQz);
+                var jianfaup = SafeDiv(pSum, pJf);
+
+                if (luaSkillType == 1)
+                {
+                    context.AttackLow = 10d + Math.Abs(jianfaup * jianf * bili * at2 * skill.Power * 1.35d * 8d * xj * 0.01d * (1d + yang));
+                    context.AttackHigh = 10d + Math.Abs(jianfaup * jianf * bili * at * skill.Power * 1.35d * 8d * xj * 0.01d * (1d + yang));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqic + xx);
+                }
+                else if (luaSkillType == 0)
+                {
+                    context.AttackLow = 10d + Math.Abs(quanfaup * quanz * bili * at2 * skill.Power * 1.35d * 8d * xq * 0.01d * (1d + yang * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(quanfaup * quanz * bili * at * skill.Power * 1.35d * 8d * xq * 0.01d * (1d + yang * absSuit));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqic + xx);
+                }
+            }
+        }
+        else if (HasTalent(source, "寒冰烈火真意"))
+        {
+            if (name is "寒冰神掌" or "嵩山神掌" or "寒冰烈火真气" or "嵩山绝学.寒冰烈火掌")
+            {
+                var hb = var0;
+                var lh = source.GetLuaVariable(1);
+                var bh = source.GetLuaVariable(2);
+                var quanz = Math.Abs(source.GetStat(StatType.Quanzhang) / 800d + 2d);
+                var quanfaup = 1d + source.GetWeaponBonusValue(WeaponType.Quanzhang, 0d);
+
+                if (skill.Affinity < 0d)
+                {
+                    context.AttackLow = 10d + Math.Abs(quanz * bili * at2 * skill.Power * 1.35d * 8d * hb * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(quanz * bili * at * skill.Power * 1.35d * 8d * hb * 0.01d * (1d + yin * absSuit));
+                }
+                else if (skill.Affinity > 0d)
+                {
+                    context.AttackLow = 10d + Math.Abs(quanz * bili * at2 * skill.Power * 1.35d * 8d * lh * 0.01d * (1d + yang * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(quanz * bili * at * skill.Power * 1.35d * 8d * lh * 0.01d * (1d + yang * absSuit));
+                }
+                else if (luaSkillType == 4)
+                {
+                    context.AttackLow = 10d + Math.Abs(quanfaup * quanz * bili * at2 * bh * 8d * 0.01d * (1d + yang));
+                    context.AttackHigh = 10d + Math.Abs(quanfaup * quanz * bili * at * bh * 8d * 0.01d * (1d + yang));
+                }
+            }
+        }
+        else if (HasTalent(source, "奇门剑法"))
+        {
+            if (name is "烟雨剑法" or "奏乐生命旋律" or "奏乐潇湘仙雨" or "烟雨剑法.灵幻剑花")
+            {
+                var baseQm = srcChar.GetBaseStat(StatType.Qimen);
+                var baseJf = srcChar.GetBaseStat(StatType.Jianfa);
+                var finalQm = source.GetStat(StatType.Qimen);
+                var finalJf = source.GetStat(StatType.Jianfa);
+                var xx = ((baseQm + baseJf) / 2d) * 0.001d;
+                var biqic = (finalQm + finalJf - baseQm - baseJf) * 0.001d;
+                var yy = var0;
+                var sm = source.GetLuaVariable(1);
+                var xy = source.GetLuaVariable(2);
+                var qimenz = Math.Abs((finalQm + finalJf - baseJf) / 800d + 2d);
+                var jianf = Math.Abs((finalQm + finalJf - baseQm) / 800d + 2d);
+                var pQm = 1d + source.GetWeaponBonusValue(WeaponType.Qimen, 0d);
+                var pJf = 1d + source.GetWeaponBonusValue(WeaponType.Jianfa, 0d);
+                var pSum = pQm + pJf - 1d;
+                var qimenup = SafeDiv(pSum, pQm);
+                var jianfaup = SafeDiv(pSum, pJf);
+
+                if (luaSkillType == 1)
+                {
+                    context.AttackLow = 10d + Math.Abs(jianfaup * jianf * bili * at2 * skill.Power * 1.35d * 8d * yy * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(jianfaup * jianf * bili * at * skill.Power * 1.35d * 8d * yy * 0.01d * (1d + yin * absSuit));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqic + xx);
+                }
+                else if (luaSkillType == 3 && Math.Abs(absSuit - 1.1d) < 1e-6d)
+                {
+                    context.AttackLow = 10d + Math.Abs(qimenup * qimenz * bili * at2 * skill.Power * 1.35d * 8d * sm * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(qimenup * qimenz * bili * at * skill.Power * 1.35d * 8d * sm * 0.01d * (1d + yin * absSuit));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqic + xx);
+                }
+                else if (luaSkillType == 3 && Math.Abs(absSuit - 1.0d) < 1e-6d)
+                {
+                    context.AttackLow = 10d + Math.Abs(qimenup * qimenz * bili * at2 * skill.Power * 1.35d * 8d * xy * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(qimenup * qimenz * bili * at * skill.Power * 1.35d * 8d * xy * 0.01d * (1d + yin * absSuit));
+                    context.CriticalChance = Math.Min(1d, eqCritVal + biqic + xx);
+                }
+            }
+        }
+        else if (HasTalent(source, "三分归元"))
+        {
+            if (name is "天霜拳" or "风神腿" or "排云掌" or "三神合一.天下无敌" or "三分归元气")
+            {
+                var ts = var0;
+                var fs = source.GetLuaVariable(1);
+                var py = source.GetLuaVariable(2);
+                var sf = source.GetLuaVariable(3);
+                var quanz = Math.Abs(source.GetStat(StatType.Quanzhang) / 800d + 2d);
+
+                if (skill.Affinity < 0d && skill.Power > 15d)
+                {
+                    context.AttackLow = 10d + Math.Abs(1.15d * quanz * bili * at2 * skill.Power * 8d * ts * 0.01d * (1d + yin * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(1.15d * quanz * bili * at * skill.Power * 8d * ts * 0.01d * (1d + yin * absSuit));
+                }
+                else if (skill.Affinity > 0d && skill.Power > 15d)
+                {
+                    context.AttackLow = 10d + Math.Abs(1.15d * quanz * bili * at2 * skill.Power * 8d * fs * 0.01d * (1d + yang * absSuit));
+                    context.AttackHigh = 10d + Math.Abs(1.15d * quanz * bili * at * skill.Power * 8d * fs * 0.01d * (1d + yang * absSuit));
+                }
+                else if (skill.Affinity == 0d && skill.Power > 15d && yang >= yin)
+                {
+                    context.AttackLow = 10d + Math.Abs(1.15d * quanz * bili * at2 * skill.Power * 8d * py * 0.01d * (1d + yang));
+                    context.AttackHigh = 10d + Math.Abs(1.15d * quanz * bili * at * skill.Power * 8d * py * 0.01d * (1d + yang));
+                }
+                else if (skill.Affinity == 0d && skill.Power > 15d && yang <= yin)
+                {
+                    context.AttackLow = 10d + Math.Abs(1.15d * quanz * bili * at2 * skill.Power * 8d * py * 0.01d * (1d + yin));
+                    context.AttackHigh = 10d + Math.Abs(1.15d * quanz * bili * at * skill.Power * 8d * py * 0.01d * (1d + yin));
+                }
+                else if (skill.Affinity == 0d && yang >= yin)
+                {
+                    context.AttackLow = 10d + Math.Abs(1.15d * quanz * bili * at2 * skill.Power * 8d * sf * 0.01d * (1d + yang));
+                    context.AttackHigh = 10d + Math.Abs(1.15d * quanz * bili * at * skill.Power * 8d * sf * 0.01d * (1d + yang));
+                }
+                else if (skill.Affinity == 0d && yang <= yin)
+                {
+                    context.AttackLow = 10d + Math.Abs(1.15d * quanz * bili * at2 * skill.Power * 8d * sf * 0.01d * (1d + yin));
+                    context.AttackHigh = 10d + Math.Abs(1.15d * quanz * bili * at * skill.Power * 8d * sf * 0.01d * (1d + yin));
+                }
+            }
+        }
     }
 
     private static void ApplyNonLethalTickDamage(
@@ -718,6 +1064,20 @@ public static class WanqianLuaCombatRules
 
     public static bool IsCompiledLuaBuff(string buffId) =>
         !string.IsNullOrWhiteSpace(buffId) && WanqianLua.WanqianLuaCombatEngine.CompiledBuffIds.Contains(buffId);
+
+    public static bool IsCompiledLuaSpecialSkill(string skillId) =>
+        !string.IsNullOrWhiteSpace(skillId) && WanqianLua.WanqianLuaCombatEngine.CompiledSpecialSkillIds.Contains(skillId);
+
+    private static BattleOutcome ResolveOpponentVictoryOutcome(BattleState state, int losingTeam)
+    {
+        var opponentTeam = state.Units
+            .Where(u => u.Team != losingTeam)
+            .Select(static u => (int?)u.Team)
+            .FirstOrDefault();
+        return opponentTeam is { } winningTeam
+            ? new BattleOutcome(BattleOutcomeKind.Winner, winningTeam)
+            : BattleOutcome.Draw;
+    }
 
     private static void ReviveWithHp(BattleState state, BattleUnit unit, int hpAmount, string speech)
     {

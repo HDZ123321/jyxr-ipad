@@ -160,13 +160,46 @@ public sealed partial class BattleEngine
     internal BattleUnit? TrySummonLuaUnit(BattleState state, string roleKey, GridPosition position, int team)
     {
         if (_characterResolver is null || string.IsNullOrWhiteSpace(roleKey)) return null;
-        if (!state.Grid.IsWalkable(position) || state.IsOccupied(position)) return null;
+        var spawnPosition = FindNearestSummonPosition(state, position);
+        if (spawnPosition is null) return null;
         var def = _characterResolver(roleKey);
         if (def is null) return null;
         var id = $"lua_summon_{++_summonSerial}_{def.Id}";
         var instance = CharacterMapper.CreateInitial(id, def, new EquipmentInstanceFactory());
-        var unit = new BattleUnit(id, instance, team, position);
+        var unit = new BattleUnit(id, instance, team, spawnPosition.Value);
         return state.TryAddUnit(unit) ? unit : null;
+    }
+
+    private static GridPosition? FindNearestSummonPosition(BattleState state, GridPosition origin)
+    {
+        if (state.Grid.IsWalkable(origin) && !state.IsOccupied(origin))
+        {
+            return origin;
+        }
+
+        var maxRadius = state.Grid.Width + state.Grid.Height;
+        for (var radius = 1; radius <= maxRadius; radius++)
+        {
+            for (var dx = -radius; dx <= radius; dx++)
+            {
+                var dyAbs = radius - Math.Abs(dx);
+                var candidate1 = new GridPosition(origin.X + dx, origin.Y + dyAbs);
+                if (state.Grid.IsWalkable(candidate1) && !state.IsOccupied(candidate1))
+                {
+                    return candidate1;
+                }
+                if (dyAbs != 0)
+                {
+                    var candidate2 = new GridPosition(origin.X + dx, origin.Y - dyAbs);
+                    if (state.Grid.IsWalkable(candidate2) && !state.IsOccupied(candidate2))
+                    {
+                        return candidate2;
+                    }
+                }
+            }
+        }
+
+        return null;
     }
 
     private sealed class SharedRandomService : IRandomService

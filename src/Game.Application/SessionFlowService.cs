@@ -85,6 +85,13 @@ public sealed class SessionFlowService
         nextState.Currency.AddSilver(NextRoundInitialSilver);
         nextState.SetPlayTimeSeconds(State.PlayTimeSeconds);
         nextState.Story.SetVariable("last_trial_count", ExpressionValue.FromNumber(lastTrialCount));
+        foreach (var (key, value) in State.Story.Variables)
+        {
+            if (key.StartsWith(WanqianCustomUiService.PackedBagVarPrefix, StringComparison.Ordinal))
+            {
+                nextState.Story.SetVariable(key, value);
+            }
+        }
 
         ReplaceState(nextState);
         _session.ProfileService.RecordRoundReached(round);

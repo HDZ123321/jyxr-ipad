@@ -65,7 +65,13 @@ public sealed class BattleTurnCandidateGenerator
 							unit,
 							skill,
 							impactedPositions);
-                        if (targets.Count == 0 || targets.All(targetUnit => !state.AreEnemies(unit, targetUnit)))
+                        var isWanqianSelfPrioritySpecial =
+                            state.RuleSettings.EnableWanqianLuaCombatHooks &&
+                            skill is SpecialSkillInstance &&
+                            WanqianLuaCombatRules.IsAiSelfCastPrioritySpecialSkill(skill.Id) &&
+                            enemyPositions.Length > 0;
+                        if (!isWanqianSelfPrioritySpecial &&
+                            (targets.Count == 0 || targets.All(targetUnit => !state.AreEnemies(unit, targetUnit))))
                         {
                             continue;
                         }
@@ -157,8 +163,18 @@ public sealed class BattleTurnCandidateGenerator
                 continue;
             }
 
+            var isWanqianAiPrioritySpecial =
+                state.RuleSettings.EnableWanqianLuaCombatHooks &&
+                skill is SpecialSkillInstance &&
+                WanqianLuaCombatRules.IsAiPrioritySpecialSkill(skill.Id);
+            var isWanqianAiPriorityCombat =
+                state.RuleSettings.EnableWanqianLuaCombatHooks &&
+                skill is not SpecialSkillInstance &&
+                WanqianLuaCombatRules.IsAiPriorityCombatSkill(skill.Id);
+
             if (skill is SpecialSkillInstance specialSkill &&
-                specialSkill.Definition.Intent != SpecialSkillIntent.Offensive)
+                specialSkill.Definition.Intent != SpecialSkillIntent.Offensive &&
+                !isWanqianAiPrioritySpecial)
             {
                 continue;
             }
@@ -169,6 +185,14 @@ public sealed class BattleTurnCandidateGenerator
             }
 
             var scorer = _skillScorers.FirstOrDefault(candidateScorer => candidateScorer.CanScore(skill));
+            if (scorer is null && isWanqianAiPrioritySpecial)
+            {
+                scorer = _skillScorers.OfType<SpecialSkillAiScorer>().FirstOrDefault();
+            }
+            else if (scorer is null && isWanqianAiPriorityCombat)
+            {
+                scorer = _skillScorers.OfType<DamageSkillAiScorer>().FirstOrDefault();
+            }
             if (scorer is null)
             {
                 continue;
@@ -177,7 +201,7 @@ public sealed class BattleTurnCandidateGenerator
             preparedSkills.Add(new PreparedSkill(
                 skill,
                 scorer,
-                BattleSkillTargeting.ResolveEffectiveCastSize(unit, skill),
+                BattleSkillTargeting.ResolveEffectiveCastSize(unit, skill, state.RuleSettings.EnableWanqianLuaCombatHooks),
                 BattleSkillTargeting.ResolveEffectiveImpactSize(unit, skill)));
         }
 

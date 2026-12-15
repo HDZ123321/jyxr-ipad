@@ -12,6 +12,8 @@ public sealed record BattleRuleSettings
 
     public int PlayerTeam { get; init; } = 1;
 
+    public int MaxRage { get; init; } = BattleUnit.MaxRage;
+
     public double RoundEnemyAttackAddRatio { get; init; }
 
     public double RoundEnemyDefenceAddRatio { get; init; }

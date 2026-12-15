@@ -26,9 +26,13 @@ public sealed class CharacterResourceLimitPolicy
     public int GetMaxHpMp()
     {
         var config = _configProvider();
+        var round = _roundProvider();
+        ArgumentOutOfRangeException.ThrowIfLessThan(round, 1);
         ArgumentOutOfRangeException.ThrowIfLessThan(config.MaxHpMp, 1);
         ArgumentOutOfRangeException.ThrowIfNegative(config.MaxHpMpPerRound);
-        return checked(config.MaxHpMp + (_roundProvider() - 1) * config.MaxHpMpPerRound);
+        ArgumentOutOfRangeException.ThrowIfNegative(config.MaxHpMpPerRoundGrowthPerRound);
+        var perRound = checked(config.MaxHpMpPerRound + round * config.MaxHpMpPerRoundGrowthPerRound);
+        return checked(config.MaxHpMp + (round - 1) * perRound);
     }
 
     public bool ClampBaseResourceStats(CharacterInstance character)

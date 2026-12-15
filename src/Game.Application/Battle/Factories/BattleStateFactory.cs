@@ -8,8 +8,8 @@ namespace Game.Application;
 
 internal sealed class BattleStateFactory
 {
-    private const int GridWidth = 11;
-    private const int GridHeight = 4;
+    private const int DefaultGridWidth = 11;
+    private const int DefaultGridHeight = 4;
     private readonly GameSession _session;
     private readonly ProceduralBattleCharacterFactory _characterFactory;
     private readonly ZhenlongqijuBattleFactory _zhenlongqijuFactory;
@@ -124,6 +124,8 @@ internal sealed class BattleStateFactory
         ArgumentNullException.ThrowIfNull(randomParticipantResolver);
         ArgumentNullException.ThrowIfNull(npcCharacterProcessor);
 
+        var grid = CreateBattleGrid();
+        var occupiedPositions = new HashSet<GridPosition>();
         var units = new List<BattleUnit>();
         var tempFactory = new EquipmentInstanceFactory();
         var slotCharacters = selectedCharacterIds
@@ -143,11 +145,13 @@ internal sealed class BattleStateFactory
                 npcCharacterProcessor(character, tempFactory);
             }
 
+            var resolvedPos = ResolveInitialUnitPosition(grid, participant.Position, occupiedPositions);
+            occupiedPositions.Add(resolvedPos);
             units.Add(CreateUnit(
                 $"participant_{index}_{character.Id}",
                 character,
                 participant.Team,
-                participant.Position,
+                resolvedPos,
                 participant.Facing));
         }
 
@@ -155,15 +159,17 @@ internal sealed class BattleStateFactory
         {
             var character = randomParticipantResolver(participant, index, tempFactory);
             npcCharacterProcessor(character, tempFactory);
+            var resolvedPos = ResolveInitialUnitPosition(grid, participant.Position, occupiedPositions);
+            occupiedPositions.Add(resolvedPos);
             units.Add(CreateUnit(
                 $"random_{index}_{character.Id}",
                 character,
                 participant.Team,
-                participant.Position,
+                resolvedPos,
                 participant.Facing));
         }
 
-        var state = new BattleState(new BattleGrid(GridWidth, GridHeight), units, ruleSettings);
+        var state = new BattleState(grid, units, ruleSettings);
         if (!state.Units.Any(unit => unit.Team == PlayerTeam))
         {
             throw new InvalidOperationException($"Battle '{battle.Id}' must contain at least one player team unit.");
@@ -227,6 +233,7 @@ internal sealed class BattleStateFactory
             Difficulty = battleDifficulty,
             Round = State.Adventure.Round,
             PlayerTeam = PlayerTeam,
+            MaxRage = Math.Max(BattleUnit.MaxRage, Config.MaxBattleRage),
             RoundEnemyAttackAddRatio = Config.RoundEnemyAttackAddRatio,
             RoundEnemyDefenceAddRatio = Config.RoundEnemyDefenceAddRatio,
             EnableRoundEnemyAttackDefenceScaling = enableRoundEnemyAttackDefenceScaling,
@@ -234,6 +241,53 @@ internal sealed class BattleStateFactory
             EnableDifficultyItemCooldownRules = true,
             EnableWanqianLuaCombatHooks = Config.EnableWanqianLuaCombatHooks,
         };
+    }
+
+    private BattleGrid CreateBattleGrid()
+    {
+        var width = Config.BattleGridWidth > 0 ? Config.BattleGridWidth : DefaultGridWidth;
+        var height = Config.BattleGridHeight > 0 ? Config.BattleGridHeight : DefaultGridHeight;
+        var blocked = Config.BattleGridBlockedCells?
+            .Where(cell => cell.X >= 0 && cell.Y >= 0 && cell.X < width && cell.Y < height);
+        return new BattleGrid(width, height, blocked);
+    }
+
+    private static GridPosition ResolveInitialUnitPosition(
+        BattleGrid grid,
+        GridPosition preferred,
+        HashSet<GridPosition> occupiedPositions)
+    {
+        var clamped = new GridPosition(
+            Math.Clamp(preferred.X, 0, grid.Width - 1),
+            Math.Clamp(preferred.Y, 0, grid.Height - 1));
+        if (grid.IsWalkable(clamped) && !occupiedPositions.Contains(clamped))
+        {
+            return clamped;
+        }
+
+        var maxRadius = grid.Width + grid.Height;
+        for (var radius = 1; radius <= maxRadius; radius++)
+        {
+            for (var dx = -radius; dx <= radius; dx++)
+            {
+                var dyAbs = radius - Math.Abs(dx);
+                var c1 = new GridPosition(clamped.X + dx, clamped.Y + dyAbs);
+                if (grid.IsWalkable(c1) && !occupiedPositions.Contains(c1))
+                {
+                    return c1;
+                }
+                if (dyAbs != 0)
+                {
+                    var c2 = new GridPosition(clamped.X + dx, clamped.Y - dyAbs);
+                    if (grid.IsWalkable(c2) && !occupiedPositions.Contains(c2))
+                    {
+                        return c2;
+                    }
+                }
+            }
+        }
+
+        return clamped;
     }
 
     private CharacterInstance? ResolvePartyCharacter(string characterId) =>

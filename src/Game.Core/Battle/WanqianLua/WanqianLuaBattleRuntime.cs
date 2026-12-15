@@ -180,7 +180,11 @@ internal sealed class WanqianLuaSystemTableProxy(BattleGrid grid) : ILuaObject
 
 internal sealed class WanqianLuaRuntimeDataProxy(BattleState state) : ILuaObject
 {
-    public double Money { get; set; }
+    public double Money
+    {
+        get => state.LuaSilverDelta;
+        set => state.LuaSilverDelta = Math.Max(0, (int)Math.Round(value));
+    }
     public double Yuanbao { get; set; }
     public bool IsAttackAnalog { get; set; }
 
@@ -341,7 +345,15 @@ internal sealed class WanqianLuaFieldProxy(WanqianLuaBattleContext ctx) : ILuaOb
                     u.ReviveWithResources(hp, mp);
                     if (!string.IsNullOrWhiteSpace(tagBuff))
                     {
-                        ctx.ApplyBuffTo(u, u, tagBuff, 1, 99);
+                        if (ctx.Engine.TryResolveBuff(tagBuff) is not null)
+                        {
+                            ctx.ApplyBuffTo(u, u, tagBuff, 1, 99);
+                        }
+                        else
+                        {
+                            u.LuaData.TempTalents.Add(tagBuff);
+                            u.InvalidateLocalBattleProjection();
+                        }
                     }
                     ctx.EmitFloatText(u, "复活", WanqianLuaColors.Green);
                     revived++;
@@ -436,10 +448,18 @@ internal sealed class WanqianLuaSpriteProxy(WanqianLuaBattleContext ctx, BattleU
                 break;
             }
             case "Sp":
-                Unit.ActionGauge = Math.Clamp(value.AsDouble(), 0d, 300d);
+            {
+                // Original BattleSprite.cs clamps Sp to 100 after action resets Sp to 0.
+                // Our engine subtracts 100 in EndActionCore, so allow up to 200 while acting to preserve +100 extra-turn skills,
+                // while clamping non-acting units to 100 matching original BattleSprite.cs:360.
+                var maxSp = string.Equals(ctx.State.CurrentAction?.ActingUnitId, Unit.Id, StringComparison.Ordinal)
+                    ? 200d
+                    : 100d;
+                Unit.ActionGauge = Math.Clamp(value.AsDouble(), 0d, maxSp);
                 break;
+            }
             case "Balls":
-                Unit.SetRage(Math.Clamp(value.AsInt(), 0, BattleUnit.MaxRage));
+                Unit.SetRage(Math.Clamp(value.AsInt(), 0, Unit.MaxRageLimit));
                 break;
             case "FuhuoCount":
                 Unit.LuaData.FuhuoCount = Math.Max(0, value.AsInt());
@@ -547,15 +567,112 @@ internal sealed class WanqianLuaSpriteProxy(WanqianLuaBattleContext ctx, BattleU
                     ctx.EmitFloatText(Unit, args[1].AsString(), WanqianLuaColors.Cyan);
                 }
                 return LuaVal.Nil;
-            case "CloneEquipment":
-            case "CloneInternalSkills":
-            case "CloneSkills":
+            case "CloneEquipment" when args.Length >= 1:
+            {
+                if (args[0].AsObject<WanqianLuaSpriteProxy>() is { } dest)
+                {
+                    CloneEquipmentTo(dest.Unit);
+                }
+                return LuaVal.Nil;
+            }
+            case "CloneInternalSkills" when args.Length >= 1:
+            {
+                if (args[0].AsObject<WanqianLuaSpriteProxy>() is { } dest)
+                {
+                    CloneInternalSkillsTo(dest.Unit);
+                }
+                return LuaVal.Nil;
+            }
+            case "CloneSkills" when args.Length >= 1:
+            {
+                if (args[0].AsObject<WanqianLuaSpriteProxy>() is { } dest)
+                {
+                    CloneExternalSkillsTo(dest.Unit);
+                }
+                return LuaVal.Nil;
+            }
             case "InitBind":
             case "SetRoleBattleValue":
+                Unit.Character.RebuildSnapshot();
+                Unit.InvalidateLocalBattleProjection();
+                Unit.ClampResourcesToLimits();
                 return LuaVal.Nil;
             default:
                 return LuaVal.Nil;
         }
+    }
+
+    private void CloneEquipmentTo(BattleUnit dest)
+    {
+        if (ReferenceEquals(dest, Unit)) return;
+        var srcChar = Unit.Character;
+        var dstChar = dest.Character;
+        dstChar.EquippedItems.Clear();
+        foreach (var (slot, eq) in srcChar.EquippedItems)
+        {
+            var cloned = new EquipmentInstance(
+                $"{eq.Id}_clone_{Guid.NewGuid():N}",
+                eq.Definition,
+                eq.ExtraAffixes);
+            dstChar.EquippedItems[slot] = cloned;
+        }
+        dstChar.RebuildSnapshot();
+        dest.InvalidateLocalBattleProjection();
+        dest.ClampResourcesToLimits();
+    }
+
+    private void CloneInternalSkillsTo(BattleUnit dest)
+    {
+        if (ReferenceEquals(dest, Unit)) return;
+        var srcChar = Unit.Character;
+        var dstChar = dest.Character;
+        dstChar.InternalSkills.Clear();
+        dstChar.EquipInternalSkill(null);
+        foreach (var srcSkill in srcChar.InternalSkills)
+        {
+            var cloned = new InternalSkillInstance(srcSkill.Definition, dstChar)
+            {
+                Level = srcSkill.Level,
+                Exp = srcSkill.Exp,
+            };
+            foreach (var form in srcSkill.GetFormSkills())
+            {
+                cloned.SetFormSkillActive(form.Id, form.IsActive);
+            }
+            dstChar.InternalSkills.Add(cloned);
+        }
+        if (!string.IsNullOrWhiteSpace(srcChar.EquippedInternalSkillId) &&
+            dstChar.InternalSkills.Any(s => string.Equals(s.Id, srcChar.EquippedInternalSkillId, StringComparison.Ordinal)))
+        {
+            dstChar.EquipInternalSkill(srcChar.EquippedInternalSkillId);
+        }
+        dstChar.RebuildSnapshot();
+        dest.InvalidateLocalBattleProjection();
+        dest.ClampResourcesToLimits();
+    }
+
+    private void CloneExternalSkillsTo(BattleUnit dest)
+    {
+        if (ReferenceEquals(dest, Unit)) return;
+        var srcChar = Unit.Character;
+        var dstChar = dest.Character;
+        dstChar.ExternalSkills.Clear();
+        foreach (var srcSkill in srcChar.ExternalSkills)
+        {
+            var cloned = new ExternalSkillInstance(srcSkill.Definition, dstChar, srcSkill.IsActive)
+            {
+                Level = srcSkill.Level,
+                Exp = srcSkill.Exp,
+            };
+            foreach (var form in srcSkill.GetFormSkills())
+            {
+                cloned.SetFormSkillActive(form.Id, form.IsActive);
+            }
+            dstChar.ExternalSkills.Add(cloned);
+        }
+        dstChar.RebuildSnapshot();
+        dest.InvalidateLocalBattleProjection();
+        dest.ClampResourcesToLimits();
     }
 
     public IEnumerable<KeyValuePair<LuaVal, LuaVal>> Pairs() => Array.Empty<KeyValuePair<LuaVal, LuaVal>>();
@@ -707,12 +824,25 @@ internal sealed class WanqianLuaRoleProxy(BattleUnit unit) : ILuaObject
                 unit.LuaData.OverrideAnimation = value.AsString();
                 break;
             case "TalentValue":
+                unit.LuaData.TempTalents.Clear();
                 foreach (var tid in value.AsString().Split('#', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
                     unit.LuaData.TempTalents.Add(tid);
                 }
                 unit.InvalidateLocalBattleProjection();
                 break;
+            case "EquippedInternalSkill":
+            {
+                var skillId = value.AsObject<WanqianLuaInternalSkillProxy>()?.SkillId;
+                if (!string.IsNullOrWhiteSpace(skillId) &&
+                    unit.Character.InternalSkills.Any(s => string.Equals(s.Id, skillId, StringComparison.Ordinal)))
+                {
+                    unit.Character.EquipInternalSkill(skillId);
+                    unit.InvalidateLocalBattleProjection();
+                    unit.ClampResourcesToLimits();
+                }
+                break;
+            }
         }
     }
 
@@ -804,20 +934,35 @@ internal sealed class WanqianLuaAttributesProxy(BattleUnit unit, bool finalStats
     }
 
     public LuaVal GetProp(string name) => GetIndex(name);
-    public void SetProp(string name, LuaVal value) { }
+    public void SetProp(string name, LuaVal value) => SetIndex(name, value);
     public LuaVal GetIndex(LuaVal key)
     {
         var k = key.AsString();
         if (!TryMapStat(k, out var stat)) return 0d;
         return finalStats ? unit.GetStat(stat) : unit.Character.GetBaseStat(stat);
     }
-    public void SetIndex(LuaVal key, LuaVal value) { }
+    public void SetIndex(LuaVal key, LuaVal value)
+    {
+        if (finalStats) return;
+        var k = key.AsString();
+        if (!TryMapStat(k, out var stat)) return;
+        var v = Math.Max(0, (int)Math.Round(value.AsDouble()));
+        unit.Character.BaseStats[stat] = v;
+        unit.Character.RebuildSnapshot();
+        unit.InvalidateLocalBattleProjection();
+        if (stat is StatType.MaxHp or StatType.MaxMp)
+        {
+            unit.ClampResourcesToLimits();
+        }
+    }
     public LuaVal CallMethod(string name, ReadOnlySpan<LuaVal> args) => LuaVal.Nil;
     public IEnumerable<KeyValuePair<LuaVal, LuaVal>> Pairs() => Array.Empty<KeyValuePair<LuaVal, LuaVal>>();
 }
 
 internal sealed class WanqianLuaInternalSkillProxy(InternalSkillInstance? internalSkill) : ILuaObject
 {
+    internal string? SkillId => internalSkill?.Definition.Id;
+
     public LuaVal GetProp(string name) => name switch
     {
         "Name" or "name" => internalSkill?.Definition.Id ?? string.Empty,

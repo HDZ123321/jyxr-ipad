@@ -47,6 +47,7 @@ public sealed class BattleState
         ProjectionResolver = new BattleEffectProjectionResolver(this);
         foreach (var unit in _units)
         {
+            unit.SetMaxRageLimit(RuleSettings.MaxRage);
             unit.BindProjectionResolver(ProjectionResolver);
         }
     }
@@ -76,6 +77,15 @@ public sealed class BattleState
     internal int LuaExtraAttackCountInCast { get; set; }
 
     internal GridPosition? LuaCurrentSkillTarget { get; set; }
+
+    public int LuaSilverDelta { get; internal set; }
+
+    public int ConsumeLuaSilverDelta()
+    {
+        var delta = LuaSilverDelta;
+        LuaSilverDelta = 0;
+        return delta;
+    }
 
     public BattleExecutionScope? CurrentExecutionScope { get; private set; }
 
@@ -113,6 +123,7 @@ public sealed class BattleState
             return false;
         }
         _units.Add(unit);
+        unit.SetMaxRageLimit(RuleSettings.MaxRage);
         unit.BindProjectionResolver(ProjectionResolver);
         return true;
     }

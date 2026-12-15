@@ -11,6 +11,13 @@ internal sealed class BattleCarryoverService(GameSession session)
         {
             playerUnit.Character.ApplyBattleCarryover(playerUnit.Hp, playerUnit.Mp, playerUnit.Rage);
         }
+
+        var luaSilverDelta = state.ConsumeLuaSilverDelta();
+        if (luaSilverDelta > 0)
+        {
+            session.State.Currency.AddSilver(luaSilverDelta);
+            session.Events.Publish(new CurrencyChangedEvent());
+        }
     }
 
     public void RestorePartyBattleResources()

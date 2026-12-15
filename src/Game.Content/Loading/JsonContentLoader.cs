@@ -40,10 +40,11 @@ public sealed partial class JsonContentLoader
 
     public InMemoryContentRepository LoadFromPackage(
         ContentPackage package,
-        IReadOnlyDictionary<string, StoryScript>? storyScripts = null)
+        IReadOnlyDictionary<string, StoryScript>? storyScripts = null,
+        Game.Core.Model.GameConfig? config = null)
     {
         var repository = BuildRepository(package, storyScripts ?? new Dictionary<string, StoryScript>(StringComparer.Ordinal));
-        ValidateRepository(repository);
+        ValidateRepository(repository, config);
         return repository;
     }
 

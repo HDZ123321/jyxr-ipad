@@ -75,7 +75,7 @@ public sealed partial class BattleEngine
                 command.Messages);
         }
 
-        var castSize = BattleSkillTargeting.ResolveEffectiveCastSize(unit, resolvedSkill);
+        var castSize = BattleSkillTargeting.ResolveEffectiveCastSize(unit, resolvedSkill, state.RuleSettings.EnableWanqianLuaCombatHooks);
         var impactSize = BattleSkillTargeting.ResolveEffectiveImpactSize(unit, resolvedSkill);
         if (!BattleSkillTargeting.CanCastAt(
             unit.Position,

@@ -131,17 +131,29 @@ public static class OrdinaryBattleLootGenerator
         }
     }
 
-    private static double ResolveExternalSkillFragmentDropChance(
+    public static double ResolveExternalSkillFragmentDropChance(
         GameConfig config,
         GameDifficulty difficulty,
-        int round) =>
-        difficulty switch
+        int round)
+    {
+        switch (difficulty)
         {
-            GameDifficulty.Hard => config.HardModeCanzhangDropRate,
-            GameDifficulty.Crazy => config.CrazyModeCanzhangDropRate +
-                                    (round - 1) * config.CrazyModeCanzhangDropRatePerRound,
-            _ => 0d,
-        };
+            case GameDifficulty.Hard:
+                return config.HardModeCanzhangDropRate;
+            case GameDifficulty.Crazy:
+            {
+                var baseRate = config.CrazyModeCanzhangBaseDropRateCutoffRound is { } cutoff
+                    ? Math.Min(config.CrazyModeCanzhangDropRate, Math.Max(0d, cutoff - round))
+                    : config.CrazyModeCanzhangDropRate;
+                return Math.Clamp(
+                    baseRate + (round - 1) * config.CrazyModeCanzhangDropRatePerRound,
+                    0d,
+                    1d);
+            }
+            default:
+                return 0d;
+        }
+    }
 
     private static IReadOnlyList<ExternalSkillDefinition> ResolveExternalSkillFragmentCandidates(
         IReadOnlyList<RewardGrant> pendingRewards,

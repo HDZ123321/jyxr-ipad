@@ -60,6 +60,11 @@ public sealed class BattlePresenter
 			for (var x = 0; x < state.Grid.Width; x++)
 			{
 				var position = new GridPosition(x, y);
+				if (state.Grid.IsBlocked(position))
+				{
+					continue;
+				}
+
 				unitsByPosition.TryGetValue(position, out var unit);
 				cells.Add(new BattleCellView(
 					position,

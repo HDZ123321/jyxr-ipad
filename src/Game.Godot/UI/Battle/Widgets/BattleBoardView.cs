@@ -35,6 +35,7 @@ public partial class BattleBoardView : Control
 	private int _cellWidth;
 	private int _cellHeight;
 	private int _cellGap;
+	private float _unitScale = 1f;
 	private GridPosition? _hoveredCell;
 	private Node2D _combatantLayer = null!;
 	private Node2D _effectLayer = null!;
@@ -73,13 +74,50 @@ public partial class BattleBoardView : Control
 		_effectLayer = GetNode<Node2D>("%EffectLayer");
 	}
 
+	public void ConfigureLayout(
+		int gridWidth,
+		int gridHeight,
+		int cellWidth,
+		int cellHeight,
+		int cellGap,
+		Vector2 boardPosition,
+		float unitScale = 1f)
+	{
+		ArgumentOutOfRangeException.ThrowIfLessThan(gridWidth, 1);
+		ArgumentOutOfRangeException.ThrowIfLessThan(gridHeight, 1);
+		ArgumentOutOfRangeException.ThrowIfLessThan(cellWidth, 1);
+		ArgumentOutOfRangeException.ThrowIfLessThan(cellHeight, 1);
+
+		_gridWidth = gridWidth;
+		_gridHeight = gridHeight;
+		_cellWidth = cellWidth;
+		_cellHeight = cellHeight;
+		_cellGap = Math.Max(0, cellGap);
+		_unitScale = Math.Clamp(unitScale, 0.35f, 1.5f);
+		Position = boardPosition;
+
+		CustomMinimumSize = new Vector2(
+			_gridWidth * _cellWidth + Math.Max(0, _gridWidth - 1) * _cellGap,
+			_gridHeight * _cellHeight + Math.Max(0, _gridHeight - 1) * _cellGap);
+
+		foreach (var (unitId, unitView) in _unitViews)
+		{
+			unitView.Scale = new Vector2(_unitScale, _unitScale);
+			if (_presentedUnitPositions.TryGetValue(unitId, out var pos))
+			{
+				unitView.Position = ResolveUnitAnchor(pos);
+			}
+		}
+	}
+
 	public void RenderGrid(
 		int gridWidth,
 		int gridHeight,
 		int cellWidth,
 		int cellHeight,
 		int cellGap,
-		IReadOnlyList<BattleBoardCellVisual> cells)
+		IReadOnlyList<BattleBoardCellVisual> cells,
+		float? unitScale = null)
 	{
 		ArgumentOutOfRangeException.ThrowIfLessThan(gridWidth, 1);
 		ArgumentOutOfRangeException.ThrowIfLessThan(gridHeight, 1);
@@ -92,6 +130,10 @@ public partial class BattleBoardView : Control
 		_cellWidth = cellWidth;
 		_cellHeight = cellHeight;
 		_cellGap = Math.Max(0, cellGap);
+		if (unitScale.HasValue)
+		{
+			_unitScale = Math.Clamp(unitScale.Value, 0.35f, 1.5f);
+		}
 
 		_cells.Clear();
 		foreach (var cell in cells)
@@ -116,6 +158,7 @@ public partial class BattleBoardView : Control
 			_presentedUnitPositions[unit.UnitId] = unit.Position;
 			var isExistingView = _unitViews.TryGetValue(unit.UnitId, out var unitView);
 			unitView ??= GetOrCreateUnitView(unit.UnitId);
+			unitView.Scale = new Vector2(_unitScale, _unitScale);
 			unitView.Configure(unit);
 
 			var targetPosition = ResolveUnitAnchor(unit.Position);
@@ -286,6 +329,7 @@ public partial class BattleBoardView : Control
 		}
 
 		effectView.Position = position;
+		effectView.Scale = new Vector2(_unitScale, _unitScale);
 		_effectLayer.AddChild(effectView);
 		return effectView.PlayAsync(skillAnimation);
 	}
@@ -358,7 +402,7 @@ public partial class BattleBoardView : Control
 
 				if (_showBaseBoard)
 				{
-					DrawRect(rect, BorderColor, false, 2f);
+					DrawRect(rect, BorderColor, false, _cellWidth < 100 ? 1.5f : 2f);
 					DrawCellText(font, rect, cell.Label);
 				}
 			}
@@ -522,7 +566,7 @@ public partial class BattleBoardView : Control
 				var item = queue.Dequeue();
 				if (_unitViews.TryGetValue(unitId, out var unitView))
 				{
-					PlayFloatTextAt(unitView.Position + new Vector2(0f, -FloatTextHeadOffsetY), item.Text, item.Style);
+					PlayFloatTextAt(unitView.Position + new Vector2(0f, -FloatTextHeadOffsetY * _unitScale), item.Text, item.Style);
 				}
 
 				await ToSignal(GetTree().CreateTimer(FloatTextQueueSpacingSeconds), SceneTreeTimer.SignalName.Timeout);
@@ -595,7 +639,8 @@ public sealed record BattleBoardUnitVisual(
 	int Rage,
 	int ActionGauge,
 	Texture2D? PortraitTexture,
-	IReadOnlyList<BattleBoardBuffVisual> Buffs);
+	IReadOnlyList<BattleBoardBuffVisual> Buffs,
+	int MaxRage = BattleUnit.MaxRage);
 
 public sealed record BattleBoardBuffVisual(
 	string Name,

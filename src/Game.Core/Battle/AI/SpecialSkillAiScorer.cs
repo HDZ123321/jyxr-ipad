@@ -19,6 +19,22 @@ public sealed class SpecialSkillAiScorer : IBattleSkillAiScorer
 
         var skill = context.Skill as SpecialSkillInstance
             ?? throw new InvalidOperationException("Special skill scorer requires a special skill.");
+        if (context.State.RuleSettings.EnableWanqianLuaCombatHooks &&
+            WanqianLuaCombatRules.IsAiPrioritySpecialSkill(skill.Id))
+        {
+            var priorityEnemyHits = context.Targets.Count(target => context.State.AreEnemies(context.Source, target));
+            if (priorityEnemyHits > 0 || WanqianLuaCombatRules.IsAiSelfCastPrioritySpecialSkill(skill.Id))
+            {
+                var hitCount = Math.Max(1, priorityEnemyHits);
+                return new BattleSkillAiEvaluation(
+                    EnemyDamage: WanqianLuaCombatRules.AiPriorityDamageValue + hitCount * 1000,
+                    AllyDamage: 0,
+                    EnemyKills: 0,
+                    AllyKills: 0,
+                    EnemyHitCount: hitCount);
+            }
+        }
+
         var enemyDamage = 0;
         var allyDamage = 0;
         var enemyKills = 0;

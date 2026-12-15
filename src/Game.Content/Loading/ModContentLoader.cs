@@ -48,7 +48,7 @@ internal static class ModContentLoader
         var config = DeserializeRequired<GameConfig>(catalog.GameConfig, "gameConfig");
         ValidateConfig(config);
         var package = BuildPackage(catalog);
-        var repository = new JsonContentLoader().LoadFromPackage(package, stories.BuildScripts());
+        var repository = new JsonContentLoader().LoadFromPackage(package, stories.BuildScripts(), config);
         JsonContentLoader.Ensure(repository.TryGetStorySegment(config.InitialStorySegmentId, out _),
             $"Game config initialStorySegmentId '{config.InitialStorySegmentId}' references a missing story segment.");
         JsonContentLoader.ValidateGameConfigMediaReferences(config, repository);

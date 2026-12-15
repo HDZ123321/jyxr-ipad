@@ -23,7 +23,8 @@ public sealed class BattleUnit
         BattleFacing facing = BattleFacing.Right,
         int? hp = null,
         int? mp = null,
-        int rage = 0)
+        int rage = 0,
+        int? maxRage = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentNullException.ThrowIfNull(character);
@@ -35,12 +36,13 @@ public sealed class BattleUnit
         Position = position;
         Facing = facing;
         AiType = character.AiType;
+        MaxRageLimit = Math.Max(MaxRage, maxRage ?? MaxRage);
 
         var initialMaxHp = MaxHp;
         var initialMaxMp = MaxMp;
         Hp = Math.Clamp(hp ?? initialMaxHp, 0, initialMaxHp);
         Mp = Math.Clamp(mp ?? initialMaxMp, 0, initialMaxMp);
-        Rage = Math.Clamp(rage, 0, MaxRage);
+        Rage = Math.Clamp(rage, 0, MaxRageLimit);
     }
 
     public string Id { get; }
@@ -57,6 +59,17 @@ public sealed class BattleUnit
 
     internal WanqianLua.WanqianUnitLuaData LuaData { get; } = new();
 
+    public string? OverrideAnimation => LuaData.OverrideAnimation;
+
+    public bool HasLuaTempTalent(string talentId) =>
+        !string.IsNullOrWhiteSpace(talentId) && LuaData.TempTalents.Contains(talentId);
+
+    internal double GetLuaVariable(int index) =>
+        LuaData.Variables.TryGetValue(index, out var value) ? value : 0d;
+
+    internal void SetLuaVariable(int index, double value) =>
+        LuaData.Variables[index] = value;
+
     public int MaxHp => ResolveMaxHp();
 
     public int Hp { get; private set; }
@@ -66,6 +79,8 @@ public sealed class BattleUnit
     public int Mp { get; private set; }
 
     public int Rage { get; private set; }
+
+    public int MaxRageLimit { get; private set; } = MaxRage;
 
     public double ActionSpeed => GetActionSpeed();
 
@@ -177,16 +192,22 @@ public sealed class BattleUnit
         return before - Mp;
     }
 
+    internal void SetMaxRageLimit(int maxRage)
+    {
+        MaxRageLimit = Math.Max(MaxRage, maxRage);
+        Rage = Math.Clamp(Rage, 0, MaxRageLimit);
+    }
+
     public void AddRage(int amount)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(amount);
-        Rage = Math.Min(MaxRage, Rage + amount);
+        Rage = Math.Min(MaxRageLimit, Rage + amount);
     }
 
     public void SetRage(int value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);
-        Rage = Math.Clamp(value, 0, MaxRage);
+        Rage = Math.Clamp(value, 0, MaxRageLimit);
     }
 
     public void SetActionGauge(double value)

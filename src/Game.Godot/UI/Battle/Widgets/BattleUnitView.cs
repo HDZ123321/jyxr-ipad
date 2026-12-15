@@ -73,9 +73,9 @@ public partial class BattleUnitView : Node2D
 		UpdateBar(_hpBar, unit.Hp, unit.MaxHp, unit.IsPlayerUnit ? PlayerBarColor : EnemyBarColor);
 		UpdateBar(_mpBar, unit.Mp, unit.MaxMp, ManaBarColor);
 		UpdateBar(_gaugeBar, unit.ActionGauge, 100, GaugeBarColor);
-		UpdateRagePips(unit.Rage);
+		UpdateRagePips(unit.Rage, unit.MaxRage);
 		UpdateBuffList(unit.Buffs);
-		_tooltipHitArea.TooltipText = $"生命 {unit.Hp}/{unit.MaxHp}\n内力 {unit.Mp}/{unit.MaxMp}\n怒气 {unit.Rage}/{BattleUnit.MaxRage}";
+		_tooltipHitArea.TooltipText = $"生命 {unit.Hp}/{unit.MaxHp}\n内力 {unit.Mp}/{unit.MaxMp}\n怒气 {unit.Rage}/{unit.MaxRage}";
 		_activeArrow.Visible = unit.IsActing;
 		Visible = unit.IsAlive;
 		Modulate = Colors.White;
@@ -174,17 +174,24 @@ public partial class BattleUnitView : Node2D
 		bar.Modulate = color;
 	}
 
-	private void UpdateRagePips(int rage)
+	private void UpdateRagePips(int rage, int maxRage)
 	{
-		var currentRage = Math.Clamp(rage, 0, BattleUnit.MaxRage);
-		for (var index = 0; index < _ragePips.GetChildCount(); index++)
+		var effectiveMaxRage = Math.Max(1, maxRage);
+		var clampedRage = Math.Clamp(rage, 0, effectiveMaxRage);
+		var pipCount = _ragePips.GetChildCount();
+		var litPips = effectiveMaxRage <= pipCount
+			? clampedRage
+			: clampedRage <= 0
+				? 0
+				: Math.Clamp((int)Math.Ceiling(clampedRage * (double)pipCount / effectiveMaxRage), 1, pipCount);
+		for (var index = 0; index < pipCount; index++)
 		{
 			if (_ragePips.GetChild(index) is not ColorRect pip)
 			{
 				continue;
 			}
 
-			pip.Visible = index < currentRage;
+			pip.Visible = index < litPips;
 			pip.Color = RagePipColor;
 		}
 	}

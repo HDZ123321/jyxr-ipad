@@ -1011,7 +1011,7 @@
   {
     "id": "陨灭",
     "name": "陨灭",
-    "isDebuff": true,
+    "isDebuff": false,
     "description": "受到毁灭内劲侵蚀，防御大减。",
     "affixes": [
       {
@@ -1750,7 +1750,7 @@
     "id": "灵术",
     "name": "灵术",
     "description": "灵术封印：受影响期间无法触发免死与复活",
-    "isDebuff": true
+    "isDebuff": false
   },
   {
     "id": "灵魂锁链",
@@ -1768,7 +1768,7 @@
     "id": "炸药桶",
     "name": "炸药桶",
     "description": "万千群侠负面状态：炸药桶",
-    "isDebuff": true
+    "isDebuff": false
   },
   {
     "id": "烈火真气",
@@ -2031,7 +2031,7 @@
     "id": "青城飞剑",
     "name": "青城飞剑",
     "description": "万千群侠负面状态：青城飞剑",
-    "isDebuff": true
+    "isDebuff": false
   },
   {
     "id": "青字九变",
