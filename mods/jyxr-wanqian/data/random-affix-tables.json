@@ -162,17 +162,6 @@
         ]
       },
       {
-        "kind": "form_skill_bonus",
-        "weight": 30,
-        "candidateWhen": "skill_hard >= item_level - 1 && skill_hard <= item_level + 4",
-        "ranges": [
-          {
-            "min": "floor(10 * (round + 3) / (skill_hard / 2 + 1))",
-            "max": "floor(25 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"
-          }
-        ]
-      },
-      {
         "kind": "lifesteal",
         "weight": 15,
         "ranges": [
@@ -196,15 +185,15 @@
   },
   {
     "id": "level-8-10",
-    "when": "item_level >= 8 && item_level <= 10",
+    "when": "item_level >= 8",
     "options": [
       {
         "kind": "random_attribute",
         "weight": 3,
         "ranges": [
           {
-            "min": "floor(item_level * (round + 3) / 4) + item_level",
-            "max": "floor(item_level * (round + 3) / 3) + item_level * 2"
+            "min": "floor((item_level > 10 ? 10 : item_level) * (round + 3) / 4) + (item_level > 10 ? 10 : item_level)",
+            "max": "floor((item_level > 10 ? 10 : item_level) * (round + 3) / 3) + (item_level > 10 ? 10 : item_level) * 2"
           }
         ]
       },
@@ -271,7 +260,7 @@
       {
         "kind": "legend_skill_bonus",
         "weight": 90,
-        "candidateWhen": "skill_hard >= item_level - 2 && skill_hard <= item_level + 4",
+        "candidateWhen": "skill_hard >= (item_level > 10 ? 10 : item_level) - 2 && skill_hard <= (item_level > 10 ? 10 : item_level) + 4",
         "ranges": [
           {
             "min": "floor(15 * (round + 3) / (skill_hard / 2 + 1))",
@@ -286,7 +275,7 @@
       {
         "kind": "external_skill_bonus",
         "weight": 90,
-        "candidateWhen": "skill_hard >= item_level - 2 && skill_hard <= item_level + 4",
+        "candidateWhen": "skill_hard >= (item_level > 10 ? 10 : item_level) - 2 && skill_hard <= (item_level > 10 ? 10 : item_level) + 4",
         "ranges": [
           {
             "min": "floor(3 * (round + 3) / (skill_hard / 2 + 1))",
@@ -297,22 +286,11 @@
       {
         "kind": "internal_skill_bonus",
         "weight": 90,
-        "candidateWhen": "skill_hard >= item_level - 2 && skill_hard <= item_level + 4",
+        "candidateWhen": "skill_hard >= (item_level > 10 ? 10 : item_level) - 2 && skill_hard <= (item_level > 10 ? 10 : item_level) + 4",
         "ranges": [
           {
             "min": "floor(2 * (round + 3) / (skill_hard / 2 + 1))",
             "max": "floor(10 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 10 : 0)"
-          }
-        ]
-      },
-      {
-        "kind": "form_skill_bonus",
-        "weight": 40,
-        "candidateWhen": "skill_hard >= item_level - 2 && skill_hard <= item_level + 4",
-        "ranges": [
-          {
-            "min": "floor(10 * (round + 3) / (skill_hard / 2 + 1))",
-            "max": "floor(25 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"
           }
         ]
       },
@@ -322,7 +300,7 @@
         "ranges": [
           {
             "min": "1",
-            "max": "item_level",
+            "max": "(item_level > 10 ? 10 : item_level)",
             "mode": "decimal",
             "decimalPlaces": 2
           }

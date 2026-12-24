@@ -13,7 +13,7 @@ public partial class MapScreen
 	private void InitializeLargeMapNodes()
 	{
 		_largeMapView = GetNode<LargeMapView>("%LargeMapView");
-		_largeMapView.LocationPressed += _locationTooltipLayer.Request;
+		_largeMapView.LocationPressed += OnMapLocationRequested;
 		_largeMapView.GestureStarted += _locationTooltipLayer.Dismiss;
 	}
 

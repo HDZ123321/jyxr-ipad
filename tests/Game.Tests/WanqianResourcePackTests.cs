@@ -1890,6 +1890,66 @@ public sealed class WanqianResourcePackTests
         Assert.True(sw.ElapsedMilliseconds < 2000, $"21x9 AI decision took too long: {sw.ElapsedMilliseconds}ms");
     }
 
+    [Fact]
+    public async Task WanqianGameMod_EquipmentRefinementAndBranchMapReturnBehaveCorrectly()
+    {
+        var loaded = LoadWanqianMod(out _);
+
+        Assert.True(loaded.Repository.TryGetItem("花猛男甲", out var itemDef));
+        var huaArmor = Assert.IsType<Game.Core.Definitions.EquipmentDefinition>(itemDef);
+        Assert.Equal(7, huaArmor.Level);
+
+        IReadOnlyList<IReadOnlyList<Game.Core.Affix.AffixDefinition>> excluded =
+        [
+            [new Game.Core.Affix.SkillBonusModifierAffix("鬼谷吐纳术", Game.Core.Affix.ModifierValue.Add(0.11))],
+            [new Game.Core.Affix.StatModifierAffix(Game.Core.Model.StatType.Lifesteal, Game.Core.Affix.ModifierValue.Add(0.04))],
+            [new Game.Core.Affix.SkillBonusModifierAffix("降龙十八掌", Game.Core.Affix.ModifierValue.Add(0.16))],
+            [new Game.Core.Affix.WeaponBonusModifierAffix(Game.Core.Model.WeaponType.Quanzhang, Game.Core.Affix.ModifierValue.Add(0.09))],
+        ];
+        var rng = new SeededRandom(20261224);
+        for (var i = 0; i < 200; i++)
+        {
+            var roll = EquipmentRandomAffixGenerator.TryGenerateSingleRoll(
+                huaArmor, loaded.Repository, round: 1, rng, excluded);
+            Assert.NotNull(roll);
+            Assert.NotEqual(Game.Core.Definitions.EquipmentRandomAffixKind.FormSkillBonus, roll.Kind);
+        }
+
+        // Verify every distinct Wanqian equipment level (including level 99) rolls cleanly across rounds.
+        var sampleByLevel = loaded.Repository.Items.Values
+            .OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .GroupBy(static e => e.Level)
+            .Select(static g => g.First())
+            .ToArray();
+        Assert.Contains(sampleByLevel, static e => e.Level == 99);
+
+        foreach (var equip in sampleByLevel)
+        {
+            foreach (var round in new[] { 1, 5 })
+            {
+                for (var i = 0; i < 30; i++)
+                {
+                    var roll = EquipmentRandomAffixGenerator.GenerateSingleRoll(equip, loaded.Repository, round, rng);
+                    Assert.NotEmpty(roll.Affixes);
+                    if (equip.Level == 99 && roll.Kind == Game.Core.Definitions.EquipmentRandomAffixKind.CritChance)
+                    {
+                        var crit = Assert.IsType<Game.Core.Affix.StatModifierAffix>(Assert.Single(roll.Affixes));
+                        Assert.InRange(crit.Value.Delta, 0.01d, 0.10d);
+                    }
+                }
+            }
+        }
+
+        // Verify story branch map(...) no longer falls through to trailing dialogue in 挑战杨青月2.
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host);
+        host.Session = session;
+        host.EnqueueChoices(1); // "我还有事。"
+        await session.StoryService.ExecuteAsync("挑战杨青月2");
+        Assert.Equal("相知山庄", host.LastMapId);
+        Assert.DoesNotContain(host.Dialogues, static text => text.Contains("恩？你是谁", StringComparison.Ordinal));
+    }
+
     private static int CountInv(GameSession session, string itemId) =>
         session.State.Inventory.Entries
             .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))

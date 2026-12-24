@@ -210,6 +210,51 @@ public sealed class WorldTriggerServiceTests
         Assert.Equal(3, host.Calls);
     }
 
+    [Fact]
+    public async Task OnceStoryTriggerIsSkippedWhenTargetStoryAlreadyCompleted_WhileInfiniteStillRuns()
+    {
+        var executedStories = new List<string>();
+        var host = new StoryTriggerHost(executedStories);
+        var parser = new ExpressionParser();
+        var session = new GameSession(new GameState(), TestContentFactory.CreateRepository(worldTriggers:
+        [
+            new WorldTriggerDefinition
+            {
+                Id = "huashan_graduation",
+                Action = parser.ParseCall("story('门派华山_华山出师')"),
+                RepeatMode = RepeatMode.Once,
+            },
+            new WorldTriggerDefinition
+            {
+                Id = "repeatable_story",
+                Action = parser.ParseCall("story('重复事件')"),
+                RepeatMode = RepeatMode.Infinite,
+            },
+        ]), host);
+
+        session.State.Story.MarkCompleted("门派华山_华山出师");
+        session.State.Story.MarkCompleted("重复事件");
+
+        session.WorldTriggerService.RequestCheck();
+        Assert.True(await session.WorldTriggerService.ExecutePendingAsync());
+        Assert.False(await session.WorldTriggerService.ExecutePendingAsync());
+        Assert.Equal(["重复事件"], executedStories);
+    }
+
+    private sealed class StoryTriggerHost(List<string> executedStories) : IRuntimeHost
+    {
+        [StoryCommand("story")]
+        private ValueTask ExecuteStoryAsync(string storyId)
+        {
+            executedStories.Add(storyId);
+            return ValueTask.CompletedTask;
+        }
+
+        public ValueTask DialogueAsync(DialogueContext dialogue, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public ValueTask<int> ChooseOptionAsync(ChoiceContext choice, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public ValueTask<BattleOutcome> ResolveBattleAsync(BattleContext battle, CancellationToken cancellationToken) => throw new NotSupportedException();
+    }
+
     private static GameSession CreateSession(TriggerHost host, RepeatMode repeatMode = RepeatMode.Once) =>
         new(new GameState(), TestContentFactory.CreateRepository(worldTriggers:
         [

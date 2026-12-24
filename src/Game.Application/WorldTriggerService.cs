@@ -2,6 +2,7 @@ using Game.Core;
 using Game.Core.Definitions;
 using Game.Core.Model;
 using Game.Core.Story;
+using Game.Expressions;
 
 namespace Game.Application;
 
@@ -82,6 +83,36 @@ public sealed class WorldTriggerService
 
     public void Unblock() => State.WorldTriggers.Unblock();
 
-    private bool IsCompleted(WorldTriggerDefinition trigger) =>
-        trigger.RepeatMode == RepeatMode.Once && State.WorldTriggers.IsCompleted(trigger.Id);
+    private bool IsCompleted(WorldTriggerDefinition trigger)
+    {
+        if (trigger.RepeatMode != RepeatMode.Once)
+        {
+            return false;
+        }
+
+        if (State.WorldTriggers.IsCompleted(trigger.Id))
+        {
+            return true;
+        }
+
+        return TryGetTargetStoryId(trigger.Action, out var storyId) && State.Story.IsStoryCompleted(storyId);
+    }
+
+    private static bool TryGetTargetStoryId(ParsedCall action, out string storyId)
+    {
+        if (string.Equals(action.Root.Name, "story", StringComparison.Ordinal) &&
+            action.Root.Arguments.Count == 1 &&
+            action.Root.Arguments[0] is LiteralExpressionSyntax
+            {
+                Value.Kind: ExpressionValueKind.String,
+                Value.Text: { Length: > 0 } target,
+            })
+        {
+            storyId = target;
+            return true;
+        }
+
+        storyId = string.Empty;
+        return false;
+    }
 }

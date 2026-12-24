@@ -8,8 +8,11 @@ namespace Game.Godot.Map;
 
 public partial class MapScreen : Control
 {
+	private const ulong StoryExitInputGuardMsec = 250;
+
 	private MapEnterResult? _pendingInitialResult;
 	private bool _isHandlingInteraction;
+	private ulong _storyExitInputGuardUntilMsec;
 
 	[Export]
 	public PackedScene MapEntityBoxScene { get; set; } = null!;
@@ -75,7 +78,13 @@ public partial class MapScreen : Control
 
 	public void SetStoryPresentationActive(bool active)
 	{
+		var wasActive = _isStoryPresentationActive;
 		_isStoryPresentationActive = active;
+		if (wasActive && !active)
+		{
+			_storyExitInputGuardUntilMsec = Time.GetTicksMsec() + StoryExitInputGuardMsec;
+		}
+
 		ApplyStoryPresentationVisibility();
 	}
 
@@ -135,13 +144,28 @@ public partial class MapScreen : Control
 		}
 
 		button.Setup(location);
-		button.LocationPressed += _locationTooltipLayer.Request;
+		button.LocationPressed += OnMapLocationRequested;
 		return button;
+	}
+
+	private bool IsStoryExitInputGuarded() =>
+		_isStoryPresentationActive || Time.GetTicksMsec() < _storyExitInputGuardUntilMsec;
+
+	private void OnMapLocationRequested(
+		(string MapId, MapLocationDefinition Location, MapEventDefinition? Event) location,
+		Rect2 anchor)
+	{
+		if (_isHandlingInteraction || IsStoryExitInputGuarded())
+		{
+			return;
+		}
+
+		_locationTooltipLayer.Request(location, anchor);
 	}
 
 	private async void OnLocationPressed((string MapId, MapLocationDefinition Location, MapEventDefinition? Event) location)
 	{
-		if (_isHandlingInteraction)
+		if (_isHandlingInteraction || IsStoryExitInputGuarded())
 		{
 			return;
 		}

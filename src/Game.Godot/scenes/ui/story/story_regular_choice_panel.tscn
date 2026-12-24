@@ -51,9 +51,9 @@ scale = Vector2(0.32, 0.32)
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 392.0
-offset_top = 126.0
+offset_top = 112.0
 offset_right = 1707.0
-offset_bottom = 305.0
+offset_bottom = 242.0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.8745098, 0.79607844, 0.654902, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -67,9 +67,9 @@ scroll_active = false
 [node name="ChoiceScroll" type="ScrollContainer" parent="ContentRoot" unique_id=1874956128]
 layout_mode = 0
 offset_left = 316.0
-offset_top = 302.0
+offset_top = 248.0
 offset_right = 1645.0
-offset_bottom = 866.0
+offset_bottom = 912.0
 horizontal_scroll_mode = 0
 
 [node name="ChoiceContainer" type="VBoxContainer" parent="ContentRoot/ChoiceScroll" unique_id=1435653922]

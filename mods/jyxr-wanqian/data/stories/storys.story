@@ -5748,6 +5748,7 @@ change_item('北冥神功精义', 1)
 maxlevel('北冥神功', 1)
 if not in_team('女主')
   map('大地图')
+  return
 if story_completed('original_长安.家中') and in_team('女主')
   jump original_女主.天龙八部.天龙寺段誉木婉清
 
@@ -5832,6 +5833,7 @@ unlock_achievement('六脉传人')
 journal('天龙寺胜鸠摩智，段誉和木婉清被成全。')
 if not in_team('女主')
   map('大地图')
+  return
 if story_completed('original_长安.家中') and in_team('女主')
   jump original_女主.天龙八部.天龙寺六脉神剑
 
@@ -5863,6 +5865,7 @@ unlock_achievement('六脉传人')
 journal('天龙寺胜鸠摩智，段誉和木婉清被成全。')
 if not in_team('女主')
   map('大地图')
+  return
 if story_completed('original_长安.家中') and in_team('女主')
   jump original_女主.天龙八部.天龙寺六脉神剑
 
@@ -6152,6 +6155,7 @@ maxlevel('大金刚掌', 3)
 主角：嗯，好。
 if not in_team('阿朱')
   map('大地图')
+  return
 jump tlbb.dy_少林寺.阿朱
 
 # tlbb.dy_少林寺3负
@@ -6161,6 +6165,7 @@ music('音乐.紧张感')
 主角：嗯，好。
 if not in_team('阿朱')
   map('大地图')
+  return
 jump tlbb.dy_少林寺.阿朱
 
 # tlbb.dy_少林寺.阿朱
@@ -7063,6 +7068,7 @@ maxlevel('六脉神剑', 1)
 unlock_achievement('六脉神剑')
 if not in_team('女主')
   map('大地图')
+  return
 if story_completed('original_长安.家中') and in_team('女主')
   jump original_女主.天龙八部.秦红棉居
 
@@ -21307,6 +21313,7 @@ advance_days(1)
   jump 挑战杨青月1打
 - 我还有事。
   map('相知山庄')
+  return
 杨青月：恩？你是谁？哦，来来来。
 
 # 挑战杨青月3

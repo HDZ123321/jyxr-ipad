@@ -216,6 +216,59 @@ public sealed class EquipmentRandomAffixGeneratorTests
             equipment, repository, 1, new MaxRandomService(), [.. excluded, roll.Affixes]));
     }
 
+    [Fact]
+    public void ResolveOptions_SkipsOptionsWithEmptySkillCandidatePool()
+    {
+        var equipment = TestContentFactory.CreateEquipment("armor", level: 7);
+        var formSkill = new Game.Core.Definitions.Skills.FormSkillDefinition(
+            Id: "unreachable_form",
+            Name: "绝技",
+            Description: "",
+            Icon: null,
+            UnlockLevel: 1,
+            Cooldown: 0,
+            Cost: new Game.Core.Definitions.Skills.SkillCostDefinition(10, 0),
+            Targeting: null,
+            PowerExtra: 1d,
+            Animation: "",
+            Audio: "",
+            Buffs: [],
+            Hard: 99d);
+        var externalWithHard99Form = TestContentFactory.CreateExternalSkill("ext", hard: 5) with
+        {
+            FormSkills = [formSkill],
+        };
+        var emptyFormOption = Option(EquipmentRandomAffixKind.FormSkillBonus, Range("10", "20")) with
+        {
+            Weight = 99,
+            CandidateWhen = Expr("skill_hard >= item_level - 1 && skill_hard <= item_level + 4"),
+        };
+        var fallbackOption = Option(EquipmentRandomAffixKind.Lifesteal, Range("1", "5")) with
+        {
+            Weight = 1,
+        };
+        var repository = TestContentFactory.CreateRepository(
+            externalSkills: [externalWithHard99Form],
+            equipmentRandomAffixTables: [Table("level-6-7", "item_level >= 6 && item_level <= 7", emptyFormOption, fallbackOption)]);
+
+        var singleRoll = EquipmentRandomAffixGenerator.GenerateSingleRoll(equipment, repository, round: 1, new TicketRandomService(0));
+        Assert.Equal(EquipmentRandomAffixKind.Lifesteal, singleRoll.Kind);
+
+        var tryRoll = EquipmentRandomAffixGenerator.TryGenerateSingleRoll(equipment, repository, round: 1, new TicketRandomService(0), []);
+        Assert.NotNull(tryRoll);
+        Assert.Equal(EquipmentRandomAffixKind.Lifesteal, tryRoll.Kind);
+
+        var rolls = EquipmentRandomAffixGenerator.GenerateRolls(equipment, repository, round: 1, rollCount: 2, new TicketRandomService(0));
+        Assert.Single(rolls);
+        Assert.Equal(EquipmentRandomAffixKind.Lifesteal, rolls[0].Kind);
+
+        var onlyEmptyRepo = TestContentFactory.CreateRepository(
+            externalSkills: [externalWithHard99Form],
+            equipmentRandomAffixTables: [Table("only-empty", "true", emptyFormOption)]);
+        Assert.Empty(EquipmentRandomAffixGenerator.GenerateRolls(equipment, onlyEmptyRepo, round: 1, rollCount: 2, new TicketRandomService(0)));
+        Assert.Null(EquipmentRandomAffixGenerator.TryGenerateSingleRoll(equipment, onlyEmptyRepo, round: 1, new TicketRandomService(0), []));
+    }
+
     private static EquipmentRandomAffixTableDefinition Table(
         string id,
         string when,

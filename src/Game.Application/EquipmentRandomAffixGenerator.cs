@@ -141,7 +141,30 @@ public static class EquipmentRandomAffixGenerator
         contentRepository.GetEquipmentRandomAffixTables()
             .Where(table => EvaluateBoolean(table.When, equipment.Level, round, skillHard: null, $"table '{table.Id}' when"))
             .SelectMany(static table => table.Options)
+            .Where(option => HasCandidates(option, equipment.Level, round, contentRepository))
             .ToArray();
+
+    private static bool HasCandidates(
+        EquipmentRandomAffixOptionDefinition option,
+        int itemLevel,
+        int round,
+        IContentRepository contentRepository) =>
+        option.Kind switch
+        {
+            EquipmentRandomAffixKind.Talent or EquipmentRandomAffixKind.Speed => option.Pool.Count > 0,
+            EquipmentRandomAffixKind.ExternalSkillBonus => contentRepository.GetExternalSkills()
+                .Any(skill => IsCandidate(option, itemLevel, round, skill.Hard)),
+            EquipmentRandomAffixKind.InternalSkillBonus => contentRepository.GetInternalSkills()
+                .Any(skill => IsCandidate(option, itemLevel, round, skill.Hard)),
+            EquipmentRandomAffixKind.FormSkillBonus => contentRepository.GetExternalSkills()
+                .SelectMany(static skill => skill.FormSkills)
+                .Concat(contentRepository.GetInternalSkills().SelectMany(static skill => skill.FormSkills))
+                .Any(skill => IsCandidate(option, itemLevel, round, skill.Hard)),
+            EquipmentRandomAffixKind.LegendSkillBonus => contentRepository.GetLegendSkills()
+                .Select(skill => ResolveLegendSkillHard(skill, contentRepository))
+                .Any(hard => hard is not null && IsCandidate(option, itemLevel, round, hard.Value)),
+            _ => true,
+        };
 
     private static GeneratedEquipmentAffixRoll? GenerateUniqueRoll(
         IReadOnlyList<EquipmentRandomAffixOptionDefinition> options,
