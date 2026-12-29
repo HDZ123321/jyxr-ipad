@@ -167,6 +167,12 @@ public sealed class EquipmentRefinementService
         if (selection.Entry is EquipmentInstanceInventoryEntry equipmentEntry)
         {
             equipmentEntry.Equipment.ReplaceExtraAffixes(affixes);
+            if (!equipmentEntry.Equipment.HasInstanceLevelDifferences)
+            {
+                selection.State.Inventory.RemoveEquipmentInstance(equipmentEntry.Equipment.Id);
+                return selection.State.Inventory.AddItem(selection.Entry.Definition, 1);
+            }
+
             return equipmentEntry;
         }
 

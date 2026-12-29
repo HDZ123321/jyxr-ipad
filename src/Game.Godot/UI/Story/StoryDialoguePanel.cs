@@ -18,6 +18,9 @@ public partial class StoryDialoguePanel : Control
 	private readonly List<DialoguePage> _pages = [];
 	private int _pageIndex;
 	private Button _skipButton = null!;
+	private Button? _historyButton;
+	private Control? _historyOverlay;
+	private RichTextLabel? _historyContentLabel;
 	private bool _isTyping;
 	private bool _isSkipping;
 	private bool _isPointerHeld;
@@ -26,6 +29,8 @@ public partial class StoryDialoguePanel : Control
 	private double _typewriterProgress;
 	private int _typewriterTargetCharacters;
 	private sealed record DialoguePage(float Offset, int Start, int End);
+
+	internal Func<IReadOnlyList<StoryHistoryEntry>>? HistoryProvider { get; set; }
 
 	public int PresentationVersion { get; private set; }
 
@@ -38,6 +43,7 @@ public partial class StoryDialoguePanel : Control
 		_skipButton = GetNode<Button>("%SkipButton");
 
 		_skipButton.Pressed += RequestSkip;
+		CreateHistoryControls();
 		SetProcess(false);
 		Apply();
 	}
@@ -93,6 +99,24 @@ public partial class StoryDialoguePanel : Control
 	{
 		if (!Visible || _completionSource is null || _completionSource.Task.IsCompleted)
 		{
+			return;
+		}
+
+		if (IsHistoryOverlayVisible)
+		{
+			if (@event.IsActionPressed("ui_cancel") ||
+				(@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.L }))
+			{
+				HideHistoryOverlay();
+				AcceptEvent();
+			}
+			return;
+		}
+
+		if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.L })
+		{
+			ShowHistoryOverlay();
+			AcceptEvent();
 			return;
 		}
 
@@ -260,6 +284,18 @@ public partial class StoryDialoguePanel : Control
 
 	private void OnAdvanceGuiInput(InputEvent @event)
 	{
+		if (IsHistoryOverlayVisible)
+		{
+			return;
+		}
+
+		if (@event is InputEventMouseButton { ButtonIndex: MouseButton.WheelUp, Pressed: true })
+		{
+			ShowHistoryOverlay();
+			AcceptEvent();
+			return;
+		}
+
 		// Note: Godot's emulate_mouse_from_touch=true synthesizes InputEventMouseButton(Left) for touch taps;
 		// handling both ScreenTouch and MouseButton would double-fire Advance() on iPad/Android and skip lines.
 		if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Left } mouseBtn)
@@ -317,7 +353,7 @@ public partial class StoryDialoguePanel : Control
 
 	private void Advance()
 	{
-		if (!Visible || _completionSource is null || _completionSource.Task.IsCompleted)
+		if (!Visible || IsHistoryOverlayVisible || _completionSource is null || _completionSource.Task.IsCompleted)
 		{
 			return;
 		}
@@ -339,6 +375,11 @@ public partial class StoryDialoguePanel : Control
 
 	private void RequestSkip()
 	{
+		if (IsHistoryOverlayVisible)
+		{
+			return;
+		}
+
 		_isSkipping = true;
 		Complete();
 	}
@@ -369,9 +410,164 @@ public partial class StoryDialoguePanel : Control
 
 	public void HidePanel()
 	{
+		HideHistoryOverlay();
 		EndPointerHold();
 		RevealCurrentPage();
 		Hide();
 		_avatarBox.SetAvatarTexture(null);
+	}
+
+	private bool IsHistoryOverlayVisible => _historyOverlay is { Visible: true };
+
+	private void CreateHistoryControls()
+	{
+		var contentRoot = GetNodeOrNull<Control>("ContentRoot") ?? this;
+		var historyBtn = new Button
+		{
+			Name = "HistoryButton",
+			Text = "回顾",
+			Flat = true,
+			Position = new Vector2(1176f, 564f),
+			Size = new Vector2(165f, 60f),
+			Scale = _skipButton.Scale,
+			TooltipText = "查看最近剧情对话记录（快捷键 L / 鼠标上滚轮）",
+		};
+		var skipFontSize = _skipButton.GetThemeFontSize("font_size");
+		if (skipFontSize > 0)
+		{
+			historyBtn.AddThemeFontSizeOverride("font_size", skipFontSize);
+		}
+		historyBtn.AddThemeColorOverride("font_outline_color", new Color(0f, 0f, 0f, 0.9f));
+		historyBtn.AddThemeConstantOverride("outline_size", 4);
+		historyBtn.Pressed += ShowHistoryOverlay;
+		contentRoot.AddChild(historyBtn);
+		_historyButton = historyBtn;
+
+		var overlay = new ColorRect
+		{
+			Name = "HistoryOverlay",
+			Visible = false,
+			Color = new Color(0.05f, 0.04f, 0.03f, 0.86f),
+			MouseFilter = MouseFilterEnum.Stop,
+		};
+		overlay.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+		overlay.GuiInput += @event =>
+		{
+			if (@event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right })
+			{
+				HideHistoryOverlay();
+				overlay.AcceptEvent();
+			}
+		};
+
+		var card = new PanelContainer
+		{
+			LayoutMode = 1,
+			AnchorsPreset = (int)LayoutPreset.Center,
+			AnchorLeft = 0.5f,
+			AnchorRight = 0.5f,
+			AnchorTop = 0.5f,
+			AnchorBottom = 0.5f,
+			OffsetLeft = -680f,
+			OffsetRight = 680f,
+			OffsetTop = -430f,
+			OffsetBottom = 430f,
+		};
+		var style = new StyleBoxFlat
+		{
+			BgColor = new Color(0.12f, 0.09f, 0.07f, 0.96f),
+			BorderColor = new Color(0.76f, 0.62f, 0.36f, 0.9f),
+			BorderWidthLeft = 2,
+			BorderWidthTop = 2,
+			BorderWidthRight = 2,
+			BorderWidthBottom = 2,
+			CornerRadiusTopLeft = 10,
+			CornerRadiusTopRight = 10,
+			CornerRadiusBottomLeft = 10,
+			CornerRadiusBottomRight = 10,
+			ContentMarginLeft = 28,
+			ContentMarginRight = 28,
+			ContentMarginTop = 20,
+			ContentMarginBottom = 22,
+		};
+		card.AddThemeStyleboxOverride("panel", style);
+
+		var vbox = new VBoxContainer();
+		vbox.AddThemeConstantOverride("separation", 14);
+		card.AddChild(vbox);
+
+		var header = new HBoxContainer();
+		var title = new Label
+		{
+			Text = "剧情回顾",
+			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+		};
+		title.AddThemeFontSizeOverride("font_size", 36);
+		title.AddThemeColorOverride("font_color", new Color(0.96f, 0.88f, 0.66f));
+		header.AddChild(title);
+
+		var closeBtn = new Button
+		{
+			Text = "关闭 (Esc)",
+			CustomMinimumSize = new Vector2(156f, 48f),
+		};
+		closeBtn.AddThemeFontSizeOverride("font_size", 24);
+		closeBtn.Pressed += HideHistoryOverlay;
+		header.AddChild(closeBtn);
+		vbox.AddChild(header);
+
+		var rich = new RichTextLabel
+		{
+			BbcodeEnabled = true,
+			ScrollActive = true,
+			ScrollFollowing = true,
+			SelectionEnabled = true,
+			SizeFlagsVertical = SizeFlags.ExpandFill,
+			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+		};
+		rich.AddThemeFontSizeOverride("normal_font_size", 28);
+		rich.AddThemeColorOverride("default_color", new Color(0.93f, 0.90f, 0.84f));
+		vbox.AddChild(rich);
+
+		overlay.AddChild(card);
+		AddChild(overlay);
+		_historyOverlay = overlay;
+		_historyContentLabel = rich;
+	}
+
+	private void ShowHistoryOverlay()
+	{
+		if (_historyOverlay is null || _historyContentLabel is null)
+		{
+			return;
+		}
+
+		EndPointerHold();
+		var entries = HistoryProvider?.Invoke() ?? [];
+		if (entries.Count == 0)
+		{
+			_historyContentLabel.Text = "[color=#998b74]暂无剧情对话记录。[/color]";
+		}
+		else
+		{
+			var sb = new System.Text.StringBuilder(entries.Count * 64);
+			foreach (var entry in entries)
+			{
+				var speakerColor = entry.Speaker == "选择" ? "#7fe08a" : "#f2cf7e";
+				sb.Append("[color=").Append(speakerColor).Append("]【")
+					.Append(entry.Speaker).Append("】[/color] ")
+					.Append(entry.Text).Append("\n\n");
+			}
+			_historyContentLabel.Text = sb.ToString();
+		}
+
+		_historyOverlay.Show();
+		_historyOverlay.MoveToFront();
+		_historyContentLabel.ScrollToLine(Math.Max(0, _historyContentLabel.GetLineCount() - 1));
+	}
+
+	private void HideHistoryOverlay()
+	{
+		_historyOverlay?.Hide();
 	}
 }

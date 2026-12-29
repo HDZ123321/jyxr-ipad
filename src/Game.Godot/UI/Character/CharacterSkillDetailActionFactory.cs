@@ -12,11 +12,11 @@ public static class CharacterSkillDetailActionFactory
 		{
 			FormSkillInstance or LegendSkillInstance => CreateDisabledForgetAction(),
 			InternalSkillInstance { IsEquipped: true } => CreateDisabledForgetAction(),
-			ExternalSkillInstance externalSkill => CreateForgetAction(() =>
+			ExternalSkillInstance externalSkill => CreateForgetAction(externalSkill, () =>
 				Game.CharacterService.RemoveExternalSkill(externalSkill.Owner, externalSkill.Id)),
-			InternalSkillInstance internalSkill => CreateForgetAction(() =>
+			InternalSkillInstance internalSkill => CreateForgetAction(internalSkill, () =>
 				Game.CharacterService.RemoveInternalSkill(internalSkill.Owner, internalSkill.Id)),
-			SpecialSkillInstance specialSkill => CreateForgetAction(() =>
+			SpecialSkillInstance specialSkill => CreateForgetAction(specialSkill, () =>
 				Game.CharacterService.RemoveSpecialSkill(specialSkill.Owner, specialSkill.Id)),
 			_ => null,
 		};
@@ -25,17 +25,27 @@ public static class CharacterSkillDetailActionFactory
 	private static DetailPanelAction CreateDisabledForgetAction() =>
 		new("遗忘", false, () => Task.CompletedTask);
 
-	private static DetailPanelAction CreateForgetAction(Action action)
+	private static DetailPanelAction CreateForgetAction(SkillInstance skill, Action action)
 	{
+		ArgumentNullException.ThrowIfNull(skill);
 		ArgumentNullException.ThrowIfNull(action);
 		return new DetailPanelAction(
 			"遗忘",
 			true,
-			() =>
+			async () =>
 			{
+				var confirmed = await UIRoot.Instance.ShowConfirmAsync(
+					$"确认让【{skill.Owner.Name}】遗忘【{skill.Name}】吗？\n（遗忘后该武学无法直接恢复）",
+					ConfirmDialogTone.Danger);
+				if (!confirmed)
+				{
+					return;
+				}
+
 				action();
 				Game.Audio.PlaySfx("音效.恢复2");
-				return Task.CompletedTask;
-			});
+				UIRoot.Instance.CloseDetailPanel();
+			},
+			CloseAfterExecute: false);
 	}
 }

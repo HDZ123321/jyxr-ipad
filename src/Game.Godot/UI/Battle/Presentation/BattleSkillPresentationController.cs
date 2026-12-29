@@ -91,9 +91,11 @@ internal sealed class BattleSkillPresentationController(
         }
     }
 
+    private bool IsOwnerActive => GodotObject.IsInstanceValid(owner) && owner.IsInsideTree() && !owner.IsQueuedForDeletion();
+
     private async Task WaitAsync(double seconds)
     {
-        if (seconds > 0d)
+        if (seconds > 0d && IsOwnerActive)
             await owner.ToSignal(owner.GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
     }
 
@@ -125,20 +127,25 @@ internal sealed class BattleSkillPresentationController(
 
         public async Task RunAsync()
         {
+            if (!controller.IsOwnerActive) return;
             if (SkillCast.IsLegend)
             {
                 PlayLegendIntroSfx(gender);
-                if (!string.IsNullOrWhiteSpace(SkillCast.ScreenEffectAnimationId))
+                if (!string.IsNullOrWhiteSpace(SkillCast.ScreenEffectAnimationId) && controller.IsOwnerActive)
                     await controller.ShowLegendOverlayAsync(actingUnitName, portrait, SkillCast);
             }
+            if (!controller.IsOwnerActive) return;
             controller._board.PlayAttack(ActingUnitId);
             await controller.WaitAsync(SkillNameDelay);
+            if (!controller.IsOwnerActive) return;
             Flush(_skillNameActions);
             await controller.WaitAsync(SkillImpactDelay - SkillNameDelay);
+            if (!controller.IsOwnerActive) return;
             if (!string.IsNullOrWhiteSpace(SkillCast.AudioId)) AudioManager.Instance.PlaySfx(SkillCast.AudioId);
             var impactTask = controller._board.PlaySkillImpactAsync(impacts, SkillCast.ImpactAnimationId);
             Flush(_impactActions);
             await controller.WaitAsync(ImpactFloatDelay);
+            if (!controller.IsOwnerActive) return;
             Flush(_impactFloatActions);
             await impactTask;
         }

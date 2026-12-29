@@ -720,12 +720,13 @@ public sealed class WanqianResourcePackTests
         Assert.True(hero.HasTalent("筋脉紊乱")); // protected!
         Assert.Equal(1, CountInv(session, "天赋洗练书"));
 
-        // 4. Batch eat pills consumes multiple 千珍汤
+        // 4. Batch eat pills consumes 千珍汤 up to round cap without wasting excess pills
         session.InventoryService.AddItem("千珍汤", 5);
         var hpBefore = hero.GetBaseStat(StatType.MaxHp);
         host.EnqueueChoices(0, 1); // select 千珍汤, select 5颗
         await session.WanqianCustomUiService.RunBatchEatPillsAsync(host, hero.Id);
-        Assert.Equal(0, CountInv(session, "千珍汤"));
+        Assert.Equal(1, CountInv(session, "千珍汤"));
+        Assert.Equal(session.CharacterResourceLimitPolicy.GetMaxHpMp(), hero.GetBaseStat(StatType.MaxHp));
         Assert.True(hero.GetBaseStat(StatType.MaxHp) > hpBefore);
 
         // 5. Pack & Unpack round-trip
@@ -2058,7 +2059,7 @@ public sealed class WanqianResourcePackTests
     public async Task WanqianV3968DeepAudit_AffixedEquipmentSynthesisDeadEndMapsMissingBuffsItemTargetAndFeedbackWork()
     {
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("3.96.8", loadout.PrimaryMod.Manifest.Version);
+        Assert.Equal("3.96.9", loadout.PrimaryMod.Manifest.Version);
 
         var host = new ScriptedChoiceHost();
         var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(2026));
@@ -2171,12 +2172,135 @@ public sealed class WanqianResourcePackTests
         Assert.Contains(host.Dialogues, static d => d.Contains("100000", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task WanqianV3969DeepAudit_ZeroAffixSaveSelfHealNextRoundIdCollisionCharacterAliasesTrialAoyiAndCombatFixesWork()
+    {
+        var loaded = LoadWanqianMod(out var loadout);
+        Assert.Equal("3.96.9", loadout.PrimaryMod.Manifest.Version);
+
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(3969));
+        host.Session = session;
+        session.SessionFlowService.StartNewGame();
+
+        // 1. blood_refine('cs') clearing last affix demotes to StackInventoryEntry and survives Save/Load without bricking!
+        var junziDef = (Game.Core.Definitions.EquipmentDefinition)loaded.Repository.GetItem("君子剑");
+        foreach (var e in session.State.Inventory.Entries.Where(e => e.Definition is Game.Core.Definitions.EquipmentDefinition).ToArray())
+        {
+            if (e is EquipmentInstanceInventoryEntry inst) session.State.Inventory.RemoveEquipmentInstance(inst.Equipment.Id);
+            else if (e is StackInventoryEntry st) session.State.Inventory.RemoveItem(st.Definition, st.Quantity);
+        }
+
+        var oneAffixJunzi = session.State.EquipmentInstanceFactory.Create(
+            junziDef,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Bili, Game.Core.Affix.ModifierValue.Add(12))]);
+        session.State.Inventory.AddEquipmentInstance(oneAffixJunzi);
+        host.EnqueueChoices(0);
+        await session.WanqianCustomUiService.RunBloodRefineAsync(host, "cs");
+
+        Assert.DoesNotContain(session.State.Inventory.Entries, static e => e is EquipmentInstanceInventoryEntry && e.Definition.Id == "君子剑");
+        Assert.Equal(1, CountInv(session, "君子剑"));
+
+        var save = session.SaveGameService.CreateSave();
+        var json = System.Text.Json.JsonSerializer.Serialize(save, Game.Core.Serialization.GameJson.Default);
+        var restored = System.Text.Json.JsonSerializer.Deserialize<Game.Core.Persistence.SaveGame>(json, Game.Core.Serialization.GameJson.Default);
+        Assert.NotNull(restored);
+        session.SaveGameService.LoadSave(restored);
+        Assert.Equal(1, CountInv(session, "君子剑"));
+
+        // 1b. Self-heal corrupted legacy 0-affix EquipmentInstanceInventoryEntry on Inventory.Restore
+        var legacyZeroEq = session.State.EquipmentInstanceFactory.Create(
+            junziDef,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Shenfa, Game.Core.Affix.ModifierValue.Add(5))]);
+        legacyZeroEq.ReplaceExtraAffixes([]);
+        var healedInv = Inventory.Restore(10, [new EquipmentInstanceInventoryEntry(1, legacyZeroEq)]);
+        var healedStack = Assert.Single(healedInv.Entries.OfType<StackInventoryEntry>());
+        Assert.Equal("君子剑", healedStack.Definition.Id);
+        Assert.Equal(1, healedStack.Quantity);
+
+        // 2. Cross-round equipment ID counter monotonically advances past chest instances + rescues 2020 & 2024 tokens
+        var chestSword = session.State.EquipmentInstanceFactory.Create(
+            junziDef,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Bili, Game.Core.Affix.ModifierValue.Add(25))]);
+        session.State.Chest.Inventory.AddEquipmentInstance(chestSword);
+        var prevMaxNumber = session.State.EquipmentInstanceFactory.NextNumber;
+        session.InventoryService.AddItem("武轮之令【2020专属】", 1);
+        session.InventoryService.AddItem("千面之令【2024专属】", 1);
+
+        session.SessionFlowService.StartNextRound();
+        Assert.Equal(2, session.State.Adventure.Round);
+        Assert.True(session.State.EquipmentInstanceFactory.NextNumber >= prevMaxNumber);
+        var round2Sword = session.State.EquipmentInstanceFactory.Create(
+            junziDef,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Wuxing, Game.Core.Affix.ModifierValue.Add(18))]);
+        Assert.NotEqual(chestSword.Id, round2Sword.Id);
+        session.State.Chest.Inventory.AddEquipmentInstance(round2Sword);
+        Assert.Contains(session.State.Chest.Inventory.Entries, static e => e.Definition.Id == "武轮之令【2020专属】");
+        Assert.Contains(session.State.Chest.Inventory.Entries, static e => e.Definition.Id == "千面之令【2024专属】");
+
+        // 3. Character alias parity (join('程英.初级') -> in_team('程英')), Follower/Unrecruited mutations, Pilitang trial alias, and 张君保 story fix
+        var env = new GameExpressionEnvironment(session).Create();
+        var eval = new ExpressionEvaluator();
+        var parser = new ExpressionParser();
+
+        Assert.False(eval.Evaluate(parser.ParseExpression("has_trial_candidate()"), env).AsBoolean("no_teammates"));
+        session.PartyService.Join("程英.初级");
+        Assert.True(eval.Evaluate(parser.ParseExpression("in_team('程英')"), env).AsBoolean("alias_in_team"));
+        Assert.True(eval.Evaluate(parser.ParseExpression("has_trial_candidate()"), env).AsBoolean("chengying_candidate"));
+
+        session.PartyService.Follow("叶凡");
+        session.CharacterService.GrantStatPoints("叶凡", 50);
+        session.CharacterService.LearnExternalSkill("段誉", "六脉神剑", 10);
+        session.PartyService.Join("段誉");
+        Assert.Contains(session.State.Party.GetMember("段誉").GetExternalSkills(), static s => s.Definition.Id == "六脉神剑");
+
+        session.PartyService.LeaveAll();
+        Assert.Empty(session.State.Party.Followers);
+
+        // Summoned hero trial resolves 霹雳堂_张君宝 and applies learn_talent('张君宝', ...) to 召唤张君宝
+        session.PartyService.Join("召唤张君宝");
+        var trialCmd = await session.SpecialBattleService.RunTrialAsync(host);
+        Assert.Equal("霹雳堂_张君宝", trialCmd.JumpTarget);
+        await session.StoryService.ExecuteAsync(trialCmd.JumpTarget!);
+        Assert.True(session.State.Party.GetMember("召唤张君宝").HasTalent("太极之心"));
+
+        // Fixed typo story #时光南方曲幽小径里主11 buffs recruited 张君保 without throwing
+        session.PartyService.Join("张君保");
+        var zjb = session.State.Party.GetMember("张君保");
+        var beforePoints = zjb.UnspentStatPoints;
+        await session.StoryService.ExecuteAsync("时光南方曲幽小径里主11");
+        Assert.Equal(beforePoints + 100, zjb.UnspentStatPoints);
+
+        // 4. Attribute cap (MaxAttribute = 500) & auto-equip first learned internal skill
+        var hero = session.State.Party.Members.Single(m => m.Id == "主角");
+        session.CharacterService.GrantStatPoints("主角", 2000);
+        session.CharacterService.AllocateStat("主角", StatType.Bili, 1500);
+        Assert.True(hero.GetBaseStat(StatType.Bili) <= loaded.Config.MaxAttribute);
+
+        // 5. Combat fixes: LegendSkillInstance.Level == Parent.Level, Aoyi cast range modifier unwrapping, and rage 100 carryover
+        var baibuDef = loaded.Repository.GetExternalSkill("百步飞剑");
+        hero.SetExternalSkillState(baibuDef, 12, 0, true);
+        var baibuInst = hero.GetExternalSkills().Single(s => s.Definition.Id == "百步飞剑");
+        var legendDef = loaded.Repository.LegendSkills.First();
+        var legendInst = new Game.Core.Model.Skills.LegendSkillInstance(legendDef, baibuInst);
+        Assert.Equal(12, legendInst.Level);
+
+        hero.LearnTalent(loaded.Repository.GetTalent("纵横剑气"));
+        var heroUnit = new BattleUnit("hero_u", hero, team: 1, new GridPosition(4, 4));
+        var baseCastSize = baibuInst.CastSize;
+        var legendCastSize = WanqianLuaCombatRules.ApplyCastSizeModifiers(heroUnit, legendInst, baseCastSize);
+        Assert.Equal(baseCastSize + 4, legendCastSize);
+
+        hero.ApplyBattleCarryover(hero.CurrentHp ?? 100, hero.CurrentMp ?? 100, rage: 88, maxRage: loaded.Config.MaxBattleRage);
+        Assert.Equal(88, hero.CurrentRage);
+    }
+
     private static int CountInv(GameSession session, string itemId) =>
         session.State.Inventory.Entries
             .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))
             .Sum(static e => e is StackInventoryEntry s ? s.Quantity : 1);
 
-    private sealed class ScriptedChoiceHost : Game.Core.Story.IRuntimeHost, IApplicationRuntimeHost
+    private sealed class ScriptedChoiceHost : Game.Core.Story.IRuntimeHost, IApplicationRuntimeHost, ISpecialBattleRuntimeHost
     {
         private readonly Queue<int> _choices = new();
         public List<string> Dialogues { get; } = [];
@@ -2188,6 +2312,16 @@ public sealed class WanqianResourcePackTests
         {
             foreach (var i in indices) _choices.Enqueue(i);
         }
+        public ValueTask<IReadOnlyList<string>> SelectCombatantsAsync(
+            CombatantSelectionRequest request,
+            CancellationToken cancellationToken)
+        {
+            var candidate = Session!.State.Party.Members.First(m => !request.ForbiddenCharacterIds.Contains(m.Id));
+            return ValueTask.FromResult<IReadOnlyList<string>>([candidate.Id]);
+        }
+        public ValueTask<bool> RunBattleAsync(
+            SpecialBattleRequest request,
+            CancellationToken cancellationToken) => ValueTask.FromResult(true);
         public ValueTask<InventoryEntry?> SelectRefinementEquipmentAsync(
             IReadOnlyList<InventoryEntry> entries,
             CancellationToken cancellationToken)

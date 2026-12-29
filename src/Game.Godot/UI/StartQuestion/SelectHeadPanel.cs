@@ -4,7 +4,7 @@ namespace Game.Godot.UI;
 
 public partial class SelectHeadPanel : Control
 {
-	private readonly TaskCompletionSource<string> _completion = new();
+	private readonly TaskCompletionSource<string> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 	private string _selectedHead = string.Empty;
 	private VirtualGrid _headContainer = null!;
 	private TextureButton _ackButton = null!;

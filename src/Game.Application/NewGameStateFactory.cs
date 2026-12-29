@@ -26,7 +26,8 @@ public sealed class NewGameStateFactory
     public GameState Create(
         IReadOnlyList<string> initialPartyCharacterIds,
         int round = 1,
-        ChestState? chest = null)
+        ChestState? chest = null,
+        long initialEquipmentNextNumber = 1)
     {
         ArgumentNullException.ThrowIfNull(initialPartyCharacterIds);
         ArgumentOutOfRangeException.ThrowIfLessThan(round, 1);
@@ -35,7 +36,8 @@ public sealed class NewGameStateFactory
             throw new InvalidOperationException("Session flow requires at least one initial party character.");
         }
 
-        var equipmentInstanceFactory = new EquipmentInstanceFactory();
+        var resolvedNextNumber = Math.Max(1L, Math.Max(initialEquipmentNextNumber, ResolveNextNumberAfterChest(chest)));
+        var equipmentInstanceFactory = EquipmentInstanceFactory.Restore(resolvedNextNumber);
         var party = new Party();
         var initialCharacterFactory = CreateInitialCharacterFactory(round);
         foreach (var characterId in initialPartyCharacterIds)
@@ -62,5 +64,29 @@ public sealed class NewGameStateFactory
         var skillMaxLevelPolicy = _skillMaxLevelPolicy ??
             new SkillMaxLevelPolicy(_config, _profileProvider(), round);
         return new InitialCharacterFactory(_contentRepository, _config, skillMaxLevelPolicy);
+    }
+
+    private static long ResolveNextNumberAfterChest(ChestState? chest)
+    {
+        if (chest is null)
+        {
+            return 1L;
+        }
+
+        var maxNumber = 0L;
+        foreach (var entry in chest.Inventory.Entries.OfType<EquipmentInstanceInventoryEntry>())
+        {
+            var id = entry.Equipment.Id;
+            var underscoreIndex = id.LastIndexOf('_');
+            if (underscoreIndex >= 0 &&
+                underscoreIndex + 1 < id.Length &&
+                long.TryParse(id.AsSpan(underscoreIndex + 1), out var parsed) &&
+                parsed > maxNumber)
+            {
+                maxNumber = parsed;
+            }
+        }
+
+        return checked(maxNumber + 1L);
     }
 }

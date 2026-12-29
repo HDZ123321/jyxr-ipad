@@ -65,6 +65,7 @@ public static class GameFlow
 		Game.Session.Execution.End(StoryOutcome.MainMenu);
 		World.Instance.PlayTime.StopGameplay();
 		UIRoot.Instance.ClosePanel();
+		UIRoot.Instance.ResetTransientPanels();
 		UIRoot.Instance.SetHudSuppressed(true);
 		UIRoot.Instance.SetStoryPresentationActive(false);
 		Game.Audio.PlayBgm(Game.Config.MainMenuMusic);
@@ -97,6 +98,7 @@ public static class GameFlow
 
 	private static async Task StartOpeningStoryAsync(CancellationToken cancellationToken)
 	{
+		UIRoot.Instance.ClearStoryHistory();
 		UIRoot.Instance.ClosePanel();
 		UIRoot.Instance.SetHudSuppressed(false);
 		UIRoot.Instance.SetStoryPresentationActive(true);

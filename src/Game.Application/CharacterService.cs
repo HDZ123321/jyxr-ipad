@@ -85,7 +85,8 @@ public sealed class CharacterService
             }
         }
 
-        // character.RebuildSnapshot();
+        character.RebuildSnapshot();
+        character.RestoreBattleResources();
         PublishCharacterChanged(character);
     }
 
@@ -137,6 +138,16 @@ public sealed class CharacterService
     public void AllocateStat(string characterId, StatType statType, int points = 1)
     {
         var character = GetPartyMember(characterId);
+        if (Config.MaxAttribute > 0)
+        {
+            var remainingCap = Math.Max(0, Config.MaxAttribute - character.GetBaseStat(statType));
+            points = Math.Min(points, remainingCap);
+            if (points <= 0)
+            {
+                return;
+            }
+        }
+
         character.AllocateStat(statType, points);
         PublishCharacterChanged(character);
     }
@@ -491,6 +502,11 @@ public sealed class CharacterService
         }
 
         character.SetInternalSkillState(internalSkill, level, 0);
+        if (character.EquippedInternalSkillId is null)
+        {
+            character.EquipInternalSkill(internalSkill.Id);
+        }
+
         PublishToastAndCharacterChanged(
             character,
             $"{character.Name} 习得内功【{internalSkill.Name}】 {level}级",
@@ -528,9 +544,32 @@ public sealed class CharacterService
 
     private CharacterInstance GetPartyMember(string characterId)
     {
-        if (State.Party.TryGetMember(characterId, out var character))
+        if (State.Party.TryGetMember(characterId, out var character) ||
+            State.Party.TryGetFollower(characterId, out character) ||
+            State.Party.TryGetReserve(characterId, out character))
         {
             return character;
+        }
+
+        var aliasMatch = State.Party.GetActiveMembers().FirstOrDefault(member =>
+            string.Equals(member.Definition.Name, characterId, StringComparison.Ordinal) ||
+            (!string.Equals(member.Id, Party.HeroCharacterId, StringComparison.Ordinal) &&
+             string.Equals(member.Name, characterId, StringComparison.Ordinal)))
+            ?? State.Party.Reserves.FirstOrDefault(member =>
+                string.Equals(member.Definition.Name, characterId, StringComparison.Ordinal) ||
+                string.Equals(member.Name, characterId, StringComparison.Ordinal));
+        if (aliasMatch is not null)
+        {
+            return aliasMatch;
+        }
+
+        if (ContentRepository.TryGetCharacter(characterId, out _))
+        {
+            var initialFactory = new InitialCharacterFactory(ContentRepository, Config, SkillMaxLevelPolicy);
+            var created = initialFactory.Create(characterId, characterId, State.EquipmentInstanceFactory);
+            State.Party.AddReserve(created);
+            _session.Events.Publish(new PartyChangedEvent());
+            return created;
         }
 
         throw new InvalidOperationException($"Party member '{characterId}' does not exist.");

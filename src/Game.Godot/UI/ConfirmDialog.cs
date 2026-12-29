@@ -46,6 +46,8 @@ public partial class ConfirmDialog : Control, IPanelBackHandler
 		_confirmButton.Modulate = _contentLabel.Modulate;
 		Show();
 		MoveToFront();
+		_confirmButton.FocusMode = FocusModeEnum.All;
+		_confirmButton.CallDeferred(Control.MethodName.GrabFocus);
 
 		try
 		{

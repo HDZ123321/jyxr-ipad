@@ -74,8 +74,17 @@ public sealed class LocalSaveStore
 		{
 			Game.ProfileService.AddSaves();
 		}
+		FlushProfileIfAvailable();
 
 		return absolutePath;
+	}
+
+	private static void FlushProfileIfAvailable()
+	{
+		if (World.Instance is { Persistence: { } persistence })
+		{
+			persistence.FlushNow();
+		}
 	}
 
 	private static bool CanWriteCurrentSession(LocalSaveId saveId) =>
@@ -87,7 +96,9 @@ public sealed class LocalSaveStore
 		{
 			throw new InvalidOperationException("自动存档检查点已失效。");
 		}
-		return SaveSnapshot(LocalSaveId.Auto, request.Save);
+		var path = SaveSnapshot(LocalSaveId.Auto, request.Save);
+		FlushProfileIfAvailable();
+		return path;
 	}
 
 	private string SaveSnapshot(LocalSaveId saveId, SaveGame save)

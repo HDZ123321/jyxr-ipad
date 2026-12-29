@@ -27,6 +27,16 @@ public sealed partial class BattleEngine
     {
         foreach (var target in targets)
         {
+            if (!source.IsAlive)
+            {
+                break;
+            }
+
+            if (!target.IsAlive)
+            {
+                continue;
+            }
+
             var hit = ApplySkillDamage(state, source, target, skill);
             if (hit.IsHitConfirmed)
             {
@@ -120,7 +130,12 @@ public sealed partial class BattleEngine
                 WanqianLua.LuaVal.FromObject(luaResult));
         }
 
-        var suppressBuffs = hitCheck.SuppressHitEffects || damageApplication.SuppressHitEffects || (luaResult?.ClearDebuffsRequested ?? false);
+        if (luaResult?.ClearBuffsRequested == true && damageApplication.Target.IsAlive)
+        {
+            _battleBuffResolver.Remove(state, source, damageApplication.Target, static _ => true);
+        }
+
+        var suppressBuffs = hitCheck.SuppressHitEffects || damageApplication.SuppressHitEffects || (luaResult?.ClearDebuffsRequested ?? false) || (luaResult?.ClearBuffsRequested ?? false);
         return new BattleSkillHitResolution(
             damageApplication.Target,
             true,
@@ -529,6 +544,10 @@ public sealed partial class BattleEngine
             }
 
             ApplyPeriodicBuffEffect(state, unit, buff);
+            if (!unit.IsAlive)
+            {
+                break;
+            }
             buff.ConsumeRound();
             if (buff.IsExpired)
             {
@@ -540,6 +559,10 @@ public sealed partial class BattleEngine
                 context.Target = unit;
                 context.Buff = buff;
             });
+            if (!unit.IsAlive)
+            {
+                break;
+            }
         }
 
         var expired = unit.RemoveExpiredBuffs();

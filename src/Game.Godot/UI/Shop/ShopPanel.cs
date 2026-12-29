@@ -1,4 +1,5 @@
 using Game.Application;
+using Game.Application.Formatters;
 using Game.Core.Definitions;
 using Game.Core.Model;
 using Game.Godot.Resources;
@@ -39,6 +40,11 @@ public partial class ShopPanel : JyPanel
 	private Label _silverLabel = null!;
 	private Label _goldLabel = null!;
 	private HFlowContainer _tagButtons = null!;
+	private LineEdit? _searchInput;
+	private Button? _sortButton;
+	private string _searchKeyword = string.Empty;
+	private int _sortModeIndex;
+	private static readonly string[] SortModeLabels = ["排序：默认", "排序：价格↑", "排序：价格↓"];
 	private IDisposable? _saveLoadedSubscription;
 
 	public override void _Ready()
@@ -59,6 +65,7 @@ public partial class ShopPanel : JyPanel
 		_goldLabel = GetNode<Label>("%GoldLabel");
 		_tagButtons = GetNode<HFlowContainer>("%TagButtons");
 
+		CreateSearchAndSortToolbar();
 		InitializeCategoryButtons();
 
 		_buyModeButton.Pressed += () => SelectMode(ShopMode.Buy);
@@ -161,9 +168,10 @@ public partial class ShopPanel : JyPanel
 			.OfType<ItemDefinition>());
 		UpdateCategoryButtons();
 		UpdateTagButtons(tags);
-		var products = sourceProducts
+		var filtered = sourceProducts
 			.Where(MatchesSelectedCategory)
-			.ToList();
+			.Where(ProductMatchesSearch);
+		var products = ApplyProductSort(filtered).ToList();
 		_countLabel.Text = $"{products.Count} 项";
 		_emptyLabel.Visible = products.Count == 0;
 
@@ -177,10 +185,10 @@ public partial class ShopPanel : JyPanel
 		var tags = ResolveAvailableTags(sourceEntries.Select(entry => entry.Definition));
 		UpdateCategoryButtons();
 		UpdateTagButtons(tags);
-		var entries = sourceEntries
+		var filtered = sourceEntries
 			.Where(entry => MatchesSelectedCategory(entry.Definition))
-			.OrderBy(entry => entry.EntryNumber)
-			.ToList();
+			.Where(InventoryEntryMatchesSearch);
+		var entries = ApplyInventorySort(filtered).ToList();
 		_countLabel.Text = $"{entries.Count} 项";
 		_emptyLabel.Visible = entries.Count == 0;
 
@@ -188,6 +196,111 @@ public partial class ShopPanel : JyPanel
 			box.SetupInventoryEntry(entry, Game.ShopService.GetSellPrice(entry.Definition),
 				Game.ShopService.CanSell(entry.Definition)));
 	}
+
+	private void CreateSearchAndSortToolbar()
+	{
+		if (GetNodeOrNull<VBoxContainer>("ContentRoot/GoodsPanel/GoodsLayout") is not { } goodsLayout)
+		{
+			return;
+		}
+
+		var bar = new HBoxContainer
+		{
+			Name = "SearchSortToolbar",
+			CustomMinimumSize = new Vector2(0f, 44f),
+		};
+		bar.AddThemeConstantOverride("separation", 12);
+
+		var search = new LineEdit
+		{
+			PlaceholderText = "搜索商品 / 背包物品 / 词条…",
+			ClearButtonEnabled = true,
+			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+			CustomMinimumSize = new Vector2(280f, 42f),
+		};
+		search.AddThemeFontSizeOverride("font_size", 24);
+		search.TextChanged += text =>
+		{
+			_searchKeyword = text?.Trim() ?? string.Empty;
+			Refresh();
+		};
+		bar.AddChild(search);
+		_searchInput = search;
+
+		var sortBtn = new Button
+		{
+			Text = SortModeLabels[_sortModeIndex],
+			CustomMinimumSize = new Vector2(168f, 42f),
+		};
+		sortBtn.AddThemeFontSizeOverride("font_size", 24);
+		sortBtn.Pressed += () =>
+		{
+			_sortModeIndex = (_sortModeIndex + 1) % SortModeLabels.Length;
+			sortBtn.Text = SortModeLabels[_sortModeIndex];
+			Refresh();
+		};
+		bar.AddChild(sortBtn);
+		_sortButton = sortBtn;
+
+		goodsLayout.AddChild(bar);
+		goodsLayout.MoveChild(bar, 0);
+	}
+
+	private bool ProductMatchesSearch(ShopProductView product)
+	{
+		if (string.IsNullOrWhiteSpace(_searchKeyword))
+		{
+			return true;
+		}
+
+		return product.DisplayName.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase) ||
+			(!string.IsNullOrWhiteSpace(product.Description) &&
+			 product.Description.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase));
+	}
+
+	private bool InventoryEntryMatchesSearch(InventoryEntry entry)
+	{
+		if (string.IsNullOrWhiteSpace(_searchKeyword))
+		{
+			return true;
+		}
+
+		if (entry.Definition.Name.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase) ||
+			(!string.IsNullOrWhiteSpace(entry.Definition.Description) &&
+			 entry.Definition.Description.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase)))
+		{
+			return true;
+		}
+
+		if (entry is EquipmentInstanceInventoryEntry eqEntry && eqEntry.Equipment.ExtraAffixes.Count > 0)
+		{
+			foreach (var line in AffixFormatter.FormatEquipmentLinesCn(eqEntry.Equipment.ExtraAffixes, Game.ContentRepository))
+			{
+				if (line.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	private IEnumerable<ShopProductView> ApplyProductSort(IEnumerable<ShopProductView> products) =>
+		_sortModeIndex switch
+		{
+			1 => products.OrderBy(static p => p.Price ?? p.PremiumPrice ?? 0),
+			2 => products.OrderByDescending(static p => p.Price ?? p.PremiumPrice ?? 0),
+			_ => products,
+		};
+
+	private IEnumerable<InventoryEntry> ApplyInventorySort(IEnumerable<InventoryEntry> entries) =>
+		_sortModeIndex switch
+		{
+			1 => entries.OrderBy(e => Game.ShopService.GetSellPrice(e.Definition)).ThenBy(static e => e.EntryNumber),
+			2 => entries.OrderByDescending(e => Game.ShopService.GetSellPrice(e.Definition)).ThenBy(static e => e.EntryNumber),
+			_ => entries.OrderBy(static e => e.EntryNumber),
+		};
 
 	private ShopItemBox CreateItemBox()
 	{

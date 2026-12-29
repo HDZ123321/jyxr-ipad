@@ -51,14 +51,23 @@ public partial class MainMenu : Control
 		}
 		catch (Exception exception)
 		{
-			Show();
 			Game.Logger.Error("Starting new game failed.", exception);
-			UIRoot.Instance.ShowSuggestion(exception.Message);
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+			{
+				Show();
+			}
+			if (GodotObject.IsInstanceValid(UIRoot.Instance))
+			{
+				UIRoot.Instance.ShowSuggestion(exception.Message);
+			}
 		}
 		finally
 		{
 			_isStarting = false;
-			SetButtonsDisabled(false);
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+			{
+				SetButtonsDisabled(false);
+			}
 		}
 	}
 
@@ -83,6 +92,10 @@ public partial class MainMenu : Control
 		catch (OperationCanceledException)
 		{
 			// The selection was interrupted by another presentation or scene exit.
+		}
+		catch (Exception exception)
+		{
+			Game.Logger.Error("Music preview failed.", exception);
 		}
 		finally
 		{

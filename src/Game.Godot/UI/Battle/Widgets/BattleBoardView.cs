@@ -1,3 +1,4 @@
+using Game.Application;
 using Game.Core.Battle;
 using Game.Core.Model;
 using Game.Godot.Resources;
@@ -37,9 +38,11 @@ public partial class BattleBoardView : Control
 	private int _cellGap;
 	private float _unitScale = 1f;
 	private GridPosition? _hoveredCell;
+	private GridPosition? _pressedCell;
 	private Node2D _combatantLayer = null!;
 	private Node2D _effectLayer = null!;
 	private bool _showBaseBoard = true;
+	private bool _requireTwoTapActivation;
 
 	private sealed record QueuedFloatText(string Text, BattleFloatTextStyle Style);
 
@@ -68,10 +71,37 @@ public partial class BattleBoardView : Control
 		}
 	}
 
+	public bool RequireTwoTapActivation
+	{
+		get => _requireTwoTapActivation;
+		set
+		{
+			if (_requireTwoTapActivation == value)
+			{
+				return;
+			}
+
+			_requireTwoTapActivation = value;
+			if (!value)
+			{
+				_pressedCell = null;
+			}
+		}
+	}
+
 	public override void _Ready()
 	{
 		_combatantLayer = GetNode<Node2D>("%CombatantLayer");
 		_effectLayer = GetNode<Node2D>("%EffectLayer");
+	}
+
+	public override void _ExitTree()
+	{
+		_queuedFloatTexts.Clear();
+		_processingFloatTextUnits.Clear();
+		_pressedCell = null;
+		_hoveredCell = null;
+		base._ExitTree();
 	}
 
 	public void ConfigureLayout(
@@ -419,13 +449,39 @@ public partial class BattleBoardView : Control
 				UpdateHoveredCell(motion.Position);
 				break;
 			case InputEventMouseButton { ButtonIndex: MouseButton.Left } button:
-				UpdateHoveredCell(button.Position);
-				if (!button.Pressed &&
-					TryGetCellAt(button.Position, out var position) &&
+				if (button.Pressed)
+				{
+					_pressedCell = TryGetCellAt(button.Position, out var downPos) &&
+						_cells.TryGetValue(downPos, out var downCell) &&
+						downCell.IsInteractive
+						? downPos
+						: null;
+					if (!_requireTwoTapActivation)
+					{
+						UpdateHoveredCell(button.Position);
+					}
+					break;
+				}
+
+				var startedCell = _pressedCell;
+				_pressedCell = null;
+				if (TryGetCellAt(button.Position, out var position) &&
+					startedCell == position &&
 					_cells.TryGetValue(position, out var cell) &&
 					cell.IsInteractive)
 				{
+					if (_requireTwoTapActivation && _hoveredCell != position)
+					{
+						UpdateHoveredCell(button.Position);
+						break;
+					}
+
+					UpdateHoveredCell(button.Position);
 					CellActivated?.Invoke(position);
+				}
+				else
+				{
+					UpdateHoveredCell(button.Position);
 				}
 				break;
 			case InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: false } button:
@@ -438,10 +494,14 @@ public partial class BattleBoardView : Control
 	public override void _Notification(int what)
 	{
 		base._Notification(what);
-		if (what == NotificationMouseExit && _hoveredCell is not null)
+		if (what == NotificationMouseExit)
 		{
-			_hoveredCell = null;
-			HoveredCellChanged?.Invoke(null);
+			_pressedCell = null;
+			if (!Game.IsMobilePlatform && _hoveredCell is not null)
+			{
+				_hoveredCell = null;
+				HoveredCellChanged?.Invoke(null);
+			}
 		}
 	}
 
@@ -558,13 +618,23 @@ public partial class BattleBoardView : Control
 
 	private async void ProcessFloatTextQueueAsync(string unitId)
 	{
+		if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+		{
+			_processingFloatTextUnits.Remove(unitId);
+			_queuedFloatTexts.Remove(unitId);
+			return;
+		}
+
 		try
 		{
 			await ToSignal(GetTree().CreateTimer(FloatTextQueueInitialDelaySeconds), SceneTreeTimer.SignalName.Timeout);
-			while (_queuedFloatTexts.TryGetValue(unitId, out var queue) && queue.Count > 0)
+			while (GodotObject.IsInstanceValid(this) &&
+				IsInsideTree() &&
+				_queuedFloatTexts.TryGetValue(unitId, out var queue) &&
+				queue.Count > 0)
 			{
 				var item = queue.Dequeue();
-				if (_unitViews.TryGetValue(unitId, out var unitView))
+				if (_unitViews.TryGetValue(unitId, out var unitView) && GodotObject.IsInstanceValid(unitView))
 				{
 					PlayFloatTextAt(unitView.Position + new Vector2(0f, -FloatTextHeadOffsetY * _unitScale), item.Text, item.Style);
 				}
@@ -572,19 +642,31 @@ public partial class BattleBoardView : Control
 				await ToSignal(GetTree().CreateTimer(FloatTextQueueSpacingSeconds), SceneTreeTimer.SignalName.Timeout);
 			}
 		}
+		catch (Exception exception)
+		{
+			Game.Logger.Warning($"Battle float text presentation aborted: {exception.Message}");
+		}
 		finally
 		{
 			_processingFloatTextUnits.Remove(unitId);
-			if (_queuedFloatTexts.TryGetValue(unitId, out var queue) && queue.Count == 0)
+			if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
 			{
-				_queuedFloatTexts.Remove(unitId);
+				_queuedFloatTexts.Clear();
+				_processingFloatTextUnits.Clear();
 			}
-
-			if (_queuedFloatTexts.TryGetValue(unitId, out var pendingQueue) &&
-				pendingQueue.Count > 0 &&
-				_processingFloatTextUnits.Add(unitId))
+			else
 			{
-				ProcessFloatTextQueueAsync(unitId);
+				if (_queuedFloatTexts.TryGetValue(unitId, out var queue) && queue.Count == 0)
+				{
+					_queuedFloatTexts.Remove(unitId);
+				}
+
+				if (_queuedFloatTexts.TryGetValue(unitId, out var pendingQueue) &&
+					pendingQueue.Count > 0 &&
+					_processingFloatTextUnits.Add(unitId))
+				{
+					ProcessFloatTextQueueAsync(unitId);
+				}
 			}
 		}
 	}

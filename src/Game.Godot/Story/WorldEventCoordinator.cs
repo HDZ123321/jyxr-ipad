@@ -43,7 +43,8 @@ public partial class WorldEventCoordinator : Node
 		if (_session is not { } session || _executionCancellation is not null ||
 			!session.Execution.CanSave || GameFlow.IsMainMenuActive ||
 			World.Instance.CurrentScene is not MapScreen { IsHandlingInteraction: false } ||
-			UIRoot.Instance.IsStoryPresentationActive || UIRoot.Instance.IsBattleActive)
+			UIRoot.Instance.IsStoryPresentationActive || UIRoot.Instance.IsBattleActive ||
+			UIRoot.Instance.HasBlockingOverlay)
 		{
 			return;
 		}
@@ -72,6 +73,7 @@ public partial class WorldEventCoordinator : Node
 		_executionCancellation = cancellation;
 		try
 		{
+			UIRoot.Instance.CloseDetailPanel();
 			if (timedStory is null)
 			{
 				await session.WorldTriggerService.ExecutePendingAsync(cancellation.Token);

@@ -129,6 +129,12 @@ public partial class CharacterAttributeTab : Control
 			return;
 		}
 
+		if (Game.Config.MaxAttribute > 0 && member.GetBaseStat(statType) >= Game.Config.MaxAttribute)
+		{
+			UIRoot.Instance.ShowToast($"该项基础属性已达上限（{Game.Config.MaxAttribute}）");
+			return;
+		}
+
 		var step = StepPresets[_stepPresetIndex];
 		var pointsToAllocate = Math.Max(1, Math.Min(step, member.UnspentStatPoints));
 		Game.CharacterService.AllocateStat(_characterId, statType, pointsToAllocate);

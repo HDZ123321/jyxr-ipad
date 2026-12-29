@@ -1,4 +1,5 @@
 using Game.Application;
+using Game.Application.Formatters;
 using Game.Core.Model;
 using Game.Godot.Resources;
 using Game.Presentation.Items;
@@ -31,6 +32,11 @@ public partial class ChestPanel : JyPanel
 	private VirtualGrid _gridContainer = null!;
 	private Label _emptyLabel = null!;
 	private ItemTagBar _tagBar = null!;
+	private LineEdit? _searchInput;
+	private Button? _sortButton;
+	private string _searchKeyword = string.Empty;
+	private int _sortModeIndex;
+	private static readonly string[] SortModeLabels = ["排序：默认", "排序：品质", "排序：数量"];
 	private IDisposable? _saveLoadedSubscription;
 
 	public override void _Ready()
@@ -50,6 +56,7 @@ public partial class ChestPanel : JyPanel
 		_tagBar = GetNode<ItemTagBar>("%TagButtons");
 		_tagBar.SelectionChanged += Refresh;
 
+		CreateSearchAndSortToolbar();
 		InitializeCategoryButtons();
 
 		_depositModeButton.Pressed += () => SelectMode(ChestMode.Deposit);
@@ -113,10 +120,10 @@ public partial class ChestPanel : JyPanel
 		var sourceEntries = GetEntriesForCurrentMode();
 		_tagBar.SetItems(sourceEntries.Select(entry => entry.Definition), _selectedCategory.ItemType);
 		UpdateCategoryButtons();
-		var entries = sourceEntries
+		var filtered = sourceEntries
 			.Where(EntryMatchesSelectedCategory)
-			.OrderBy(entry => entry.EntryNumber)
-			.ToList();
+			.Where(EntryMatchesSearch);
+		var entries = ApplySort(filtered).ToList();
 
 		_titleLabel.Text = "储物箱";
 		_countLabel.Text = $"{entries.Count} 项";
@@ -251,9 +258,9 @@ public partial class ChestPanel : JyPanel
 
 	private void OnBatchTransferPressed()
 	{
-		var entries = GetEntriesForCurrentMode()
+		var entries = ApplySort(GetEntriesForCurrentMode()
 			.Where(EntryMatchesSelectedCategory)
-			.OrderBy(entry => entry.EntryNumber)
+			.Where(EntryMatchesSearch))
 			.ToArray();
 		if (entries.Length == 0)
 		{
@@ -304,6 +311,100 @@ public partial class ChestPanel : JyPanel
 			UIRoot.Instance.ShowSuggestion(_mode == ChestMode.Deposit ? "储物箱已满或当前分类无允许存入的物品。" : "没有可取出的物品。");
 		}
 	}
+
+	private void CreateSearchAndSortToolbar()
+	{
+		if (GetNodeOrNull<VBoxContainer>("ContentRoot/GoodsPanel/GoodsLayout") is not { } goodsLayout)
+		{
+			return;
+		}
+
+		var bar = new HBoxContainer
+		{
+			Name = "SearchSortToolbar",
+			CustomMinimumSize = new Vector2(0f, 44f),
+		};
+		bar.AddThemeConstantOverride("separation", 12);
+
+		var search = new LineEdit
+		{
+			PlaceholderText = "搜索名称 / 效果说明 / 装备词条…",
+			ClearButtonEnabled = true,
+			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+			CustomMinimumSize = new Vector2(280f, 42f),
+		};
+		search.AddThemeFontSizeOverride("font_size", 24);
+		search.TextChanged += text =>
+		{
+			_searchKeyword = text?.Trim() ?? string.Empty;
+			Refresh();
+		};
+		bar.AddChild(search);
+		_searchInput = search;
+
+		var sortBtn = new Button
+		{
+			Text = SortModeLabels[_sortModeIndex],
+			CustomMinimumSize = new Vector2(168f, 42f),
+		};
+		sortBtn.AddThemeFontSizeOverride("font_size", 24);
+		sortBtn.Pressed += () =>
+		{
+			_sortModeIndex = (_sortModeIndex + 1) % SortModeLabels.Length;
+			sortBtn.Text = SortModeLabels[_sortModeIndex];
+			Refresh();
+		};
+		bar.AddChild(sortBtn);
+		_sortButton = sortBtn;
+
+		goodsLayout.AddChild(bar);
+		goodsLayout.MoveChild(bar, 0);
+	}
+
+	private bool EntryMatchesSearch(InventoryEntry entry)
+	{
+		if (string.IsNullOrWhiteSpace(_searchKeyword))
+		{
+			return true;
+		}
+
+		if (entry.Definition.Name.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase) ||
+			(!string.IsNullOrWhiteSpace(entry.Definition.Description) &&
+			 entry.Definition.Description.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase)))
+		{
+			return true;
+		}
+
+		if (entry is EquipmentInstanceInventoryEntry eqEntry && eqEntry.Equipment.ExtraAffixes.Count > 0)
+		{
+			foreach (var line in AffixFormatter.FormatEquipmentLinesCn(eqEntry.Equipment.ExtraAffixes, Game.ContentRepository))
+			{
+				if (line.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	private IEnumerable<InventoryEntry> ApplySort(IEnumerable<InventoryEntry> entries) =>
+		_sortModeIndex switch
+		{
+			1 => entries
+				.OrderByDescending(static e => e is EquipmentInstanceInventoryEntry eq
+					? EquipmentAffixGroups.Count(eq.Equipment.ExtraAffixes)
+					: 0)
+				.ThenByDescending(static e => e.Definition.Level)
+				.ThenByDescending(static e => e.Definition.Price)
+				.ThenBy(static e => e.EntryNumber),
+			2 => entries
+				.OrderByDescending(static e => e is StackInventoryEntry stack ? stack.Quantity : 1)
+				.ThenByDescending(static e => e.Definition.Price)
+				.ThenBy(static e => e.EntryNumber),
+			_ => entries.OrderBy(static e => e.EntryNumber),
+		};
 
 	private void UpdateCategoryButtons()
 	{

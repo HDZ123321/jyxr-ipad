@@ -80,6 +80,11 @@ public partial class BattleSettlementPanel : JyPanel
 	{
 		if (@event.IsActionPressed("ui_accept"))
 		{
+			if (GodotObject.IsInstanceValid(UIRoot.Instance) && UIRoot.Instance.HasPromptOrDetailOpen)
+			{
+				return;
+			}
+
 			Confirm();
 			GetViewport().SetInputAsHandled();
 		}
@@ -87,6 +92,11 @@ public partial class BattleSettlementPanel : JyPanel
 
 	private void Confirm()
 	{
+		if (GodotObject.IsInstanceValid(UIRoot.Instance))
+		{
+			UIRoot.Instance.CloseDetailPanel();
+		}
+
 		if (_confirmationCompletion.TrySetResult())
 		{
 			QueueFree();

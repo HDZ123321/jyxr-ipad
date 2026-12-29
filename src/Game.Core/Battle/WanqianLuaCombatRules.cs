@@ -83,72 +83,74 @@ public static class WanqianLuaCombatRules
     public static int ApplyCastSizeModifiers(BattleUnit source, SkillInstance skill, int baseCastSize)
     {
         var size = baseCastSize;
-        var name = skill.Id;
+        var rawName = skill.Id;
+        var name = (skill as LegendSkillInstance)?.Parent.Id ?? rawName;
+        bool IsSkill(string id) => name == id || rawName == id || skill.Name == id;
 
         if (HasTalent(source, "百步神拳") && skill.WeaponType == WeaponType.Quanzhang)
             size += 2;
         if (HasTalent(source, "拳倾天下") && skill.WeaponType == WeaponType.Quanzhang)
             size += 1;
-        if (source.TryGetBuff("青龙偃月刀") is { Level: >= 2 } && name == "青龙偃月刀")
+        if (source.TryGetBuff("青龙偃月刀") is { Level: >= 2 } && IsSkill("青龙偃月刀"))
             size += 5;
 
-        if (source.HasBuff("罗汉伏魔之阵") && (name == "日月神鞭" || name == "罗汉伏魔圈"))
+        if (source.HasBuff("罗汉伏魔之阵") && (IsSkill("日月神鞭") || IsSkill("罗汉伏魔圈")))
             size += 20;
-        else if (HasTalent(source, "罗汉伏魔神指") && (name == "拈花指" || name == "佛祖拈花"))
+        else if (HasTalent(source, "罗汉伏魔神指") && (IsSkill("拈花指") || IsSkill("佛祖拈花")))
             size += 6;
-        else if (HasTalent(source, "天罡北斗") && name == "三花聚顶掌")
+        else if (HasTalent(source, "天罡北斗") && IsSkill("三花聚顶掌"))
             size += 1;
-        else if (HasTalent(source, "虚空行者") && (name == "虚空剑术" || name == "虚空剑术.万物俱空"))
+        else if (HasTalent(source, "虚空行者") && (IsSkill("虚空剑术") || IsSkill("虚空剑术.万物俱空")))
             size += 1;
-        else if (HasTalent(source, "冰之刀") && (name == "小冰他妈的飞刀" || name == "小冰飞刀"))
+        else if (HasTalent(source, "冰之刀") && (IsSkill("小冰他妈的飞刀") || IsSkill("小冰飞刀")))
             size += 6;
-        else if (source.HasBuff("青字九针") && name == "青字九打")
+        else if (source.HasBuff("青字九针") && IsSkill("青字九打"))
             size += 3;
-        else if (source.HasBuff("一闪") && (name == "居合贯诚" || name == "居合贯诚.御剑术"))
+        else if (source.HasBuff("一闪") && (IsSkill("居合贯诚") || IsSkill("居合贯诚.御剑术")))
             size += 7;
-        else if (HasTalent(source, "纵横剑气") && name == "百步飞剑")
+        else if (HasTalent(source, "纵横剑气") && IsSkill("百步飞剑"))
             size += 4;
-        else if (HasTalent(source, "神威") && name == "奔雷枪术")
+        else if (HasTalent(source, "神威") && IsSkill("奔雷枪术"))
             size += 3;
-        else if (HasTalent(source, "神威") && name == "游龙枪术")
+        else if (HasTalent(source, "神威") && IsSkill("游龙枪术"))
             size -= 1;
-        else if (name == "四季剑法" && source.HasBuff("冰雪化梅") && source.HasBuff("一叶知秋") &&
+        else if (IsSkill("四季剑法") && source.HasBuff("冰雪化梅") && source.HasBuff("一叶知秋") &&
                  source.HasBuff("盛夏光年") && source.HasBuff("春暖花开"))
             size += 3;
-        else if (HasTalent(source, "四季如画") && name == "四季剑法")
+        else if (HasTalent(source, "四季如画") && IsSkill("四季剑法"))
             size -= 1;
-        else if (HasTalent(source, "弹指神通") && (name == "弹指神通.tjjtds" || name == "弹指神通"))
+        else if (HasTalent(source, "弹指神通") && (IsSkill("弹指神通.tjjtds") || IsSkill("弹指神通")))
             size += 6;
-        else if (HasTalent(source, "赤练仙子") && (name == "冰魄银针" || name == "冰针飞舞"))
+        else if (HasTalent(source, "赤练仙子") && (IsSkill("冰魄银针") || IsSkill("冰针飞舞")))
             size += 6;
-        else if (HasTalent(source, "素心冷月") && (name == "玉蜂群" || name == "玉蜂针"))
+        else if (HasTalent(source, "素心冷月") && (IsSkill("玉蜂群") || IsSkill("玉蜂针")))
             size += 6;
-        else if (source.HasBuff("天外飞仙") && (name == "天外飞龙.一剑西来" || name == "天外飞龙.天外飞仙"))
+        else if (source.HasBuff("天外飞仙") && (IsSkill("天外飞龙.一剑西来") || IsSkill("天外飞龙.天外飞仙") || IsSkill("天外飞仙")))
             size += 20;
-        else if (source.TryGetBuff("龙卷雨击") is { } ljyjBuff && name == "龙卷雨击")
+        else if (source.TryGetBuff("龙卷雨击") is { } ljyjBuff && IsSkill("龙卷雨击"))
             size += ljyjBuff.Level;
-        else if (HasTalent(source, "青龙一刀斩") && name == "青龙偃月刀")
+        else if (HasTalent(source, "青龙一刀斩") && IsSkill("青龙偃月刀"))
             size -= 1;
-        else if (HasTalent(source, "龙卷雨击") && name == "龙卷雨击")
+        else if (HasTalent(source, "龙卷雨击") && IsSkill("龙卷雨击"))
             size -= 1;
-        else if (HasTalent(source, "浪子剑意") && name == "拔刀斩")
+        else if (HasTalent(source, "浪子剑意") && IsSkill("拔刀斩"))
             size -= 1;
-        else if (HasTalent(source, "金蛇真意") && name == "金蛇锥")
+        else if (HasTalent(source, "金蛇真意") && IsSkill("金蛇锥"))
             size += 4;
-        else if (source.HasBuff("封印之箭") && name == "封印之箭")
+        else if (source.HasBuff("封印之箭") && IsSkill("封印之箭"))
             size += 6;
-        else if (HasTalent(source, "百步神拳") && name == "猛男冲撞")
+        else if (HasTalent(source, "百步神拳") && IsSkill("猛男冲撞"))
             size -= 2;
-        else if (HasTalent(source, "剑圣传人") && (name == "百步飞剑" || name == "百步飞剑.长虹贯日"))
+        else if (HasTalent(source, "剑圣传人") && (IsSkill("百步飞剑") || IsSkill("百步飞剑.长虹贯日") || IsSkill("百步飞剑.纵剑天下")))
             size += 6;
-        else if (source.HasBuff("飞龙在天") && name == "降龙十八掌")
+        else if (source.HasBuff("飞龙在天") && IsSkill("降龙十八掌"))
             size += 4;
-        else if (source.HasBuff("赛亚人形态") && name == "龙拳裂破")
+        else if (source.HasBuff("赛亚人形态") && IsSkill("龙拳裂破"))
             size += 2;
-        else if (HasTalent(source, "三分归元") && name == "三分神指")
+        else if (HasTalent(source, "三分归元") && IsSkill("三分神指"))
             size -= 1;
 
-        if (name == "三分神指")
+        if (IsSkill("三分神指"))
         {
             if (source.HasBuff("天霜劲")) size += 3;
             if (source.HasBuff("风无形")) size += 3;

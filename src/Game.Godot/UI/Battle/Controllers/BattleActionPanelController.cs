@@ -159,6 +159,21 @@ internal sealed class BattleActionPanelController(
 			return;
 		}
 
+		if (state?.CurrentAction is { HasMoved: true, HasCommittedMainAction: false } &&
+			interaction.Kind is BattleFlowStateKind.UnitActing or BattleFlowStateKind.SelectingMove or BattleFlowStateKind.SelectingSkillTarget)
+		{
+			var undoMoveButton = new Button
+			{
+				Text = "撤回移动",
+				CustomMinimumSize = new Vector2(124f, 52f),
+				TooltipText = "撤回本回合尚未出手的移动（右键 / Esc）",
+			};
+			undoMoveButton.AddThemeFontSizeOverride("font_size", 20);
+			undoMoveButton.AddThemeColorOverride("font_color", new Color(1f, 0.92f, 0.55f));
+			undoMoveButton.Pressed += () => dispatch(new BattleUiIntent.Back());
+			view.ListContainer.AddChild(undoMoveButton);
+		}
+
 		foreach (var skillView in GetSkillOptions(actingUnit))
 		{
 			AddSkillButton(skillView, interaction);

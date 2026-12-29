@@ -91,6 +91,13 @@ public sealed partial class BattleEngine
                 command.Messages);
         }
 
+        if (!state.Grid.IsWalkable(context.StartPosition) || state.IsOccupied(context.StartPosition, unit.Id))
+        {
+            return BattleCommandResult<BattleActionResult>.Failed(
+                BattleCommandFailureReason.DestinationUnreachable,
+                command.Messages);
+        }
+
         unit.Position = context.StartPosition;
         unit.Facing = context.StartFacing;
         context.CurrentPosition = context.StartPosition;

@@ -16,9 +16,9 @@ public sealed class TeamCountAttackBonusHandler
     public override void Execute(IDamageCalculationEffectContext context, TeamCountAttackBonusParameters parameters)
     {
         if (!ReferenceEquals(context.Source, context.Unit) || context.Skill?.Power is not > 0) return;
-        var count = Math.Min(
+        var count = Math.Max(0, Math.Min(
             parameters.MaximumUnits,
-            context.State.GetLivingUnits().Count(unit => unit.Team == context.Unit.Team) - 1);
+            context.State.GetLivingUnits().Count(unit => unit.Team == context.Unit.Team) - 1));
         context.DamageCalculation.AddModifier(
             BattleDamageContextField.FinalDamage,
             ModifierOp.More,

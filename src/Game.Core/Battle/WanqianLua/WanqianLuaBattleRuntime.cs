@@ -340,6 +340,9 @@ internal sealed class WanqianLuaFieldProxy(WanqianLuaBattleContext ctx) : ILuaOb
                 foreach (var u in ctx.State.Units)
                 {
                     if (u.IsAlive || u.Team != team) continue;
+                    var revivePos = BattleEngine.FindNearestSummonPosition(ctx.State, u.Position, u.Id);
+                    if (revivePos is null) continue;
+                    u.Position = revivePos.Value;
                     var hp = Math.Max(1, (int)Math.Ceiling(u.MaxHp * hpRatio));
                     var mp = Math.Max(0, (int)Math.Ceiling(u.MaxMp * mpRatio));
                     u.ReviveWithResources(hp, mp);
@@ -858,9 +861,9 @@ internal sealed class WanqianLuaRoleProxy(BattleUnit unit) : ILuaObject
             case "AddTalent" when args.Length >= 1:
             {
                 var tid = args[0].AsString();
-                if (!string.IsNullOrWhiteSpace(tid))
+                if (!string.IsNullOrWhiteSpace(tid) && unit.LuaData.TempTalents.Add(tid))
                 {
-                    unit.LuaData.TempTalents.Add(tid);
+                    unit.InvalidateLocalBattleProjection();
                 }
                 return LuaVal.Nil;
             }

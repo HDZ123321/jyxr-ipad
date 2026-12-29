@@ -51,6 +51,16 @@ public sealed partial class BattleEngine
         state.CurrentAction = context;
         state.ActionSerial++;
         TriggerHooks(state, HookTiming.BeforeActionReadiness, unit);
+        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
+        {
+            ExecuteWanqianBeforeRoleAction(state, unit);
+            if (!unit.IsAlive)
+            {
+                state.CurrentAction = null;
+                return null;
+            }
+        }
+
         if (unit.HasBuff(BattleContentIds.Stun))
         {
             SkipAction(state, unit, BattleContentIds.Stun);
@@ -62,16 +72,6 @@ public sealed partial class BattleEngine
         {
             SkipAction(state, unit, hookContext.ActionSkipReason);
             return null;
-        }
-
-        if (state.RuleSettings.EnableWanqianLuaCombatHooks)
-        {
-            ExecuteWanqianBeforeRoleAction(state, unit);
-            if (!unit.IsAlive)
-            {
-                state.CurrentAction = null;
-                return null;
-            }
         }
 
         AddMessage(state, new BattleFact(BattleFactKind.ActionStarted, unit.Id));

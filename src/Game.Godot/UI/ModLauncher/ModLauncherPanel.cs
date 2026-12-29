@@ -362,17 +362,21 @@ public partial class ModLauncherPanel : Control
 		{
 			await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
 			var ids = await Task.Run(() => ImportArchive(path));
+			if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+				return;
 			if (RefreshMods())
 				_showcasePage.ShowMessage($"导入完成：{string.Join("、", ids)}", isError: false);
 		}
 		catch (Exception exception)
 		{
 			_logger.Error("Importing MOD archive failed.", exception);
-			_showcasePage.ShowLoadError($"导入失败：{exception.Message}");
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+				_showcasePage.ShowLoadError($"导入失败：{exception.Message}");
 		}
 		finally
 		{
-			SetBusy(false);
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+				SetBusy(false);
 		}
 	}
 

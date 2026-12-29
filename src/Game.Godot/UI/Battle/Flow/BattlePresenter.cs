@@ -46,14 +46,15 @@ public sealed class BattlePresenter
 		ArgumentNullException.ThrowIfNull(state);
 
 		var actingUnitId = state.CurrentAction?.ActingUnitId;
-		var unitsByPosition = state.Units
-			.Where(static unit => unit.IsAlive)
-			.ToDictionary(
-				unit => presentedUnitPositions is not null &&
-					presentedUnitPositions.TryGetValue(unit.Id, out var presentedPosition)
-						? presentedPosition
-						: unit.Position,
-				static unit => unit);
+		var unitsByPosition = new Dictionary<GridPosition, BattleUnit>();
+		foreach (var liveUnit in state.Units.Where(static unit => unit.IsAlive))
+		{
+			var pos = presentedUnitPositions is not null &&
+				presentedUnitPositions.TryGetValue(liveUnit.Id, out var presentedPosition)
+					? presentedPosition
+					: liveUnit.Position;
+			unitsByPosition.TryAdd(pos, liveUnit);
+		}
 		var cells = new List<BattleCellView>(state.Grid.Width * state.Grid.Height);
 		for (var y = 0; y < state.Grid.Height; y++)
 		{

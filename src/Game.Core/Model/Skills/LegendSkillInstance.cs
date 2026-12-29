@@ -21,7 +21,7 @@ public sealed class LegendSkillInstance(
     public string? ScreenEffectAnimation => Definition.Animation;
     public override int Level
     {
-        get => 0;
+        get => Parent.Level;
         set => throw new NotSupportedException($"{nameof(LegendSkillInstance)} does not support level changes.");
     }
 

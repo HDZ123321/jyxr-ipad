@@ -267,6 +267,7 @@ public partial class MapScreen : Control
 				_largeMapView.Hide();
 				_largeMapView.ResetInputState();
 			}
+			SetLargeMapHelpersVisible(false);
 
 			if (_mapSmallTab.Visible)
 			{
@@ -283,12 +284,14 @@ public partial class MapScreen : Control
 		if (_mapBigTab.Visible)
 		{
 			_largeMapView.Show();
+			SetLargeMapHelpersVisible(true);
 			_smallMapLocationScroll.Hide();
 			_bottomBox.Hide();
 			_cameraButton.Hide();
 			return;
 		}
 
+		SetLargeMapHelpersVisible(false);
 		_largeMapView.Hide();
 		_largeMapView.ResetInputState();
 		_smallMapBackground.Visible = _smallMapBackground.Texture is not null;

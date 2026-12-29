@@ -145,6 +145,8 @@ public sealed class SpecialBattleService
         CancellationToken cancellationToken = default)
     {
         var forbidden = State.SpecialBattle.TrialCompletedCharacterIds.ToHashSet(StringComparer.Ordinal);
+        forbidden.Add(Party.HeroCharacterId);
+
         if (!State.Party.Members.Any(member => !forbidden.Contains(member.Id)))
         {
             await SayAsync(host, "孔八拉", "当前队伍中没有可以继续试炼的角色。", cancellationToken);
@@ -165,11 +167,33 @@ public sealed class SpecialBattleService
         }
 
         State.SpecialBattle.MarkTrialCompleted(trialCharacterId);
-        var roleStoryId = $"霹雳堂_{trialCharacterId}";
-        return StoryCommandResult.Jump(
-            _session.ContentRepository.TryGetStorySegment(roleStoryId, out _)
-                ? roleStoryId
-                : TrialWinFallbackStoryId);
+        return StoryCommandResult.Jump(ResolveTrialVictoryStoryId(trialCharacterId));
+    }
+
+    private string ResolveTrialVictoryStoryId(string trialCharacterId)
+    {
+        var directStoryId = $"霹雳堂_{trialCharacterId}";
+        if (_session.ContentRepository.TryGetStorySegment(directStoryId, out _))
+        {
+            return directStoryId;
+        }
+
+        if (State.Party.TryGetCharacter(trialCharacterId, out var trialCharacter))
+        {
+            var defNameStoryId = $"霹雳堂_{trialCharacter.Definition.Name}";
+            if (_session.ContentRepository.TryGetStorySegment(defNameStoryId, out _))
+            {
+                return defNameStoryId;
+            }
+
+            var customNameStoryId = $"霹雳堂_{trialCharacter.Name}";
+            if (_session.ContentRepository.TryGetStorySegment(customNameStoryId, out _))
+            {
+                return customNameStoryId;
+            }
+        }
+
+        return TrialWinFallbackStoryId;
     }
 
     public async ValueTask<StoryCommandResult> RunArenaAsync(

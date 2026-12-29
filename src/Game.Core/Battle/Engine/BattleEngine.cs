@@ -170,9 +170,9 @@ public sealed partial class BattleEngine
         return state.TryAddUnit(unit) ? unit : null;
     }
 
-    private static GridPosition? FindNearestSummonPosition(BattleState state, GridPosition origin)
+    internal static GridPosition? FindNearestSummonPosition(BattleState state, GridPosition origin, string? ignoreUnitId = null)
     {
-        if (state.Grid.IsWalkable(origin) && !state.IsOccupied(origin))
+        if (state.Grid.IsWalkable(origin) && !state.IsOccupied(origin, ignoreUnitId))
         {
             return origin;
         }
@@ -184,14 +184,14 @@ public sealed partial class BattleEngine
             {
                 var dyAbs = radius - Math.Abs(dx);
                 var candidate1 = new GridPosition(origin.X + dx, origin.Y + dyAbs);
-                if (state.Grid.IsWalkable(candidate1) && !state.IsOccupied(candidate1))
+                if (state.Grid.IsWalkable(candidate1) && !state.IsOccupied(candidate1, ignoreUnitId))
                 {
                     return candidate1;
                 }
                 if (dyAbs != 0)
                 {
                     var candidate2 = new GridPosition(origin.X + dx, origin.Y - dyAbs);
-                    if (state.Grid.IsWalkable(candidate2) && !state.IsOccupied(candidate2))
+                    if (state.Grid.IsWalkable(candidate2) && !state.IsOccupied(candidate2, ignoreUnitId))
                     {
                         return candidate2;
                     }

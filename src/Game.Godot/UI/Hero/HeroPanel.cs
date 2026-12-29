@@ -70,6 +70,7 @@ public partial class HeroPanel : JyPanel
 		}
 
 		_subscriptions.Clear();
+		base._ExitTree();
 	}
 
 	private void ShowTab(int index)

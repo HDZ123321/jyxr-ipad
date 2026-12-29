@@ -82,10 +82,11 @@ public partial class LightnessTrainingScreen : Control
 			case InputEventScreenTouch { Pressed: true } touch:
 				MoveHeroTo(GetCanvasTransform().AffineInverse() * touch.Position);
 				break;
-			case InputEventMouseMotion:
+			case InputEventMouseMotion when @event.Device != InputEvent.DeviceIdEmulation:
 				MoveHeroTo(GetGlobalMousePosition());
 				break;
-			case InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mouseButton:
+			case InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } mouseButton
+				when @event.Device != InputEvent.DeviceIdEmulation:
 				MoveHeroTo(mouseButton.GlobalPosition);
 				break;
 		}

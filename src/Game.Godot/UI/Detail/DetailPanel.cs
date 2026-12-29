@@ -1,3 +1,4 @@
+using Game.Application;
 using Godot;
 
 namespace Game.Godot.UI;
@@ -25,6 +26,7 @@ public partial class DetailPanel : JyPanel
 	private Button _actionButton = null!;
 
 	private DetailPanelContent? _content;
+	private bool _isExecuting;
 
 	public override void _Ready()
 	{
@@ -75,16 +77,43 @@ public partial class DetailPanel : JyPanel
 
 	private async void OnActionButtonPressed()
 	{
+		if (_isExecuting)
+		{
+			return;
+		}
+
 		var action = _content?.Action;
 		if (action is null || !action.IsEnabled)
 		{
 			return;
 		}
 
-		await action.ExecuteAsync();
-		if (action.CloseAfterExecute && GodotObject.IsInstanceValid(this))
+		_isExecuting = true;
+		_actionButton.Disabled = true;
+		try
 		{
-			QueueFree();
+			await action.ExecuteAsync();
+			if (action.CloseAfterExecute && GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion())
+			{
+				QueueFree();
+				return;
+			}
+		}
+		catch (Exception exception)
+		{
+			Game.Logger.Error("Detail panel action execution failed.", exception);
+			if (GodotObject.IsInstanceValid(UIRoot.Instance))
+			{
+				UIRoot.Instance.ShowSuggestion(exception.Message);
+			}
+		}
+		finally
+		{
+			_isExecuting = false;
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree() && !IsQueuedForDeletion())
+			{
+				RefreshActionButton(_content?.Action);
+			}
 		}
 	}
 

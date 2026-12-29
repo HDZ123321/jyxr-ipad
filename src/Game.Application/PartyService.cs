@@ -73,15 +73,24 @@ public sealed class PartyService
         }
 
         State.Party.AddFollower(CreateInitialCharacter(characterId, resolvedDefinitionId));
+        _session.Events.Publish(new PartyChangedEvent());
     }
 
     public void Leave(string characterId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(characterId);
 
-        if (!State.Party.TryGetMember(characterId, out var character))
+        if (!State.Party.TryGetMember(characterId, out var character) &&
+            !State.Party.TryGetFollower(characterId, out character))
         {
-            return;
+            character = State.Party.GetActiveMembers().FirstOrDefault(member =>
+                !string.Equals(member.Id, Party.HeroCharacterId, StringComparison.Ordinal) &&
+                (string.Equals(member.Definition.Name, characterId, StringComparison.Ordinal) ||
+                 string.Equals(member.Name, characterId, StringComparison.Ordinal)));
+            if (character is null)
+            {
+                return;
+            }
         }
 
         MoveToReserves(character);
@@ -105,6 +114,7 @@ public sealed class PartyService
     {
         var departingMembers = State.Party.Members
             .Where(member => !string.Equals(member.Id, Party.HeroCharacterId, StringComparison.Ordinal))
+            .Concat(State.Party.Followers)
             .ToArray();
         if (departingMembers.Length == 0)
         {
@@ -149,7 +159,15 @@ public sealed class PartyService
     public bool ContainsActiveMemberId(string characterId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(characterId);
-        return State.Party.ContainsMember(characterId) || State.Party.ContainsFollower(characterId);
+        if (State.Party.ContainsMember(characterId) || State.Party.ContainsFollower(characterId))
+        {
+            return true;
+        }
+
+        return State.Party.GetActiveMembers().Any(member =>
+            string.Equals(member.Definition.Name, characterId, StringComparison.Ordinal) ||
+            (!string.Equals(member.Id, Party.HeroCharacterId, StringComparison.Ordinal) &&
+             string.Equals(member.Name, characterId, StringComparison.Ordinal)));
     }
 
     public bool TryFindAllMember(string id, out CharacterInstance character)

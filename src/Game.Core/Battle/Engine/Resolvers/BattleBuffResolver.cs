@@ -23,6 +23,11 @@ internal sealed class BattleBuffResolver(
         int duration,
         HookTiming? timing = null)
     {
+        if (!target.IsAlive)
+        {
+            return false;
+        }
+
         if (definition.IsDebuff && target.HasBuff(BattleContentIds.HolyWar))
         {
             return false;

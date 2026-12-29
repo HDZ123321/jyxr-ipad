@@ -90,15 +90,26 @@ public sealed partial class StoryVideoPlayer : Control
 
 	private void OnVideoFinished() => _completion?.TrySetResult();
 
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (!IsActive())
+		{
+			return;
+		}
+
+		if (@event.IsActionPressed("ui_accept") || @event.IsActionPressed("ui_cancel"))
+		{
+			_completion?.TrySetResult();
+			GetViewport().SetInputAsHandled();
+		}
+	}
+
 	private void OnGuiInput(InputEvent inputEvent)
 	{
 		var shouldSkip = inputEvent is InputEventMouseButton
 		{
 			Pressed: true,
 			ButtonIndex: MouseButton.Left,
-		} or InputEventScreenTouch
-		{
-			Pressed: true,
 		};
 		if (!shouldSkip || !IsActive())
 		{

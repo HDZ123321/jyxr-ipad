@@ -382,15 +382,16 @@ public sealed class CharacterInstance
         return SkillListMutation.Remove(SpecialSkills, skillId, beforeRemove: null);
     }
 
-    public void ApplyBattleCarryover(int hp, int mp, int rage)
+    public void ApplyBattleCarryover(int hp, int mp, int rage, int maxRage = MaxBattleRage)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(hp);
         ArgumentOutOfRangeException.ThrowIfNegative(mp);
         ArgumentOutOfRangeException.ThrowIfNegative(rage);
+        ArgumentOutOfRangeException.ThrowIfNegative(maxRage);
 
         CurrentHp = Math.Clamp(hp, 0, ResolveMaxHp());
         CurrentMp = Math.Clamp(mp, 0, ResolveMaxMp());
-        CurrentRage = Math.Clamp(rage, 0, MaxBattleRage);
+        CurrentRage = Math.Clamp(rage, 0, Math.Max(MaxBattleRage, maxRage));
     }
 
     public void RestoreBattleResources()

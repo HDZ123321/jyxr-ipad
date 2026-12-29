@@ -185,7 +185,16 @@ public sealed class Inventory
             case EquipmentInstanceInventoryEntry equipment:
                 if (!equipment.Equipment.HasInstanceLevelDifferences)
                 {
-                    throw new InvalidOperationException($"Equipment instance '{equipment.Equipment.Id}' has no instance-level differences.");
+                    if (_stackEntriesByItemId.TryGetValue(equipment.Definition.Id, out var existingStack))
+                    {
+                        existingStack.AddQuantity(1);
+                        return;
+                    }
+
+                    var demotedStack = new StackInventoryEntry(equipment.EntryNumber, equipment.Definition, 1);
+                    _stackEntriesByItemId.Add(equipment.Definition.Id, demotedStack);
+                    _entries.Add(demotedStack);
+                    return;
                 }
 
                 if (!_equipmentEntriesByInstanceId.TryAdd(equipment.Equipment.Id, equipment))

@@ -84,16 +84,27 @@ public partial class BattleUnitView : Node2D
 	public async void ShowSpeech(string text)
 	{
 		ArgumentException.ThrowIfNullOrWhiteSpace(text);
+		if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+		{
+			return;
+		}
 
 		var serial = ++_speechSerial;
 		_speechLabel.Text = text;
 		_speechHead.Texture = _portraitTexture;
 		_speechBubble.Visible = true;
 
-		await ToSignal(GetTree().CreateTimer(2d), SceneTreeTimer.SignalName.Timeout);
-		if (serial == _speechSerial && GodotObject.IsInstanceValid(this))
+		try
 		{
-			_speechBubble.Visible = false;
+			await ToSignal(GetTree().CreateTimer(2d), SceneTreeTimer.SignalName.Timeout);
+			if (serial == _speechSerial && GodotObject.IsInstanceValid(this) && !IsQueuedForDeletion())
+			{
+				_speechBubble.Visible = false;
+			}
+		}
+		catch (Exception)
+		{
+			// Unit view was detached or freed during timer wait.
 		}
 	}
 

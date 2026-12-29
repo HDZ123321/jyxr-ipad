@@ -167,9 +167,12 @@ internal sealed class BattleFlowContext : IBattleFlowContext
 			return false;
 		}
 
-		await _screen.ToSignal(
-			_screen.GetTree().CreateTimer(RestPresentationDelaySeconds),
-			SceneTreeTimer.SignalName.Timeout);
+		if (GodotObject.IsInstanceValid(_screen) && _screen.IsInsideTree())
+		{
+			await _screen.ToSignal(
+				_screen.GetTree().CreateTimer(RestPresentationDelaySeconds),
+				SceneTreeTimer.SignalName.Timeout);
+		}
 		return true;
 	}
 

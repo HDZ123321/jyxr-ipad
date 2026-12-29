@@ -52,8 +52,27 @@ public partial class GameOverScreen : Control
 
 		_isStarting = true;
 		SetButtonsDisabled(true);
-		
-		await GameFlow.StartNewGameAsync();
+
+		try
+		{
+			await GameFlow.StartNewGameAsync();
+		}
+		catch (Exception exception)
+		{
+			Game.Logger.Error("Restarting new game from game over failed.", exception);
+			if (GodotObject.IsInstanceValid(UIRoot.Instance))
+			{
+				UIRoot.Instance.ShowSuggestion(exception.Message);
+			}
+		}
+		finally
+		{
+			_isStarting = false;
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+			{
+				SetButtonsDisabled(false);
+			}
+		}
 	}
 
 	private void OnLoadGamePressed()

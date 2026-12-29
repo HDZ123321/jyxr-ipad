@@ -12,6 +12,7 @@ internal sealed class SessionPresentationCoordinator(UIRoot ui, DetailPanelHost 
 
 	public void ResetAfterLoad()
 	{
+		ui.ClearStoryHistory();
 		ui.SetStoryPresentationActive(false);
 		ui.CloseMainPanel();
 		ui.ResetTransientPanels();

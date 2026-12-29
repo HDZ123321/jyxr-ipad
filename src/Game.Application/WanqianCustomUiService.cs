@@ -483,10 +483,10 @@ public sealed class WanqianCustomUiService
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var pillEntries = GetBatchEatPillEntries();
+            var pillEntries = GetBatchEatPillEntries(role);
             if (pillEntries.Length == 0)
             {
-                _session.Events.Publish(new ToastRequestedEvent("背包中没有可批量服用的属性丹药。"));
+                _session.Events.Publish(new ToastRequestedEvent("背包中没有可对当前角色继续生效的属性丹药。"));
                 return StoryCommandResult.None;
             }
 
@@ -521,17 +521,19 @@ public sealed class WanqianCustomUiService
                 await host.PlayEffectAsync(UpgradeEffectId, cancellationToken);
             }
 
-            if (GetBatchEatPillEntries().Length == 0)
+            if (GetBatchEatPillEntries(role).Length == 0)
             {
                 return StoryCommandResult.None;
             }
         }
     }
 
-    private StackInventoryEntry[] GetBatchEatPillEntries() =>
+    private StackInventoryEntry[] GetBatchEatPillEntries(CharacterInstance role) =>
         State.Inventory.Entries
             .OfType<StackInventoryEntry>()
-            .Where(e => e.Quantity > 0 && IsBatchConsumablePill(e.Definition))
+            .Where(e => e.Quantity > 0 &&
+                        IsBatchConsumablePill(e.Definition) &&
+                        _session.ItemUseService.AnalyzeTarget(e, role).CanUse)
             .OrderBy(e =>
             {
                 var priorityIndex = Array.IndexOf(PriorityPillIds, e.Definition.Id);
@@ -1032,7 +1034,18 @@ public sealed class WanqianCustomUiService
         if (entry is EquipmentInstanceInventoryEntry equipmentEntry)
         {
             equipmentEntry.Equipment.ReplaceExtraAffixes(affixes);
+            if (!equipmentEntry.Equipment.HasInstanceLevelDifferences)
+            {
+                State.Inventory.RemoveEquipmentInstance(equipmentEntry.Equipment.Id);
+                return State.Inventory.AddItem(eqDef, 1);
+            }
+
             return equipmentEntry;
+        }
+
+        if (affixes.Count == 0)
+        {
+            return entry;
         }
 
         var instance = State.EquipmentInstanceFactory.Create(eqDef, affixes);

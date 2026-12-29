@@ -1,4 +1,6 @@
 using Game.Application;
+using Game.Application.Formatters;
+using Game.Core.Definitions;
 using Game.Core.Model;
 using Game.Presentation.Items;
 using Godot;
@@ -22,6 +24,11 @@ public partial class InventoryPanel : JyPanel
 	private Label _emptyLabel = null!;
 	private Label _countLabel = null!;
 	private ItemTagBar _tagBar = null!;
+	private LineEdit? _searchInput;
+	private Button? _sortButton;
+	private string _searchKeyword = string.Empty;
+	private int _sortModeIndex;
+	private static readonly string[] SortModeLabels = ["排序：默认", "排序：品质", "排序：数量"];
 	private ItemCategoryOption _selectedCategory = Categories[0];
 
 	public override void _Ready()
@@ -33,6 +40,7 @@ public partial class InventoryPanel : JyPanel
 		_tagBar = GetNode<ItemTagBar>("%TagButtons");
 		_tagBar.SelectionChanged += Refresh;
 
+		CreateSearchAndSortToolbar();
 		InitializeCategoryButtons();
 
 		_subscriptions.Add(Game.Session.Events.Subscribe<InventoryChangedEvent>(OnInventoryChanged));
@@ -48,6 +56,7 @@ public partial class InventoryPanel : JyPanel
 		}
 
 		_subscriptions.Clear();
+		base._ExitTree();
 	}
 
 	private void SelectCategory(ItemCategoryOption category)
@@ -86,16 +95,111 @@ public partial class InventoryPanel : JyPanel
 		var sourceEntries = Game.State.Inventory.Entries;
 		_tagBar.SetItems(sourceEntries.Select(entry => entry.Definition), _selectedCategory.ItemType);
 		UpdateCategoryButtons();
-		var entries = sourceEntries
+		var filtered = sourceEntries
 			.Where(EntryMatchesSelectedCategory)
-			.OrderBy(entry => entry.EntryNumber)
-			.ToList();
+			.Where(EntryMatchesSearch);
+		var entries = ApplySort(filtered).ToList();
 
 		_countLabel.Text = $"{entries.Count} 项";
+		_emptyLabel.Text = string.IsNullOrWhiteSpace(_searchKeyword) ? "当前分类下没有物品。" : "未找到匹配搜索关键词的物品。";
 		_emptyLabel.Visible = entries.Count == 0;
 
 		_gridContainer.SetItems(entries, CreateItemBox, (box, entry, _) => box.Setup(entry));
 	}
+
+	private void CreateSearchAndSortToolbar()
+	{
+		if (GetNodeOrNull<VBoxContainer>("ContentRoot/GoodsLayout") is not { } goodsLayout)
+		{
+			return;
+		}
+
+		var bar = new HBoxContainer
+		{
+			Name = "SearchSortToolbar",
+			CustomMinimumSize = new Vector2(0f, 46f),
+		};
+		bar.AddThemeConstantOverride("separation", 12);
+
+		var search = new LineEdit
+		{
+			PlaceholderText = "搜索名称 / 效果说明 / 装备词条…",
+			ClearButtonEnabled = true,
+			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+			CustomMinimumSize = new Vector2(320f, 44f),
+		};
+		search.AddThemeFontSizeOverride("font_size", 24);
+		search.TextChanged += text =>
+		{
+			_searchKeyword = text?.Trim() ?? string.Empty;
+			Refresh();
+		};
+		bar.AddChild(search);
+		_searchInput = search;
+
+		var sortBtn = new Button
+		{
+			Text = SortModeLabels[_sortModeIndex],
+			CustomMinimumSize = new Vector2(168f, 44f),
+		};
+		sortBtn.AddThemeFontSizeOverride("font_size", 24);
+		sortBtn.Pressed += () =>
+		{
+			_sortModeIndex = (_sortModeIndex + 1) % SortModeLabels.Length;
+			sortBtn.Text = SortModeLabels[_sortModeIndex];
+			Refresh();
+		};
+		bar.AddChild(sortBtn);
+		_sortButton = sortBtn;
+
+		goodsLayout.AddChild(bar);
+		goodsLayout.MoveChild(bar, 0);
+	}
+
+	private bool EntryMatchesSearch(InventoryEntry entry)
+	{
+		if (string.IsNullOrWhiteSpace(_searchKeyword))
+		{
+			return true;
+		}
+
+		if (entry.Definition.Name.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase) ||
+			(!string.IsNullOrWhiteSpace(entry.Definition.Description) &&
+			 entry.Definition.Description.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase)))
+		{
+			return true;
+		}
+
+		if (entry is EquipmentInstanceInventoryEntry eqEntry && eqEntry.Equipment.ExtraAffixes.Count > 0)
+		{
+			foreach (var line in AffixFormatter.FormatEquipmentLinesCn(eqEntry.Equipment.ExtraAffixes, Game.ContentRepository))
+			{
+				if (line.Contains(_searchKeyword, StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	private IEnumerable<InventoryEntry> ApplySort(IEnumerable<InventoryEntry> entries) =>
+		_sortModeIndex switch
+		{
+			1 => entries
+				.OrderByDescending(static e => e is EquipmentInstanceInventoryEntry eq
+					? EquipmentAffixGroups.Count(eq.Equipment.ExtraAffixes)
+					: 0)
+				.ThenByDescending(static e => e.Definition.Level)
+				.ThenByDescending(static e => e.Definition.Price)
+				.ThenBy(static e => e.EntryNumber),
+			2 => entries
+				.OrderByDescending(static e => e is StackInventoryEntry stack ? stack.Quantity : 1)
+				.ThenByDescending(static e => e.Definition.Price)
+				.ThenBy(static e => e.EntryNumber),
+			_ => entries.OrderBy(static e => e.EntryNumber),
+		};
 
 	private bool EntryMatchesSelectedCategory(InventoryEntry entry) =>
 		_tagBar.Matches(entry.Definition);

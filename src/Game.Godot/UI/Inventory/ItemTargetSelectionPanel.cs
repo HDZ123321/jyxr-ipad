@@ -90,7 +90,8 @@ public partial class ItemTargetSelectionPanel : JyPanel
 
 		_isUsing = true;
 		var entry = _entry;
-		var state = Game.State;
+		var session = Game.Session;
+		var state = session.State;
 		_quantityInput.Apply();
 		var quantity = (int)_quantityInput.Value;
 		var character = Game.State.Party.GetMember(characterId);
@@ -126,7 +127,7 @@ public partial class ItemTargetSelectionPanel : JyPanel
 			return;
 		}
 
-		var runsStory = entry.Definition.UseEffects is [RunStoryItemUseEffectDefinition];
+		var runsStory = entry.Definition.UseEffects.Any(static effect => effect is RunStoryItemUseEffectDefinition);
 		if (runsStory)
 		{
 			UIRoot.Instance.CloseMainPanel();
@@ -168,7 +169,10 @@ public partial class ItemTargetSelectionPanel : JyPanel
 		}
 		finally
 		{
-			if (runsStory && GodotObject.IsInstanceValid(UIRoot.Instance))
+			if (runsStory &&
+				ReferenceEquals(session, Game.Session) &&
+				ReferenceEquals(state, Game.State) &&
+				GodotObject.IsInstanceValid(UIRoot.Instance))
 			{
 				UIRoot.Instance.SetStoryPresentationActive(false);
 			}

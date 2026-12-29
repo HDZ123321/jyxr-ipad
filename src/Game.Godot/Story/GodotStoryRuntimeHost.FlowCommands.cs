@@ -1,4 +1,5 @@
 using Game.Application;
+using Game.Core.Story;
 using Game.Godot.UI;
 
 namespace Game.Godot.Story;
@@ -26,18 +27,20 @@ public sealed partial class GodotStoryRuntimeHost
 	}
 
 	[StoryCommand("restart")]
-	private async ValueTask ExecuteRestartAsync(CancellationToken cancellationToken)
+	private async ValueTask<StoryCommandResult> ExecuteRestartAsync(CancellationToken cancellationToken)
 	{
 		Game.ProfileService.RecordCompletion(Game.State.Adventure.Round);
 		// Replacing State cancels this execution. The opening story belongs to the new State.
-		await GameFlow.RestartCurrentRoundAsync();
+		await GameFlow.RestartCurrentRoundAsync(CancellationToken.None);
+		return StoryCommandResult.End(StoryOutcome.StateReplaced);
 	}
 
 	[StoryCommand("next_round", "nextzhoumu")]
-	private ValueTask ExecuteNextZhoumuAsync(CancellationToken cancellationToken)
+	private async ValueTask<StoryCommandResult> ExecuteNextZhoumuAsync(CancellationToken cancellationToken)
 	{
 		Game.ProfileService.RecordCompletion(Game.State.Adventure.Round);
-		return new ValueTask(GameFlow.StartNextRoundAsync());
+		await GameFlow.StartNextRoundAsync(CancellationToken.None);
+		return StoryCommandResult.End(StoryOutcome.StateReplaced);
 	}
 
 	public ValueTask GameOverAsync(CancellationToken cancellationToken)

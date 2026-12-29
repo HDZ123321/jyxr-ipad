@@ -220,6 +220,15 @@ internal sealed class PartyCharacterQueryFunctions
     public bool ActivePartyContains(string characterId) =>
         _session.PartyService.ContainsActiveMemberId(characterId);
 
+    [ExpressionFunction("has_trial_candidate")]
+    public bool HasTrialCandidate()
+    {
+        var completed = _session.State.SpecialBattle.TrialCompletedCharacterIds;
+        return _session.State.Party.Members.Any(member =>
+            !string.Equals(member.Id, Party.HeroCharacterId, StringComparison.Ordinal) &&
+            !completed.Contains(member.Id));
+    }
+
     [ExpressionFunction("character_level")]
     public int CharacterLevel(string characterId) => GetActiveCharacter(characterId).Level;
 
@@ -239,6 +248,11 @@ internal sealed class PartyCharacterQueryFunctions
             .FirstOrDefault(character => string.Equals(character.Id, characterId, StringComparison.Ordinal))
         ?? _session.State.Party.GetAllCharacters()
             .FirstOrDefault(character => string.Equals(character.Id, characterId, StringComparison.Ordinal))
+        ?? _session.State.Party.GetActiveMembers()
+            .FirstOrDefault(character =>
+                string.Equals(character.Definition.Name, characterId, StringComparison.Ordinal) ||
+                (!string.Equals(character.Id, Party.HeroCharacterId, StringComparison.Ordinal) &&
+                 string.Equals(character.Name, characterId, StringComparison.Ordinal)))
         ?? throw new InvalidOperationException($"Character '{characterId}' is not in the active party.");
 }
 

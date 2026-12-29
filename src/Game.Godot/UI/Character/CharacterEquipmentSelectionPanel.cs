@@ -14,6 +14,7 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 	private Label _titleLabel = null!;
 	private Label _emptyLabel = null!;
 	private Label _hintLabel = null!;
+	private Button? _viewCurrentButton;
 	private Button? _unequipCurrentButton;
 
 	private string _characterId = string.Empty;
@@ -27,6 +28,7 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 		_titleLabel = GetNode<Label>("%TitleLabel");
 		_emptyLabel = GetNode<Label>("%EmptyLabel");
 		_hintLabel = GetNode<Label>("%HintLabel");
+		_viewCurrentButton = CreateViewCurrentButton();
 		_unequipCurrentButton = CreateUnequipCurrentButton();
 		_saveLoadedSubscription = Game.Session.Events.Subscribe<SaveLoadedEvent>(_ => QueueFree());
 		Refresh();
@@ -66,6 +68,10 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 		_hintLabel.Text = equipped is null
 			? $"为【{character.Name}】选择可装备的{FormatSlotName(_slotType)}。"
 			: $"当前穿戴：【{equipped.Definition.Name}】 · 点击候选装备可同屏对比词条并一键替换。";
+		if (_viewCurrentButton is not null)
+		{
+			_viewCurrentButton.Visible = equipped is not null;
+		}
 		if (_unequipCurrentButton is not null)
 		{
 			_unequipCurrentButton.Visible = equipped is not null;
@@ -113,6 +119,36 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 			() => EquipEntryAsync(entry, detailPanel),
 			CloseAfterExecute: false);
 		detailPanel = UIRoot.Instance.ShowInventoryEntryDetailPanel(entry, action, equipped);
+	}
+
+	private Button CreateViewCurrentButton()
+	{
+		var btn = new Button
+		{
+			Name = "ViewCurrentButton",
+			Text = "查看当前装备",
+			Visible = false,
+			Position = new Vector2(1144f, 84f),
+			CustomMinimumSize = new Vector2(220f, 54f),
+		};
+		btn.AddThemeFontSizeOverride("font_size", 26);
+		btn.Pressed += OnViewCurrentPressed;
+		(GetNodeOrNull<Control>("ContentRoot") ?? this).AddChild(btn);
+		return btn;
+	}
+
+	private void OnViewCurrentPressed()
+	{
+		if (string.IsNullOrWhiteSpace(_characterId))
+		{
+			return;
+		}
+
+		var character = Game.State.Party.GetMember(_characterId);
+		if (character.GetEquipment(_slotType) is { } equipped)
+		{
+			UIRoot.Instance.ShowEquipmentDetailPanel(equipped);
+		}
 	}
 
 	private Button CreateUnequipCurrentButton()

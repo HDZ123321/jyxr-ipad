@@ -21,6 +21,7 @@ public partial class SaveSlotSelectionPanel : JyPanel
 	private Label _titleLabel = null!;
 	private Label _subtitleLabel = null!;
 	private CheckBox _skipConfirmationCheckBox = null!;
+	private bool _isBusy;
 
 	public void Configure(SaveSlotPanelMode mode) => _mode = mode;
 
@@ -89,8 +90,9 @@ public partial class SaveSlotSelectionPanel : JyPanel
 		if (_mode != SaveSlotPanelMode.Save)
 		{
 			yield return LocalSaveId.Auto;
-			yield return LocalSaveId.Quick;
 		}
+
+		yield return LocalSaveId.Quick;
 
 		for (var slotIndex = 1; slotIndex <= LocalSaveStore.SlotCount; slotIndex++)
 		{
@@ -124,6 +126,12 @@ public partial class SaveSlotSelectionPanel : JyPanel
 
 	private async void OnSaveCardPressed(LocalSaveId saveId)
 	{
+		if (_isBusy)
+		{
+			return;
+		}
+
+		_isBusy = true;
 		try
 		{
 			if (_mode == SaveSlotPanelMode.Save)
@@ -143,7 +151,14 @@ public partial class SaveSlotSelectionPanel : JyPanel
 		catch (Exception exception)
 		{
 			Game.Logger.Error($"Save action failed: mode={_mode}, save={saveId}", exception);
-			UIRoot.Instance.ShowSuggestion(exception.Message);
+			if (GodotObject.IsInstanceValid(UIRoot.Instance))
+			{
+				UIRoot.Instance.ShowSuggestion(exception.Message);
+			}
+		}
+		finally
+		{
+			_isBusy = false;
 		}
 	}
 
@@ -183,6 +198,11 @@ public partial class SaveSlotSelectionPanel : JyPanel
 			}
 		}
 
+		if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+		{
+			return;
+		}
+
 		if (!_saveStore.Delete(saveId))
 		{
 			UIRoot.Instance.ShowSuggestion($"{saveId.Title}不存在。");
@@ -205,6 +225,11 @@ public partial class SaveSlotSelectionPanel : JyPanel
 		}
 
 		if (!await SaveLoadWarningCoordinator.ConfirmAsync(envelope))
+		{
+			return;
+		}
+
+		if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
 		{
 			return;
 		}

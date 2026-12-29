@@ -417,7 +417,10 @@ public sealed partial class StoryVisualEffects : Control
 		}
 		finally
 		{
-			tween.Finished -= finishedHandler;
+			if (GodotObject.IsInstanceValid(tween))
+			{
+				tween.Finished -= finishedHandler;
+			}
 		}
 	}
 

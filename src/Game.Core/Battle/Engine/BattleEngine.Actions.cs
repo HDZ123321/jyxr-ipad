@@ -64,6 +64,27 @@ public sealed partial class BattleEngine
             }
         }
 
+        if (unit.Rage < skill.RageCost)
+        {
+            return BattleCommandResult<BattleActionResult>.Failed(
+                BattleCommandFailureReason.NotEnoughRage,
+                command.Messages);
+        }
+
+        var baseCastSize = BattleSkillTargeting.ResolveEffectiveCastSize(unit, skill, state.RuleSettings.EnableWanqianLuaCombatHooks);
+        if (!BattleSkillTargeting.CanCastAt(
+            unit.Position,
+            target,
+            baseCastSize,
+            skill.CanCastAtSelf,
+            state.Grid))
+        {
+            var reason = unit.Position == target && !skill.CanCastAtSelf
+                ? BattleCommandFailureReason.SkillCannotTargetSelf
+                : BattleCommandFailureReason.TargetOutOfCastRange;
+            return BattleCommandResult<BattleActionResult>.Failed(reason, command.Messages);
+        }
+
         var resolvedSkill = _legendSkillResolver.Resolve(_legendSkillsProvider(skill.Id), skill, _random, activeBuffLevels);
         var resolvedSpecialSkill = resolvedSkill as SpecialSkillInstance;
         var skillCastInfo = BattleSkillCastInfo.Create(skill, resolvedSkill);
@@ -75,20 +96,7 @@ public sealed partial class BattleEngine
                 command.Messages);
         }
 
-        var castSize = BattleSkillTargeting.ResolveEffectiveCastSize(unit, resolvedSkill, state.RuleSettings.EnableWanqianLuaCombatHooks);
         var impactSize = BattleSkillTargeting.ResolveEffectiveImpactSize(unit, resolvedSkill);
-        if (!BattleSkillTargeting.CanCastAt(
-            unit.Position,
-            target,
-            castSize,
-            resolvedSkill.CanCastAtSelf,
-            state.Grid))
-        {
-            var reason = unit.Position == target && !resolvedSkill.CanCastAtSelf
-                ? BattleCommandFailureReason.SkillCannotTargetSelf
-                : BattleCommandFailureReason.TargetOutOfCastRange;
-            return BattleCommandResult<BattleActionResult>.Failed(reason, command.Messages);
-        }
 
         TriggerHooks(state, HookTiming.BeforeSkillCast, unit, context =>
         {
@@ -103,7 +111,8 @@ public sealed partial class BattleEngine
 
         unit.SpendMp(mpCost);
         unit.SpendRage(resolvedSkill.RageCost);
-        resolvedSkill.CurrentCooldown = resolvedSkill.Cooldown;
+        skill.CurrentCooldown = skill.Cooldown;
+        resolvedSkill.CurrentCooldown = skill.Cooldown;
         UpdateFacingByTarget(unit, target);
 
         var impactedPositions = ResolveImpactPositions(unit.Position, target, resolvedSkill.ImpactType, impactSize)
@@ -122,7 +131,26 @@ public sealed partial class BattleEngine
         var handledLuaSpecialDamage = false;
         if (state.RuleSettings.EnableWanqianLuaCombatHooks)
         {
+            var preHookPosition = unit.Position;
+            var preHookUnitCount = state.Units.Count;
             ExecuteWanqianBeforeSkillAnimation(state, unit, resolvedSkill, target, targets.Count);
+            if (!unit.IsAlive)
+            {
+                state.CurrentAction = null;
+                EndActionCoreIfStillActing(state, unit);
+                return BattleCommandResult<BattleActionResult>.Succeeded(
+                    new BattleActionResult([], [.. impactedPositions], skillCastInfo),
+                    command.Messages);
+            }
+
+            if (unit.Position != preHookPosition || state.Units.Count != preHookUnitCount)
+            {
+                impactedPositions = ResolveImpactPositions(unit.Position, target, resolvedSkill.ImpactType, impactSize)
+                    .Where(state.Grid.Contains)
+                    .ToHashSet();
+                targets = BattleSkillTargeting.ResolveEffectiveTargets(state, unit, resolvedSkill, impactedPositions);
+            }
+
             if (resolvedSpecialSkill is not null)
             {
                 handledLuaSpecialDamage = ExecuteWanqianSpecialSkill(state, unit, resolvedSpecialSkill, targets, target);
@@ -166,6 +194,14 @@ public sealed partial class BattleEngine
                 impactedPositions.OrderBy(static position => position.Y).ThenBy(static position => position.X).ToList(),
                 skillCastInfo),
             command.Messages);
+    }
+
+    private void EndActionCoreIfStillActing(BattleState state, BattleUnit unit)
+    {
+        if (state.CurrentAction?.ActingUnitId == unit.Id)
+        {
+            EndActionCore(state, unit, committedMainAction: true);
+        }
     }
 
     private void TryRequestSpecialSkillSpeech(

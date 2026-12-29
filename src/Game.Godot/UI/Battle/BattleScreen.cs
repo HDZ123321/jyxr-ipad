@@ -203,7 +203,19 @@ public partial class BattleScreen : Control, IPanelBackTargetProvider
 
 	public override void _UnhandledKeyInput(InputEvent @event)
 	{
-		if (!IsVisibleInTree() || _panels.BackTarget is not null || @event is not InputEventKey { Pressed: true, Echo: false } key)
+		if (!IsVisibleInTree() || _panels.BackTarget is not null)
+		{
+			return;
+		}
+
+		if (@event.IsActionPressed("ui_cancel"))
+		{
+			DispatchIntent(new BattleUiIntent.Back());
+			GetViewport().SetInputAsHandled();
+			return;
+		}
+
+		if (@event is not InputEventKey { Pressed: true, Echo: false } key)
 		{
 			return;
 		}
@@ -324,7 +336,11 @@ public partial class BattleScreen : Control, IPanelBackTargetProvider
 		_interaction = interaction;
 		var header = _presenter.CreateHeader(_state, interaction.Kind);
 		_titleLabel.Text = _battleDefinition?.Name ?? header.Title;
-		_subtitleLabel.Text = header.Subtitle;
+		_subtitleLabel.Text = GameRoot.IsMobilePlatform &&
+			interaction.Kind == BattleFlowStateKind.SelectingSkillTarget &&
+			interaction.HoveredPosition is not null
+				? "再次点击红框目标释放技能"
+				: header.Subtitle;
 		_timelineValueLabel.Text = header.TimelineTick.ToString();
 		_boardController.RenderInteraction(interaction);
 		_actionPanelController.RefreshActions(ResolveCapabilities(interaction));
@@ -345,7 +361,11 @@ public partial class BattleScreen : Control, IPanelBackTargetProvider
 		_interaction = interaction;
 		var header = _presenter.CreateHeader(_state, interaction.Kind);
 		_titleLabel.Text = _battleDefinition?.Name ?? header.Title;
-		_subtitleLabel.Text = header.Subtitle;
+		_subtitleLabel.Text = GameRoot.IsMobilePlatform &&
+			interaction.Kind == BattleFlowStateKind.SelectingSkillTarget &&
+			interaction.HoveredPosition is not null
+				? "再次点击红框目标释放技能"
+				: header.Subtitle;
 		_timelineValueLabel.Text = header.TimelineTick.ToString();
 		_boardController.Commit(interaction);
 		_actionPanelController.Render(interaction);

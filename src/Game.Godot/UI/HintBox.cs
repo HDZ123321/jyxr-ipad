@@ -25,6 +25,9 @@ public partial class HintBox : Control, IPanelBackHandler
 		_completion = completion;
 		_contentLabel.Text = text;
 		Show();
+		MoveToFront();
+		_ackButton.FocusMode = FocusModeEnum.All;
+		_ackButton.CallDeferred(Control.MethodName.GrabFocus);
 
 		try
 		{

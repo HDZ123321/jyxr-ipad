@@ -85,6 +85,10 @@ public partial class UIRoot : Control
 	public CanvasLayer OverlayLayer { get; private set; } = null!;
 	public StoryVisualEffects VisualEffects { get; private set; } = null!;
 	public bool IsBattleActive => _battles.HasPanels;
+	public bool HasPromptOrDetailOpen =>
+		_confirmDialog.Visible || _hintBox.Visible || _prompts.HasPanels || _detailPanelHost.BackTarget is not null;
+	public bool HasBlockingOverlay =>
+		_panels.HasPanels || _modals.HasPanels || HasPromptOrDetailOpen;
 	private HudPanel? _hud;
 	private ToastPanel _toastPanel = null!;
 	private HintBox _hintBox = null!;
@@ -148,12 +152,16 @@ public partial class UIRoot : Control
 
 	internal void ResetTransientPanels()
 	{
+		_detailPanelHost.Close();
 		_modals.CloseAll();
 		_battles.CloseAll();
+		_prompts.CloseAll();
 		_confirmDialog.ResetImmediate();
 		_hintBox.ResetImmediate();
 		_backInput.Reset();
 	}
+
+	public void CloseDetailPanel() => _detailPanelHost.Close();
 
 	public override void _ExitTree()
 	{
@@ -221,6 +229,8 @@ public partial class UIRoot : Control
 	}
 
 	public void ResetPresentationAfterLoad() => _sessionPresentation.ResetAfterLoad();
+
+	public void ClearStoryHistory() => _story.ClearHistory();
 
 	public void BindSessionEvents(GameSession session) => _sessionPresentation.Bind(session);
 

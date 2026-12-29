@@ -15,6 +15,7 @@ public partial class SystemPanel : Control, IPanelBackHandler
 	private Button _saveButton = null!;
 	private Button _deleteSaveButton = null!;
 	private IDisposable? _adventureStateSubscription;
+	private bool _isExiting;
 
 	public override void _Ready()
 	{
@@ -44,13 +45,35 @@ public partial class SystemPanel : Control, IPanelBackHandler
 
 	private async void OnExitGamePressed()
 	{
-		if (!await UIRoot.Instance.ShowConfirmAsync(
-			"确认退出游戏吗？未保存的进度将会丢失。"))
+		if (_isExiting)
 		{
 			return;
 		}
 
-		GetTree().Quit();
+		_isExiting = true;
+		try
+		{
+			if (!await UIRoot.Instance.ShowConfirmAsync(
+				"确认退出游戏吗？未保存的进度将会丢失。"))
+			{
+				return;
+			}
+
+			if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
+			{
+				return;
+			}
+
+			GetTree().Quit();
+		}
+		catch (Exception exception)
+		{
+			Game.Logger.Error("Exiting game confirmation failed.", exception);
+		}
+		finally
+		{
+			_isExiting = false;
+		}
 	}
 
 	public override void _ExitTree()

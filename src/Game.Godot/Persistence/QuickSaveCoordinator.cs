@@ -9,6 +9,7 @@ public partial class QuickSaveCoordinator : Node
 	private static readonly StringName QuickSaveAction = new("quick_save");
 	private static readonly StringName QuickLoadAction = new("quick_load");
 	private readonly LocalSaveStore _saveStore = new();
+	private bool _isLoading;
 
 	public override void _UnhandledKeyInput(InputEvent @event)
 	{
@@ -39,7 +40,8 @@ public partial class QuickSaveCoordinator : Node
 		Game.IsDesktopPlatform &&
 		!GameFlow.IsMainMenuActive &&
 		!UIRoot.Instance.IsStoryPresentationActive &&
-		!UIRoot.Instance.IsBattleActive;
+		!UIRoot.Instance.IsBattleActive &&
+		!UIRoot.Instance.HasBlockingOverlay;
 
 	private void Save()
 	{
@@ -64,6 +66,12 @@ public partial class QuickSaveCoordinator : Node
 
 	private async void LoadAsync()
 	{
+		if (_isLoading)
+		{
+			return;
+		}
+
+		_isLoading = true;
 		try
 		{
 			if (!_saveStore.TryLoad(LocalSaveId.Quick, out var envelope, out _) || envelope is null)
@@ -83,6 +91,10 @@ public partial class QuickSaveCoordinator : Node
 		catch (Exception exception)
 		{
 			Game.Logger.Error("Quick load failed.", exception);
+		}
+		finally
+		{
+			_isLoading = false;
 		}
 	}
 }

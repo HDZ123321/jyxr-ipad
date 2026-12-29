@@ -4,7 +4,7 @@ namespace Game.Godot.UI;
 
 public partial class InputNamePanel : Control
 {
-	private readonly TaskCompletionSource<string> _completion = new();
+	private readonly TaskCompletionSource<string> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 	private Label _hintLabel = null!;
 	private LineEdit _nameEdit = null!;
 	private TextureButton _ackButton = null!;

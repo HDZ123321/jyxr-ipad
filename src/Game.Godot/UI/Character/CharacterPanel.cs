@@ -136,6 +136,7 @@ public partial class CharacterPanel : JyPanel
 		}
 
 		_subscriptions.Clear();
+		base._ExitTree();
 	}
 
 	private void Render()

@@ -10,6 +10,7 @@ public partial class ConsolePanel : JyPanel
 	private LineEdit _consoleInput = null!;
 	private RichTextLabel _consoleOutput = null!;
 	private Button _executeButton = null!;
+	private bool _isExecuting;
 
 	public override void _Ready()
 	{
@@ -41,6 +42,11 @@ public partial class ConsolePanel : JyPanel
 
 	private async void SubmitConsoleCommand(string text)
 	{
+		if (_isExecuting)
+		{
+			return;
+		}
+
 		var commandLine = text.Trim();
 		if (string.IsNullOrWhiteSpace(commandLine))
 		{
@@ -54,16 +60,29 @@ public partial class ConsolePanel : JyPanel
 			return;
 		}
 
+		_isExecuting = true;
+		_executeButton.Disabled = true;
 		try
 		{
 			await Game.StoryService.CommandLine.ExecuteAsync(commandLine);
-			_consoleInput.Clear();
-			AppendConsoleLine("控制台", $"已执行剧本指令：{commandLine}");
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+			{
+				_consoleInput.Clear();
+				AppendConsoleLine("控制台", $"已执行剧本指令：{commandLine}");
+			}
 		}
 		catch (Exception exception)
 		{
 			Game.Logger.Error($"Console command failed: {commandLine}", exception);
 			AppendConsoleLine("错误", exception.Message);
+		}
+		finally
+		{
+			_isExecuting = false;
+			if (GodotObject.IsInstanceValid(this) && IsInsideTree())
+			{
+				_executeButton.Disabled = false;
+			}
 		}
 	}
 

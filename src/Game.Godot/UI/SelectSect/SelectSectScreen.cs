@@ -6,7 +6,7 @@ namespace Game.Godot.UI;
 
 public partial class SelectSectScreen : Control
 {
-	private readonly TaskCompletionSource<SectDefinition> _selectionSource = new();
+	private readonly TaskCompletionSource<SectDefinition> _selectionSource = new(TaskCreationOptions.RunContinuationsAsynchronously);
 	private IReadOnlyList<SectDefinition> _sects = [];
 	private int _activeSectIndex;
 

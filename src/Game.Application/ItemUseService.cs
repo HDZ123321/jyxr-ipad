@@ -193,8 +193,25 @@ public sealed class ItemUseService
             return ItemUseResult.Failed(support.Message);
         }
 
-        if (support.Effects is [RunStoryItemUseEffectDefinition runStory])
+        var runStoryEffect = support.Effects.OfType<RunStoryItemUseEffectDefinition>().FirstOrDefault();
+        if (runStoryEffect is not null)
         {
+            var nonStoryEffects = support.Effects
+                .Where(static effect => effect is not RunStoryItemUseEffectDefinition)
+                .ToArray();
+            if (nonStoryEffects.Length > 0)
+            {
+                var applicablePreStory = AnalyzeEffectTargets(nonStoryEffects, target).ApplicableEffects;
+                if (applicablePreStory.Count > 0)
+                {
+                    var preResult = ApplyUseEffects(entry.Definition, target, applicablePreStory);
+                    if (!preResult.Success)
+                    {
+                        return preResult;
+                    }
+                }
+            }
+
             using var execution = _session.Execution.Begin($"item '{entry.Definition.Id}'", cancellationToken);
             CommitSuccessfulUse(entry);
             var storyService = _session.StoryService;
@@ -202,7 +219,7 @@ public sealed class ItemUseService
             {
                 [ItemTargetCharacterIdVariable] = ExpressionValue.FromString(target.Id),
             });
-            var outcome = await storyService.ExecuteAsync(runStory.StoryId, context, execution.Token);
+            var outcome = await storyService.ExecuteAsync(runStoryEffect.StoryId, context, execution.Token);
             execution.Complete();
             if (outcome != Game.Core.Story.StoryOutcome.Completed)
             {
@@ -210,7 +227,7 @@ public sealed class ItemUseService
             }
             if (!string.IsNullOrWhiteSpace(State.Location.CurrentMapId))
             {
-                _session.MapService.ReturnToMap(execution.State, $"item story '{runStory.StoryId}' completed");
+                _session.MapService.ReturnToMap(execution.State, $"item story '{runStoryEffect.StoryId}' completed");
             }
             return ItemUseResult.Succeeded($"【{target.Name}】使用【{entry.Definition.Name}】");
         }
@@ -279,6 +296,10 @@ public sealed class ItemUseService
                         _session.ContentRepository.GetInternalSkill(internalSkill.SkillId),
                         ResolveInternalSkillBookMaxLevel(internalSkill),
                         0);
+                    if (target.EquippedInternalSkillId is null)
+                    {
+                        target.EquipInternalSkill(internalSkill.SkillId);
+                    }
                     break;
                 case GrantSpecialSkillItemUseEffectDefinition specialSkill:
                     target.LearnSpecialSkill(_session.ContentRepository.GetSpecialSkill(specialSkill.SkillId));
@@ -491,6 +512,9 @@ public sealed class ItemUseService
                     applicableEffects.Add(effect);
                     break;
                 case AddStatsItemUseEffectDefinition addStats:
+                {
+                    var hasEffectiveChange = false;
+                    var maxResourceLimit = CharacterResourceLimitPolicy.GetMaxHpMp();
                     foreach (var (statType, value) in addStats.Values)
                     {
                         var currentValue = simulatedBaseStats.TryGetValue(statType, out var simulatedValue)
@@ -506,10 +530,29 @@ public sealed class ItemUseService
                             return EffectTargetAnalysis.Failed($"{FormatStatName(statType)}超出有效范围");
                         }
 
+                        if (CharacterResourceLimitPolicy.IsBaseResourceStat(statType) && value > 0)
+                        {
+                            result = Math.Min(result, maxResourceLimit);
+                        }
+
+                        if (result != currentValue)
+                        {
+                            hasEffectiveChange = true;
+                        }
+
                         simulatedBaseStats[statType] = result;
                     }
-                    applicableEffects.Add(effect);
+
+                    if (hasEffectiveChange || addStats.Values.Count == 0)
+                    {
+                        applicableEffects.Add(effect);
+                    }
+                    else
+                    {
+                        skippedEffects.Add(effect);
+                    }
                     break;
+                }
                 case ReduceMaxResourceRatioItemUseEffectDefinition reduction:
                 {
                     var currentValue = simulatedBaseStats.TryGetValue(reduction.StatId, out var simulatedValue)

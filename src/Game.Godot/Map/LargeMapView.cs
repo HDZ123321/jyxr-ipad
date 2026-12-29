@@ -243,6 +243,43 @@ public partial class LargeMapView : Control
 		ApplyVisualTransform();
 	}
 
+	public void FocusHero()
+	{
+		var currentCenter = _transform.Unproject(Size * 0.5f);
+		if (currentCenter.DistanceTo(_heroLogicalPosition) < 24f)
+		{
+			var defaultZoom = Game.IsMobilePlatform ? MobileDefaultZoom : MinimumZoom;
+			_transform.Reset(Size, defaultZoom, _heroLogicalPosition);
+		}
+		else
+		{
+			_transform.Reset(Size, _transform.Zoom, _heroLogicalPosition);
+		}
+
+		ApplyVisualTransform();
+	}
+
+	public void FocusLocation(string locationId)
+	{
+		if (string.IsNullOrWhiteSpace(locationId))
+		{
+			return;
+		}
+
+		foreach (var child in _locations.GetChildren())
+		{
+			if (child is LargeMapMarker { Location: { } loc } marker &&
+				string.Equals(loc.Location.Id, locationId, StringComparison.Ordinal))
+			{
+				var targetZoom = Math.Max(_transform.Zoom, Game.IsMobilePlatform ? 1.65f : 1.4f);
+				_transform.Reset(Size, targetZoom, marker.LogicalPosition);
+				ApplyVisualTransform();
+				LocationPressed?.Invoke(loc, marker.GetScreenBounds());
+				return;
+			}
+		}
+	}
+
 	private void ApplyVisualTransform()
 	{
 		if (!IsInsideTree())

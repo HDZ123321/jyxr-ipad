@@ -5,7 +5,7 @@ namespace Game.Godot.UI;
 
 public partial class RollStatsPanel : Control
 {
-	private readonly TaskCompletionSource _completion = new();
+	private readonly TaskCompletionSource _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 	private string _characterId = string.Empty;
 	private Dictionary<StatType, int> _originStats = [];
 	private CharacterPanel _characterPanel = null!;
@@ -25,7 +25,9 @@ public partial class RollStatsPanel : Control
 	public async Task AwaitRollAsync(string characterId, CancellationToken cancellationToken = default)
 	{
 		_characterId = characterId;
-		var character = Game.State.Party.GetMember(characterId);
+		var character = Game.State.Party.TryGetCharacter(characterId, out var found)
+			? found
+			: Game.State.Party.GetMember(characterId);
 		_originStats = character.BaseStats.ToDictionary();
 		_characterPanel.CharacterId = characterId;
 		RollAndSync();

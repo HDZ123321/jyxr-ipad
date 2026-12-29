@@ -57,6 +57,17 @@ public partial class ProfilePersistenceCoordinator : Node
         FlushNow();
     }
 
+    public override void _Notification(int what)
+    {
+        base._Notification(what);
+        if (what == NotificationApplicationPaused ||
+            what == NotificationApplicationFocusOut ||
+            what == NotificationWMCloseRequest)
+        {
+            FlushNow();
+        }
+    }
+
     private string Snapshot() => JsonSerializer.Serialize(GameProfileRecord.Create(_session!.Profile), GameGodotJson.Default);
 
     private static void TryPersist(Action action)

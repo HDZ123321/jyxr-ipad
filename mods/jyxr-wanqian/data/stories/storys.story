@@ -2768,9 +2768,12 @@ jump original_孔八拉_简单模式_对话
 孔八拉：要挑战试炼之所么？
 主角：出6000块钱挑战试炼之所吗？
 - 挑战！
-  if silver >= 6000
+  if not has_trial_candidate()
+    孔八拉：当前队伍中没有可以继续试炼的队友（主角不能参加试炼，且每位队友每周目只能通过一次试炼）。
+  elif silver >= 6000
     jump original_孔八拉_挑战_有钱
-  jump original_孔八拉_挑战_没钱
+  else
+    jump original_孔八拉_挑战_没钱
 - 算了。
 
 # original_孔八拉_挑战_有钱
@@ -36524,9 +36527,9 @@ battle 时光南方据点战25无茯
 change_stat('时光主角', 'maxhp', 3000)
 change_stat('时光主角', 'maxmp', 3000)
 grant_points('时光主角', 100)
-change_stat('张君宝', 'maxhp', 3000)
-change_stat('张君宝', 'maxmp', 3000)
-grant_points('张君宝', 100)
+change_stat('张君保', 'maxhp', 3000)
+change_stat('张君保', 'maxmp', 3000)
+grant_points('张君保', 100)
 change_stat('郭湘', 'maxhp', 3000)
 change_stat('郭湘', 'maxmp', 3000)
 grant_points('郭湘', 100)
@@ -36781,9 +36784,9 @@ battle 时光南方据点战25
 change_stat('时光主角', 'maxhp', 3000)
 change_stat('时光主角', 'maxmp', 3000)
 grant_points('时光主角', 100)
-change_stat('张君宝', 'maxhp', 3000)
-change_stat('张君宝', 'maxmp', 3000)
-grant_points('张君宝', 100)
+change_stat('张君保', 'maxhp', 3000)
+change_stat('张君保', 'maxmp', 3000)
+grant_points('张君保', 100)
 change_stat('郭湘', 'maxhp', 3000)
 change_stat('郭湘', 'maxmp', 3000)
 grant_points('郭湘', 100)

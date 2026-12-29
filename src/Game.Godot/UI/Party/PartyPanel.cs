@@ -67,6 +67,7 @@ public partial class PartyPanel : JyPanel
 		}
 
 		_subscriptions.Clear();
+		base._ExitTree();
 	}
 
 	public override void _Input(InputEvent @event)

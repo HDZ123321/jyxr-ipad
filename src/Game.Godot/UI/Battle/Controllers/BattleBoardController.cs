@@ -54,6 +54,8 @@ internal sealed class BattleBoardController(
     {
         var state = stateProvider();
         if (state is null) return;
+        board.RequireTwoTapActivation = Game.IsMobilePlatform &&
+            interaction.Kind == BattleFlowStateKind.SelectingSkillTarget;
         var layout = ResolveBoardLayout(state.Grid.Width, state.Grid.Height);
         var highlights = ResolveHighlights(state, interaction);
         var cells = presenter.CreateCells(state, board.PresentedUnitPositions)
