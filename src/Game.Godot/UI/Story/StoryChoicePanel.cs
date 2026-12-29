@@ -11,6 +11,7 @@ public partial class StoryChoicePanel : Control, IPanelBackHandler
 	private IReadOnlyList<string> _options = [];
 	private AvatarBox _avatarBox = null!;
 	private RichTextLabel _questionLabel = null!;
+	private ScrollContainer? _choiceScroll;
 	private VBoxContainer _choiceContainer = null!;
 	private BaseButton _closeButton = null!;
 
@@ -24,6 +25,7 @@ public partial class StoryChoicePanel : Control, IPanelBackHandler
 		_avatarBox = GetNode<AvatarBox>("%AvatarBox");
 		_questionLabel = GetNode<RichTextLabel>("%QuestionLabel");
 		_choiceContainer = GetNode<VBoxContainer>("%ChoiceContainer");
+		_choiceScroll = _choiceContainer.GetParent() as ScrollContainer;
 		_closeButton = GetNode<BaseButton>("%CloseButton");
 		_closeButton.Pressed += HandleBack;
 		Apply();
@@ -102,6 +104,12 @@ public partial class StoryChoicePanel : Control, IPanelBackHandler
 			child.QueueFree();
 		}
 
+		if (_choiceScroll is not null)
+		{
+			_choiceScroll.ScrollVertical = 0;
+			_choiceScroll.SetDeferred(ScrollContainer.PropertyName.ScrollVertical, 0);
+		}
+
 		StoryChoiceButton? firstButton = null;
 		for (var index = 0; index < _options.Count; index += 1)
 		{
@@ -111,6 +119,28 @@ public partial class StoryChoicePanel : Control, IPanelBackHandler
 		}
 
 		firstButton?.GrabFocus();
+	}
+
+	public override void _UnhandledKeyInput(InputEvent @event)
+	{
+		if (!Visible || _completionSource is not { Task.IsCompleted: false } completion ||
+			@event is not InputEventKey { Pressed: true, Echo: false } key)
+		{
+			return;
+		}
+
+		var numericIndex = key.Keycode switch
+		{
+			>= Key.Key1 and <= Key.Key9 => (int)(key.Keycode - Key.Key1),
+			>= Key.Kp1 and <= Key.Kp9 => (int)(key.Keycode - Key.Kp1),
+			_ => -1,
+		};
+
+		if (numericIndex >= 0 && numericIndex < _options.Count)
+		{
+			Complete(completion, numericIndex);
+			GetViewport().SetInputAsHandled();
+		}
 	}
 
 	private StoryChoiceButton CreateButton(string text, int index)

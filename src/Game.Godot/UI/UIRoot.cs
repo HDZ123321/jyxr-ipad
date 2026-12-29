@@ -250,8 +250,9 @@ public partial class UIRoot : Control
 
 	public Control ShowInventoryEntryDetailPanel(
 		InventoryEntry entry,
-		DetailPanelAction? action = null) =>
-		_detailPanelHost.ShowInventoryEntry(entry, action);
+		DetailPanelAction? action = null,
+		EquipmentInstance? equippedComparison = null) =>
+		_detailPanelHost.ShowInventoryEntry(entry, action, equippedComparison);
 
 	public Control ShowEquipmentDetailPanel(
 		EquipmentInstance equipment,

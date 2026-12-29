@@ -6,6 +6,8 @@ namespace Game.Godot.UI.Story;
 public partial class StoryDialoguePanel : Control
 {
 	private const double TypewriterCharactersPerSecond = 36d;
+	private const double HoldFastForwardDelaySeconds = 0.32d;
+	private const double HoldFastForwardIntervalSeconds = 0.055d;
 	private TaskCompletionSource<bool>? _completionSource;
 	private string _speaker = string.Empty;
 	private string _text = string.Empty;
@@ -18,6 +20,9 @@ public partial class StoryDialoguePanel : Control
 	private Button _skipButton = null!;
 	private bool _isTyping;
 	private bool _isSkipping;
+	private bool _isPointerHeld;
+	private double _pointerHeldDuration;
+	private double _holdFastForwardCooldown;
 	private double _typewriterProgress;
 	private int _typewriterTargetCharacters;
 	private sealed record DialoguePage(float Offset, int Start, int End);
@@ -39,8 +44,26 @@ public partial class StoryDialoguePanel : Control
 
 	public override void _Process(double delta)
 	{
+		if (_isPointerHeld && Visible && _completionSource is { Task.IsCompleted: false })
+		{
+			_pointerHeldDuration += delta;
+			if (_pointerHeldDuration >= HoldFastForwardDelaySeconds)
+			{
+				_holdFastForwardCooldown -= delta;
+				if (_holdFastForwardCooldown <= 0d)
+				{
+					_holdFastForwardCooldown = HoldFastForwardIntervalSeconds;
+					Advance();
+				}
+			}
+		}
+
 		if (!_isTyping)
 		{
+			if (!_isPointerHeld)
+			{
+				SetProcess(false);
+			}
 			return;
 		}
 
@@ -232,21 +255,54 @@ public partial class StoryDialoguePanel : Control
 
 	private void OnAdvanceGuiInput(InputEvent @event)
 	{
-		if (!IsAdvanceInput(@event))
+		switch (@event)
 		{
-			return;
-		}
+			case InputEventMouseButton { ButtonIndex: MouseButton.Left } mouseBtn:
+				if (mouseBtn.Pressed)
+				{
+					BeginPointerHold();
+					Advance();
+					AcceptEvent();
+				}
+				else
+				{
+					EndPointerHold();
+				}
+				return;
 
-		Advance();
-		AcceptEvent();
+			case InputEventScreenTouch touch:
+				if (touch.Pressed)
+				{
+					BeginPointerHold();
+					Advance();
+					AcceptEvent();
+				}
+				else
+				{
+					EndPointerHold();
+				}
+				return;
+		}
 	}
 
-	private static bool IsAdvanceInput(InputEvent @event) =>
-		@event is InputEventMouseButton
+	private void BeginPointerHold()
+	{
+		_isPointerHeld = true;
+		_pointerHeldDuration = 0d;
+		_holdFastForwardCooldown = 0d;
+		SetProcess(true);
+	}
+
+	private void EndPointerHold()
+	{
+		_isPointerHeld = false;
+		_pointerHeldDuration = 0d;
+		_holdFastForwardCooldown = 0d;
+		if (!_isTyping)
 		{
-			Pressed: true,
-			ButtonIndex: MouseButton.Left
-		};
+			SetProcess(false);
+		}
+	}
 
 	private void StartTypewriter()
 	{
@@ -260,7 +316,10 @@ public partial class StoryDialoguePanel : Control
 	private void RevealCurrentPage()
 	{
 		_isTyping = false;
-		SetProcess(false);
+		if (!_isPointerHeld)
+		{
+			SetProcess(false);
+		}
 		_contentLabel.VisibleCharacters = _pages.Count == 0 ? 0 : _pages[_pageIndex].End;
 	}
 
@@ -318,6 +377,7 @@ public partial class StoryDialoguePanel : Control
 
 	public void HidePanel()
 	{
+		EndPointerHold();
 		RevealCurrentPage();
 		Hide();
 		_avatarBox.SetAvatarTexture(null);

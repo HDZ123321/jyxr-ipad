@@ -13613,6 +13613,24 @@
     ],
     "locations": [
       {
+        "id": "黑木崖内",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "乘坐竹篓返回黑木崖总坛内殿。",
+        "picture": "地图.黑木崖内",
+        "events": [
+          {
+            "id": "1",
+            "action": "map('黑木崖内')",
+            "image": null,
+            "description": "乘坐竹篓返回黑木崖内殿。",
+            "when": "sect == '日月神教' && !story_completed('日月神教_出师')"
+          }
+        ]
+      },
+      {
         "id": "黑木崖小路",
         "position": {
           "x": -1,

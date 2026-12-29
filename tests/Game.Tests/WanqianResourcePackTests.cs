@@ -533,7 +533,7 @@ public sealed class WanqianResourcePackTests
         var addInBoxMatches = System.Text.RegularExpressions.Regex.Matches(
             storysTxt + "\n" + storysCgTxt,
             @"add_in_box\('([^']+)'(?:,\s*'([^']+)')?\)");
-        Assert.Equal(117, addInBoxMatches.Count);
+        Assert.Equal(118, addInBoxMatches.Count);
         foreach (System.Text.RegularExpressions.Match m in addInBoxMatches)
         {
             Assert.NotNull(loaded.Repository.GetItem(m.Groups[1].Value));
@@ -1950,21 +1950,139 @@ public sealed class WanqianResourcePackTests
         Assert.DoesNotContain(host.Dialogues, static text => text.Contains("恩？你是谁", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task WanqianV3967DeepAudit_SharedTriggersTokenRescueStoryFallthroughsAndCustomUiLoopsWork()
+    {
+        var loaded = LoadWanqianMod(out _);
+
+        // 1. All items have non-null descriptions
+        Assert.All(loaded.Repository.Items.Values, static item => Assert.NotNull(item.Description));
+
+        // 2. Shared world triggers for 武界已通证明 grant 虚空结晶 for every completed Wujie boss independently
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(99));
+        host.Session = session;
+        session.SessionFlowService.StartNewGame();
+
+        session.State.Story.MarkCompleted("五周目全真之战");
+        session.WorldTriggerService.RequestCheck();
+        Assert.True(await session.WorldTriggerService.ExecutePendingAsync());
+        Assert.Equal(1, CountInv(session, "虚空结晶"));
+
+        session.State.Story.MarkCompleted("六周目武当之战");
+        session.WorldTriggerService.RequestCheck();
+        Assert.True(await session.WorldTriggerService.ExecutePendingAsync());
+        Assert.Equal(2, CountInv(session, "虚空结晶"));
+
+        // 3. Cross-round auto-rescue saves 武轮之令【2020专属】 into carried chest if forgotten in inventory
+        session.InventoryService.AddItem("武轮之令【2020专属】", 1);
+        session.SessionFlowService.StartNextRound();
+        Assert.Contains(
+            session.State.Chest.Inventory.Entries,
+            static e => string.Equals(e.Definition.Id, "武轮之令【2020专属】", StringComparison.Ordinal));
+
+        // 4. Story fallthrough fixes:
+        // 4a. #五行珠反还元神1 clicking 离开 (index 10) exits cleanly instead of jumping into 2020春节福利送大礼
+        host.Dialogues.Clear();
+        host.EnqueueChoices(10); // "- 离开"
+        await session.StoryService.ExecuteAsync("五行珠反还元神1");
+        Assert.Contains(host.Dialogues, static d => d.Contains("退出灵珠返还", StringComparison.Ordinal));
+        Assert.Single(host.Dialogues);
+
+        // 4b. #original_武道大会_买 with rank=1 opens ONLY VIP1 shop and does NOT fall through to VIP2..5 or 买不了
+        session.State.Adventure.SetRank(1);
+        host.OpenedShops.Clear();
+        host.Dialogues.Clear();
+        await session.StoryService.ExecuteAsync("original_武道大会_买");
+        Assert.Equal(["武道大会.VIP1"], host.OpenedShops);
+        Assert.Empty(host.Dialogues);
+
+        // 4c. #超级加速器 invokes battle_speed_menu cleanly
+        host.EnqueueChoices(3); // 5x speed
+        await session.StoryService.ExecuteAsync("超级加速器");
+        Assert.Equal(5, host.BattleSpeedMultiplier);
+
+        // 4d. 黑木崖下 provides pre-graduation return lift to 黑木崖内 for 日月神教 disciples
+        session.State.Adventure.SetSect("日月神教");
+        var heimuCliff = session.MapService.EnterMap("黑木崖下");
+        Assert.Contains(heimuCliff.Locations, static loc => loc.Location.Id == "黑木崖内");
+
+        // 5. WanqianCustomUiService upgrades:
+        // 5a. Directed refine on 4-affix gear replaces chosen slot instead of overflowing to 5+ affixes
+        var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        hero.SetExternalSkillState(loaded.Repository.GetExternalSkill("基础拳术"), 10, 0, true);
+        var weaponDef = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.Level == 6 && e.SlotType == EquipmentSlotType.Weapon);
+        var fourAffixWeapon = session.State.EquipmentInstanceFactory.Create(
+            weaponDef,
+            [
+                new Game.Core.Affix.StatModifierAffix(StatType.Bili, Game.Core.Affix.ModifierValue.Add(10)),
+                new Game.Core.Affix.StatModifierAffix(StatType.Shenfa, Game.Core.Affix.ModifierValue.Add(10)),
+                new Game.Core.Affix.StatModifierAffix(StatType.Wuxing, Game.Core.Affix.ModifierValue.Add(10)),
+                new Game.Core.Affix.StatModifierAffix(StatType.Gengu, Game.Core.Affix.ModifierValue.Add(10)),
+            ]);
+        session.State.Inventory.AddEquipmentInstance(fourAffixWeapon);
+        session.InventoryService.AddItem("万千铸魂石【武】", 1);
+        var extIdx = hero.GetExternalSkills().Select((s, i) => (s.Definition.Id, i)).Single(x => x.Id == "基础拳术").i;
+        host.EnqueueChoices(0, extIdx, 1); // select weapon, select 基础拳术, replace slot 2 (index 1)
+        await session.WanqianCustomUiService.RunDirectedRefineAsync(host, "external", hero.Id);
+        Assert.Equal(4, EquipmentAffixGroups.Count(fourAffixWeapon.ExtraAffixes));
+        Assert.Contains(fourAffixWeapon.ExtraAffixes, a => a is Game.Core.Affix.SkillBonusModifierAffix s && s.SkillId == "基础拳术");
+
+        // 5b. Batch white-gear decompose melts multiple Lv.1~5 white equipment items in one click
+        var lowTierDefs = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .Where(e => e.Level >= 1 && e.Level <= 5 &&
+                        e.SlotType is EquipmentSlotType.Weapon or EquipmentSlotType.Armor or EquipmentSlotType.Accessory)
+            .Take(2)
+            .ToArray();
+        var whiteEq1 = lowTierDefs[0];
+        var whiteEq2 = lowTierDefs[1];
+        session.InventoryService.AddItem(whiteEq1, 2);
+        session.InventoryService.AddItem(whiteEq2, 1);
+        var crystalBefore = CountInv(session, "虚空结晶");
+        host.EnqueueChoices(0, 1); // 0 = batch decompose white gear, then 1 = cancel remaining single selection (fourAffixWeapon Lv.6 remains)
+        await session.WanqianCustomUiService.RunDecomposeEquipmentAsync(host);
+        Assert.Equal(0, CountInv(session, whiteEq1.Id));
+        Assert.Equal(0, CountInv(session, whiteEq2.Id));
+        Assert.True(CountInv(session, "虚空结晶") > crystalBefore);
+
+        // 5c. Categorized fragment craft exposes all tiers without 24-item truncation
+        session.InventoryService.AddItem("虚空结晶", 300);
+        var beforeCraft = CountInv(session, "虚空结晶");
+        host.EnqueueChoices(1, 0); // category 1 (Lv.1~6 weapons), item 0
+        await session.WanqianCustomUiService.RunCraftFragmentAsync(host);
+        Assert.True(CountInv(session, "虚空结晶") < beforeCraft);
+    }
+
     private static int CountInv(GameSession session, string itemId) =>
         session.State.Inventory.Entries
             .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))
             .Sum(static e => e is StackInventoryEntry s ? s.Quantity : 1);
 
-    private sealed class ScriptedChoiceHost : Game.Core.Story.IRuntimeHost
+    private sealed class ScriptedChoiceHost : Game.Core.Story.IRuntimeHost, IApplicationRuntimeHost
     {
         private readonly Queue<int> _choices = new();
         public List<string> Dialogues { get; } = [];
+        public List<string> OpenedShops { get; } = [];
+        public int BattleSpeedMultiplier { get; private set; } = 2;
         public GameSession? Session { get; set; }
         public string? LastMapId { get; private set; }
         public void EnqueueChoices(params int[] indices)
         {
             foreach (var i in indices) _choices.Enqueue(i);
         }
+        public ValueTask<InventoryEntry?> SelectRefinementEquipmentAsync(
+            IReadOnlyList<InventoryEntry> entries,
+            CancellationToken cancellationToken)
+        {
+            if (entries.Count == 0) return ValueTask.FromResult<InventoryEntry?>(null);
+            var idx = _choices.Count > 0 ? _choices.Dequeue() : entries.Count;
+            return ValueTask.FromResult(idx >= 0 && idx < entries.Count ? entries[idx] : null);
+        }
+        public int GetBattleSpeedMultiplier() => BattleSpeedMultiplier;
+        public void SetBattleSpeedMultiplier(int multiplier) => BattleSpeedMultiplier = multiplier;
+        [StoryCommand("shop")]
+        private void OnShop(string shopId) => OpenedShops.Add(shopId);
         [StoryCommand("story")]
         private async ValueTask OnStoryAsync(string storyId, CancellationToken ct)
         {

@@ -22,6 +22,7 @@ public partial class ChestPanel : JyPanel
 	private Button _depositModeButton = null!;
 	private Button _withdrawModeButton = null!;
 	private Button _leaveButton = null!;
+	private Button? _batchTransferButton;
 	private CheckBox _quickTransferCheckBox = null!;
 	private Label _titleLabel = null!;
 	private Label _countLabel = null!;
@@ -54,6 +55,7 @@ public partial class ChestPanel : JyPanel
 		_depositModeButton.Pressed += () => SelectMode(ChestMode.Deposit);
 		_withdrawModeButton.Pressed += () => SelectMode(ChestMode.Withdraw);
 		_leaveButton.Pressed += QueueFree;
+		CreateBatchTransferButton();
 		_saveLoadedSubscription = Game.Session.Events.Subscribe<SaveLoadedEvent>(_ => QueueFree());
 
 		Refresh();
@@ -123,6 +125,12 @@ public partial class ChestPanel : JyPanel
 			: "请问您取出什么物品？";
 		_capacityLabel.Text = $"当前总数 {chest.StoredItemCount}/{chest.Capacity}";
 		_emptyLabel.Visible = entries.Count == 0;
+		if (_batchTransferButton is not null)
+		{
+			_batchTransferButton.Text = _mode == ChestMode.Deposit ? "一键存入" : "一键全取";
+			_batchTransferButton.Disabled = entries.Count == 0 ||
+				(_mode == ChestMode.Deposit && chest.StoredItemCount >= chest.Capacity);
+		}
 
 		_gridContainer.SetItems(entries, CreateItemBox, (box, entry, _) =>
 			box.SetupTransferEntry(entry, _mode == ChestMode.Deposit ? "存入" : "取出", CanSelectEntry(entry, chest)));
@@ -224,6 +232,77 @@ public partial class ChestPanel : JyPanel
 		_withdrawModeButton.Disabled = _mode == ChestMode.Withdraw;
 		_depositModeButton.Modulate = _mode == ChestMode.Deposit ? new Color(1.0f, 0.92f, 0.68f) : Colors.White;
 		_withdrawModeButton.Modulate = _mode == ChestMode.Withdraw ? new Color(1.0f, 0.92f, 0.68f) : Colors.White;
+	}
+
+	private void CreateBatchTransferButton()
+	{
+		var btn = new Button
+		{
+			Name = "BatchTransferButton",
+			Text = "一键存入",
+			Position = new Vector2(618f, 60f),
+			CustomMinimumSize = new Vector2(196f, 66f),
+		};
+		btn.AddThemeFontSizeOverride("font_size", 34);
+		btn.Pressed += OnBatchTransferPressed;
+		(GetNodeOrNull<Control>("ContentRoot") ?? this).AddChild(btn);
+		_batchTransferButton = btn;
+	}
+
+	private void OnBatchTransferPressed()
+	{
+		var entries = GetEntriesForCurrentMode()
+			.Where(EntryMatchesSelectedCategory)
+			.OrderBy(entry => entry.EntryNumber)
+			.ToArray();
+		if (entries.Length == 0)
+		{
+			UIRoot.Instance.ShowSuggestion("当前分类下没有可操作的物品。");
+			return;
+		}
+
+		var movedUnits = 0;
+		if (_mode == ChestMode.Withdraw)
+		{
+			foreach (var entry in entries)
+			{
+				var qty = entry is StackInventoryEntry stack ? stack.Quantity : 1;
+				if (qty <= 0) continue;
+				var res = Game.ChestService.Withdraw(entry, qty);
+				if (res.Success) movedUnits += qty;
+			}
+		}
+		else
+		{
+			var chest = Game.ChestService.Open();
+			var remaining = chest.Capacity - chest.StoredItemCount;
+			foreach (var entry in entries)
+			{
+				if (remaining <= 0) break;
+				if (!Game.ChestService.CanStore(entry.Definition)) continue;
+				var qty = entry is StackInventoryEntry stack ? Math.Min(stack.Quantity, remaining) : 1;
+				if (qty <= 0) continue;
+				var res = Game.ChestService.Deposit(entry, qty);
+				if (res.Success)
+				{
+					movedUnits += qty;
+					remaining -= qty;
+				}
+			}
+		}
+
+		if (movedUnits > 0)
+		{
+			Game.Audio.PlaySfx("音效.装备");
+			UIRoot.Instance.ShowToast(_mode == ChestMode.Deposit
+				? $"已批量存入 {movedUnits} 件物品"
+				: $"已批量取出 {movedUnits} 件物品");
+			Refresh();
+		}
+		else
+		{
+			UIRoot.Instance.ShowSuggestion(_mode == ChestMode.Deposit ? "储物箱已满或当前分类无允许存入的物品。" : "没有可取出的物品。");
+		}
 	}
 
 	private void UpdateCategoryButtons()

@@ -2864,7 +2864,8 @@ jump 洗练选择
 - 是
   if yuanbao >= 1
     refine()
-  jump 洗练元宝不够
+  else
+    jump 洗练元宝不够
 - 否
 
 # 洗练元宝不够

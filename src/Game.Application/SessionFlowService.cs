@@ -7,6 +7,7 @@ namespace Game.Application;
 public sealed class SessionFlowService
 {
     private const int NextRoundInitialSilver = 100;
+    private const string CrossRoundTokenItemId = "武轮之令【2020专属】";
 
     private readonly GameSession _session;
     private readonly NewGameStateFactory _newGameStateFactory;
@@ -78,6 +79,7 @@ public sealed class SessionFlowService
         _session.PlayTimeService.Checkpoint();
         var lastTrialCount = State.SpecialBattle.TrialCompletedCharacterIds.Count;
         var carriedChest = State.Chest.Clone(ContentRepository);
+        AutoRescueCrossRoundTokensToChest(carriedChest);
         var nextState = _newGameStateFactory.Create(
             Config.InitialPartyCharacterIds,
             round,
@@ -95,6 +97,55 @@ public sealed class SessionFlowService
 
         ReplaceState(nextState);
         _session.ProfileService.RecordRoundReached(round);
+    }
+
+    private void AutoRescueCrossRoundTokensToChest(ChestState carriedChest)
+    {
+        if (!ContentRepository.TryGetItem(CrossRoundTokenItemId, out var tokenDef))
+        {
+            return;
+        }
+
+        var alreadyInChest = carriedChest.Inventory.Entries.Any(
+            e => string.Equals(e.Definition.Id, CrossRoundTokenItemId, StringComparison.Ordinal));
+        if (alreadyInChest)
+        {
+            return;
+        }
+
+        var hasInBag = State.Inventory.Entries.Any(
+            e => string.Equals(e.Definition.Id, CrossRoundTokenItemId, StringComparison.Ordinal));
+        var equippedInstance = State.Party.Members
+            .SelectMany(static m => new[]
+            {
+                m.GetEquipment(EquipmentSlotType.Weapon),
+                m.GetEquipment(EquipmentSlotType.Armor),
+                m.GetEquipment(EquipmentSlotType.Accessory),
+                m.GetEquipment(EquipmentSlotType.Book),
+                m.GetEquipment(EquipmentSlotType.Title),
+            })
+            .FirstOrDefault(eq => eq is not null && string.Equals(eq.Definition.Id, CrossRoundTokenItemId, StringComparison.Ordinal));
+
+        if (!hasInBag && equippedInstance is null)
+        {
+            return;
+        }
+
+        if (equippedInstance is not null)
+        {
+            carriedChest.Inventory.AddEquipmentInstance(equippedInstance);
+        }
+        else if (tokenDef is Game.Core.Definitions.EquipmentDefinition eqDef)
+        {
+            var bagInst = State.Inventory.Entries.OfType<EquipmentInstanceInventoryEntry>()
+                .FirstOrDefault(e => string.Equals(e.Definition.Id, CrossRoundTokenItemId, StringComparison.Ordinal));
+            carriedChest.Inventory.AddEquipmentInstance(
+                bagInst?.Equipment ?? State.EquipmentInstanceFactory.Create(eqDef));
+        }
+        else
+        {
+            carriedChest.Inventory.AddItem(tokenDef, 1);
+        }
     }
 
     private void ReplaceState(GameState state)

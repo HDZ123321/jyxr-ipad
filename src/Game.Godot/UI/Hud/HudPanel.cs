@@ -93,12 +93,13 @@ public partial class HudPanel : Control
 
 	private void OnRunInfoGuiInput(InputEvent inputEvent)
 	{
-		if (!Game.IsMobilePlatform || !Game.IsInitialized)
+		if (!Game.IsInitialized)
 		{
 			return;
 		}
 
-		if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+		if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } or
+			InputEventScreenTouch { Pressed: true })
 		{
 			UIRoot.Instance.ShowToast(BuildAdventureInfoTooltip(Game.State.Adventure).Replace("\n", " · "));
 			GetViewport().SetInputAsHandled();
@@ -160,6 +161,10 @@ public partial class HudPanel : Control
 		return party.Members.FirstOrDefault();
 	}
 
-	private static string BuildAdventureInfoTooltip(AdventureState adventure) =>
-		$"当前难度：{GameDifficultyFormatter.FormatNameCn(adventure.Difficulty)}\n当前周目：{adventure.Round}";
+	private static string BuildAdventureInfoTooltip(AdventureState adventure)
+	{
+		var sectText = string.IsNullOrWhiteSpace(adventure.SectId) ? "无门派" : adventure.SectId;
+		var playTimeText = PlayTimeFormatter.FormatHoursAndMinutes(Game.State.PlayTimeSeconds);
+		return $"当前难度：{GameDifficultyFormatter.FormatNameCn(adventure.Difficulty)}\n当前周目：{adventure.Round}\n所属门派：{sectText}\n江湖道德：{adventure.Morality}\n游玩时长：{playTimeText}";
+	}
 }

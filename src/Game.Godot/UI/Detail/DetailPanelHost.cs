@@ -25,10 +25,13 @@ public partial class DetailPanelHost : Control, IPanelBackTargetProvider
 		return Show(DetailPanelContentFactory.CreateSkill(skill, action));
 	}
 
-	public Control ShowInventoryEntry(InventoryEntry entry, DetailPanelAction? action = null)
+	public Control ShowInventoryEntry(
+		InventoryEntry entry,
+		DetailPanelAction? action = null,
+		EquipmentInstance? equippedComparison = null)
 	{
 		ArgumentNullException.ThrowIfNull(entry);
-		return Show(DetailPanelContentFactory.CreateInventoryEntry(entry, action));
+		return Show(DetailPanelContentFactory.CreateInventoryEntry(entry, action, equippedComparison));
 	}
 
 	public Control ShowShopProduct(ShopProductView product, DetailPanelAction? action = null)

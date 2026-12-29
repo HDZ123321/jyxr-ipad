@@ -150,8 +150,20 @@ public partial class CharacterEquipmentTab : Control
 			return;
 		}
 
+		if (!IsReadOnly && HasCandidateEquipmentInInventory(_character, slotType))
+		{
+			ShowEquipmentSelection(slotType);
+			return;
+		}
+
 		ShowEquipmentDetail(slotType, equipment);
 	}
+
+	private static bool HasCandidateEquipmentInInventory(CharacterInstance character, EquipmentSlotType slotType) =>
+		Game.State.Inventory.Entries.Any(entry =>
+			entry.Definition is EquipmentDefinition eq &&
+			eq.SlotType == slotType &&
+			Game.ItemUseService.AnalyzeTarget(entry, character).CanUse);
 
 	private void ShowEquipmentDetail(EquipmentSlotType slotType, EquipmentInstance equipment)
 	{

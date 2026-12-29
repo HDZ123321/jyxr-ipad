@@ -87,6 +87,7 @@ public partial class BattleScreen : Control, IPanelBackTargetProvider
 		_surrenderButton = GetNode<BaseButton>("%SurrenderButton");
 		_speedUpButton = GetNode<BaseButton>("%SpeedUpButton");
 		_speedUpActive = GetNode<CanvasItem>("%SpeedUpActive");
+		var speedBadgeLabel = CreateSpeedBadgeLabel(_speedUpButton);
 		_autoBattleButton = GetNode<BaseButton>("%AutoBattleButton");
 		_autoBattleActive = GetNode<CanvasItem>("%AutoBattleActive");
 		_boardGrid = GetNode<BattleBoardView>("%BoardGrid");
@@ -151,6 +152,7 @@ public partial class BattleScreen : Control, IPanelBackTargetProvider
 		_settingsController = new BattleSettingsController(
 			_boardGrid,
 			_speedUpActive,
+			speedBadgeLabel,
 			_autoBattleActive,
 			() => _flowContext?.IsAutoBattleEnabled == true,
 			enabled => _flowContext?.SetAutoBattleEnabled(enabled),
@@ -197,6 +199,48 @@ public partial class BattleScreen : Control, IPanelBackTargetProvider
 		{
 			GetViewport().SetInputAsHandled();
 		}
+	}
+
+	public override void _UnhandledKeyInput(InputEvent @event)
+	{
+		if (!IsVisibleInTree() || _panels.BackTarget is not null || @event is not InputEventKey { Pressed: true, Echo: false } key)
+		{
+			return;
+		}
+
+		if (key.Keycode == Key.S)
+		{
+			_settingsController.ToggleSpeedUp();
+			GetViewport().SetInputAsHandled();
+			return;
+		}
+
+		if (key.Keycode == Key.A)
+		{
+			DispatchIntent(new BattleUiIntent.ToggleAutoBattle());
+			GetViewport().SetInputAsHandled();
+		}
+	}
+
+	private static Label CreateSpeedBadgeLabel(BaseButton speedUpButton)
+	{
+		var badge = new Label
+		{
+			Name = "SpeedBadgeLabel",
+			MouseFilter = MouseFilterEnum.Ignore,
+			HorizontalAlignment = HorizontalAlignment.Right,
+			VerticalAlignment = VerticalAlignment.Bottom,
+			Visible = false,
+		};
+		badge.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+		badge.OffsetRight = -12f;
+		badge.OffsetBottom = -6f;
+		badge.AddThemeFontSizeOverride("font_size", 32);
+		badge.AddThemeColorOverride("font_color", new Color(1f, 0.92f, 0.35f, 1f));
+		badge.AddThemeColorOverride("font_outline_color", Colors.Black);
+		badge.AddThemeConstantOverride("outline_size", 7);
+		speedUpButton.AddChild(badge);
+		return badge;
 	}
 
 	public async Task<bool> AwaitBattleAsync(CancellationToken cancellationToken = default)

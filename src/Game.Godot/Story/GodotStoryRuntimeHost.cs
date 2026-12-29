@@ -69,4 +69,26 @@ public sealed partial class GodotStoryRuntimeHost : IRuntimeHost, ISpecialBattle
 
 	public ValueTask PlayEffectAsync(string effectId, CancellationToken cancellationToken) => ExecuteEffectAsync(effectId);
 
+	public int GetBattleSpeedMultiplier()
+	{
+		var current = Game.UserSettings.Current;
+		return current.BattleSpeedUp ? Math.Clamp(current.BattleSpeedMultiplier, 2, 8) : 1;
+	}
+
+	public void SetBattleSpeedMultiplier(int multiplier)
+	{
+		if (multiplier <= 1)
+		{
+			Game.UserSettings.Update(static s => s with { BattleSpeedUp = false });
+			return;
+		}
+
+		var clamped = Math.Clamp(multiplier, 2, 8);
+		Game.UserSettings.Update(s => s with
+		{
+			BattleSpeedUp = true,
+			BattleSpeedMultiplier = clamped,
+		});
+	}
+
 }

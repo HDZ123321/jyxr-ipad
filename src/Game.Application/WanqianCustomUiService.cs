@@ -13,14 +13,16 @@ namespace Game.Application;
 /// Dynamic interactive UI workflows faithfully ported from Wanqian 3.96 GameEngine.lua &amp; newbie.xml:
 /// blood refinement (affix slot evolution), directed external/internal/legend refinement,
 /// dynamic talent washing, batch pill consumption, dynamic party recall, equipment decomposition,
-/// virtual bag pack/unpack, and the 6-step newbie.xml quest tracker.
+/// virtual bag pack/unpack, categorized full fragment crafting, battle speed menu, and newbie guide tracker.
 /// </summary>
 public sealed class WanqianCustomUiService
 {
     private const string SuccessEffectId = "音效.装备";
     private const string UpgradeEffectId = "音效.升级";
+    private const int StandardMaxAffixGroups = 4;
     internal const string PackedBagVarPrefix = "__wq_pack_";
-    private static readonly string[] EatMorePillIds = ["千珍汤", "万珍汤", "百珍汤", "王母蟠桃", "蛇胆"];
+    private static readonly string[] PriorityPillIds = ["千珍汤", "万珍汤", "百珍汤", "王母蟠桃", "蛇胆"];
+    private static readonly int[] BattleSpeedPresetTiers = [1, 2, 3, 5, 8];
 
     private static readonly (string Name, string Description, string LocationHint, string FinishStoryId, string CallbackStoryId)[] NewbieTasks =
     [
@@ -62,13 +64,121 @@ public sealed class WanqianCustomUiService
             _ => ("血炼石", 7, 1, 3, false),
         };
 
-        if (!string.IsNullOrEmpty(costItemId) && GetInventoryItemCount(costItemId) < 1)
+        InventoryEntry? lockedEntry = null;
+        while (true)
         {
-            _session.Events.Publish(new ToastRequestedEvent($"背包中没有【{costItemId}】！"));
-            return StoryCommandResult.None;
-        }
+            cancellationToken.ThrowIfCancellationRequested();
+            var stockCount = string.IsNullOrEmpty(costItemId) ? int.MaxValue : GetInventoryItemCount(costItemId);
+            if (!string.IsNullOrEmpty(costItemId) && stockCount < 1)
+            {
+                _session.Events.Publish(new ToastRequestedEvent($"背包中没有【{costItemId}】！"));
+                return StoryCommandResult.None;
+            }
 
-        var candidates = State.Inventory.Entries
+            var candidates = GetBloodRefineCandidates(minLevel, maxLevel, maxAffixGroups, isReduce);
+            if (candidates.Length == 0)
+            {
+                _session.Events.Publish(new ToastRequestedEvent("背包中没有符合血炼条件的装备。"));
+                return StoryCommandResult.None;
+            }
+
+            InventoryEntry? selected = null;
+            if (lockedEntry is not null && candidates.Contains(lockedEntry))
+            {
+                selected = lockedEntry;
+            }
+            else
+            {
+                selected = await SelectInventoryEntryAsync(
+                    host,
+                    isReduce
+                        ? "请选择要减少1条词条颜色的装备"
+                        : $"请选择要血炼进化的装备（消耗【{costItemId}】，当前剩余 x{stockCount}）",
+                    candidates,
+                    cancellationToken);
+            }
+
+            if (selected is null)
+            {
+                return StoryCommandResult.None;
+            }
+
+            var eqDef = (EquipmentDefinition)selected.Definition;
+            var currentAffixes = (selected as EquipmentInstanceInventoryEntry)?.Equipment.ExtraAffixes.ToList() ?? [];
+            var groups = EquipmentAffixGroups.Group(currentAffixes);
+
+            if (isReduce)
+            {
+                if (groups.Count == 0) return StoryCommandResult.None;
+                var last = groups[^1];
+                currentAffixes.RemoveRange(last.StartIndex, last.Count);
+                selected = ApplyAffixesToEntry(selected, eqDef, currentAffixes);
+                _session.Events.Publish(new InventoryChangedEvent());
+                _session.Events.Publish(new ToastRequestedEvent($"【{eqDef.Name}】颜色词条减少一条（剩余 {groups.Count - 1} 条）。", ToastTone.Important));
+                await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
+            }
+            else
+            {
+                var excluded = groups.Select(static g => g.Affixes).ToArray();
+                var rolled = EquipmentRandomAffixGenerator.TryGenerateSingleRoll(
+                    eqDef, Repo, Math.Max(1, State.Adventure.Round), _session.RandomService, excluded)
+                    ?? EquipmentRandomAffixGenerator.GenerateSingleRoll(
+                        eqDef, Repo, Math.Max(1, State.Adventure.Round), _session.RandomService);
+
+                if (!string.IsNullOrEmpty(costItemId))
+                {
+                    _session.InventoryService.RemoveItem(costItemId, 1);
+                }
+
+                currentAffixes.AddRange(rolled.Affixes);
+                selected = ApplyAffixesToEntry(selected, eqDef, currentAffixes);
+                _session.Events.Publish(new InventoryChangedEvent());
+                var addedDesc = string.Join("，", AffixFormatter.FormatEquipmentLinesCn(rolled.Affixes, Repo));
+                _session.Events.Publish(new ToastRequestedEvent(
+                    $"血炼成功！【{eqDef.Name}】词条进化（{groups.Count + 1}条）：{addedDesc}",
+                    ToastTone.Important,
+                    SuccessEffectId));
+                await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
+            }
+
+            var remainingStock = string.IsNullOrEmpty(costItemId) ? int.MaxValue : GetInventoryItemCount(costItemId);
+            var nextCandidates = GetBloodRefineCandidates(minLevel, maxLevel, maxAffixGroups, isReduce);
+            if (remainingStock < 1 || nextCandidates.Length == 0)
+            {
+                return StoryCommandResult.None;
+            }
+
+            var currentSummary = string.Join(" / ", AffixFormatter.FormatEquipmentLinesCn(
+                (selected as EquipmentInstanceInventoryEntry)?.Equipment.ExtraAffixes ?? [], Repo));
+            var canContinueSame = nextCandidates.Contains(selected);
+            var nextOptions = new List<string>();
+            if (canContinueSame)
+            {
+                nextOptions.Add(isReduce
+                    ? $"继续消除【{eqDef.Name}】1条颜色"
+                    : $"继续血炼【{eqDef.Name}】（剩余【{costItemId}】x{remainingStock}）");
+            }
+            nextOptions.Add("换一件装备继续");
+            nextOptions.Add("完成退出");
+
+            var nextIdx = await ChooseAsync(
+                host,
+                "主角",
+                $"【{eqDef.Name}】当前词条：{ (string.IsNullOrWhiteSpace(currentSummary) ? "无" : currentSummary) }",
+                nextOptions,
+                cancellationToken);
+            var pickedText = nextOptions[nextIdx];
+            if (pickedText == "完成退出")
+            {
+                return StoryCommandResult.None;
+            }
+
+            lockedEntry = canContinueSame && nextIdx == 0 ? selected : null;
+        }
+    }
+
+    private InventoryEntry[] GetBloodRefineCandidates(int minLevel, int maxLevel, int maxAffixGroups, bool isReduce) =>
+        State.Inventory.Entries
             .Where(entry => entry.Definition is EquipmentDefinition eq &&
                             IsRefinableSlot(eq.SlotType) &&
                             eq.Level >= minLevel && eq.Level <= maxLevel &&
@@ -76,61 +186,6 @@ public sealed class WanqianCustomUiService
                                 ? GetAffixGroupCount(entry) > 0
                                 : GetAffixGroupCount(entry) <= maxAffixGroups))
             .ToArray();
-
-        if (candidates.Length == 0)
-        {
-            _session.Events.Publish(new ToastRequestedEvent("背包中没有符合血炼条件的装备。"));
-            return StoryCommandResult.None;
-        }
-
-        var selected = await SelectInventoryEntryAsync(
-            host,
-            isReduce ? "请选择要减少1条词条颜色的装备" : $"请选择要血炼进化的装备（消耗【{costItemId}】）",
-            candidates,
-            cancellationToken);
-        if (selected is null)
-        {
-            return StoryCommandResult.None;
-        }
-
-        var eqDef = (EquipmentDefinition)selected.Definition;
-        var currentAffixes = (selected as EquipmentInstanceInventoryEntry)?.Equipment.ExtraAffixes.ToList() ?? [];
-        var groups = EquipmentAffixGroups.Group(currentAffixes);
-
-        if (isReduce)
-        {
-            if (groups.Count == 0) return StoryCommandResult.None;
-            var last = groups[^1];
-            currentAffixes.RemoveRange(last.StartIndex, last.Count);
-            ApplyAffixesToEntry(selected, eqDef, currentAffixes);
-            _session.Events.Publish(new InventoryChangedEvent());
-            _session.Events.Publish(new ToastRequestedEvent($"【{eqDef.Name}】颜色词条减少一条。", ToastTone.Important));
-            await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
-            return StoryCommandResult.None;
-        }
-
-        var excluded = groups.Select(static g => g.Affixes).ToArray();
-        var rolled = EquipmentRandomAffixGenerator.TryGenerateSingleRoll(
-            eqDef, Repo, Math.Max(1, State.Adventure.Round), _session.RandomService, excluded)
-            ?? EquipmentRandomAffixGenerator.GenerateSingleRoll(
-                eqDef, Repo, Math.Max(1, State.Adventure.Round), _session.RandomService);
-
-        if (!string.IsNullOrEmpty(costItemId))
-        {
-            _session.InventoryService.RemoveItem(costItemId, 1);
-        }
-
-        currentAffixes.AddRange(rolled.Affixes);
-        ApplyAffixesToEntry(selected, eqDef, currentAffixes);
-        _session.Events.Publish(new InventoryChangedEvent());
-        var addedDesc = string.Join("，", AffixFormatter.FormatEquipmentLinesCn(rolled.Affixes, Repo));
-        _session.Events.Publish(new ToastRequestedEvent(
-            $"血炼成功！【{eqDef.Name}】词条进化（{groups.Count + 1}条）：{addedDesc}",
-            ToastTone.Important,
-            SuccessEffectId));
-        await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
-        return StoryCommandResult.None;
-    }
 
     // ------------------------------------------------------------------
     // 2. Directed External / Internal / Legend Refinement (set_skill / set_iskill / set_aoyi)
@@ -150,125 +205,197 @@ public sealed class WanqianCustomUiService
             _ => ("万千铸魂石【武】", "外功"),
         };
 
-        if (GetInventoryItemCount(costItemId) < 1)
+        CharacterInstance? lockedRole = null;
+        InventoryEntry? lockedEntry = null;
+
+        while (true)
         {
-            _session.Events.Publish(new ToastRequestedEvent($"背包中缺少【{costItemId}】！"));
-            return StoryCommandResult.None;
-        }
-
-        var role = await ResolveOrSelectPartyMemberAsync(host, characterId, $"请选择提供{label}增益的队员", cancellationToken);
-        if (role is null) return StoryCommandResult.None;
-
-        var equipmentCandidates = State.Inventory.Entries
-            .Where(e => e.Definition is EquipmentDefinition eq && IsRefinableSlot(eq.SlotType))
-            .OrderByDescending(e => HasMatchingDirectedAffix(e, kind))
-            .ThenBy(static e => e.EntryNumber)
-            .ToArray();
-        if (equipmentCandidates.Length == 0)
-        {
-            _session.Events.Publish(new ToastRequestedEvent("背包中没有可洗练的装备。"));
-            return StoryCommandResult.None;
-        }
-
-        var selectedEntry = await SelectInventoryEntryAsync(
-            host,
-            $"请选择要定向重置【{label}】增益的装备（消耗【{costItemId}】）",
-            equipmentCandidates,
-            cancellationToken);
-        if (selectedEntry is null) return StoryCommandResult.None;
-
-        var round = Math.Max(1, State.Adventure.Round);
-        List<AffixDefinition> replacementAffixes;
-        string summaryName;
-
-        if (kind == "internal")
-        {
-            var equippedInternal = role.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped)
-                ?? role.GetInternalSkills().FirstOrDefault();
-            if (equippedInternal is null)
+            cancellationToken.ThrowIfCancellationRequested();
+            var stockCount = GetInventoryItemCount(costItemId);
+            if (stockCount < 1)
             {
-                _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前没有已学内功。"));
+                _session.Events.Publish(new ToastRequestedEvent($"背包中缺少【{costItemId}】！"));
                 return StoryCommandResult.None;
             }
 
-            var hard = Math.Max(1d, equippedInternal.Definition.Hard);
-            var skp = (int)((_session.RandomService.Next(80, 91) * 0.1d) * ((round + 3d) / (hard / 2d + 1d)));
-            skp = Math.Max(5, skp);
-            replacementAffixes = [new SkillBonusModifierAffix(equippedInternal.Definition.Id, ModifierValue.Add(skp / 100d))];
-            summaryName = $"内功【{equippedInternal.Definition.Name}】+{skp}%";
-        }
-        else if (kind == "legend")
-        {
-            var legendCandidates = role.GetExternalSkills()
-                .SelectMany(ext => Repo.GetLegendSkills()
-                    .Where(leg => string.Equals(leg.StartSkill, ext.Definition.Id, StringComparison.Ordinal))
-                    .Select(leg => (Legend: leg, Hard: Math.Max(1d, ext.Definition.Hard))))
-                .GroupBy(static x => x.Legend.Id, StringComparer.Ordinal)
-                .Select(static g => g.First())
+            var role = lockedRole ?? await ResolveOrSelectPartyMemberAsync(
+                host,
+                characterId,
+                $"请选择提供{label}增益的队员（持有【{costItemId}】x{stockCount}）",
+                cancellationToken);
+            if (role is null) return StoryCommandResult.None;
+
+            var equipmentCandidates = State.Inventory.Entries
+                .Where(e => e.Definition is EquipmentDefinition eq && IsRefinableSlot(eq.SlotType))
+                .OrderByDescending(e => HasMatchingDirectedAffix(e, kind))
+                .ThenBy(static e => e.EntryNumber)
                 .ToArray();
-            if (legendCandidates.Length == 0)
+            if (equipmentCandidates.Length == 0)
             {
-                _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前已学外功没有对应奥义。"));
+                _session.Events.Publish(new ToastRequestedEvent("背包中没有可洗练的装备。"));
                 return StoryCommandResult.None;
             }
 
-            var opts = legendCandidates.Select(x => $"定向重置为【{x.Legend.Name}】").Append("放弃洗练").ToArray();
-            var idx = await ChooseAsync(host, role.Name, "请选择要定向赋予装备的奥义：", opts, cancellationToken);
-            if (idx == legendCandidates.Length) return StoryCommandResult.None;
+            var selectedEntry = (lockedEntry is not null && equipmentCandidates.Contains(lockedEntry))
+                ? lockedEntry
+                : await SelectInventoryEntryAsync(
+                    host,
+                    $"请选择要定向重置【{label}】增益的装备（消耗【{costItemId}】，剩余 x{stockCount}）",
+                    equipmentCandidates,
+                    cancellationToken);
+            if (selectedEntry is null) return StoryCommandResult.None;
 
-            var chosen = legendCandidates[idx];
-            var skp = Math.Max(8, (int)((_session.RandomService.Next(140, 161) * 0.1d) * ((round + 3d) / (chosen.Hard / 2d + 1d))));
-            var spp = _session.RandomService.Next(16, 19);
-            replacementAffixes =
-            [
-                new SkillBonusModifierAffix(chosen.Legend.Id, ModifierValue.Add(skp / 100d)),
-                new LegendSkillChanceModifierAffix(chosen.Legend.Id, ModifierValue.Add(spp / 100d)),
-            ];
-            summaryName = $"奥义【{chosen.Legend.Name}】威力+{skp}%、触发+{spp}%";
-        }
-        else
-        {
-            var externalSkills = role.GetExternalSkills();
-            if (externalSkills.Count == 0)
+            var round = Math.Max(1, State.Adventure.Round);
+            List<AffixDefinition> replacementAffixes;
+            string summaryName;
+
+            if (kind == "internal")
             {
-                _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前没有已学外功。"));
+                var equippedInternal = role.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped)
+                    ?? role.GetInternalSkills().FirstOrDefault();
+                if (equippedInternal is null)
+                {
+                    _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前没有已学内功。"));
+                    return StoryCommandResult.None;
+                }
+
+                var hard = Math.Max(1d, equippedInternal.Definition.Hard);
+                var skp = (int)((_session.RandomService.Next(80, 91) * 0.1d) * ((round + 3d) / (hard / 2d + 1d)));
+                skp = Math.Max(5, skp);
+                replacementAffixes = [new SkillBonusModifierAffix(equippedInternal.Definition.Id, ModifierValue.Add(skp / 100d))];
+                summaryName = $"内功【{equippedInternal.Definition.Name}】+{skp}%";
+            }
+            else if (kind == "legend")
+            {
+                var allLegends = role.GetExternalSkills()
+                    .SelectMany(ext => Repo.GetLegendSkills()
+                        .Where(leg => string.Equals(leg.StartSkill, ext.Definition.Id, StringComparison.Ordinal))
+                        .Select(leg => (Legend: leg, RawHard: ext.Definition.Hard)))
+                    .GroupBy(static x => x.Legend.Id, StringComparer.Ordinal)
+                    .Select(static g => g.First())
+                    .ToArray();
+                // Align with GameEngine.lua set_aoyi: prefer Hard > 8 skills; if role only has lower-hard legends, clamp formula Hard >= 9 to prevent hyper-inflation.
+                var legendCandidates = allLegends.Any(static x => x.RawHard > 8)
+                    ? allLegends.Where(static x => x.RawHard > 8).ToArray()
+                    : allLegends;
+                if (legendCandidates.Length == 0)
+                {
+                    _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前已学外功没有对应奥义。"));
+                    return StoryCommandResult.None;
+                }
+
+                var opts = legendCandidates.Select(x => $"定向重置为【{x.Legend.Name}】").Append("放弃洗练").ToArray();
+                var idx = await ChooseAsync(host, role.Name, "请选择要定向赋予装备的奥义：", opts, cancellationToken);
+                if (idx == legendCandidates.Length) return StoryCommandResult.None;
+
+                var chosen = legendCandidates[idx];
+                var effectiveHard = Math.Max(9d, chosen.RawHard);
+                var skp = Math.Max(8, (int)((_session.RandomService.Next(140, 161) * 0.1d) * ((round + 3d) / (effectiveHard / 2d + 1d))));
+                var spp = _session.RandomService.Next(16, 19);
+                replacementAffixes =
+                [
+                    new SkillBonusModifierAffix(chosen.Legend.Id, ModifierValue.Add(skp / 100d)),
+                    new LegendSkillChanceModifierAffix(chosen.Legend.Id, ModifierValue.Add(spp / 100d)),
+                ];
+                summaryName = $"奥义【{chosen.Legend.Name}】威力+{skp}%、触发+{spp}%";
+            }
+            else
+            {
+                var externalSkills = role.GetExternalSkills();
+                if (externalSkills.Count == 0)
+                {
+                    _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前没有已学外功。"));
+                    return StoryCommandResult.None;
+                }
+
+                var opts = externalSkills.Select(s => $"定向重置为【{s.Definition.Name}】").Append("放弃洗练").ToArray();
+                var idx = await ChooseAsync(host, role.Name, "请选择要定向赋予装备的外功：", opts, cancellationToken);
+                if (idx == externalSkills.Count) return StoryCommandResult.None;
+
+                var chosen = externalSkills[idx];
+                var hard = Math.Max(1d, chosen.Definition.Hard);
+                var skp = Math.Max(8, (int)((_session.RandomService.Next(190, 211) * 0.1d) * ((round + 3d) / (hard / 2d + 1d))));
+                replacementAffixes = [new SkillBonusModifierAffix(chosen.Definition.Id, ModifierValue.Add(skp / 100d))];
+                summaryName = $"外功【{chosen.Definition.Name}】+{skp}%";
+            }
+
+            var eqDef = (EquipmentDefinition)selectedEntry.Definition;
+            var affixes = (selectedEntry as EquipmentInstanceInventoryEntry)?.Equipment.ExtraAffixes.ToList() ?? [];
+            var groups = EquipmentAffixGroups.Group(affixes);
+            var replaceGroup = groups.FirstOrDefault(g => MatchesDirectedGroup(g.Affixes, kind));
+            if (replaceGroup is not null)
+            {
+                affixes.RemoveRange(replaceGroup.StartIndex, replaceGroup.Count);
+                affixes.InsertRange(replaceGroup.StartIndex, replacementAffixes);
+            }
+            else if (groups.Count < StandardMaxAffixGroups)
+            {
+                affixes.AddRange(replacementAffixes);
+            }
+            else
+            {
+                // Equipment already has >= 4 affix groups and no matching directed affix: choose which existing slot to replace instead of overflowing affix cap!
+                var slotOpts = groups
+                    .Select((g, i) => $"替换槽位{i + 1}：{string.Join("，", AffixFormatter.FormatEquipmentLinesCn(g.Affixes, Repo))}")
+                    .Append("放弃替换（不消耗材料）")
+                    .ToArray();
+                var slotIdx = await ChooseAsync(
+                    host,
+                    role.Name,
+                    $"【{eqDef.Name}】词条槽位已满（{groups.Count}条），请选择要替换为{summaryName}的词条：",
+                    slotOpts,
+                    cancellationToken);
+                if (slotIdx == groups.Count)
+                {
+                    return StoryCommandResult.None;
+                }
+
+                var targetGroup = groups[slotIdx];
+                affixes.RemoveRange(targetGroup.StartIndex, targetGroup.Count);
+                affixes.InsertRange(targetGroup.StartIndex, replacementAffixes);
+            }
+
+            _session.InventoryService.RemoveItem(costItemId, 1);
+            selectedEntry = ApplyAffixesToEntry(selectedEntry, eqDef, affixes);
+            _session.Events.Publish(new InventoryChangedEvent());
+            _session.Events.Publish(new ToastRequestedEvent(
+                $"定向洗练成功！【{eqDef.Name}】获得了{summaryName}！",
+                ToastTone.Important,
+                SuccessEffectId));
+            await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
+
+            var remaining = GetInventoryItemCount(costItemId);
+            if (remaining < 1)
+            {
                 return StoryCommandResult.None;
             }
 
-            var opts = externalSkills.Select(s => $"定向重置为【{s.Definition.Name}】").Append("放弃洗练").ToArray();
-            var idx = await ChooseAsync(host, role.Name, "请选择要定向赋予装备的外功：", opts, cancellationToken);
-            if (idx == externalSkills.Count) return StoryCommandResult.None;
+            var nextIdx = await ChooseAsync(
+                host,
+                role.Name,
+                $"定向洗练结果：【{eqDef.Name}】获得 {summaryName}（剩余【{costItemId}】x{remaining}）",
+                [
+                    $"继续刷【{eqDef.Name}】的{label}数值",
+                    "换一件装备或队员继续",
+                    "完成退出",
+                ],
+                cancellationToken);
+            if (nextIdx == 2)
+            {
+                return StoryCommandResult.None;
+            }
 
-            var chosen = externalSkills[idx];
-            var hard = Math.Max(1d, chosen.Definition.Hard);
-            var skp = Math.Max(8, (int)((_session.RandomService.Next(190, 211) * 0.1d) * ((round + 3d) / (hard / 2d + 1d))));
-            replacementAffixes = [new SkillBonusModifierAffix(chosen.Definition.Id, ModifierValue.Add(skp / 100d))];
-            summaryName = $"外功【{chosen.Definition.Name}】+{skp}%";
+            if (nextIdx == 0)
+            {
+                lockedRole = role;
+                lockedEntry = selectedEntry;
+            }
+            else
+            {
+                lockedRole = null;
+                lockedEntry = null;
+            }
         }
-
-        var eqDef = (EquipmentDefinition)selectedEntry.Definition;
-        var affixes = (selectedEntry as EquipmentInstanceInventoryEntry)?.Equipment.ExtraAffixes.ToList() ?? [];
-        var groups = EquipmentAffixGroups.Group(affixes);
-        var replaceGroup = groups.FirstOrDefault(g => MatchesDirectedGroup(g.Affixes, kind));
-        if (replaceGroup is not null)
-        {
-            affixes.RemoveRange(replaceGroup.StartIndex, replaceGroup.Count);
-            affixes.InsertRange(replaceGroup.StartIndex, replacementAffixes);
-        }
-        else
-        {
-            affixes.AddRange(replacementAffixes);
-        }
-
-        _session.InventoryService.RemoveItem(costItemId, 1);
-        ApplyAffixesToEntry(selectedEntry, eqDef, affixes);
-        _session.Events.Publish(new InventoryChangedEvent());
-        _session.Events.Publish(new ToastRequestedEvent(
-            $"定向洗练成功！【{eqDef.Name}】获得了{summaryName}！",
-            ToastTone.Important,
-            SuccessEffectId));
-        await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
-        return StoryCommandResult.None;
     }
 
     // ------------------------------------------------------------------
@@ -289,36 +416,58 @@ public sealed class WanqianCustomUiService
         var role = await ResolveOrSelectPartyMemberAsync(host, characterId, "请选择要洗除天赋的队员", cancellationToken);
         if (role is null) return StoryCommandResult.None;
 
-        var talents = role.UnlockedTalents.Select(static t => t.Id).ToArray();
-        if (talents.Length == 0)
+        while (true)
         {
-            _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前没有可移除的天赋。"));
-            return StoryCommandResult.None;
+            cancellationToken.ThrowIfCancellationRequested();
+            var bookCount = GetInventoryItemCount("天赋洗练书");
+            if (bookCount < 1)
+            {
+                return StoryCommandResult.None;
+            }
+
+            var talents = role.UnlockedTalents.Select(static t => t.Id).ToArray();
+            if (talents.Length == 0)
+            {
+                _session.Events.Publish(new ToastRequestedEvent($"【{role.Name}】当前没有可移除的天赋。"));
+                return StoryCommandResult.None;
+            }
+
+            var options = talents.Select(t => $"移除天赋【{t}】").Append("我不洗了").ToArray();
+            var idx = await ChooseAsync(
+                host,
+                role.Name,
+                $"要移除哪个天赋呢？（消耗1本【天赋洗练书】，剩余 x{bookCount}）",
+                options,
+                cancellationToken);
+            if (idx == talents.Length) return StoryCommandResult.None;
+
+            var talentId = talents[idx];
+            if (string.Equals(talentId, "筋脉紊乱", StringComparison.Ordinal))
+            {
+                _session.Events.Publish(new ToastRequestedEvent("天赋【筋脉紊乱】无法移除！"));
+                return StoryCommandResult.None;
+            }
+
+            _session.CharacterService.RemoveTalent(role.Id, talentId);
+            _session.InventoryService.RemoveItem("天赋洗练书", 1);
+            _session.Events.Publish(new ToastRequestedEvent(
+                $"【{role.Name}】的天赋【{talentId}】已成功洗除！",
+                ToastTone.Important,
+                UpgradeEffectId));
+            await host.PlayEffectAsync(UpgradeEffectId, cancellationToken);
+
+            var remainingBooks = GetInventoryItemCount("天赋洗练书");
+            var hasMoreRemovableTalents = role.UnlockedTalents.Any(
+                static t => !string.Equals(t.Id, "筋脉紊乱", StringComparison.Ordinal));
+            if (remainingBooks < 1 || !hasMoreRemovableTalents)
+            {
+                return StoryCommandResult.None;
+            }
         }
-
-        var options = talents.Select(t => $"移除天赋【{t}】").Append("我不洗了").ToArray();
-        var idx = await ChooseAsync(host, role.Name, "要移除哪个天赋呢？（消耗1本【天赋洗练书】）", options, cancellationToken);
-        if (idx == talents.Length) return StoryCommandResult.None;
-
-        var talentId = talents[idx];
-        if (string.Equals(talentId, "筋脉紊乱", StringComparison.Ordinal))
-        {
-            _session.Events.Publish(new ToastRequestedEvent("天赋【筋脉紊乱】无法移除！"));
-            return StoryCommandResult.None;
-        }
-
-        _session.CharacterService.RemoveTalent(role.Id, talentId);
-        _session.InventoryService.RemoveItem("天赋洗练书", 1);
-        _session.Events.Publish(new ToastRequestedEvent(
-            $"【{role.Name}】的天赋【{talentId}】已成功洗除！",
-            ToastTone.Important,
-            UpgradeEffectId));
-        await host.PlayEffectAsync(UpgradeEffectId, cancellationToken);
-        return StoryCommandResult.None;
     }
 
     // ------------------------------------------------------------------
-    // 4. Batch Eat Pills (GameEngine.lua eatmore)
+    // 4. Batch Eat Pills (GameEngine.lua eatmore + all permanent stat boosters)
     // ------------------------------------------------------------------
     public async ValueTask<StoryCommandResult> RunBatchEatPillsAsync(
         IRuntimeHost host,
@@ -329,47 +478,72 @@ public sealed class WanqianCustomUiService
         var role = await ResolveOrSelectPartyMemberAsync(host, characterId, "请选择要一键嗑药的队员", cancellationToken);
         if (role is null) return StoryCommandResult.None;
 
-        var pillEntries = State.Inventory.Entries
-            .OfType<StackInventoryEntry>()
-            .Where(e => EatMorePillIds.Contains(e.Definition.Id, StringComparer.Ordinal) && e.Quantity > 0)
-            .ToArray();
-        if (pillEntries.Length == 0)
+        while (true)
         {
-            _session.Events.Publish(new ToastRequestedEvent("背包中没有可批量服用的丹药（千珍汤/万珍汤/百珍汤/王母蟠桃/蛇胆）。"));
-            return StoryCommandResult.None;
+            cancellationToken.ThrowIfCancellationRequested();
+            var pillEntries = GetBatchEatPillEntries();
+            if (pillEntries.Length == 0)
+            {
+                _session.Events.Publish(new ToastRequestedEvent("背包中没有可批量服用的属性丹药。"));
+                return StoryCommandResult.None;
+            }
+
+            var pillOptions = pillEntries.Select(e => $"【{e.Definition.Name}】库存 x{e.Quantity}").Append("暂不嗑药").ToArray();
+            var pIdx = await ChooseAsync(host, role.Name, $"打算给【{role.Name}】批量服用哪种丹药？", pillOptions, cancellationToken);
+            if (pIdx == pillEntries.Length) return StoryCommandResult.None;
+
+            var chosen = pillEntries[pIdx];
+            var qtyChoices = new List<(string Label, int Count)> { ("服用 1 颗", 1) };
+            if (chosen.Quantity >= 5) qtyChoices.Add(("服用 5 颗", 5));
+            if (chosen.Quantity >= 10) qtyChoices.Add(("服用 10 颗", 10));
+            if (chosen.Quantity >= 50) qtyChoices.Add(("服用 50 颗", 50));
+            if (chosen.Quantity > 1) qtyChoices.Add(($"全部服用（共 {chosen.Quantity} 颗）", chosen.Quantity));
+            qtyChoices.Add(("取消", 0));
+
+            var qIdx = await ChooseAsync(
+                host,
+                role.Name,
+                $"选择【{chosen.Definition.Name}】的服用数量（上限溢出不会返还）：",
+                qtyChoices.Select(static q => q.Label).ToArray(),
+                cancellationToken);
+            var count = qtyChoices[qIdx].Count;
+            if (count <= 0) return StoryCommandResult.None;
+
+            var batchResult = await _session.ItemUseService.UseBatchAsync(chosen, role.Id, count, acceptPartialEffects: true, cancellationToken);
+            _session.Events.Publish(new ToastRequestedEvent(
+                string.IsNullOrWhiteSpace(batchResult.Message) ? $"【{role.Name}】批量嗑药完成。" : batchResult.Message,
+                batchResult.Success ? ToastTone.Important : ToastTone.Normal,
+                batchResult.Success ? UpgradeEffectId : null));
+            if (batchResult.Success)
+            {
+                await host.PlayEffectAsync(UpgradeEffectId, cancellationToken);
+            }
+
+            if (GetBatchEatPillEntries().Length == 0)
+            {
+                return StoryCommandResult.None;
+            }
         }
-
-        var pillOptions = pillEntries.Select(e => $"【{e.Definition.Name}】库存 x{e.Quantity}").Append("暂不嗑药").ToArray();
-        var pIdx = await ChooseAsync(host, role.Name, $"打算给【{role.Name}】批量服用哪种丹药？", pillOptions, cancellationToken);
-        if (pIdx == pillEntries.Length) return StoryCommandResult.None;
-
-        var chosen = pillEntries[pIdx];
-        var qtyChoices = new List<(string Label, int Count)> { ("服用 1 颗", 1) };
-        if (chosen.Quantity >= 5) qtyChoices.Add(("服用 5 颗", 5));
-        if (chosen.Quantity >= 10) qtyChoices.Add(("服用 10 颗", 10));
-        if (chosen.Quantity > 1) qtyChoices.Add(($"全部服用（共 {chosen.Quantity} 颗）", chosen.Quantity));
-        qtyChoices.Add(("取消", 0));
-
-        var qIdx = await ChooseAsync(
-            host,
-            role.Name,
-            $"选择【{chosen.Definition.Name}】的服用数量（上限溢出不会返还）：",
-            qtyChoices.Select(static q => q.Label).ToArray(),
-            cancellationToken);
-        var count = qtyChoices[qIdx].Count;
-        if (count <= 0) return StoryCommandResult.None;
-
-        var batchResult = await _session.ItemUseService.UseBatchAsync(chosen, role.Id, count, acceptPartialEffects: true, cancellationToken);
-        _session.Events.Publish(new ToastRequestedEvent(
-            string.IsNullOrWhiteSpace(batchResult.Message) ? $"【{role.Name}】批量嗑药完成。" : batchResult.Message,
-            batchResult.Success ? ToastTone.Important : ToastTone.Normal,
-            batchResult.Success ? UpgradeEffectId : null));
-        if (batchResult.Success)
-        {
-            await host.PlayEffectAsync(UpgradeEffectId, cancellationToken);
-        }
-        return StoryCommandResult.None;
     }
+
+    private StackInventoryEntry[] GetBatchEatPillEntries() =>
+        State.Inventory.Entries
+            .OfType<StackInventoryEntry>()
+            .Where(e => e.Quantity > 0 && IsBatchConsumablePill(e.Definition))
+            .OrderBy(e =>
+            {
+                var priorityIndex = Array.IndexOf(PriorityPillIds, e.Definition.Id);
+                return priorityIndex >= 0 ? priorityIndex : PriorityPillIds.Length;
+            })
+            .ThenByDescending(static e => e.Quantity)
+            .ToArray();
+
+    private static bool IsBatchConsumablePill(ItemDefinition item) =>
+        PriorityPillIds.Contains(item.Id, StringComparer.Ordinal) ||
+        (item.ConsumeOnUse &&
+         item.Type == ItemType.Booster &&
+         item.UseEffects.Count > 0 &&
+         item.UseEffects.All(static eff => eff is AddStatsItemUseEffectDefinition));
 
     // ------------------------------------------------------------------
     // 5. Dynamic Party Recall (item.lua 回归队友 + reserve recall)
@@ -417,53 +591,126 @@ public sealed class WanqianCustomUiService
         return StoryCommandResult.None;
     }
 
+    private string ResolveFragmentCrystalId() =>
+        Repo.TryGetItem("万千结晶", out _) ? "万千结晶" : "虚空结晶";
+
     // ------------------------------------------------------------------
-    // 6. Equipment Decompose (GameEngine.lua 装备分解)
+    // 6. Equipment Decompose (GameEngine.lua 装备分解 + batch white-gear decompose)
     // ------------------------------------------------------------------
     public async ValueTask<StoryCommandResult> RunDecomposeEquipmentAsync(
         IRuntimeHost host,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(host);
-        var candidates = State.Inventory.Entries
+        var crystalId = ResolveFragmentCrystalId();
+
+        while (true)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var candidates = GetDecomposableCandidates();
+            if (candidates.Length == 0)
+            {
+                _session.Events.Publish(new ToastRequestedEvent("背包中没有可分解的装备（需等级 < 7）。"));
+                return StoryCommandResult.None;
+            }
+
+            var whiteBatch = candidates
+                .Where(e => e.Definition.Level <= 5 && GetAffixGroupCount(e) == 0)
+                .ToArray();
+            if (whiteBatch.Length >= 2)
+            {
+                var batchUnits = whiteBatch.Sum(static e => e is StackInventoryEntry s ? s.Quantity : 1);
+                var batchCrystals = whiteBatch.Sum(static e =>
+                    (int)Math.Ceiling(e.Definition.Level * 1.5d) * (e is StackInventoryEntry s ? s.Quantity : 1));
+                var modeIdx = await ChooseAsync(
+                    host,
+                    "主角",
+                    $"背包中共有 {candidates.Length} 项可分解装备：",
+                    [
+                        $"【一键批量分解白板装】分解全部 Lv.1~5 无附加词条装备（共 {batchUnits} 件 -> 得【{crystalId}】x{batchCrystals}）",
+                        "【单件选择分解】从装备面板手动挑选分解",
+                        "退出分解",
+                    ],
+                    cancellationToken);
+                if (modeIdx == 2)
+                {
+                    return StoryCommandResult.None;
+                }
+
+                if (modeIdx == 0)
+                {
+                    foreach (var entry in whiteBatch)
+                    {
+                        if (entry is EquipmentInstanceInventoryEntry inst)
+                        {
+                            State.Inventory.RemoveEquipmentInstance(inst.Equipment.Id);
+                        }
+                        else if (entry is StackInventoryEntry stack)
+                        {
+                            State.Inventory.RemoveItem(entry.Definition, stack.Quantity);
+                        }
+                    }
+
+                    if (Repo.TryGetItem(crystalId, out var crystalDefBatch))
+                    {
+                        _session.InventoryService.AddItem(crystalDefBatch, batchCrystals);
+                    }
+
+                    _session.Events.Publish(new InventoryChangedEvent());
+                    _session.Events.Publish(new ToastRequestedEvent(
+                        $"批量分解 {batchUnits} 件低阶白板装备成功，获得【{crystalId}】x{batchCrystals}！",
+                        ToastTone.Important,
+                        SuccessEffectId));
+                    await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
+                    if (GetDecomposableCandidates().Length == 0)
+                    {
+                        return StoryCommandResult.None;
+                    }
+                    continue;
+                }
+            }
+
+            var selected = await SelectInventoryEntryAsync(host, $"请选择要分解为【{crystalId}】的装备", candidates, cancellationToken);
+            if (selected is null) return StoryCommandResult.None;
+
+            var eq = (EquipmentDefinition)selected.Definition;
+            var crystalGain = (int)Math.Ceiling(eq.Level * 1.5d);
+            if (selected is EquipmentInstanceInventoryEntry instEntry)
+            {
+                State.Inventory.RemoveEquipmentInstance(instEntry.Equipment.Id);
+            }
+            else
+            {
+                State.Inventory.RemoveItem(eq, 1);
+            }
+
+            if (Repo.TryGetItem(crystalId, out var crystalDef))
+            {
+                _session.InventoryService.AddItem(crystalDef, crystalGain);
+            }
+
+            _session.Events.Publish(new InventoryChangedEvent());
+            _session.Events.Publish(new ToastRequestedEvent($"分解【{eq.Name}】成功，获得【{crystalId}】x{crystalGain}！", ToastTone.Important));
+            await host.PlayEffectAsync(SuccessEffectId, cancellationToken);
+
+            if (GetDecomposableCandidates().Length == 0)
+            {
+                return StoryCommandResult.None;
+            }
+        }
+    }
+
+    private InventoryEntry[] GetDecomposableCandidates() =>
+        State.Inventory.Entries
             .Where(e => e.Definition is EquipmentDefinition eq &&
                         eq.Level < 7 &&
                         eq.SlotType != EquipmentSlotType.Book &&
                         eq.SlotType != EquipmentSlotType.Title &&
                         !string.Equals(eq.Id, "万千结晶", StringComparison.Ordinal))
             .ToArray();
-        if (candidates.Length == 0)
-        {
-            _session.Events.Publish(new ToastRequestedEvent("背包中没有可分解的装备（需等级 < 7）。"));
-            return StoryCommandResult.None;
-        }
-
-        var selected = await SelectInventoryEntryAsync(host, "请选择要分解为【万千结晶】的装备", candidates, cancellationToken);
-        if (selected is null) return StoryCommandResult.None;
-
-        var eq = (EquipmentDefinition)selected.Definition;
-        var crystalGain = (int)Math.Ceiling(eq.Level * 1.5d);
-        if (selected is EquipmentInstanceInventoryEntry inst)
-        {
-            State.Inventory.RemoveEquipmentInstance(inst.Equipment.Id);
-        }
-        else
-        {
-            State.Inventory.RemoveItem(eq, 1);
-        }
-
-        if (Repo.TryGetItem("万千结晶", out var crystalDef))
-        {
-            _session.InventoryService.AddItem(crystalDef, crystalGain);
-        }
-
-        _session.Events.Publish(new InventoryChangedEvent());
-        _session.Events.Publish(new ToastRequestedEvent($"分解【{eq.Name}】成功，获得【万千结晶】x{crystalGain}！", ToastTone.Important));
-        return StoryCommandResult.None;
-    }
 
     // ------------------------------------------------------------------
-    // 7. Pack / Unpack Large Bag (GameEngine.lua packItem / unpackItem)
+    // 7. Pack / Unpack Large Bag (GameEngine.lua packItem / unpackItem — no truncation!)
     // ------------------------------------------------------------------
     public async ValueTask<StoryCommandResult> RunPackBagItemAsync(
         IRuntimeHost host,
@@ -476,7 +723,6 @@ public sealed class WanqianCustomUiService
                         e.Definition is not EquipmentDefinition &&
                         e.Definition.Type != ItemType.QuestItem)
             .OrderByDescending(static e => e.Quantity)
-            .Take(20)
             .ToArray();
         if (packables.Length == 0)
         {
@@ -485,7 +731,7 @@ public sealed class WanqianCustomUiService
         }
 
         var opts = packables.Select(e => $"打包【{e.Definition.Name}】x{e.Quantity}").Append("取消打包").ToArray();
-        var idx = await ChooseAsync(host, "主角", "请选择要压缩存入【虚空背包】的道具（释放背包空间）：", opts, cancellationToken);
+        var idx = await ChooseAsync(host, "主角", $"请选择要压缩存入【虚空背包】的道具（共 {packables.Length} 种可打包）：", opts, cancellationToken);
         if (idx == packables.Length) return StoryCommandResult.None;
 
         var chosen = packables[idx];
@@ -567,14 +813,14 @@ public sealed class WanqianCustomUiService
     }
 
     // ------------------------------------------------------------------
-    // 8. 碎片合成 (GameEngine.lua: 碎片合成 - level * 3 crystals -> item)
+    // 9. 碎片合成 (GameEngine.lua: 碎片合成 - full categorized catalog without 24-item truncation!)
     // ------------------------------------------------------------------
     public async ValueTask<StoryCommandResult> RunCraftFragmentAsync(
         IRuntimeHost host,
         string? explicitItemId = null,
         CancellationToken cancellationToken = default)
     {
-        var crystalId = Repo.TryGetItem("万千结晶", out _) ? "万千结晶" : "虚空结晶";
+        var crystalId = ResolveFragmentCrystalId();
         var crystalCount = GetInventoryItemCount(crystalId);
 
         ItemDefinition? targetItem = null;
@@ -589,30 +835,63 @@ public sealed class WanqianCustomUiService
         }
         else
         {
-            var craftable = Repo.GetItems()
-                .Where(static i => i is EquipmentDefinition eq
-                    && eq.SlotType is not (EquipmentSlotType.Book or EquipmentSlotType.Title)
+            var allCraftable = Repo.GetItems()
+                .OfType<EquipmentDefinition>()
+                .Where(static eq => eq.SlotType is not (EquipmentSlotType.Book or EquipmentSlotType.Title)
                     && eq.Level > 0 && eq.Level != 7)
-                .OrderByDescending(static i => i.Level)
-                .ThenBy(static i => i.Name, StringComparer.Ordinal)
-                .Take(24)
-                .ToList();
-            if (craftable.Count == 0)
+                .OrderByDescending(static eq => eq.Level)
+                .ThenBy(static eq => eq.Name, StringComparer.Ordinal)
+                .ToArray();
+            if (allCraftable.Length == 0)
             {
                 await host.DialogueAsync(new DialogueContext("主角", "当前没有可碎片合成的装备。"), cancellationToken);
                 return StoryCommandResult.None;
             }
 
-            var opts = craftable.Select(i => $"合成【{i.Name}】（Lv.{i.Level}，需{i.Level * 3}个{crystalId}）")
+            var categories = new (string Label, Func<EquipmentDefinition, bool> Filter)[]
+            {
+                ("高阶神兵（Lv.8+）", static eq => eq.Level >= 8),
+                ("武器（Lv.1~6）", static eq => eq.Level < 7 && eq.SlotType == EquipmentSlotType.Weapon),
+                ("防具（Lv.1~6）", static eq => eq.Level < 7 && eq.SlotType == EquipmentSlotType.Armor),
+                ("饰品（Lv.1~6）", static eq => eq.Level < 7 && eq.SlotType == EquipmentSlotType.Accessory),
+            };
+            var activeCategories = categories
+                .Select(c => (c.Label, Items: allCraftable.Where(c.Filter).ToArray()))
+                .Where(static c => c.Items.Length > 0)
+                .ToArray();
+
+            var catOptions = activeCategories
+                .Select(c => $"{c.Label}（共 {c.Items.Length} 件）")
                 .Append("取消")
                 .ToArray();
-            var idx = await ChooseAsync(host, "主角", $"当前持有【{crystalId}】×{crystalCount}，请选择要合成的装备：", opts, cancellationToken);
-            if (idx == craftable.Count)
+            var catIdx = await ChooseAsync(
+                host,
+                "主角",
+                $"当前持有【{crystalId}】×{crystalCount}，请选择要合成的装备分类：",
+                catOptions,
+                cancellationToken);
+            if (catIdx == activeCategories.Length)
             {
                 return StoryCommandResult.None;
             }
 
-            targetItem = craftable[idx];
+            var selectedList = activeCategories[catIdx].Items;
+            var opts = selectedList
+                .Select(i => $"合成【{i.Name}】（Lv.{i.Level}，需{i.Level * 3}个{crystalId}）")
+                .Append("取消")
+                .ToArray();
+            var idx = await ChooseAsync(
+                host,
+                "主角",
+                $"当前持有【{crystalId}】×{crystalCount}，请选择要合成的装备：",
+                opts,
+                cancellationToken);
+            if (idx == selectedList.Length)
+            {
+                return StoryCommandResult.None;
+            }
+
+            targetItem = selectedList[idx];
         }
 
         var isBlockedSlot = targetItem is EquipmentDefinition eqTarget
@@ -637,7 +916,7 @@ public sealed class WanqianCustomUiService
     }
 
     // ------------------------------------------------------------------
-    // 9. 万千江湖状态面板 (GameEngine.lua: GameEngine_jianghuContent)
+    // 10. 万千江湖状态面板 & 战斗加速器控制台
     // ------------------------------------------------------------------
     public async ValueTask<StoryCommandResult> RunJianghuSummaryAsync(
         IRuntimeHost host,
@@ -662,6 +941,39 @@ public sealed class WanqianCustomUiService
             $"累计统计：击杀 {profile.KillCount} | 死亡 {profile.DeathCount} | 存档 {profile.SaveCount} | 通关 {profile.CompletionCount}");
 
         await host.DialogueAsync(new DialogueContext("江湖档案", summary), cancellationToken);
+        return StoryCommandResult.None;
+    }
+
+    public async ValueTask<StoryCommandResult> RunBattleSpeedMenuAsync(
+        IRuntimeHost host,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(host);
+        var appHost = host as IApplicationRuntimeHost;
+        var current = appHost?.GetBattleSpeedMultiplier() ?? 2;
+        var options = BattleSpeedPresetTiers
+            .Select(tier => tier == 1
+                ? $"常速 1x（关闭战斗加速）{(current == 1 ? "【当前】" : string.Empty)}"
+                : $"开启 {tier}x 极速战斗{(current == tier ? "【当前】" : string.Empty)}")
+            .Append("保持不变")
+            .ToArray();
+
+        var idx = await ChooseAsync(
+            host,
+            "战斗加速器",
+            $"当前全局战斗速度：{(current <= 1 ? "1x 常速" : $"{current}x 加速")}（战斗内也可随时点击右上角加速按钮或按 S 键循环切档）：",
+            options,
+            cancellationToken);
+        if (idx < BattleSpeedPresetTiers.Length)
+        {
+            var picked = BattleSpeedPresetTiers[idx];
+            appHost?.SetBattleSpeedMultiplier(picked);
+            _session.Events.Publish(new ToastRequestedEvent(
+                picked <= 1 ? "战斗加速已设为常速 1x。" : $"战斗加速已设定为 {picked}x！",
+                ToastTone.Important,
+                SuccessEffectId));
+        }
+
         return StoryCommandResult.None;
     }
 
@@ -713,17 +1025,17 @@ public sealed class WanqianCustomUiService
         return idx == candidates.Count ? null : candidates[idx];
     }
 
-    private void ApplyAffixesToEntry(InventoryEntry entry, EquipmentDefinition eqDef, IReadOnlyList<AffixDefinition> affixes)
+    private InventoryEntry ApplyAffixesToEntry(InventoryEntry entry, EquipmentDefinition eqDef, IReadOnlyList<AffixDefinition> affixes)
     {
         if (entry is EquipmentInstanceInventoryEntry equipmentEntry)
         {
             equipmentEntry.Equipment.ReplaceExtraAffixes(affixes);
-            return;
+            return equipmentEntry;
         }
 
         var instance = State.EquipmentInstanceFactory.Create(eqDef, affixes);
         State.Inventory.RemoveItem(eqDef, 1);
-        State.Inventory.AddEquipmentInstance(instance);
+        return State.Inventory.AddEquipmentInstance(instance);
     }
 
     private bool HasMatchingDirectedAffix(InventoryEntry entry, string kind)

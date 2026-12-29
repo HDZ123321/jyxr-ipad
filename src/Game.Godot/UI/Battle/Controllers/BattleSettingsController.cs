@@ -5,15 +5,17 @@ namespace Game.Godot.UI.Battle;
 internal sealed class BattleSettingsController(
     BattleBoardView board,
     CanvasItem speedUpActive,
+    Label? speedBadgeLabel,
     CanvasItem autoBattleActive,
     Func<bool> isAutoBattleEnabled,
     Action<bool> setAutoBattleEnabled,
     Func<bool> isInsideTree,
     Action<string> appendLog)
 {
-    private const int MinSpeedMultiplier = 1;
-    private const int MaxSpeedMultiplier = 5;
-    private readonly double _initialTimeScale = Engine.TimeScale;
+    private const double BaseTimeScale = 1.0d;
+    private const int MinSpeedMultiplier = 2;
+    private const int MaxSpeedMultiplier = 8;
+    private static readonly int[] SpeedTiers = [2, 3, 5, 8];
     private bool _speedUpEnabled;
     private int _speedMultiplier = 2;
 
@@ -21,7 +23,10 @@ internal sealed class BattleSettingsController(
     {
         var settings = Game.UserSettings.Current;
         _speedUpEnabled = settings.BattleSpeedUp;
-        _speedMultiplier = Math.Clamp(settings.BattleSpeedMultiplier, MinSpeedMultiplier, MaxSpeedMultiplier);
+        _speedMultiplier = Math.Clamp(
+            settings.BattleSpeedMultiplier <= 1 ? 2 : settings.BattleSpeedMultiplier,
+            MinSpeedMultiplier,
+            MaxSpeedMultiplier);
         board.ShowBaseBoard = settings.ShowBattleBoard;
         setAutoBattleEnabled(settings.AutoBattle);
         ApplyTimeScale();
@@ -30,10 +35,28 @@ internal sealed class BattleSettingsController(
 
     public void ToggleSpeedUp()
     {
-        _speedUpEnabled = !_speedUpEnabled;
+        if (!_speedUpEnabled)
+        {
+            _speedUpEnabled = true;
+            _speedMultiplier = SpeedTiers[0];
+        }
+        else
+        {
+            var nextTier = SpeedTiers.FirstOrDefault(tier => tier > _speedMultiplier);
+            if (nextTier > 0)
+            {
+                _speedMultiplier = nextTier;
+            }
+            else
+            {
+                _speedUpEnabled = false;
+            }
+        }
+
         ApplyTimeScale();
         RefreshButtons();
-        appendLog(_speedUpEnabled ? "已开启战斗加速。" : "已关闭战斗加速。");
+        Save();
+        appendLog(_speedUpEnabled ? $"战斗加速已切换为 {_speedMultiplier}x。" : "已恢复常速 1x。");
     }
 
     public void PresentAutoBattle(bool enabled)
@@ -49,10 +72,15 @@ internal sealed class BattleSettingsController(
     {
         if (!isInsideTree()) return;
         speedUpActive.Visible = _speedUpEnabled;
+        if (speedBadgeLabel is not null)
+        {
+            speedBadgeLabel.Visible = _speedUpEnabled;
+            speedBadgeLabel.Text = _speedUpEnabled ? $"{_speedMultiplier}X" : string.Empty;
+        }
         autoBattleActive.Visible = isAutoBattleEnabled();
     }
 
-    public void RestoreTimeScale() => Engine.TimeScale = _initialTimeScale;
+    public void RestoreTimeScale() => Engine.TimeScale = BaseTimeScale;
 
     public void Save()
     {
@@ -65,5 +93,5 @@ internal sealed class BattleSettingsController(
     }
 
     private void ApplyTimeScale() =>
-        Engine.TimeScale = _speedUpEnabled ? _initialTimeScale * _speedMultiplier : _initialTimeScale;
+        Engine.TimeScale = _speedUpEnabled ? BaseTimeScale * _speedMultiplier : BaseTimeScale;
 }

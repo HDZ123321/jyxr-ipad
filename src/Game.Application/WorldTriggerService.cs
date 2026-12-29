@@ -13,6 +13,7 @@ public sealed class WorldTriggerService
     private GameState? _pendingState;
     private GameState? _executingState;
     private readonly HashSet<string> _executedInCheck = new(StringComparer.Ordinal);
+    private HashSet<string>? _sharedOnceTargetStoryIds;
 
     public WorldTriggerService(GameSession session)
     {
@@ -95,7 +96,35 @@ public sealed class WorldTriggerService
             return true;
         }
 
-        return TryGetTargetStoryId(trigger.Action, out var storyId) && State.Story.IsStoryCompleted(storyId);
+        return TryGetTargetStoryId(trigger.Action, out var storyId) &&
+               !GetSharedOnceTargetStoryIds().Contains(storyId) &&
+               State.Story.IsStoryCompleted(storyId);
+    }
+
+    private HashSet<string> GetSharedOnceTargetStoryIds()
+    {
+        if (_sharedOnceTargetStoryIds is not null)
+        {
+            return _sharedOnceTargetStoryIds;
+        }
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var shared = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var candidate in _session.ContentRepository.GetWorldTriggers())
+        {
+            if (candidate.RepeatMode != RepeatMode.Once || !TryGetTargetStoryId(candidate.Action, out var storyId))
+            {
+                continue;
+            }
+
+            if (!seen.Add(storyId))
+            {
+                shared.Add(storyId);
+            }
+        }
+
+        _sharedOnceTargetStoryIds = shared;
+        return shared;
     }
 
     private static bool TryGetTargetStoryId(ParsedCall action, out string storyId)

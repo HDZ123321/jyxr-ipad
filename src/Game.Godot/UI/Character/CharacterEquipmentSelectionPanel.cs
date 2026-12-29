@@ -14,6 +14,7 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 	private Label _titleLabel = null!;
 	private Label _emptyLabel = null!;
 	private Label _hintLabel = null!;
+	private Button? _unequipCurrentButton;
 
 	private string _characterId = string.Empty;
 	private EquipmentSlotType _slotType;
@@ -26,6 +27,7 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 		_titleLabel = GetNode<Label>("%TitleLabel");
 		_emptyLabel = GetNode<Label>("%EmptyLabel");
 		_hintLabel = GetNode<Label>("%HintLabel");
+		_unequipCurrentButton = CreateUnequipCurrentButton();
 		_saveLoadedSubscription = Game.Session.Events.Subscribe<SaveLoadedEvent>(_ => QueueFree());
 		Refresh();
 	}
@@ -53,6 +55,7 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 		}
 
 		var character = Game.State.Party.GetMember(_characterId);
+		var equipped = character.GetEquipment(_slotType);
 		var entries = Game.State.Inventory.Entries
 			.Where(IsMatchingEquipmentSlot)
 			.Where(entry => Game.ItemUseService.AnalyzeTarget(entry, character).CanUse)
@@ -60,7 +63,14 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 			.ToList();
 
 		_titleLabel.Text = $"选择{FormatSlotName(_slotType)}";
-		_hintLabel.Text = $"为【{character.Name}】选择可装备的{FormatSlotName(_slotType)}。";
+		_hintLabel.Text = equipped is null
+			? $"为【{character.Name}】选择可装备的{FormatSlotName(_slotType)}。"
+			: $"当前穿戴：【{equipped.Definition.Name}】 · 点击候选装备可同屏对比词条并一键替换。";
+		if (_unequipCurrentButton is not null)
+		{
+			_unequipCurrentButton.Visible = equipped is not null;
+			_unequipCurrentButton.Text = equipped is null ? "卸下" : $"卸下【{equipped.Definition.Name}】";
+		}
 		_emptyLabel.Visible = entries.Count == 0;
 
 		_gridContainer.SetItems(entries, CreateItemBox, (box, entry, _) => box.Setup(entry));
@@ -91,14 +101,61 @@ public partial class CharacterEquipmentSelectionPanel : JyPanel
 	private void OnEntrySelected(InventoryEntry entry)
 	{
 		var character = Game.State.Party.GetMember(_characterId);
+		var equipped = character.GetEquipment(_slotType);
 		var candidate = Game.ItemUseService.AnalyzeTarget(entry, character);
 		Control? detailPanel = null;
+		var actionLabel = !candidate.CanUse
+			? "不可装备"
+			: (equipped is null ? "装备" : "替换装备");
 		var action = new DetailPanelAction(
-			candidate.CanUse ? "装备" : "不可装备",
+			actionLabel,
 			candidate.CanUse,
 			() => EquipEntryAsync(entry, detailPanel),
 			CloseAfterExecute: false);
-		detailPanel = UIRoot.Instance.ShowInventoryEntryDetailPanel(entry, action);
+		detailPanel = UIRoot.Instance.ShowInventoryEntryDetailPanel(entry, action, equipped);
+	}
+
+	private Button CreateUnequipCurrentButton()
+	{
+		var btn = new Button
+		{
+			Name = "UnequipCurrentButton",
+			Text = "卸下当前装备",
+			Visible = false,
+			Position = new Vector2(1380f, 84f),
+			CustomMinimumSize = new Vector2(280f, 54f),
+		};
+		btn.AddThemeFontSizeOverride("font_size", 26);
+		btn.Pressed += OnUnequipCurrentPressed;
+		(GetNodeOrNull<Control>("ContentRoot") ?? this).AddChild(btn);
+		return btn;
+	}
+
+	private void OnUnequipCurrentPressed()
+	{
+		if (string.IsNullOrWhiteSpace(_characterId))
+		{
+			return;
+		}
+
+		var character = Game.State.Party.GetMember(_characterId);
+		if (character.GetEquipment(_slotType) is null)
+		{
+			return;
+		}
+
+		try
+		{
+			var unequipped = Game.InventoryService.UnequipToInventory(character, _slotType);
+			Game.Audio.PlaySfx("音效.装备");
+			UIRoot.Instance.ShowToast($"卸下【{unequipped.Definition.Name}】");
+			QueueFree();
+		}
+		catch (Exception exception)
+		{
+			Game.Logger.Error("Unequipping current equipment from selection panel failed.", exception);
+			UIRoot.Instance.ShowSuggestion(exception.Message);
+		}
 	}
 
 	private async Task EquipEntryAsync(InventoryEntry entry, Control? detailPanel)

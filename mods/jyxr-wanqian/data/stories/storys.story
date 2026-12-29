@@ -1,7 +1,7 @@
 # 来点元宝
 change_yuanbao(1)
 if item_count('武轮之令【2020专属】') >= 1
-  jump 队友令牌出松鼠旅馆1
+  call 队友令牌自动入箱
 restart()
 
 # 新手出生
@@ -104,6 +104,7 @@ jump 新手村_小村介绍
     旁白：已回收【水魂珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【水魂珠【力】】。
+  jump 五行珠反还元神1
 - 回收【土圣珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('土圣珠【力】') >= 1
     remove_item('土圣珠【力】', 1)
@@ -112,6 +113,7 @@ jump 新手村_小村介绍
     旁白：已回收【土圣珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【土圣珠【力】】。
+  jump 五行珠反还元神1
 - 回收【火神珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('火神珠【力】') >= 1
     remove_item('火神珠【力】', 1)
@@ -120,6 +122,7 @@ jump 新手村_小村介绍
     旁白：已回收【火神珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【火神珠【力】】。
+  jump 五行珠反还元神1
 - 回收【金源珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('金源珠【力】') >= 1
     remove_item('金源珠【力】', 1)
@@ -128,6 +131,7 @@ jump 新手村_小村介绍
     旁白：已回收【金源珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【金源珠【力】】。
+  jump 五行珠反还元神1
 - 回收【木玄珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('木玄珠【力】') >= 1
     remove_item('木玄珠【力】', 1)
@@ -136,6 +140,7 @@ jump 新手村_小村介绍
     旁白：已回收【木玄珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【木玄珠【力】】。
+  jump 五行珠反还元神1
 - 回收【水魂珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('水魂珠【悟】') >= 1
     remove_item('水魂珠【悟】', 1)
@@ -144,6 +149,7 @@ jump 新手村_小村介绍
     旁白：已回收【水魂珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【水魂珠【悟】】。
+  jump 五行珠反还元神1
 - 回收【土圣珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('土圣珠【悟】') >= 1
     remove_item('土圣珠【悟】', 1)
@@ -152,6 +158,7 @@ jump 新手村_小村介绍
     旁白：已回收【土圣珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【土圣珠【悟】】。
+  jump 五行珠反还元神1
 - 回收【火神珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('火神珠【悟】') >= 1
     remove_item('火神珠【悟】', 1)
@@ -160,6 +167,7 @@ jump 新手村_小村介绍
     旁白：已回收【火神珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【火神珠【悟】】。
+  jump 五行珠反还元神1
 - 回收【金源珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('金源珠【悟】') >= 1
     remove_item('金源珠【悟】', 1)
@@ -168,6 +176,7 @@ jump 新手村_小村介绍
     旁白：已回收【金源珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【金源珠【悟】】。
+  jump 五行珠反还元神1
 - 回收【木玄珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('木玄珠【悟】') >= 1
     remove_item('木玄珠【悟】', 1)
@@ -176,9 +185,11 @@ jump 新手村_小村介绍
     旁白：已回收【木玄珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【木玄珠【悟】】。
+  jump 五行珠反还元神1
 - 离开
   旁白：退出灵珠返还。
-jump 2020春节福利送大礼
+  return
+
 
 # 2020春节福利送大礼
 jump 新手村_小村介绍
@@ -896,7 +907,7 @@ maxlevel('断流踢', 1)
 主角：结束了，怎么选择？
 - 重开本周目，怕错过什么！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 算了，挑战下一周目吧。
   if story_completed('武界已通证明') and round >= 5
@@ -915,7 +926,7 @@ maxlevel('断流踢', 1)
 主角：要重新开始吗？
 - 重开本周目，怕错过什么！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 算了，挑战下一周目吧。
   if story_completed('武界已通证明') and round >= 5
@@ -1289,7 +1300,7 @@ battle 黑衣_华山
 南贤：想继续？没问题啊！快快进入下一周目，做出不同的选择，体验不同的武林人生吧！
 主角：走起！
 if item_count('武轮之令【2020专属】') >= 1
-  jump 队友令牌出松鼠旅馆1
+  call 队友令牌自动入箱
 next_round()
 
 # 黑衣_对战魔君失败
@@ -2376,11 +2387,11 @@ map('大地图')
 主角：我该如何是好？
 - 重新开始本周目，寻找幸福的终点。
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 这个周目就这么混过去算了，开始下个周目！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   next_round()
 - 就在此结束这个SB的游戏吧。
   game_complete()
@@ -2485,11 +2496,11 @@ jump original_女主.华山论剑.trueEnding2.选择
 汉家松鼠：要怎么办？
 - 重新玩一次，尝试不同结局。
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 挑战下一周目！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   jump original_华山论剑下一周目
 - 算了，累死了。等下一版！
   game_complete()
@@ -2520,11 +2531,11 @@ jump original_女主.华山论剑.normalEnding.结束
 汉家松鼠：要怎么办？
 - 重新玩一次，尝试不同结局。
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 挑战下一周目！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   jump original_华山论剑下一周目
 - 算了，累死了。等下一版！
   game_complete()
@@ -4267,11 +4278,11 @@ maxlevel('野球拳', 1)
 主角：要重新开始吗？
 - 重新开始，寻找隐藏剧情吧！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 算了，挑战下一周目吧。
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   jump original_华山论剑下一周目
 - 累死了，不玩了，松鼠只知道挖坑让我跳。
   game_complete()
@@ -4279,7 +4290,7 @@ maxlevel('野球拳', 1)
 # original_华山论剑下一周目
 汉家松鼠：好吧！请继续挑战下一周目！你还真是个BT啊！
 if item_count('武轮之令【2020专属】') >= 1
-  jump 队友令牌出松鼠旅馆1
+  call 队友令牌自动入箱
 if round >= 5 and story_completed('武界已通证明')
   next_round()
 if round >= 5
@@ -4676,15 +4687,16 @@ jump original_武道大会_挑战
 # original_武道大会_买
 if rank != -1 and rank <= 1
   shop('武道大会.VIP1')
-if rank != -1 and rank <= 10
+elif rank != -1 and rank <= 10
   shop('武道大会.VIP2')
-if rank != -1 and rank <= 50
+elif rank != -1 and rank <= 50
   shop('武道大会.VIP3')
-if rank != -1 and rank <= 100
+elif rank != -1 and rank <= 100
   shop('武道大会.VIP4')
-if rank != -1 and rank <= 500
+elif rank != -1 and rank <= 500
   shop('武道大会.VIP5')
-jump original_武道大会_买不了
+else
+  jump original_武道大会_买不了
 
 # original_武道大会_买不了
 汉家松鼠：抱歉你的江湖排名太可怜了，所以我还不能卖东西给你。
@@ -12370,9 +12382,10 @@ remove_item('虚空结晶', 4)
 - 开
   if round >= 24
     jump 开启虚空结界20周后
-  if round >= 8
+  elif round >= 8
     jump 开启虚空结界8周后
-  jump 开启虚空结界8周前
+  else
+    jump 开启虚空结界8周前
 - 不开
 
 # 开启虚空结界8周前
@@ -18136,7 +18149,7 @@ journal('剧本君偷懒暂时做到这结束')
 主角：想飞升了吗？
 - 是的
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   next_round()
 - 再等等
   map('鬼谷派仙界')
@@ -19813,7 +19826,7 @@ advance_days(1)
 learn_talent('主角', '我就是神')
 主角：啊？啊！这泥玛什么药！
 if item_count('武轮之令【2020专属】') >= 1
-  jump 队友令牌出松鼠旅馆1
+  call 队友令牌自动入箱
 restart()
 
 # 上官博玉34
@@ -32107,7 +32120,7 @@ suggest('解锁珍珑棋局，你可以挑战BOSS关卡。通关记录将与你�
 主角：哈哈，让我愉快一战吧！
 if not story_completed('mainStory_黑衣教入教')
   zhenlong()
-if story_completed('mainStory_黑衣教入教')
+else
   jump 珍珑棋局_黑衣
 
 # 珍珑棋局_黑衣
@@ -38535,7 +38548,7 @@ map('大地图')
 主角：要重新开始吗？
 - 重开本周目，怕错过什么！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 算了，挑战下一周目吧。
   if story_completed('武界已通证明') and round >= 5
@@ -38554,7 +38567,7 @@ map('大地图')
 主角：要重新开始吗？
 - 重开本周目，怕错过什么！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 算了，挑战下一周目吧。
   if story_completed('武界已通证明') and round >= 5
@@ -42626,19 +42639,19 @@ map('大地图')
 主角：要重新开始吗？
 - 重开本周目，怕错过什么！
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   restart()
 - 算了，挑战下一周目吧。
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   if story_completed('武界已通证明') and round >= 5
     jump original_华山论剑下一周目
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   if round >= 5
     jump 未通过武界无法进军下周目
   if item_count('武轮之令【2020专属】') >= 1
-    jump 队友令牌出松鼠旅馆1
+    call 队友令牌自动入箱
   jump original_华山论剑下一周目
 - 累死了，妈妈我要回家。
 
@@ -42673,7 +42686,7 @@ jump 血炼装备二
   blood_refine('cs')
 - 【通用装备洗练】打开元宝装备洗练台
   xilian()
-- 【装备分解】分解低阶装备获取【万千结晶】
+- 【装备分解】分解低阶装备获取【虚空结晶】
   decompose_equipment()
 - 离开
   旁白：暂不强化。
@@ -42809,7 +42822,7 @@ add_in_box('武界之令【一】')
   pack_bag_item()
 - 【解压包裹】从虚空背包释放还原已打包的道具
   unpack_bag_item()
-- 【装备分解】分解7级以下装备获取【万千结晶】
+- 【装备分解】分解7级以下装备获取【虚空结晶】
   decompose_equipment()
 - 【打开随身储物箱】跨周目存取物品
   chest()
@@ -43940,6 +43953,10 @@ change_silver(-66666)
 # 2020春节福利送大礼判断3
 方圆：恭喜发财红包拿来
 
+# 队友令牌自动入箱
+remove_item('武轮之令【2020专属】', 1)
+add_in_box('武轮之令【2020专属】')
+
 # 队友令牌出松鼠旅馆
 if item_count('武轮之令【2020专属】') >= 1 and in_box_count('武轮之令【2020专属】') >= 1
   jump 判断作弊2
@@ -44243,7 +44260,7 @@ if item_count('万千之证明') == 0 and round >= 3 and story_completed('装备
   jump 3.86版本判断
 
 # 超级加速器
-旁白：【提示】请直接使用战斗界面右上角自带的倍速开关调节战斗速度。
+battle_speed_menu()
 
 # 万千神之大宝剑兑换2024
 主角：请把CDKEY数字复制好给方圆，万千群侠世界群QQ群10303020或者10303085

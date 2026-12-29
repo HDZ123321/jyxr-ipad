@@ -11,7 +11,9 @@ public static class ItemRarityBandColorResolver
     private static readonly Color Blue = new(0f, 0f, 1f, 0.3f);
     private static readonly Color Green = new(0f, 1f, 0f, 0.3f);
     private static readonly Color Yellow = new(1f, 1f, 0f, 0.3f);
-    private static readonly Color Magenta = new(1f, 0f, 1f, 0.3f);
+    private static readonly Color Magenta = new(1f, 0f, 1f, 0.32f);
+    private static readonly Color OrangeRed = new(1f, 0.32f, 0.08f, 0.40f);
+    private static readonly Color Gold = new(1f, 0.82f, 0.12f, 0.45f);
     private static readonly Color Red = new(1f, 0f, 0f, 0.3f);
 
     public static Color Resolve(InventoryEntry entry)
@@ -31,7 +33,9 @@ public static class ItemRarityBandColorResolver
 
         return EquipmentAffixGroupCounter.Count(equipment.ExtraAffixes) switch
         {
-            >= 4 => Magenta,
+            >= 6 => Gold,
+            5 => OrangeRed,
+            4 => Magenta,
             3 => Yellow,
             2 => Green,
             1 => Blue,

@@ -23567,7 +23567,7 @@
     "price": 10000,
     "cooldown": 0,
     "canDrop": false,
-    "description": null,
+    "description": "",
     "picture": "物品.宝典",
     "requirements": [],
     "useEffects": []
@@ -24152,7 +24152,7 @@
     "price": 10000,
     "cooldown": 0,
     "canDrop": false,
-    "description": null,
+    "description": "",
     "picture": "物品.宝典",
     "requirements": [],
     "useEffects": []
@@ -38972,7 +38972,7 @@
     "price": 10000,
     "cooldown": 0,
     "canDrop": false,
-    "description": null,
+    "description": "",
     "picture": null,
     "requirements": [],
     "useEffects": []

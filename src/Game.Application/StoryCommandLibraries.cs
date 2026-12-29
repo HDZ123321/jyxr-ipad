@@ -435,6 +435,10 @@ internal sealed class SpecialFlowStoryCommands
     public ValueTask<StoryCommandResult> JianghuStatus(CancellationToken cancellationToken = default) =>
         _session.WanqianCustomUiService.RunJianghuSummaryAsync(_host, cancellationToken);
 
+    [StoryCommand("battle_speed_menu", "set_battle_speed")]
+    public ValueTask<StoryCommandResult> BattleSpeedMenu(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunBattleSpeedMenuAsync(_host, cancellationToken);
+
     [StoryCommand("tower")]
     public ValueTask<StoryCommandResult> Tower(CancellationToken cancellationToken) =>
         _session.SpecialBattleService.RunTowerAsync(_host, cancellationToken);

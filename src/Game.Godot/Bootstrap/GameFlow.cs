@@ -14,6 +14,7 @@ public static class GameFlow
 
 	public static async Task StartNewGameAsync(CancellationToken cancellationToken = default)
 	{
+		Engine.TimeScale = 1.0d;
 		Game.SessionFlowService.StartNewGame();
 		World.Instance.PlayTime.StartGameplay();
 		await StartOpeningStoryAsync(cancellationToken);
@@ -21,6 +22,7 @@ public static class GameFlow
 
 	public static async Task RestartCurrentRoundAsync(CancellationToken cancellationToken = default)
 	{
+		Engine.TimeScale = 1.0d;
 		Game.SessionFlowService.RestartCurrentRound();
 		World.Instance.PlayTime.StartGameplay();
 		await StartOpeningStoryAsync(cancellationToken);
@@ -28,6 +30,7 @@ public static class GameFlow
 
 	public static async Task StartNextRoundAsync(CancellationToken cancellationToken = default)
 	{
+		Engine.TimeScale = 1.0d;
 		Game.SessionFlowService.StartNextRound();
 		World.Instance.PlayTime.StartGameplay();
 		await StartOpeningStoryAsync(cancellationToken);
@@ -36,6 +39,7 @@ public static class GameFlow
 	public static void LoadSave(SaveGame saveGame)
 	{
 		ArgumentNullException.ThrowIfNull(saveGame);
+		Engine.TimeScale = 1.0d;
 
 		Game.SaveGameService.LoadSave(saveGame);
 		World.Instance.PlayTime.StartGameplay();
@@ -57,6 +61,7 @@ public static class GameFlow
 
 	public static void ReturnToMainMenu()
 	{
+		Engine.TimeScale = 1.0d;
 		Game.Session.Execution.End(StoryOutcome.MainMenu);
 		World.Instance.PlayTime.StopGameplay();
 		UIRoot.Instance.ClosePanel();
@@ -78,12 +83,14 @@ public static class GameFlow
 
 	public static void GameOver()
 	{
+		Engine.TimeScale = 1.0d;
 		World.Instance.PlayTime.StopGameplay();
 		UIRoot.Instance.ShowGameOverScreen();
 	}
 
 	public static void GameComplete()
 	{
+		Engine.TimeScale = 1.0d;
 		World.Instance.PlayTime.StopGameplay();
 		UIRoot.Instance.ShowGameFinScreen();
 	}

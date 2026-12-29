@@ -26,15 +26,28 @@ public static class DetailPanelContentFactory
 
 	public static DetailPanelContent CreateInventoryEntry(
 		InventoryEntry entry,
-		DetailPanelAction? action = null)
+		DetailPanelAction? action = null,
+		EquipmentInstance? equippedComparison = null)
 	{
 		ArgumentNullException.ThrowIfNull(entry);
 
-		return entry switch
+		var baseContent = entry switch
 		{
 			EquipmentInstanceInventoryEntry equipmentEntry => CreateEquipment(equipmentEntry.Equipment, action),
 			_ => CreateItem(entry.Definition, action),
 		};
+
+		if (equippedComparison is null)
+		{
+			return baseContent;
+		}
+
+		var comparisonBbCode = ItemDescriptionFormatter.FormatBbCodeCn(equippedComparison, Game.ContentRepository);
+		var mergedBody = string.IsNullOrWhiteSpace(baseContent.BbCode)
+			? $"[color=#FFD778]【当前已穿戴：{equippedComparison.Definition.Name}】[/color]\n{comparisonBbCode}"
+			: $"{baseContent.BbCode}\n\n[color=#FFD778]━━ 当前已穿戴：{equippedComparison.Definition.Name} ━━[/color]\n{comparisonBbCode}";
+
+		return baseContent with { BbCode = mergedBody };
 	}
 
 	public static DetailPanelContent CreateShopProduct(
@@ -144,7 +157,9 @@ public static class DetailPanelContentFactory
 	private static Color ResolveEquipmentTitleColor(EquipmentInstance equipment) =>
 		EquipmentAffixGroupCounter.Count(equipment.ExtraAffixes) switch
 		{
-			>= 4 => Colors.Magenta,
+			>= 6 => Colors.Gold,
+			5 => Colors.OrangeRed,
+			4 => Colors.Magenta,
 			3 => Colors.Yellow,
 			2 => Colors.Green,
 			1 => Colors.CornflowerBlue,

@@ -30,10 +30,15 @@ public partial class CharacterAttributeTab : Control
 		("AddDingliButton", StatType.Dingli),
 	];
 
+	private static readonly int[] StepPresets = [1, 10, 50, int.MaxValue];
+
 	private JyButton _addPointButton = null!;
 	private Label _pointLabel = null!;
 	private Control _assignStatWidget = null!;
 	private JyButton _assignStatCloseButton = null!;
+	private Button? _stepToggleButton;
+	private Label? _remainingWidgetLabel;
+	private int _stepPresetIndex;
 	private string _characterId = string.Empty;
 	private bool _isReadOnly;
 
@@ -59,6 +64,7 @@ public partial class CharacterAttributeTab : Control
 
 		_addPointButton.Pressed += OnAddPointButtonPressed;
 		_assignStatCloseButton.Pressed += HideAssignStatWidget;
+		CreateBatchAllocationHeader();
 
 		foreach (var (buttonName, statType) in AssignableStats)
 		{
@@ -76,6 +82,10 @@ public partial class CharacterAttributeTab : Control
 		_characterId = character.Id;
 		_pointLabel.Text = character.UnspentStatPoints.ToString();
 		_addPointButton.Disabled = IsReadOnly || character.UnspentStatPoints <= 0;
+		if (_remainingWidgetLabel is not null)
+		{
+			_remainingWidgetLabel.Text = $"剩余自由属性点：{character.UnspentStatPoints}";
+		}
 
 		if (IsReadOnly || character.UnspentStatPoints <= 0)
 		{
@@ -113,8 +123,57 @@ public partial class CharacterAttributeTab : Control
 			throw new InvalidOperationException("CharacterAttributeTab is not initialized with a character.");
 		}
 
-		Game.CharacterService.AllocateStat(_characterId, statType);
+		var member = Game.State.Party.GetMember(_characterId);
+		if (member.UnspentStatPoints <= 0)
+		{
+			return;
+		}
+
+		var step = StepPresets[_stepPresetIndex];
+		var pointsToAllocate = Math.Max(1, Math.Min(step, member.UnspentStatPoints));
+		Game.CharacterService.AllocateStat(_characterId, statType, pointsToAllocate);
 		Game.Audio.PlaySfx("音效.加点");
+	}
+
+	private void CreateBatchAllocationHeader()
+	{
+		_stepToggleButton = new Button
+		{
+			Name = "StepToggleButton",
+			Position = new Vector2(68f, 6f),
+			CustomMinimumSize = new Vector2(210f, 44f),
+		};
+		_stepToggleButton.AddThemeFontSizeOverride("font_size", 24);
+		_stepToggleButton.Pressed += () =>
+		{
+			_stepPresetIndex = (_stepPresetIndex + 1) % StepPresets.Length;
+			RefreshStepButtonText();
+		};
+		_assignStatWidget.AddChild(_stepToggleButton);
+
+		_remainingWidgetLabel = new Label
+		{
+			Name = "RemainingPointsHeaderLabel",
+			Position = new Vector2(296f, 10f),
+			Size = new Vector2(460f, 40f),
+		};
+		_remainingWidgetLabel.AddThemeFontSizeOverride("font_size", 26);
+		_remainingWidgetLabel.AddThemeColorOverride("font_color", new Color(1f, 0.94f, 0.72f, 1f));
+		_remainingWidgetLabel.AddThemeColorOverride("font_outline_color", Colors.Black);
+		_remainingWidgetLabel.AddThemeConstantOverride("outline_size", 5);
+		_assignStatWidget.AddChild(_remainingWidgetLabel);
+		RefreshStepButtonText();
+	}
+
+	private void RefreshStepButtonText()
+	{
+		if (_stepToggleButton is null)
+		{
+			return;
+		}
+
+		var step = StepPresets[_stepPresetIndex];
+		_stepToggleButton.Text = step == int.MaxValue ? "单次：全部（点此切档）" : $"单次：+{step}（点此切档）";
 	}
 
 	public bool TryCloseAssignStatWidget()

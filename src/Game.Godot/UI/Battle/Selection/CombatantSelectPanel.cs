@@ -13,6 +13,9 @@ public partial class CombatantSelectPanel : JyPanel
 	[Export]
 	public string PreviewBattleId { get; set; } = string.Empty;
 
+	private static readonly List<string> RememberedLineupIds = [];
+	private static bool HasRememberedLineup;
+
 	private VirtualGrid _gridContainer = null!;
 	private Label _titleLabel = null!;
 	private Label _capacityLabel = null!;
@@ -20,6 +23,8 @@ public partial class CombatantSelectPanel : JyPanel
 	private Label _warningLabel = null!;
 	private TextureButton _confirmButton = null!;
 	private Label _confirmButtonLabel = null!;
+	private Button? _quickFillButton;
+	private Button? _clearOptionalButton;
 
 	private readonly HashSet<string> _requiredIds = new(StringComparer.Ordinal);
 	private readonly HashSet<string> _forbiddenIds = new(StringComparer.Ordinal);
@@ -45,6 +50,7 @@ public partial class CombatantSelectPanel : JyPanel
 		_confirmButton = GetNode<TextureButton>("%ConfirmButton");
 		_confirmButtonLabel = GetNode<Label>("%ConfirmButtonLabel");
 		_confirmButton.Pressed += ConfirmSelection;
+		CreateQuickLineupButtons();
 
 		if (!string.IsNullOrWhiteSpace(PreviewBattleId))
 		{
@@ -98,8 +104,111 @@ public partial class CombatantSelectPanel : JyPanel
 			_selectedIds.Add(characterId);
 		}
 
+		PrepopulatePreferredLineup();
 		_isConfigured = true;
 		Refresh();
+	}
+
+	private void PrepopulatePreferredLineup()
+	{
+		if (_deploySlotCount <= 0 || _selectedIds.Count >= _deploySlotCount)
+		{
+			return;
+		}
+
+		if (HasRememberedLineup)
+		{
+			foreach (var rememberedId in RememberedLineupIds)
+			{
+				if (_selectedIds.Count >= _deploySlotCount)
+				{
+					break;
+				}
+
+				if (!_forbiddenIds.Contains(rememberedId) && Game.State.Party.ContainsMember(rememberedId))
+				{
+					_selectedIds.Add(rememberedId);
+				}
+			}
+
+			if (_selectedIds.Count > 0)
+			{
+				return;
+			}
+		}
+
+		AutoFillRemainingSlots();
+	}
+
+	private void AutoFillRemainingSlots()
+	{
+		foreach (var member in Game.State.Party.Members)
+		{
+			if (_selectedIds.Count >= _deploySlotCount)
+			{
+				break;
+			}
+
+			if (!_forbiddenIds.Contains(member.Id))
+			{
+				_selectedIds.Add(member.Id);
+			}
+		}
+	}
+
+	private void ClearOptionalSelections()
+	{
+		_selectedIds.RemoveWhere(id => !_requiredIds.Contains(id));
+	}
+
+	private void CreateQuickLineupButtons()
+	{
+		var parent = GetNodeOrNull<Control>("ContentRoot") ?? this;
+		_quickFillButton = new Button
+		{
+			Name = "QuickFillButton",
+			Text = "一键满编",
+			Position = new Vector2(1468f, 608f),
+			CustomMinimumSize = new Vector2(138f, 54f),
+		};
+		_quickFillButton.AddThemeFontSizeOverride("font_size", 26);
+		_quickFillButton.Pressed += () =>
+		{
+			AutoFillRemainingSlots();
+			_gridContainer.RefreshItems();
+			RefreshFooter();
+		};
+		parent.AddChild(_quickFillButton);
+
+		_clearOptionalButton = new Button
+		{
+			Name = "ClearOptionalButton",
+			Text = "清空重选",
+			Position = new Vector2(1616f, 608f),
+			CustomMinimumSize = new Vector2(138f, 54f),
+		};
+		_clearOptionalButton.AddThemeFontSizeOverride("font_size", 26);
+		_clearOptionalButton.Pressed += () =>
+		{
+			ClearOptionalSelections();
+			_gridContainer.RefreshItems();
+			RefreshFooter();
+		};
+		parent.AddChild(_clearOptionalButton);
+	}
+
+	public override void _UnhandledKeyInput(InputEvent @event)
+	{
+		if (!IsVisibleInTree() || !_isConfigured || @event is not InputEventKey { Pressed: true, Echo: false } key)
+		{
+			return;
+		}
+
+		if (key.Keycode is Key.Enter or Key.KpEnter or Key.Space && !_confirmButton.Disabled)
+		{
+			ConfirmSelection();
+			GetViewport().SetInputAsHandled();
+		}
 	}
 
 	public async Task<IReadOnlyList<string>> AwaitDeploymentAsync(CancellationToken cancellationToken = default)
@@ -208,6 +317,9 @@ public partial class CombatantSelectPanel : JyPanel
 		}
 
 		var selected = GetSelectedCharacterIds();
+		RememberedLineupIds.Clear();
+		RememberedLineupIds.AddRange(selected);
+		HasRememberedLineup = true;
 		Game.Logger.Info($"Battle deployment selected for '{_battleId}': {string.Join(", ", selected)}");
 		if (_deploymentCompletion.TrySetResult(selected))
 		{

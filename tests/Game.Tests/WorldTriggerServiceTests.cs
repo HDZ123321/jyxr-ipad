@@ -241,6 +241,45 @@ public sealed class WorldTriggerServiceTests
         Assert.Equal(["重复事件"], executedStories);
     }
 
+    [Fact]
+    public async Task SharedStoryIdAcrossMultipleOnceTriggers_FiresEachTriggerIndependently()
+    {
+        var executedStories = new List<string>();
+        var host = new StoryTriggerHost(executedStories);
+        var parser = new ExpressionParser();
+        var session = new GameSession(new GameState(), TestContentFactory.CreateRepository(worldTriggers:
+        [
+            new WorldTriggerDefinition
+            {
+                Id = "武界已通证明",
+                Action = parser.ParseCall("story('武界已通证明')"),
+                RepeatMode = RepeatMode.Once,
+                When = parser.ParseExpression("story_completed('五周目全真之战')"),
+            },
+            new WorldTriggerDefinition
+            {
+                Id = "武界已通证明#2",
+                Action = parser.ParseCall("story('武界已通证明')"),
+                RepeatMode = RepeatMode.Once,
+                When = parser.ParseExpression("story_completed('六周目武当之战')"),
+            },
+        ]), host);
+
+        session.State.Story.MarkCompleted("五周目全真之战");
+        session.WorldTriggerService.RequestCheck();
+        Assert.True(await session.WorldTriggerService.ExecutePendingAsync());
+        // Simulate story completion side-effect on StoryState
+        session.State.Story.MarkCompleted("武界已通证明");
+        Assert.False(await session.WorldTriggerService.ExecutePendingAsync());
+
+        // Second distinct Once trigger pointing to the same reward story must still fire!
+        session.State.Story.MarkCompleted("六周目武当之战");
+        session.WorldTriggerService.RequestCheck();
+        Assert.True(await session.WorldTriggerService.ExecutePendingAsync());
+        Assert.False(await session.WorldTriggerService.ExecutePendingAsync());
+        Assert.Equal(["武界已通证明", "武界已通证明"], executedStories);
+    }
+
     private sealed class StoryTriggerHost(List<string> executedStories) : IRuntimeHost
     {
         [StoryCommand("story")]
