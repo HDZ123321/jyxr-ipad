@@ -2912,6 +2912,8 @@ journal('收听了江城快报第二期 - 江城无处不飞花！')
 - 试就试
   if silver >= 100000
     jump 整容
+  else
+    旁白：银两不足（需要 100000 两）！
 - 整容风险大…
   jump 不整
 
@@ -2931,24 +2933,38 @@ journal('收听了江城快报第二期 - 江城无处不飞花！')
 - 古剑侠
   if silver >= 100000
     jump 换古剑侠
+  else
+    旁白：银两不足（需要 100000 两）！
 - 武剑客
   if silver >= 100000
     jump 换武剑客
+  else
+    旁白：银两不足（需要 100000 两）！
 - 黑剑客
   if silver >= 100000
     jump 换黑剑客
+  else
+    旁白：银两不足（需要 100000 两）！
 - 枪侠客
   if silver >= 100000
     jump 换枪侠客
+  else
+    旁白：银两不足（需要 100000 两）！
 - 刀侠客
   if silver >= 100000
     jump 换刀侠客
+  else
+    旁白：银两不足（需要 100000 两）！
 - 枪力士
   if silver >= 100000
     jump 换枪力士
+  else
+    旁白：银两不足（需要 100000 两）！
 - 棍子哥
   if silver >= 100000
     jump 换棍子哥
+  else
+    旁白：银两不足（需要 100000 两）！
 - 我不做了行吗
   jump 不换造型
 
@@ -2995,18 +3011,28 @@ set_model('主角', 'gunnan')
 - 侠客
   if silver >= 100000
     jump 侠客
+  else
+    旁白：银两不足（需要 100000 两）！
 - 阳顶天
   if silver >= 100000
     jump 阳顶天
+  else
+    旁白：银两不足（需要 100000 两）！
 - 世家公子
   if silver >= 100000
     jump 世家公子
+  else
+    旁白：银两不足（需要 100000 两）！
 - 慕容复
   if silver >= 100000
     jump 慕容复
+  else
+    旁白：银两不足（需要 100000 两）！
 - 张无忌
   if silver >= 100000
     jump 张无忌
+  else
+    旁白：银两不足（需要 100000 两）！
 - 我不做了行吗
   jump 不换造型了
 
@@ -3817,6 +3843,9 @@ journal('挑战武当七截阵成功。')
 battle 三个冲虚
 - win
   map('武当派')
+- lose
+  冲虚道长：承让承让，小兄弟武功已颇有火候，日后再来切磋！
+  map('武当派')
 
 # original_武当.张三丰
 张三丰：这位小兄弟，造访武当，不知有何见教？
@@ -4357,15 +4386,23 @@ jump original_华山论剑周目
 - 百斩功法4
   if item_count('松果') >= 4
     jump 松鼠旅馆服务金钟
+  else
+    旁白：背包中缺少【松果】（需要 4 个）！
 - 生意经7
   if item_count('松果') >= 7
     jump 松鼠旅馆服务生意
+  else
+    旁白：背包中缺少【松果】（需要 7 个）！
 - 催眠术大法6
   if item_count('松果') >= 6
     jump 松鼠旅馆服务十八
+  else
+    旁白：背包中缺少【松果】（需要 6 个）！
 - 千珍汤10
   if item_count('松果') >= 10
     jump 松鼠旅馆服务千珍
+  else
+    旁白：背包中缺少【松果】（需要 10 个）！
 - 下次再说
   jump 松鼠旅馆下次再说
 
@@ -5452,6 +5489,8 @@ music('战斗音乐.2')
 - yes
   if story_completed('original_主角之家.开场')
     jump test_是
+  else
+    旁白：当前未满足该选项的触发条件。
 - yes
   jump test_拒绝
 
@@ -11843,6 +11882,8 @@ change_item('队员召回令', 1)
 - 我要我要
   if item_count('虚空结晶') >= 1
     jump 逆然2买
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 我不要
   jump 逆然2不买
 
@@ -11852,12 +11893,18 @@ change_item('队员召回令', 1)
 - 当然是武器啦
   if item_count('虚空结晶') >= 1
     jump 逆然2武器
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 衣服保暖
   if item_count('虚空结晶') >= 1
     jump 逆然2衣服
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 鞋子跑得快
   if item_count('虚空结晶') >= 1
     jump 逆然2鞋子
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 我突然不想买了
   jump 逆然2不买
 
@@ -11887,9 +11934,13 @@ remove_item('虚空结晶', 1)
 - 二个元神的
   if item_count('虚空结晶') >= 1
     jump 逆然32
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 三个元神的
   if item_count('虚空结晶') >= 1
     jump 逆然33
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 不要
   jump 逆然3不要
 
@@ -11898,18 +11949,28 @@ remove_item('虚空结晶', 1)
 - 大挪移奥义
   if item_count('虚空结晶') >= 2
     jump 大挪移奥义
+  else
+    旁白：背包中缺少【虚空结晶】（需要 2 个）！
 - 生死轮回
   if item_count('虚空结晶') >= 2
     jump 生死轮回
+  else
+    旁白：背包中缺少【虚空结晶】（需要 2 个）！
 - 真气护体
   if item_count('虚空结晶') >= 2
     jump 真气护体
+  else
+    旁白：背包中缺少【虚空结晶】（需要 2 个）！
 - 真武七截阵
   if item_count('虚空结晶') >= 2
     jump 真武七截阵
+  else
+    旁白：背包中缺少【虚空结晶】（需要 2 个）！
 - 万年长春
   if item_count('虚空结晶') >= 2
     jump 万年长春
+  else
+    旁白：背包中缺少【虚空结晶】（需要 2 个）！
 - 不要了
   jump 逆然3不要
 
@@ -11946,15 +12007,23 @@ remove_item('虚空结晶', 2)
 - 武学奇才心得
   if item_count('虚空结晶') >= 3
     jump 武学奇才心得
+  else
+    旁白：背包中缺少【虚空结晶】（需要 3 个）！
 - 怒不可挡心得
   if item_count('虚空结晶') >= 3
     jump 怒不可挡心得
+  else
+    旁白：背包中缺少【虚空结晶】（需要 3 个）！
 - 峨眉宗师心得
   if item_count('虚空结晶') >= 3
     jump 峨眉宗师心得
+  else
+    旁白：背包中缺少【虚空结晶】（需要 3 个）！
 - 战神之书
   if item_count('虚空结晶') >= 3
     jump 战神之书
+  else
+    旁白：背包中缺少【虚空结晶】（需要 3 个）！
 - 不要了
   jump 逆然3不要
 
@@ -11987,6 +12056,8 @@ remove_item('虚空结晶', 3)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋四号') >= 1
     jump 逆然4拳换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋四号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12008,6 +12079,8 @@ remove_item('神蛋四号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋五号') >= 1
     jump 逆然4剑换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋五号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12029,6 +12102,8 @@ remove_item('神蛋五号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋六号') >= 1
     jump 逆然4刀换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋六号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12050,6 +12125,8 @@ remove_item('神蛋六号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋七号') >= 1
     jump 逆然4杖换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋七号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12071,6 +12148,8 @@ remove_item('神蛋七号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋四号') >= 1 and item_count('神蛋五号') >= 1 and item_count('神蛋六号') >= 1
     jump 逆然4内1换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋四号】x1、【神蛋五号】x1、【神蛋六号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12094,6 +12173,8 @@ remove_item('神蛋六号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋四号') >= 1 and item_count('神蛋五号') >= 1 and item_count('神蛋七号') >= 1
     jump 逆然4内2换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋四号】x1、【神蛋五号】x1、【神蛋七号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12117,6 +12198,8 @@ remove_item('神蛋七号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋四号') >= 1 and item_count('神蛋六号') >= 1 and item_count('神蛋七号') >= 1
     jump 逆然4内3换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋四号】x1、【神蛋六号】x1、【神蛋七号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12140,6 +12223,8 @@ remove_item('神蛋七号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋五号') >= 1 and item_count('神蛋六号') >= 1 and item_count('神蛋七号') >= 1
     jump 逆然4内4换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋五号】x1、【神蛋六号】x1、【神蛋七号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12164,6 +12249,8 @@ remove_item('神蛋七号', 1)
 - 要换要换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋四号') >= 1 and item_count('神蛋五号') >= 1 and item_count('神蛋六号') >= 1 and item_count('神蛋七号') >= 1
     jump 方圆7天关换
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋四号】x1、【神蛋五号】x1、【神蛋六号】x1、【神蛋七号】x1）！
 - 不想换
   map('惊世客栈')
 
@@ -12240,9 +12327,13 @@ change_item('五行之珠【土】', 1)
 - 队友遣散令牌
   if item_count('虚空结晶') >= 6
     jump 队友遣散令牌换元神11
+  else
+    旁白：背包中缺少【虚空结晶】（需要 6 个）！
 - 队友召回令牌
   if item_count('虚空结晶') >= 6
     jump 队友遣散令牌换元神12
+  else
+    旁白：背包中缺少【虚空结晶】（需要 6 个）！
 
 # 队友遣散令牌换元神11
 change_item('队友遣散令', 1)
@@ -12260,51 +12351,83 @@ remove_item('虚空结晶', 6)
 - 陆晓冰
   if item_count('虚空结晶') >= 4
     jump 陆晓冰元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 沈吟风
   if item_count('虚空结晶') >= 4
     jump 沈吟风元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 花蒙南
   if item_count('虚空结晶') >= 4
     jump 花蒙南元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 郑空虚
   if item_count('虚空结晶') >= 4
     jump 郑空虚元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 许若沁
   if item_count('虚空结晶') >= 4
     jump 许若沁元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 秋雪儿
   if item_count('虚空结晶') >= 4
     jump 秋雪儿元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 叶柔
   if item_count('虚空结晶') >= 4
     jump 叶柔元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 西门菲菲
   if item_count('虚空结晶') >= 4
     jump 西门菲菲元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 金刚互撸娃
   if item_count('虚空结晶') >= 4
     jump 金刚互撸娃元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 夏娜
   if item_count('虚空结晶') >= 4
     jump 夏娜元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 飞影
   if item_count('虚空结晶') >= 4
     jump 飞影元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 桔梗
   if item_count('虚空结晶') >= 4
     jump 桔梗元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 断肠人
   if item_count('虚空结晶') >= 4
     jump 断肠人元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 在天涯
   if item_count('虚空结晶') >= 4
     jump 在天涯元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 风铃儿
   if item_count('虚空结晶') >= 4
     jump 风铃儿元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 沁月
   if item_count('虚空结晶') >= 4
     jump 沁月元神
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 再说吧
 
 # 陆晓冰元神
@@ -12393,9 +12516,13 @@ remove_item('虚空结晶', 4)
 - 天赋书一
   if item_count('虚空结晶') >= 1
     jump 换武学奇才的大佬换
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 天赋书二
   if item_count('虚空结晶') >= 1
     jump 元神换天赋虚空
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 不想换
   jump 不想换了武学奇才了
 
@@ -12404,9 +12531,13 @@ remove_item('虚空结晶', 4)
 - 天赋书类型一
   if item_count('虚空结晶') >= 1
     jump 换武学奇才的大佬换
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 天赋书类型二
   if item_count('虚空结晶') >= 1
     jump 元神换天赋虚空
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 元神虚空队友(需要4虚空结晶)
   if item_count('虚空结晶') >= 4
     jump 元神换队友虚空
@@ -12419,9 +12550,13 @@ remove_item('虚空结晶', 4)
 - 天赋书类型一
   if item_count('虚空结晶') >= 1
     jump 换武学奇才的大佬换
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 天赋书类型二
   if item_count('虚空结晶') >= 1
     jump 元神换天赋虚空
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 元神虚空队友(需要4虚空结晶)
   if item_count('虚空结晶') >= 4
     jump 元神换队友虚空
@@ -12438,33 +12573,53 @@ remove_item('虚空结晶', 4)
 - 孙悟空
   if item_count('虚空结晶') >= 4
     jump 元神队友孙悟空0
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 绯村剑心
   if item_count('虚空结晶') >= 4
     jump 元神队友绯村剑心1
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 夏南
   if item_count('虚空结晶') >= 4
     jump 元神队友夏南2
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 星矢
   if item_count('虚空结晶') >= 4
     jump 元神队友星矢3
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 哪吒
   if item_count('虚空结晶') >= 4
     jump 元神队友哪吒4
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 龙太子
   if item_count('虚空结晶') >= 4
     jump 元神队友龙太子5
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 赵灵儿
   if item_count('虚空结晶') >= 4
     jump 元神队友赵灵儿6
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 亚丝娜
   if item_count('虚空结晶') >= 4
     jump 元神队友亚丝娜7
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 李逍遥
   if item_count('虚空结晶') >= 4
     jump 元神队友李逍遥8
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 林月如
   if item_count('虚空结晶') >= 4
     jump 元神队友林月如9
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 
 # 元神队友孙悟空0
 join('孙悟空')
@@ -12511,18 +12666,28 @@ remove_item('虚空结晶', 4)
 - 五行之珠(金)
   if item_count('虚空结晶') >= 2 and item_count('五行之珠【金】') >= 1
     jump 金灵珠换
+  else
+    旁白：条件不满足（需要：【虚空结晶】x2、【五行之珠【金】】x1）！
 - 五行之珠(木)
   if item_count('虚空结晶') >= 2 and item_count('五行之珠【木】') >= 1
     jump 木灵珠换
+  else
+    旁白：条件不满足（需要：【虚空结晶】x2、【五行之珠【木】】x1）！
 - 五行之珠(水)
   if item_count('虚空结晶') >= 2 and item_count('五行之珠【水】') >= 1
     jump 水灵珠换
+  else
+    旁白：条件不满足（需要：【虚空结晶】x2、【五行之珠【水】】x1）！
 - 五行之珠(火)
   if item_count('虚空结晶') >= 2 and item_count('五行之珠【火】') >= 1
     jump 火灵珠换
+  else
+    旁白：条件不满足（需要：【虚空结晶】x2、【五行之珠【火】】x1）！
 - 五行之珠(土)
   if item_count('虚空结晶') >= 2 and item_count('五行之珠【土】') >= 1
     jump 土灵珠换
+  else
+    旁白：条件不满足（需要：【虚空结晶】x2、【五行之珠【土】】x1）！
 - 不想换
   jump 不想换了武学奇才了
 
@@ -12639,51 +12804,83 @@ remove_item('虚空结晶', 1)
 - 拳倾天下
   if item_count('虚空结晶') >= 1
     jump 兵魂之力0
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 剑气纵横
   if item_count('虚空结晶') >= 1
     jump 力王之力1
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 一刀两段
   if item_count('虚空结晶') >= 1
     jump 风驰之力2
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 百变奇门
   if item_count('虚空结晶') >= 1
     jump 悟心之力3
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 力大无穷
   if item_count('虚空结晶') >= 1
     jump 轮回之力4
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 博览群书
   if item_count('虚空结晶') >= 1
     jump 坚韧之力5
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 返本归缘
   if item_count('虚空结晶') >= 1
     jump 铁骨之力6
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 钢筋铁骨
   if item_count('虚空结晶') >= 1
     jump 命魂之力7
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 不屈之力
   if item_count('虚空结晶') >= 1
     jump 气魄之力8
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 疾光迅雷
   if item_count('虚空结晶') >= 1
     jump 生意经9
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 真气护体法门
   if item_count('虚空结晶') >= 1
     jump 隐身术大法10
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 迷之空虚
   if item_count('虚空结晶') >= 1
     jump 飞天之舞11
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 锋芒之术
   if item_count('虚空结晶') >= 1
     jump 锋芒之术12
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 真气涌动诀
   if item_count('虚空结晶') >= 1
     jump 真气涌动诀13
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 轮回之舞
   if item_count('虚空结晶') >= 1
     jump 轮回之舞14
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 风之斩
   if item_count('虚空结晶') >= 1
     jump 风之斩15
+  else
+    旁白：背包中缺少【虚空结晶】（需要 1 个）！
 - 不想换
 
 # 兵魂之力0
@@ -12777,6 +12974,8 @@ remove_item('虚空结晶', 1)
 - 换换看
   if item_count('虚空结晶') >= 5 and item_count('含笑半步跌') >= 1 and yuanbao >= 500 and silver >= 500000
     jump 逆然5齐换
+  else
+    旁白：条件不满足（需要：银两 500000 两、元宝 500、【虚空结晶】x5、【含笑半步跌】x1）！
 - 不想换
   jump 逆然5齐不换
 
@@ -12804,6 +13003,8 @@ change_item('时光之塔通行令', 1)
 - 爷有钱
   if item_count('虚空结晶') >= 10 and yuanbao >= 1000
     jump 逆然6神器令是
+  else
+    旁白：条件不满足（需要：元宝 1000、【虚空结晶】x10）！
 - 爷没钱
   map('惊世客栈')
 
@@ -12881,6 +13082,8 @@ jump 逆然神器令终
 - 爷有钱
   if item_count('虚空结晶') >= 10 and yuanbao >= 1000
     jump 逆然7神器令是
+  else
+    旁白：条件不满足（需要：元宝 1000、【虚空结晶】x10）！
 - 爷没钱
   map('惊世客栈')
 
@@ -12956,6 +13159,8 @@ jump 逆然神器令终
 - 看看货
   if silver >= 10000
     jump 小弱鸡买酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 不想看，大爷没钱
   jump 不买酒
 
@@ -12965,21 +13170,33 @@ jump 逆然神器令终
 - 力量之酒
   if silver >= 10000
     jump 力量之酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 铁壁之酒
   if silver >= 10000
     jump 铁壁之酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 神速之酒
   if silver >= 10000
     jump 神速之酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 集气之酒
   if silver >= 10000
     jump 集气之酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 恢复之酒
   if silver >= 10000
     jump 恢复之酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 神行之酒
   if silver >= 10000
     jump 神行之酒
+  else
+    旁白：银两不足（需要 10000 两）！
 - 不买
   jump 不买酒
 
@@ -13030,6 +13247,8 @@ change_silver(-10000)
 - 我要粘JJ
   if item_count('强力胶水') >= 1
     jump 粘JJ
+  else
+    旁白：背包中缺少【强力胶水】（需要 1 个）！
 - 我有JJ，不用粘
   jump 不粘JJ
 
@@ -13058,6 +13277,8 @@ change_yuanbao(-100)
 - 爷有钱，整起
   if silver >= 1000000 and yuanbao >= 100 and item_count('造型变化书') >= 1
     jump 好同学整容
+  else
+    旁白：条件不满足（需要：银两 1000000 两、元宝 100、【造型变化书】x1）！
 - 不整了，妈的
   jump 好同学不整
 
@@ -13066,15 +13287,23 @@ change_yuanbao(-100)
 - 空手
   if silver >= 1000000 and yuanbao >= 100 and item_count('造型变化书') >= 1
     jump 同学空手
+  else
+    旁白：条件不满足（需要：银两 1000000 两、元宝 100、【造型变化书】x1）！
 - 腿功
   if silver >= 1000000 and yuanbao >= 100 and item_count('造型变化书') >= 1
     jump 同学腿功
+  else
+    旁白：条件不满足（需要：银两 1000000 两、元宝 100、【造型变化书】x1）！
 - 剑术
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学剑术
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 剑舞
   if silver >= 2000000 and yuanbao >= 200 and item_count('造型变化书') >= 1
     jump 同学剑舞
+  else
+    旁白：条件不满足（需要：银两 2000000 两、元宝 200、【造型变化书】x1）！
 - 还是不整了
   jump 好同学不整
 
@@ -13083,24 +13312,38 @@ change_yuanbao(-100)
 - 初始光拳
   if silver >= 500000 and yuanbao >= 50 and item_count('造型变化书') >= 1
     jump 同学初始光拳
+  else
+    旁白：条件不满足（需要：银两 500000 两、元宝 50、【造型变化书】x1）！
 - 龙拳
   if silver >= 1000000 and yuanbao >= 100 and item_count('造型变化书') >= 1
     jump 同学龙拳
+  else
+    旁白：条件不满足（需要：银两 1000000 两、元宝 100、【造型变化书】x1）！
 - 火焰拳
   if silver >= 1200000 and yuanbao >= 120 and item_count('造型变化书') >= 1
     jump 同学火焰拳
+  else
+    旁白：条件不满足（需要：银两 1200000 两、元宝 120、【造型变化书】x1）！
 - 紫波拳
   if silver >= 1200000 and yuanbao >= 120 and item_count('造型变化书') >= 1
     jump 同学紫波拳
+  else
+    旁白：条件不满足（需要：银两 1200000 两、元宝 120、【造型变化书】x1）！
 - 黑焰拳
   if silver >= 1200000 and yuanbao >= 120 and item_count('造型变化书') >= 1
     jump 同学黑焰拳
+  else
+    旁白：条件不满足（需要：银两 1200000 两、元宝 120、【造型变化书】x1）！
 - 赤血拳
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学赤血拳
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 炫光拳
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学炫光拳
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 突然不想做了
   jump 好同学不整
 
@@ -13158,9 +13401,13 @@ set_model('主角', 'maxrs1xp')
 - 炫光腿
   if silver >= 1000000 and yuanbao >= 100 and item_count('造型变化书') >= 1
     jump 同学炫光腿
+  else
+    旁白：条件不满足（需要：银两 1000000 两、元宝 100、【造型变化书】x1）！
 - 炫光波动腿
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 炫光波动腿
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 突然不想做了
   jump 好同学不整
 
@@ -13183,18 +13430,28 @@ set_model('主角', 'maxrs0fk2')
 - 初始赤锋
   if silver >= 500000 and yuanbao >= 50 and item_count('造型变化书') >= 1
     jump 同学初始赤锋
+  else
+    旁白：条件不满足（需要：银两 500000 两、元宝 50、【造型变化书】x1）！
 - 墨舞
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学墨舞
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 炎华
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学炎华
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 紫影
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学紫影
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 秀水
   if silver >= 1500000 and yuanbao >= 150 and item_count('造型变化书') >= 1
     jump 同学秀水
+  else
+    旁白：条件不满足（需要：银两 1500000 两、元宝 150、【造型变化书】x1）！
 - 突然不想做了
   jump 好同学不整
 
@@ -13238,9 +13495,13 @@ set_model('主角', 'maxrs2ssxs')
 - 破碎
   if silver >= 2000000 and yuanbao >= 200 and item_count('造型变化书') >= 1
     jump 同学破碎
+  else
+    旁白：条件不满足（需要：银两 2000000 两、元宝 200、【造型变化书】x1）！
 - 星华
   if silver >= 2000000 and yuanbao >= 200 and item_count('造型变化书') >= 1
     jump 同学星华
+  else
+    旁白：条件不满足（需要：银两 2000000 两、元宝 200、【造型变化书】x1）！
 - 突然不想做了
   jump 好同学不整
 
@@ -13274,6 +13535,8 @@ set_model('主角', 'maxrs3sfbs')
 - 换
   if item_count('神蛋一号') >= 1 and item_count('神蛋二号') >= 1 and item_count('神蛋三号') >= 1 and item_count('神蛋四号') >= 1 and item_count('神蛋五号') >= 1 and item_count('神蛋六号') >= 1 and item_count('神蛋七号') >= 1
     jump 怒死你不偿命
+  else
+    旁白：条件不满足（需要：【神蛋一号】x1、【神蛋二号】x1、【神蛋三号】x1、【神蛋四号】x1、【神蛋五号】x1、【神蛋六号】x1、【神蛋七号】x1）！
 - 不换了
   jump 方圆1不要
 
@@ -13366,6 +13629,8 @@ suggest('此类穿越人物需要你的虚空结晶兑换。注意珍惜虚空�
 - 带你就带你
   if item_count('虚空结晶') >= 5
     jump 吾王1带
+  else
+    旁白：背包中缺少【虚空结晶】（需要 5 个）！
 - 不带。
   jump 吾王1不带
 
@@ -13390,6 +13655,8 @@ suggest('此类穿越人物需要你的虚空结晶兑换。注意珍惜虚空�
 - 带你就带你
   if item_count('虚空结晶') >= 4
     jump 路飞1带
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 不带。
   jump 路飞1不带
 
@@ -13413,6 +13680,8 @@ suggest('此类穿越人物需要你的虚空结晶兑换。注意珍惜虚空�
 - 带你就带你
   if item_count('虚空结晶') >= 4
     jump 灰太狼1带
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 不带。
   jump 灰太狼1不带
 
@@ -13436,6 +13705,8 @@ suggest('此类穿越人物需要你的虚空结晶兑换。注意珍惜虚空�
 - 带你就带你
   if item_count('虚空结晶') >= 4
     jump 贞子1带
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 不带。
   jump 贞子1不带
 
@@ -13463,6 +13734,8 @@ suggest('此类穿越人物需要你的虚空结晶兑换。注意珍惜虚空�
 - 带你就带你
   if item_count('虚空结晶') >= 4
     jump 龙宫太子带
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 不带。
   jump 龙宫太子不带
 
@@ -13490,6 +13763,8 @@ suggest('此类穿越人物需要你的虚空结晶兑换。注意珍惜虚空�
 - 否楼密
   if item_count('虚空结晶') >= 4
     jump 荆天明带
+  else
+    旁白：背包中缺少【虚空结晶】（需要 4 个）！
 - 没空带你
   jump 荆天明不带
 
@@ -13911,6 +14186,8 @@ change_stat('主角', '定力', 20)
 - 有点不大好赶脚
   if silver >= 10000
     jump 采花3怡红院付
+  else
+    旁白：银两不足（需要 10000 两）！
 - 走咯干嘛不走
   jump 采花3怡红院不
 
@@ -18161,6 +18438,8 @@ journal('剧本君偷懒暂时做到这结束')
 - 是的
   if item_count('小明的回忆') >= 1
     jump 小明入队加
+  else
+    旁白：背包中缺少【小明的回忆】（需要 1 个）！
 - 不招
   map('桃花源')
 
@@ -24154,6 +24433,8 @@ map('长安西市')
 - 小弟一星期没吃东西了，就给点吧！
   if not story_completed('求讨23')
     jump 求讨23
+  else
+    旁白：该事件已完成，无法重复触发！
 
 # 求讨21
 向问天：滚，信不信我一刀砍死你！
@@ -32164,6 +32445,8 @@ music('音乐.心动')
 - 武付了
   if yuanbao >= 100
     jump 武付了
+  else
+    旁白：元宝不足（需要 100 元宝）！
 - 武不付
   jump 武不付
 
@@ -32292,6 +32575,8 @@ music('音乐.心动')
 - 防付了
   if yuanbao >= 100
     jump 防付了
+  else
+    旁白：元宝不足（需要 100 元宝）！
 - 防不付
   jump 防不付
 
@@ -32379,6 +32664,8 @@ music('音乐.心动')
 - 饰付了
   if yuanbao >= 100
     jump 饰付了
+  else
+    旁白：元宝不足（需要 100 元宝）！
 - 饰不付
   jump 饰不付
 
@@ -32507,6 +32794,8 @@ change_item('紫晶石', 1)
 - 红付了
   if yuanbao >= 10
     jump 红付了
+  else
+    旁白：元宝不足（需要 10 元宝）！
 - 红不付
   jump 红不付
 
@@ -32552,6 +32841,8 @@ change_item('绿晶核', 1)
 - 火买了
   if silver >= 20000
     jump 火买了
+  else
+    旁白：银两不足（需要 20000 两）！
 - 火不买
   jump 火不买
 - 抢了他
@@ -32610,6 +32901,8 @@ music('音乐.心动')
 - 猛男付
   if yuanbao >= 100
     jump 猛男付
+  else
+    旁白：元宝不足（需要 100 元宝）！
 - 猛男不
   jump 猛男不
 
@@ -32800,6 +33093,8 @@ music('音乐.心动')
 - 鬼篇付
   if yuanbao >= 100
     jump 鬼篇付
+  else
+    旁白：元宝不足（需要 100 元宝）！
 - 鬼篇不
   jump 鬼篇不
 
@@ -32957,6 +33252,8 @@ map('大地图')
 - 猴神付
   if yuanbao >= 300
     jump 猴神付
+  else
+    旁白：元宝不足（需要 300 元宝）！
 - 猴神不
   jump 猴神不
 
@@ -33110,6 +33407,8 @@ music('音乐.心动')
 - 寻宝付
   if yuanbao >= 300
     jump 寻宝付
+  else
+    旁白：元宝不足（需要 300 元宝）！
 - 寻宝不
   jump 寻宝不
 
@@ -33263,6 +33562,8 @@ jump 寻宝1箱子完
 - 买钥匙
   if yuanbao >= 50
     jump 买钥匙1
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 不买钥匙
   jump 不买钥匙1
 
@@ -33291,6 +33592,8 @@ jump 寻宝1箱子完
 - 买钥匙
   if yuanbao >= 50
     jump 买钥匙2
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 不买钥匙
   jump 不买钥匙2
 
@@ -33319,6 +33622,8 @@ jump 寻宝1箱子完
 - 买钥匙
   if yuanbao >= 50
     jump 买钥匙3
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 不买钥匙
   jump 不买钥匙3
 
@@ -33371,12 +33676,18 @@ jump 寻宝1箱子完
 - 剪刀
   if yuanbao >= 50
     jump 2华1剪刀
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 石头
   if yuanbao >= 250
     jump 2华1石头
+  else
+    旁白：元宝不足（需要 250 元宝）！
 - 布
   if yuanbao >= 50
     jump 2华1布
+  else
+    旁白：元宝不足（需要 50 元宝）！
 
 # 2华1剪刀
 主角：剪刀！
@@ -33646,6 +33957,8 @@ jump 寻宝4箱子完
 - 买啊，爷有钱
   if yuanbao >= 50
     jump 金再买1
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 我日你锅，算了
   jump 金不买1
 
@@ -33669,6 +33982,8 @@ jump 寻宝4箱子完
 - 买啊，爷有钱
   if yuanbao >= 50
     jump 金再买2
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 我日你锅，算了
   jump 金不买2
 
@@ -33692,6 +34007,8 @@ jump 寻宝4箱子完
 - 买啊，爷有钱
   if yuanbao >= 50
     jump 金再买3
+  else
+    旁白：元宝不足（需要 50 元宝）！
 - 我日你锅，算了
   jump 金不买3
 
@@ -34009,12 +34326,18 @@ change_item('道家仙丹', 1)
 - 买一个试试
   if silver >= 2000
     jump 切买一
+  else
+    旁白：银两不足（需要 2000 两）！
 - 买五个
   if silver >= 10000
     jump 切买五
+  else
+    旁白：银两不足（需要 10000 两）！
 - 买十个
   if silver >= 18000
     jump 切买十
+  else
+    旁白：银两不足（需要 18000 两）！
 - 没钱
   jump 切没钱
 
@@ -34050,6 +34373,8 @@ change_silver(-16000)
 - 买吧买
   if silver >= 100000
     jump 切糕刀法买
+  else
+    旁白：银两不足（需要 100000 两）！
 - 没钱
   jump 切糕刀法不买
 
@@ -34469,15 +34794,23 @@ change_item('虚空结晶', 1)
 - 胡斐
   if in_team('胡斐')
     jump 存队友胡斐
+  else
+    旁白：【胡斐】当前不在队伍中！
 - 程灵素
   if in_team('程灵素')
     jump 存队友程灵素
+  else
+    旁白：【程灵素】当前不在队伍中！
 - 田归农
   if in_team('田归农')
     jump 存队友田归农
+  else
+    旁白：【田归农】当前不在队伍中！
 - 阎基
   if in_team('阎基')
     jump 存队友阎基
+  else
+    旁白：【阎基】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34509,15 +34842,23 @@ jump 存队友雪山和飞狐
 - 狄云
   if in_team('狄云')
     jump 存队友狄云
+  else
+    旁白：【狄云】当前不在队伍中！
 - 丁典
   if in_team('丁典')
     jump 存队友丁典
+  else
+    旁白：【丁典】当前不在队伍中！
 - 水笙
   if in_team('水笙')
     jump 存队友水笙
+  else
+    旁白：【水笙】当前不在队伍中！
 - 血刀老祖
   if in_team('血刀老祖')
     jump 存队友血刀老祖
+  else
+    旁白：【血刀老祖】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34546,30 +34887,48 @@ jump 存队友连城诀
 - 段誉
   if in_team('段誉')
     jump 存队友段誉
+  else
+    旁白：【段誉】当前不在队伍中！
 - 乔峰
   if in_team('乔峰')
     jump 存队友乔峰
+  else
+    旁白：【乔峰】当前不在队伍中！
 - 阿碧
   if in_team('阿碧')
     jump 存队友阿碧
+  else
+    旁白：【阿碧】当前不在队伍中！
 - 阿朱
   if in_team('阿朱')
     jump 存队友阿朱
+  else
+    旁白：【阿朱】当前不在队伍中！
 - 慕容复
   if in_team('慕容复')
     jump 存队友慕容复
+  else
+    旁白：【慕容复】当前不在队伍中！
 - 段正淳
   if in_team('段正淳')
     jump 存队友段正淳
+  else
+    旁白：【段正淳】当前不在队伍中！
 - 钟灵
   if in_team('钟灵')
     jump 存队友钟灵
+  else
+    旁白：【钟灵】当前不在队伍中！
 - 木婉清
   if in_team('木婉清')
     jump 存队友木婉清
+  else
+    旁白：【木婉清】当前不在队伍中！
 - 阿紫
   if in_team('阿紫')
     jump 存队友阿紫
+  else
+    旁白：【阿紫】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34623,15 +34982,23 @@ jump 存队友天龙八部
 - 郭靖
   if in_team('郭靖')
     jump 存队友郭靖
+  else
+    旁白：【郭靖】当前不在队伍中！
 - 黄蓉
   if in_team('黄蓉')
     jump 存队友黄蓉
+  else
+    旁白：【黄蓉】当前不在队伍中！
 - 杨康
   if in_team('杨康')
     jump 存队友杨康
+  else
+    旁白：【杨康】当前不在队伍中！
 - 欧阳克
   if in_team('欧阳克')
     jump 存队友欧阳克
+  else
+    旁白：【欧阳克】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34660,9 +35027,13 @@ jump 存队友射雕英雄传
 - 李文秀
   if in_team('李文秀')
     jump 存队友李文秀
+  else
+    旁白：【李文秀】当前不在队伍中！
 - 陈达海
   if in_team('陈达海')
     jump 存队友陈达海
+  else
+    旁白：【陈达海】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34681,12 +35052,18 @@ jump 存队友白马笑西风
 - 韦小宝
   if in_team('韦小宝')
     jump 存队友韦小宝
+  else
+    旁白：【韦小宝】当前不在队伍中！
 - 苏荃
   if in_team('苏荃')
     jump 存队友苏荃
+  else
+    旁白：【苏荃】当前不在队伍中！
 - 阿珂
   if in_team('阿珂')
     jump 存队友阿珂
+  else
+    旁白：【阿珂】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34710,24 +35087,38 @@ jump 存队友路顶记
 - 令狐冲
   if in_team('令狐冲')
     jump 存队友令狐冲
+  else
+    旁白：【令狐冲】当前不在队伍中！
 - 任盈盈
   if in_team('任盈盈')
     jump 存队友任盈盈
+  else
+    旁白：【任盈盈】当前不在队伍中！
 - 蓝凤凰
   if in_team('蓝凤凰')
     jump 存队友蓝凤凰
+  else
+    旁白：【蓝凤凰】当前不在队伍中！
 - 平一指
   if in_team('平一指')
     jump 存队友平一指
+  else
+    旁白：【平一指】当前不在队伍中！
 - 曲非烟
   if in_team('曲非烟')
     jump 存队友曲非烟
+  else
+    旁白：【曲非烟】当前不在队伍中！
 - 田伯光
   if in_team('田伯光')
     jump 存队友田伯光
+  else
+    旁白：【田伯光】当前不在队伍中！
 - 林平之
   if in_team('林平之')
     jump 存队友林平之
+  else
+    旁白：【林平之】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34771,9 +35162,13 @@ jump 存队友笑傲江湖
 - 霍青桐
   if in_team('霍青桐')
     jump 存队友霍青桐
+  else
+    旁白：【霍青桐】当前不在队伍中！
 - 陈家洛
   if in_team('陈家洛')
     jump 存队友陈家洛
+  else
+    旁白：【陈家洛】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34792,18 +35187,28 @@ jump 存队友书剑恩仇录
 - 杨过
   if in_team('杨过')
     jump 存队友杨过
+  else
+    旁白：【杨过】当前不在队伍中！
 - 小龙女
   if in_team('小龙女')
     jump 存队友小龙女
+  else
+    旁白：【小龙女】当前不在队伍中！
 - 郭襄
   if in_team('郭襄')
     jump 存队友郭襄
+  else
+    旁白：【郭襄】当前不在队伍中！
 - 程英
   if in_team('程英.初级')
     jump 存队友程英
+  else
+    旁白：【程英.初级】当前不在队伍中！
 - 程英后
   if in_team('程英.高级')
     jump 存队友程英后
+  else
+    旁白：【程英.高级】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34837,9 +35242,13 @@ jump 存队友神雕侠侣
 - 石破天
   if in_team('石破天')
     jump 存队友石破天
+  else
+    旁白：【石破天】当前不在队伍中！
 - 侍剑
   if in_team('侍剑')
     jump 存队友侍剑
+  else
+    旁白：【侍剑】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34858,6 +35267,8 @@ jump 存队友侠客行
 - 张无忌
   if in_team('张无忌')
     jump 存队友张无忌
+  else
+    旁白：【张无忌】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34870,12 +35281,18 @@ leave('张无忌')
 - 袁承志
   if in_team('袁承志')
     jump 存队友袁承志
+  else
+    旁白：【袁承志】当前不在队伍中！
 - 温青青
   if in_team('温青青')
     jump 存队友温青青
+  else
+    旁白：【温青青】当前不在队伍中！
 - 九难
   if in_team('九难')
     jump 存队友九难
+  else
+    旁白：【九难】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34899,9 +35316,13 @@ jump 存队友碧血剑
 - 袁冠南
   if in_team('袁冠南')
     jump 存队友袁冠南
+  else
+    旁白：【袁冠南】当前不在队伍中！
 - 萧中慧
   if in_team('萧中慧')
     jump 存队友萧中慧
+  else
+    旁白：【萧中慧】当前不在队伍中！
 - 突然不想存了
   jump 队友不存了
 
@@ -34922,6 +35343,8 @@ jump 存队友鸳鸯刀
 - 我要取要取
   if not story_completed('mainStory_黑衣人的邀请解散队伍')
     jump 专属侍女3取
+  else
+    旁白：该事件已完成，无法重复触发！
 - 我又手滑了
   map('主角之家')
 
@@ -34969,15 +35392,23 @@ jump 存队友鸳鸯刀
 - 胡斐
   if not in_team('胡斐') and story_completed('存队友胡斐')
     jump 取队友胡斐
+  else
+    旁白：条件不满足（需要：【胡斐】在队）！
 - 程灵素
   if not in_team('程灵素') and story_completed('存队友程灵素')
     jump 取队友程灵素
+  else
+    旁白：条件不满足（需要：【程灵素】在队）！
 - 田归农
   if not in_team('田归农') and story_completed('存队友田归农')
     jump 取队友田归农
+  else
+    旁白：条件不满足（需要：【田归农】在队）！
 - 阎基
   if not in_team('阎基') and story_completed('存队友阎基')
     jump 取队友阎基
+  else
+    旁白：条件不满足（需要：【阎基】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35009,15 +35440,23 @@ jump 取队友雪山和飞狐
 - 狄云
   if not in_team('狄云') and story_completed('存队友狄云')
     jump 取队友狄云
+  else
+    旁白：条件不满足（需要：【狄云】在队）！
 - 丁典
   if not in_team('丁典') and story_completed('存队友丁典')
     jump 取队友丁典
+  else
+    旁白：条件不满足（需要：【丁典】在队）！
 - 水笙
   if not in_team('水笙') and story_completed('存队友水笙')
     jump 取队友水笙
+  else
+    旁白：条件不满足（需要：【水笙】在队）！
 - 血刀老祖
   if not in_team('血刀老祖') and story_completed('存队友血刀老祖')
     jump 取队友血刀老祖
+  else
+    旁白：条件不满足（需要：【血刀老祖】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35046,30 +35485,48 @@ jump 取队友连城诀
 - 段誉
   if not in_team('段誉') and story_completed('存队友段誉')
     jump 取队友段誉
+  else
+    旁白：条件不满足（需要：【段誉】在队）！
 - 乔峰
   if not in_team('乔峰') and story_completed('存队友乔峰')
     jump 取队友乔峰
+  else
+    旁白：条件不满足（需要：【乔峰】在队）！
 - 阿碧
   if not in_team('阿碧') and story_completed('存队友阿碧')
     jump 取队友阿碧
+  else
+    旁白：条件不满足（需要：【阿碧】在队）！
 - 阿朱
   if not in_team('阿朱') and story_completed('存队友阿朱')
     jump 取队友阿朱
+  else
+    旁白：条件不满足（需要：【阿朱】在队）！
 - 慕容复
   if not in_team('慕容复') and story_completed('存队友慕容复')
     jump 取队友慕容复
+  else
+    旁白：条件不满足（需要：【慕容复】在队）！
 - 段正淳
   if not in_team('段正淳') and story_completed('存队友段正淳')
     jump 取队友段正淳
+  else
+    旁白：条件不满足（需要：【段正淳】在队）！
 - 钟灵
   if not in_team('钟灵') and story_completed('存队友钟灵')
     jump 取队友钟灵
+  else
+    旁白：条件不满足（需要：【钟灵】在队）！
 - 木婉清
   if not in_team('木婉清') and story_completed('存队友木婉清')
     jump 取队友木婉清
+  else
+    旁白：条件不满足（需要：【木婉清】在队）！
 - 阿紫
   if not in_team('阿紫') and story_completed('存队友阿紫')
     jump 取队友阿紫
+  else
+    旁白：条件不满足（需要：【阿紫】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35123,15 +35580,23 @@ jump 取队友天龙八部
 - 郭靖
   if not in_team('郭靖') and story_completed('存队友郭靖')
     jump 取队友郭靖
+  else
+    旁白：条件不满足（需要：【郭靖】在队）！
 - 黄蓉
   if not in_team('黄蓉') and story_completed('存队友黄蓉')
     jump 取队友黄蓉
+  else
+    旁白：条件不满足（需要：【黄蓉】在队）！
 - 杨康
   if not in_team('杨康') and story_completed('存队友杨康')
     jump 取队友杨康
+  else
+    旁白：条件不满足（需要：【杨康】在队）！
 - 欧阳克
   if not in_team('欧阳克') and story_completed('存队友欧阳克')
     jump 取队友欧阳克
+  else
+    旁白：条件不满足（需要：【欧阳克】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35160,9 +35625,13 @@ jump 取队友射雕英雄传
 - 李文秀
   if not in_team('李文秀') and story_completed('存队友李文秀')
     jump 取队友李文秀
+  else
+    旁白：条件不满足（需要：【李文秀】在队）！
 - 陈达海
   if not in_team('陈达海') and story_completed('存队友陈达海')
     jump 取队友陈达海
+  else
+    旁白：条件不满足（需要：【陈达海】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35181,12 +35650,18 @@ jump 取队友白马笑西风
 - 韦小宝
   if not in_team('韦小宝') and story_completed('存队友韦小宝')
     jump 取队友韦小宝
+  else
+    旁白：条件不满足（需要：【韦小宝】在队）！
 - 苏荃
   if not in_team('苏荃') and story_completed('存队友苏荃')
     jump 取队友苏荃
+  else
+    旁白：条件不满足（需要：【苏荃】在队）！
 - 阿珂
   if not in_team('阿珂') and story_completed('存队友阿珂')
     jump 取队友阿珂
+  else
+    旁白：条件不满足（需要：【阿珂】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35210,24 +35685,38 @@ jump 取队友路顶记
 - 令狐冲
   if not in_team('令狐冲') and story_completed('存队友令狐冲')
     jump 取队友令狐冲
+  else
+    旁白：条件不满足（需要：【令狐冲】在队）！
 - 任盈盈
   if not in_team('任盈盈') and story_completed('存队友任盈盈')
     jump 取队友任盈盈
+  else
+    旁白：条件不满足（需要：【任盈盈】在队）！
 - 蓝凤凰
   if not in_team('蓝凤凰') and story_completed('存队友蓝凤凰')
     jump 取队友蓝凤凰
+  else
+    旁白：条件不满足（需要：【蓝凤凰】在队）！
 - 平一指
   if not in_team('平一指') and story_completed('存队友平一指')
     jump 取队友平一指
+  else
+    旁白：条件不满足（需要：【平一指】在队）！
 - 曲非烟
   if not in_team('曲非烟') and story_completed('存队友曲非烟')
     jump 取队友曲非烟
+  else
+    旁白：条件不满足（需要：【曲非烟】在队）！
 - 田伯光
   if not in_team('田伯光') and story_completed('存队友田伯光')
     jump 取队友田伯光
+  else
+    旁白：条件不满足（需要：【田伯光】在队）！
 - 林平之
   if not in_team('林平之') and story_completed('存队友林平之')
     jump 取队友林平之
+  else
+    旁白：条件不满足（需要：【林平之】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35272,9 +35761,13 @@ jump 取队友笑傲江湖
 - 霍青桐
   if not in_team('霍青桐') and story_completed('存队友霍青桐')
     jump 取队友霍青桐
+  else
+    旁白：条件不满足（需要：【霍青桐】在队）！
 - 陈家洛
   if not in_team('陈家洛') and story_completed('存队友陈家洛')
     jump 取队友陈家洛
+  else
+    旁白：条件不满足（需要：【陈家洛】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35293,15 +35786,23 @@ jump 取队友书剑恩仇录
 - 杨过
   if not in_team('杨过') and story_completed('存队友杨过')
     jump 取队友杨过
+  else
+    旁白：条件不满足（需要：【杨过】在队）！
 - 小龙女
   if not in_team('小龙女') and story_completed('存队友小龙女')
     jump 取队友小龙女
+  else
+    旁白：条件不满足（需要：【小龙女】在队）！
 - 郭襄
   if not in_team('郭襄') and story_completed('存队友郭襄')
     jump 取队友郭襄
+  else
+    旁白：条件不满足（需要：【郭襄】在队）！
 - 程英
   if not in_team('程英.初级') and story_completed('存队友程英')
     jump 取队友程英
+  else
+    旁白：条件不满足（需要：【程英.初级】在队）！
 - 程英后
   if not in_team('程英.高级') and story_completed('存队友程英后')
     jump 取队友程英后
@@ -35338,9 +35839,13 @@ jump 取队友神雕侠侣
 - 石破天
   if not in_team('石破天') and story_completed('存队友石破天')
     jump 取队友石破天
+  else
+    旁白：条件不满足（需要：【石破天】在队）！
 - 侍剑
   if not in_team('侍剑') and story_completed('存队友侍剑')
     jump 取队友侍剑
+  else
+    旁白：条件不满足（需要：【侍剑】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35360,6 +35865,8 @@ jump 取队友侠客行
 - 张无忌
   if not in_team('张无忌') and story_completed('存队友张无忌')
     jump 取队友张无忌
+  else
+    旁白：条件不满足（需要：【张无忌】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35372,12 +35879,18 @@ join('张无忌')
 - 袁承志
   if not in_team('袁承志') and story_completed('存队友袁承志')
     jump 取队友袁承志
+  else
+    旁白：条件不满足（需要：【袁承志】在队）！
 - 温青青
   if not in_team('温青青') and story_completed('存队友温青青')
     jump 取队友温青青
+  else
+    旁白：条件不满足（需要：【温青青】在队）！
 - 九难
   if not in_team('九难') and story_completed('存队友九难')
     jump 取队友九难
+  else
+    旁白：条件不满足（需要：【九难】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35401,9 +35914,13 @@ jump 取队友碧血剑
 - 袁冠南
   if not in_team('袁冠南') and story_completed('存队友袁冠南')
     jump 取队友袁冠南
+  else
+    旁白：条件不满足（需要：【袁冠南】在队）！
 - 萧中慧
   if not in_team('萧中慧') and story_completed('存队友萧中慧')
     jump 取队友萧中慧
+  else
+    旁白：条件不满足（需要：【萧中慧】在队）！
 - 突然不想存了
   jump 队友不取了
 
@@ -35436,6 +35953,8 @@ jump 时光塔开启2
 - 开始吧话真多
   if item_count('时光之塔通行令') >= 1
     jump 时光塔开启3
+  else
+    旁白：背包中缺少【时光之塔通行令】（需要 1 个）！
 - 突然想上厕所
   map('惊世客栈三楼')
 
@@ -42762,15 +43281,21 @@ game_complete()
 - 万千大背包
   if silver >= 66666
     jump 方圆卖万千大背包
+  else
+    旁白：银两不足（需要 66666 两）！
 - 炼狱天关证明
   if silver >= 66666
     jump 方圆卖炼狱天证明1
+  else
+    旁白：银两不足（需要 66666 两）！
 
 # 方圆卖万千大背包
 主角：买不买？
 - 买！
   if silver >= 66666
     jump 方圆卖万千大背包1
+  else
+    旁白：银两不足（需要 66666 两）！
 - 不买了
   jump 方圆卖万千大背包2
 
@@ -43854,12 +44379,18 @@ join('召唤帝明')
 - 万千铸魂石【武】
   if item_count('万千铸魂石碎片') >= 5
     jump 万千铸魂石【武】
+  else
+    旁白：背包中缺少【万千铸魂石碎片】（需要 5 个）！
 - 万千铸魂石【气】
   if item_count('万千铸魂石碎片') >= 5
     jump 万千铸魂石【气】
+  else
+    旁白：背包中缺少【万千铸魂石碎片】（需要 5 个）！
 - 万千铸魂石【奥】
   if item_count('万千铸魂石碎片') >= 5
     jump 万千铸魂石【奥】
+  else
+    旁白：背包中缺少【万千铸魂石碎片】（需要 5 个）！
 - 不合成了
 
 # 万千铸魂石【武】
@@ -43938,6 +44469,8 @@ change_item('武轮之令【2020专属】')
 方圆：需要66666才能召唤队友
 if silver >= 66666
   jump 2020春节福利送大礼队友x
+else
+  旁白：银两不足（需要 66666 两）！
 
 # 2020春节福利送大礼队友x
 武天君：天下武学唯我独尊
@@ -43969,7 +44502,7 @@ add_in_box('武轮之令【2020专属】')
 map('大地图')
 
 # 判断作弊1
-if item_count('万千神之大宝剑【2024专属】') >= 2
+if total_item_count('万千神之大宝剑【2024专属】') >= 2
   jump 判断作弊2
 if item_count('万千金源珠【2024专属】') >= 2
   jump 判断作弊2
@@ -44164,6 +44697,7 @@ change_silver(18888)
     旁白：已回收【水魂珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【水魂珠【力】】。
+  jump 装备作弊测试1
 - 回收【土圣珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('土圣珠【力】') >= 1
     remove_item('土圣珠【力】', 1)
@@ -44172,6 +44706,7 @@ change_silver(18888)
     旁白：已回收【土圣珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【土圣珠【力】】。
+  jump 装备作弊测试1
 - 回收【火神珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('火神珠【力】') >= 1
     remove_item('火神珠【力】', 1)
@@ -44180,6 +44715,7 @@ change_silver(18888)
     旁白：已回收【火神珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【火神珠【力】】。
+  jump 装备作弊测试1
 - 回收【金源珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('金源珠【力】') >= 1
     remove_item('金源珠【力】', 1)
@@ -44188,6 +44724,7 @@ change_silver(18888)
     旁白：已回收【金源珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【金源珠【力】】。
+  jump 装备作弊测试1
 - 回收【木玄珠【力】】 -> 元神结晶x2 + 5元宝
   if item_count('木玄珠【力】') >= 1
     remove_item('木玄珠【力】', 1)
@@ -44196,6 +44733,7 @@ change_silver(18888)
     旁白：已回收【木玄珠【力】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【木玄珠【力】】。
+  jump 装备作弊测试1
 - 回收【水魂珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('水魂珠【悟】') >= 1
     remove_item('水魂珠【悟】', 1)
@@ -44204,6 +44742,7 @@ change_silver(18888)
     旁白：已回收【水魂珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【水魂珠【悟】】。
+  jump 装备作弊测试1
 - 回收【土圣珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('土圣珠【悟】') >= 1
     remove_item('土圣珠【悟】', 1)
@@ -44212,6 +44751,7 @@ change_silver(18888)
     旁白：已回收【土圣珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【土圣珠【悟】】。
+  jump 装备作弊测试1
 - 回收【火神珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('火神珠【悟】') >= 1
     remove_item('火神珠【悟】', 1)
@@ -44220,6 +44760,7 @@ change_silver(18888)
     旁白：已回收【火神珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【火神珠【悟】】。
+  jump 装备作弊测试1
 - 回收【金源珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('金源珠【悟】') >= 1
     remove_item('金源珠【悟】', 1)
@@ -44228,6 +44769,7 @@ change_silver(18888)
     旁白：已回收【金源珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【金源珠【悟】】。
+  jump 装备作弊测试1
 - 回收【木玄珠【悟】】 -> 元神结晶x2 + 5元宝
   if item_count('木玄珠【悟】') >= 1
     remove_item('木玄珠【悟】', 1)
@@ -44236,9 +44778,11 @@ change_silver(18888)
     旁白：已回收【木玄珠【悟】】，获得【元神结晶】x2 与 5元宝！
   else
     旁白：背包中没有【木玄珠【悟】】。
+  jump 装备作弊测试1
 - 离开
   旁白：退出灵珠返还。
-
+- 离开
+  return
 # 作弊惩罚哈哈
 主角：请不要玩作弊或者修改，谢谢配合！请下载正版（万千群侠官方QQ群 10303020或者10303085，只能加一个哦！）
 jump 作弊惩罚哈哈

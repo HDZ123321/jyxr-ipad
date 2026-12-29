@@ -55,18 +55,59 @@ public sealed class Inventory
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
-        if (!_stackEntriesByItemId.TryGetValue(definition.Id, out var entry))
+        _stackEntriesByItemId.TryGetValue(definition.Id, out var stackEntry);
+        var stackQuantity = stackEntry?.Quantity ?? 0;
+        if (stackQuantity >= quantity)
+        {
+            RemoveFromStackEntry(definition.Id, stackEntry!, quantity);
+            return;
+        }
+
+        var matchingInstances = _entries
+            .OfType<EquipmentInstanceInventoryEntry>()
+            .Where(entry => string.Equals(entry.Definition.Id, definition.Id, StringComparison.Ordinal))
+            .OrderBy(static entry => entry.Equipment.ExtraAffixes.Count)
+            .ThenBy(static entry => entry.EntryNumber)
+            .ToArray();
+
+        if (stackEntry is null && matchingInstances.Length == 0)
         {
             throw new InvalidOperationException($"Inventory does not contain item '{definition.Id}'.");
         }
 
+        if (matchingInstances.Length == 0)
+        {
+            stackEntry!.RemoveQuantity(quantity);
+            return;
+        }
+
+        if (stackQuantity + matchingInstances.Length < quantity)
+        {
+            throw new InvalidOperationException($"Inventory does not contain enough items of '{definition.Id}'.");
+        }
+
+        var remaining = quantity;
+        if (stackEntry is not null && stackQuantity > 0)
+        {
+            RemoveFromStackEntry(definition.Id, stackEntry, stackQuantity);
+            remaining -= stackQuantity;
+        }
+
+        for (var i = 0; i < remaining; i++)
+        {
+            RemoveEquipmentInstance(matchingInstances[i].Equipment.Id);
+        }
+    }
+
+    private void RemoveFromStackEntry(string itemId, StackInventoryEntry entry, int quantity)
+    {
         entry.RemoveQuantity(quantity);
         if (entry.Quantity > 0)
         {
             return;
         }
 
-        _stackEntriesByItemId.Remove(definition.Id);
+        _stackEntriesByItemId.Remove(itemId);
         _entries.Remove(entry);
     }
 

@@ -150,7 +150,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 min_value = 1.0
-max_value = 5.0
+max_value = 8.0
 value = 2.0
 
 [node name="BattleSpeedMultiplierValueLabel" type="Label" parent="CombatCard/CombatContent/BattleSpeedMultiplierRow" unique_id=756895473]

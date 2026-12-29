@@ -44,6 +44,11 @@ public partial class StoryDialoguePanel : Control
 
 	public override void _Process(double delta)
 	{
+		if (_isPointerHeld && !Input.IsMouseButtonPressed(MouseButton.Left))
+		{
+			EndPointerHold();
+		}
+
 		if (_isPointerHeld && Visible && _completionSource is { Task.IsCompleted: false })
 		{
 			_pointerHeldDuration += delta;
@@ -255,33 +260,20 @@ public partial class StoryDialoguePanel : Control
 
 	private void OnAdvanceGuiInput(InputEvent @event)
 	{
-		switch (@event)
+		// Note: Godot's emulate_mouse_from_touch=true synthesizes InputEventMouseButton(Left) for touch taps;
+		// handling both ScreenTouch and MouseButton would double-fire Advance() on iPad/Android and skip lines.
+		if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Left } mouseBtn)
 		{
-			case InputEventMouseButton { ButtonIndex: MouseButton.Left } mouseBtn:
-				if (mouseBtn.Pressed)
-				{
-					BeginPointerHold();
-					Advance();
-					AcceptEvent();
-				}
-				else
-				{
-					EndPointerHold();
-				}
-				return;
-
-			case InputEventScreenTouch touch:
-				if (touch.Pressed)
-				{
-					BeginPointerHold();
-					Advance();
-					AcceptEvent();
-				}
-				else
-				{
-					EndPointerHold();
-				}
-				return;
+			if (mouseBtn.Pressed)
+			{
+				BeginPointerHold();
+				Advance();
+				AcceptEvent();
+			}
+			else
+			{
+				EndPointerHold();
+			}
 		}
 	}
 

@@ -128,8 +128,9 @@ public sealed class EquipmentRefinementService
             operations.Add(new RefinementOperation(RefinementOperationKind.Add, "增加词条"));
         }
         operations.Add(new RefinementOperation(RefinementOperationKind.Exit, ExitOptionText));
+        var displayCap = Math.Max(MaxAffixGroupCount, groups.Count);
         var index = await ChooseAsync(host, "主角",
-            $"词条 {groups.Count}/{MaxAffixGroupCount}，{(canAdd ? "可替换或增加" : "已满，可替换")}。每次 1 元宝，放弃不退。",
+            $"词条 {groups.Count}/{displayCap}，{(canAdd ? "可替换或增加" : "已满，可替换")}。每次 1 元宝，放弃不退。",
             operations.Select(operation => operation.Text).ToArray(), cancellationToken);
         return operations[index];
     }

@@ -113,9 +113,28 @@ internal sealed class InventoryQueryFunctions
         }
 
         return _session.State.Inventory.Entries
-            .OfType<StackInventoryEntry>()
             .Where(entry => string.Equals(entry.Definition.Id, item.Id, StringComparison.Ordinal))
-            .Sum(entry => entry.Quantity);
+            .Sum(static entry => entry is StackInventoryEntry stack ? stack.Quantity : 1);
+    }
+
+    [ExpressionFunction("total_item_count", "eq_count")]
+    public int TotalItemCount(string id)
+    {
+        if (!_session.ContentRepository.TryGetItem(id, out var item))
+        {
+            _session.DiagnosticLogger.Warning($"Function 'total_item_count' treated unknown item '{id}' as zero.");
+            return 0;
+        }
+
+        var bagCount = _session.State.Inventory.Entries
+            .Where(entry => string.Equals(entry.Definition.Id, item.Id, StringComparison.Ordinal))
+            .Sum(static entry => entry is StackInventoryEntry stack ? stack.Quantity : 1);
+
+        var equippedCount = _session.PartyService.EnumerateAllMembers()
+            .Sum(member => member.EquippedItems.Values.Count(
+                eq => string.Equals(eq.Definition.Id, item.Id, StringComparison.Ordinal)));
+
+        return bagCount + equippedCount;
     }
 }
 
@@ -166,7 +185,7 @@ internal sealed class StoryQueryFunctions
 
     [ExpressionFunction("is_zhujue_name")]
     public bool IsProtagonistName(string name) =>
-        _session.State.Party.Members.FirstOrDefault(static m => m.Definition.Id == "主角")?.Name == name;
+        _session.State.Party.GetAllCharacters().FirstOrDefault(static m => m.Definition.Id == "主角")?.Name == name;
 
     [ExpressionFunction("has_nick")]
     public bool HasAchievementNick(string nick) =>
@@ -217,6 +236,8 @@ internal sealed class PartyCharacterQueryFunctions
 
     private CharacterInstance GetActiveCharacter(string characterId) =>
         _session.State.Party.GetActiveMembers()
+            .FirstOrDefault(character => string.Equals(character.Id, characterId, StringComparison.Ordinal))
+        ?? _session.State.Party.GetAllCharacters()
             .FirstOrDefault(character => string.Equals(character.Id, characterId, StringComparison.Ordinal))
         ?? throw new InvalidOperationException($"Character '{characterId}' is not in the active party.");
 }

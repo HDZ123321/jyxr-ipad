@@ -8,7 +8,7 @@ namespace Game.Godot.UI;
 public partial class SettingsSection : Control
 {
 	private const int MinBattleSpeedMultiplier = 1;
-	private const int MaxBattleSpeedMultiplier = 5;
+	private const int MaxBattleSpeedMultiplier = 8;
 	private static readonly IReadOnlyList<(string Label, ScreenAspectMode Value)> ScreenAspectOptions =
 	[
 		("无限制", ScreenAspectMode.Unlimited),

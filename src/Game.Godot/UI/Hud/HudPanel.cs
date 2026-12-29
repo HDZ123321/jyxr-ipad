@@ -98,8 +98,7 @@ public partial class HudPanel : Control
 			return;
 		}
 
-		if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left } or
-			InputEventScreenTouch { Pressed: true })
+		if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
 		{
 			UIRoot.Instance.ShowToast(BuildAdventureInfoTooltip(Game.State.Adventure).Replace("\n", " · "));
 			GetViewport().SetInputAsHandled();

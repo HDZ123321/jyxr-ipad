@@ -14,7 +14,7 @@ public partial class CombatantSelectPanel : JyPanel
 	public string PreviewBattleId { get; set; } = string.Empty;
 
 	private static readonly List<string> RememberedLineupIds = [];
-	private static bool HasRememberedLineup;
+	private static WeakReference<global::Game.Core.Model.GameState>? RememberedStateRef;
 
 	private VirtualGrid _gridContainer = null!;
 	private Label _titleLabel = null!;
@@ -116,28 +116,31 @@ public partial class CombatantSelectPanel : JyPanel
 			return;
 		}
 
-		if (HasRememberedLineup)
+		EnsureRememberedStateCurrent();
+		foreach (var rememberedId in RememberedLineupIds)
 		{
-			foreach (var rememberedId in RememberedLineupIds)
+			if (_selectedIds.Count >= _deploySlotCount)
 			{
-				if (_selectedIds.Count >= _deploySlotCount)
-				{
-					break;
-				}
-
-				if (!_forbiddenIds.Contains(rememberedId) && Game.State.Party.ContainsMember(rememberedId))
-				{
-					_selectedIds.Add(rememberedId);
-				}
+				break;
 			}
 
-			if (_selectedIds.Count > 0)
+			if (!_forbiddenIds.Contains(rememberedId) && Game.State.Party.ContainsMember(rememberedId))
 			{
-				return;
+				_selectedIds.Add(rememberedId);
 			}
 		}
 
+		// Always fill any remaining empty slots (e.g. after a 1v1 solo fight or newly recruited teammates).
 		AutoFillRemainingSlots();
+	}
+
+	private static void EnsureRememberedStateCurrent()
+	{
+		if (RememberedStateRef is null || !RememberedStateRef.TryGetTarget(out var prevState) || !ReferenceEquals(prevState, Game.State))
+		{
+			RememberedLineupIds.Clear();
+			RememberedStateRef = new WeakReference<global::Game.Core.Model.GameState>(Game.State);
+		}
 	}
 
 	private void AutoFillRemainingSlots()
@@ -317,9 +320,13 @@ public partial class CombatantSelectPanel : JyPanel
 		}
 
 		var selected = GetSelectedCharacterIds();
+		EnsureRememberedStateCurrent();
+		var preservedTail = RememberedLineupIds
+			.Where(id => !selected.Contains(id, StringComparer.Ordinal))
+			.ToArray();
 		RememberedLineupIds.Clear();
 		RememberedLineupIds.AddRange(selected);
-		HasRememberedLineup = true;
+		RememberedLineupIds.AddRange(preservedTail);
 		Game.Logger.Info($"Battle deployment selected for '{_battleId}': {string.Join(", ", selected)}");
 		if (_deploymentCompletion.TrySetResult(selected))
 		{

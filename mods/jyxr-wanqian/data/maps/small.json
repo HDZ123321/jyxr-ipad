@@ -30786,7 +30786,49 @@
       "音乐.藏剑山庄",
       "音乐.静月"
     ],
-    "locations": []
+    "locations": [
+      {
+        "id": "西郊巡查",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "在襄阳西郊巡查异族精锐",
+        "picture": "地图.郊外",
+        "events": [
+          {
+            "id": "1",
+            "action": "story('襄阳南方战斗15茯')",
+            "image": null,
+            "description": null,
+            "when": "in_team('郭湘') && chance(0.4)"
+          },
+          {
+            "id": "2",
+            "action": "story('襄阳南方战斗15')",
+            "image": null,
+            "description": null
+          }
+        ]
+      },
+      {
+        "id": "回城",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "返回时光襄阳城",
+        "picture": "地图.襄阳",
+        "events": [
+          {
+            "id": "1",
+            "action": "map('时光襄阳城')",
+            "image": null,
+            "description": null
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "时光襄阳南行",
@@ -30797,7 +30839,49 @@
       "音乐.藏剑山庄",
       "音乐.静月"
     ],
-    "locations": []
+    "locations": [
+      {
+        "id": "南郊巡查",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "在襄阳南郊巡查异族动向",
+        "picture": "地图.天池",
+        "events": [
+          {
+            "id": "1",
+            "action": "story('襄阳南方战斗20湘')",
+            "image": null,
+            "description": null,
+            "when": "in_team('郭湘') && chance(0.45)"
+          },
+          {
+            "id": "2",
+            "action": "story('襄阳南方战斗10湘')",
+            "image": null,
+            "description": null
+          }
+        ]
+      },
+      {
+        "id": "回城",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "返回时光襄阳城",
+        "picture": "地图.襄阳",
+        "events": [
+          {
+            "id": "1",
+            "action": "map('时光襄阳城')",
+            "image": null,
+            "description": null
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "时光襄阳北森",
@@ -30956,7 +31040,56 @@
       "音乐.森林过道",
       "音乐.静月"
     ],
-    "locations": []
+    "locations": [
+      {
+        "id": "林间探索",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "深入北森一处探查动静",
+        "picture": "地图.森林1",
+        "events": [
+          {
+            "id": "1",
+            "action": "story('北森士兵特殊')",
+            "image": null,
+            "description": null,
+            "when": "!story_completed('北森士兵特殊胜') && chance(0.25)"
+          },
+          {
+            "id": "2",
+            "action": "story('北森士兵郭1')",
+            "image": null,
+            "description": null,
+            "when": "in_team('郭湘') && chance(0.5)"
+          },
+          {
+            "id": "3",
+            "action": "story('北森士兵')",
+            "image": null,
+            "description": null
+          }
+        ]
+      },
+      {
+        "id": "返回北森",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "沿原路退回北森主道",
+        "picture": "地图.森林2",
+        "events": [
+          {
+            "id": "1",
+            "action": "map('时光襄阳北森')",
+            "image": null,
+            "description": null
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "时光襄阳北森二",
@@ -30967,7 +31100,56 @@
       "音乐.森林过道",
       "音乐.静月"
     ],
-    "locations": []
+    "locations": [
+      {
+        "id": "密林搜寻",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "在北森二处搜寻敌踪",
+        "picture": "地图.森林2",
+        "events": [
+          {
+            "id": "1",
+            "action": "story('北森首领一')",
+            "image": null,
+            "description": null,
+            "when": "chance(0.2)"
+          },
+          {
+            "id": "2",
+            "action": "story('北森士兵郭1单')",
+            "image": null,
+            "description": null,
+            "when": "in_team('郭湘') && chance(0.5)"
+          },
+          {
+            "id": "3",
+            "action": "story('北森士兵二')",
+            "image": null,
+            "description": null
+          }
+        ]
+      },
+      {
+        "id": "返回北森",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "沿原路退回北森主道",
+        "picture": "地图.森林2",
+        "events": [
+          {
+            "id": "1",
+            "action": "map('时光襄阳北森')",
+            "image": null,
+            "description": null
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "时光襄阳北森三",
@@ -30978,7 +31160,57 @@
       "音乐.森林过道",
       "音乐.静月"
     ],
-    "locations": []
+    "locations": [
+      {
+        "id": "深林异动",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "探查北森最深处的异动",
+        "picture": "地图.森林3",
+        "events": [
+          {
+            "id": "1",
+            "action": "story('北森3特殊')",
+            "image": null,
+            "description": null,
+            "when": "!story_completed('北森3特殊胜') && in_team('郭湘') && in_team('张君保')",
+            "repeatMode": "once"
+          },
+          {
+            "id": "2",
+            "action": "story('北森首领章')",
+            "image": null,
+            "description": null,
+            "when": "!story_completed('北森首领章胜') && chance(0.35)"
+          },
+          {
+            "id": "3",
+            "action": "battle('襄阳北行3战斗10')",
+            "image": null,
+            "description": null
+          }
+        ]
+      },
+      {
+        "id": "返回北森",
+        "position": {
+          "x": -1,
+          "y": -1
+        },
+        "description": "沿原路退回北森主道",
+        "picture": "地图.森林2",
+        "events": [
+          {
+            "id": "1",
+            "action": "map('时光襄阳北森')",
+            "image": null,
+            "description": null
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "五杀门秘密据点南",

@@ -2098,5 +2098,56 @@
     "name": "酒神冕",
     "description": "结束时对全场友军爆发伤害并力竭",
     "isDebuff": true
+  },
+  {
+    "id": "迷魂",
+    "name": "迷魂",
+    "description": "心神迷乱，本回合无法行动。",
+    "isDebuff": true,
+    "affixes": [
+      {
+        "type": "hook",
+        "timing": "BeforeActionStart",
+        "effects": [
+          {
+            "type": "custom",
+            "effectId": "drunkenness",
+            "parameters": {
+              "skipChance": 1.0,
+              "rage": 0,
+              "skipReason": "迷魂"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "六合至尊",
+    "name": "六合至尊",
+    "description": "九转归一九层圆满蜕变，攻防大幅飙升且招招暴击！",
+    "isDebuff": false,
+    "affixes": [
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "attack",
+        "mulPerLevel": 0.6
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "defence",
+        "mulPerLevel": 0.4
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_chance",
+        "addPerLevel": 1.0
+      },
+      {
+        "type": "buff_level_stat_modifier",
+        "stat": "crit_mult",
+        "addPerLevel": 0.4
+      }
+    ]
   }
 ]

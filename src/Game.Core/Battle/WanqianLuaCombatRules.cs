@@ -84,69 +84,68 @@ public static class WanqianLuaCombatRules
     {
         var size = baseCastSize;
         var name = skill.Id;
-        var ch = source.Character;
 
-        if (ch.HasEffectiveTalent("百步神拳") && skill.WeaponType == WeaponType.Quanzhang)
+        if (HasTalent(source, "百步神拳") && skill.WeaponType == WeaponType.Quanzhang)
             size += 2;
-        if (ch.HasEffectiveTalent("拳倾天下") && skill.WeaponType == WeaponType.Quanzhang)
+        if (HasTalent(source, "拳倾天下") && skill.WeaponType == WeaponType.Quanzhang)
             size += 1;
         if (source.TryGetBuff("青龙偃月刀") is { Level: >= 2 } && name == "青龙偃月刀")
             size += 5;
 
         if (source.HasBuff("罗汉伏魔之阵") && (name == "日月神鞭" || name == "罗汉伏魔圈"))
             size += 20;
-        else if (ch.HasEffectiveTalent("罗汉伏魔神指") && (name == "拈花指" || name == "佛祖拈花"))
+        else if (HasTalent(source, "罗汉伏魔神指") && (name == "拈花指" || name == "佛祖拈花"))
             size += 6;
-        else if (ch.HasEffectiveTalent("天罡北斗") && name == "三花聚顶掌")
+        else if (HasTalent(source, "天罡北斗") && name == "三花聚顶掌")
             size += 1;
-        else if (ch.HasEffectiveTalent("虚空行者") && (name == "虚空剑术" || name == "虚空剑术.万物俱空"))
+        else if (HasTalent(source, "虚空行者") && (name == "虚空剑术" || name == "虚空剑术.万物俱空"))
             size += 1;
-        else if (ch.HasEffectiveTalent("冰之刀") && (name == "小冰他妈的飞刀" || name == "小冰飞刀"))
+        else if (HasTalent(source, "冰之刀") && (name == "小冰他妈的飞刀" || name == "小冰飞刀"))
             size += 6;
         else if (source.HasBuff("青字九针") && name == "青字九打")
             size += 3;
         else if (source.HasBuff("一闪") && (name == "居合贯诚" || name == "居合贯诚.御剑术"))
             size += 7;
-        else if (ch.HasEffectiveTalent("纵横剑气") && name == "百步飞剑")
+        else if (HasTalent(source, "纵横剑气") && name == "百步飞剑")
             size += 4;
-        else if (ch.HasEffectiveTalent("神威") && name == "奔雷枪术")
+        else if (HasTalent(source, "神威") && name == "奔雷枪术")
             size += 3;
-        else if (ch.HasEffectiveTalent("神威") && name == "游龙枪术")
+        else if (HasTalent(source, "神威") && name == "游龙枪术")
             size -= 1;
         else if (name == "四季剑法" && source.HasBuff("冰雪化梅") && source.HasBuff("一叶知秋") &&
                  source.HasBuff("盛夏光年") && source.HasBuff("春暖花开"))
             size += 3;
-        else if (ch.HasEffectiveTalent("四季如画") && name == "四季剑法")
+        else if (HasTalent(source, "四季如画") && name == "四季剑法")
             size -= 1;
-        else if (ch.HasEffectiveTalent("弹指神通") && (name == "弹指神通.tjjtds" || name == "弹指神通"))
+        else if (HasTalent(source, "弹指神通") && (name == "弹指神通.tjjtds" || name == "弹指神通"))
             size += 6;
-        else if (ch.HasEffectiveTalent("赤练仙子") && (name == "冰魄银针" || name == "冰针飞舞"))
+        else if (HasTalent(source, "赤练仙子") && (name == "冰魄银针" || name == "冰针飞舞"))
             size += 6;
-        else if (ch.HasEffectiveTalent("素心冷月") && (name == "玉蜂群" || name == "玉蜂针"))
+        else if (HasTalent(source, "素心冷月") && (name == "玉蜂群" || name == "玉蜂针"))
             size += 6;
         else if (source.HasBuff("天外飞仙") && (name == "天外飞龙.一剑西来" || name == "天外飞龙.天外飞仙"))
             size += 20;
         else if (source.TryGetBuff("龙卷雨击") is { } ljyjBuff && name == "龙卷雨击")
             size += ljyjBuff.Level;
-        else if (ch.HasEffectiveTalent("青龙一刀斩") && name == "青龙偃月刀")
+        else if (HasTalent(source, "青龙一刀斩") && name == "青龙偃月刀")
             size -= 1;
-        else if (ch.HasEffectiveTalent("龙卷雨击") && name == "龙卷雨击")
+        else if (HasTalent(source, "龙卷雨击") && name == "龙卷雨击")
             size -= 1;
-        else if (ch.HasEffectiveTalent("浪子剑意") && name == "拔刀斩")
+        else if (HasTalent(source, "浪子剑意") && name == "拔刀斩")
             size -= 1;
-        else if (ch.HasEffectiveTalent("金蛇真意") && name == "金蛇锥")
+        else if (HasTalent(source, "金蛇真意") && name == "金蛇锥")
             size += 4;
         else if (source.HasBuff("封印之箭") && name == "封印之箭")
             size += 6;
-        else if (ch.HasEffectiveTalent("百步神拳") && name == "猛男冲撞")
+        else if (HasTalent(source, "百步神拳") && name == "猛男冲撞")
             size -= 2;
-        else if (ch.HasEffectiveTalent("剑圣传人") && (name == "百步飞剑" || name == "百步飞剑.长虹贯日"))
+        else if (HasTalent(source, "剑圣传人") && (name == "百步飞剑" || name == "百步飞剑.长虹贯日"))
             size += 6;
         else if (source.HasBuff("飞龙在天") && name == "降龙十八掌")
             size += 4;
         else if (source.HasBuff("赛亚人形态") && name == "龙拳裂破")
             size += 2;
-        else if (ch.HasEffectiveTalent("三分归元") && name == "三分神指")
+        else if (HasTalent(source, "三分归元") && name == "三分神指")
             size -= 1;
 
         if (name == "三分神指")
@@ -168,14 +167,14 @@ public static class WanqianLuaCombatRules
         var srcChar = source.Character;
         var tgtChar = target.Character;
 
-        if (srcChar.HasEffectiveTalent("不稳定的野球拳") && name == "野球拳")
+        if (HasTalent(source, "不稳定的野球拳") && name == "野球拳")
         {
             context.AttackLow = context.AttackLow * 0.5d;
             if (context.AttackLow < 0d) context.AttackLow = 100000d;
             context.AttackHigh = 100000d;
         }
 
-        if (tgtChar.HasEffectiveTalent("青城飞剑") || target.HasBuff("神照护体"))
+        if (HasTalent(target, "青城飞剑") || target.HasBuff("神照护体"))
         {
             context.AttackLow = 0d;
             context.AttackHigh = 0d;
@@ -189,21 +188,21 @@ public static class WanqianLuaCombatRules
 
         ApplyMultiSchoolFusionFormulas(context, source, skill, name);
 
-        if (srcChar.HasEffectiveTalent("嗜血") &&
+        if (HasTalent(source, "嗜血") &&
             (name == "血刀大法奥义.血海无边" || name == "血刀大法" || name == "血刀大法.吸"))
         {
             ScaleAttack(context, 1.35d);
             context.CriticalChance += 0.1d;
         }
-        else if (srcChar.HasEffectiveTalent("嗜血魔刀") &&
+        else if (HasTalent(source, "嗜血魔刀") &&
                  (name == "血刀大法奥义.血海无边" || name == "血刀大法" || name == "血刀大法.吸"))
         {
             ScaleAttack(context, 1.35d);
         }
 
-        if (srcChar.HasEffectiveTalent("风之伤"))
+        if (HasTalent(source, "风之伤"))
             context.CriticalChance = (context.CriticalChance + 0.1d) * 1.1d;
-        else if (tgtChar.HasEffectiveTalent("大轮"))
+        else if (HasTalent(target, "大轮"))
             context.CriticalChance *= 0.8d;
 
         if (target.TryGetBuff("百战") is { } bz)
@@ -220,16 +219,21 @@ public static class WanqianLuaCombatRules
         var srcKey = srcChar.Definition.Id;
         var equippedInternalId = srcChar.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped)?.Definition.Id;
 
-        if (srcChar.HasEffectiveTalent("八方藏刀") && srcKey == "胡斐" && skill.WeaponType == WeaponType.Daofa && isSpecialFormOrLegend)
+        if (source.HasBuff("六合至尊"))
+        {
+            ScaleAttack(context, 1.35d * critOverflowFactor);
+            context.CriticalChance = 1d;
+        }
+        else if (HasTalent(source, "八方藏刀") && srcKey == "胡斐" && skill.WeaponType == WeaponType.Daofa && isSpecialFormOrLegend)
         {
             ScaleAttack(context, 1.05d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("八方藏刀") && srcKey == "胡斐" && skill.WeaponType == WeaponType.Daofa)
+        else if (HasTalent(source, "八方藏刀") && srcKey == "胡斐" && skill.WeaponType == WeaponType.Daofa)
         {
             ScaleAttack(context, 1.05d);
         }
-        else if (srcChar.HasEffectiveTalent("钢铁之拳") && skill.WeaponType == WeaponType.Quanzhang && Probability.RollChance(random, 0.3d))
+        else if (HasTalent(source, "钢铁之拳") && skill.WeaponType == WeaponType.Quanzhang && Probability.RollChance(random, 0.3d))
         {
             ScaleAttack(context, critOverflowFactor);
             context.CriticalChance = 1d;
@@ -246,7 +250,7 @@ public static class WanqianLuaCombatRules
                 ScaleAttack(context, 1.2d * (1d + biliBonus));
             }
         }
-        else if (srcChar.HasEffectiveTalent("重剑无锋") &&
+        else if (HasTalent(source, "重剑无锋") &&
                  (name == "玄铁剑法" || name == "重剑无锋.大巧不工" || name == "玄铁剑法.重剑无锋"))
         {
             ScaleAttack(context, 1.2d * (1d + biliBonus));
@@ -263,49 +267,49 @@ public static class WanqianLuaCombatRules
                 ScaleAttack(context, 1.2d * (1d + biliBonus));
             }
         }
-        else if (srcChar.HasEffectiveTalent("金刚神柱") &&
+        else if (HasTalent(source, "金刚神柱") &&
                  (name == "无敌风火轮" || name == "金刚神柱" || name == "金刚神柱.一柱通天"))
         {
             ScaleAttack(context, 1.2d * (1d + biliBonus));
         }
-        else if (srcChar.HasEffectiveTalent("阎罗刀") && srcKey == "阎基" && skill.WeaponType == WeaponType.Daofa)
+        else if (HasTalent(source, "阎罗刀") && srcKey == "阎基" && skill.WeaponType == WeaponType.Daofa)
         {
             ScaleAttack(context, 1.4d * critOverflowFactor);
         }
-        else if (srcChar.HasEffectiveTalent("天魔无相") &&
+        else if (HasTalent(source, "天魔无相") &&
                  (name == "天魔刀法" || name == "天魔刀法.暗涌" || name == "天魔刀法.影拂" || name == "传说技.天魔解体"))
         {
             ScaleAttack(context, 1.15d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("辟邪之剑") && srcKey == "林平之" &&
+        else if (HasTalent(source, "辟邪之剑") && srcKey == "林平之" &&
                  (name == "辟邪剑法" || name == "葵花望月.阴凛玄煞" || name == "辟邪剑法.剑魔乱舞"))
         {
             ScaleAttack(context, 1.15d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("灵峰剑势") && name == "灵峰剑式.夕照雷锋")
+        else if (HasTalent(source, "灵峰剑势") && name == "灵峰剑式.夕照雷锋")
         {
             ScaleAttack(context, critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("藏剑") && skill.WeaponType == WeaponType.Jianfa && Probability.RollChance(random, 0.1d))
+        else if (HasTalent(source, "藏剑") && skill.WeaponType == WeaponType.Jianfa && Probability.RollChance(random, 0.1d))
         {
             ScaleAttack(context, critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("绝情之剑") &&
+        else if (HasTalent(source, "绝情之剑") &&
                  (name == "风陵剑法" || name == "风陵剑法.一世情伤" || name == "风陵剑法.神伤四载"))
         {
             ScaleAttack(context, 1.15d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("三分真元气") && equippedInternalId == "三分归元气")
+        else if (HasTalent(source, "三分真元气") && equippedInternalId == "三分归元气")
         {
             ScaleAttack(context, 1.15d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("北丐") &&
+        else if (HasTalent(source, "北丐") &&
                  (name == "打狗棒法" || name == "丐帮绝学.打狗棒法奥义" || name == "打狗棒法.天下无狗"))
         {
             ScaleAttack(context, 1.15d * critOverflowFactor);
@@ -326,33 +330,33 @@ public static class WanqianLuaCombatRules
             ScaleAttack(context, critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("九转归一") && name.StartsWith("九转归一", StringComparison.Ordinal))
+        else if (HasTalent(source, "九转归一") && name.StartsWith("九转归一", StringComparison.Ordinal))
         {
             ScaleAttack(context, 1.15d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("罗汉伏魔之刃") &&
+        else if (HasTalent(source, "罗汉伏魔之刃") &&
                  (name == "燃木刀法" || name == "罗汉伏魔刀" || name == "木生火") &&
                  Probability.RollChance(random, 0.3d))
         {
             ScaleAttack(context, 1.22d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("霸王花") && srcKey == "李文秀" && skill.WeaponType == WeaponType.Qimen && isSpecialFormOrLegend)
+        else if (HasTalent(source, "霸王花") && srcKey == "李文秀" && skill.WeaponType == WeaponType.Qimen && isSpecialFormOrLegend)
         {
             ScaleAttack(context, 1.05d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("霸王花") && srcKey == "李文秀" && skill.WeaponType == WeaponType.Qimen)
+        else if (HasTalent(source, "霸王花") && srcKey == "李文秀" && skill.WeaponType == WeaponType.Qimen)
         {
             ScaleAttack(context, 1.05d);
         }
-        else if (srcChar.HasEffectiveTalent("华山神剑") && skill.WeaponType == WeaponType.Jianfa && isSpecialFormOrLegend)
+        else if (HasTalent(source, "华山神剑") && skill.WeaponType == WeaponType.Jianfa && isSpecialFormOrLegend)
         {
             ScaleAttack(context, 1.05d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("华山神剑") && skill.WeaponType == WeaponType.Jianfa)
+        else if (HasTalent(source, "华山神剑") && skill.WeaponType == WeaponType.Jianfa)
         {
             ScaleAttack(context, 1.05d);
         }
@@ -371,9 +375,9 @@ public static class WanqianLuaCombatRules
             ScaleAttack(context, 1.8d);
             context.CriticalChance = 1d;
         }
-        else if ((srcChar.HasEffectiveTalent("天地唯我独尊") && name == "天山折梅手第六式") ||
-                 (srcChar.HasEffectiveTalent("音律之刀") && name == "凉风起天末.君子意如何") ||
-                 (srcChar.HasEffectiveTalent("罗汉伏魔之心") && name == "伏魔无双"))
+        else if ((HasTalent(source, "天地唯我独尊") && name == "天山折梅手第六式") ||
+                 (HasTalent(source, "音律之刀") && name == "凉风起天末.君子意如何") ||
+                 (HasTalent(source, "罗汉伏魔之心") && name == "伏魔无双"))
         {
             ScaleAttack(context, critOverflowFactor);
             context.CriticalChance = 1d;
@@ -411,7 +415,7 @@ public static class WanqianLuaCombatRules
             ScaleAttack(context, 1.7d * critOverflowFactor);
             context.CriticalChance = 1d;
         }
-        else if (srcChar.HasEffectiveTalent("紫气东来") && skill.WeaponType == WeaponType.Quanzhang && Probability.RollChance(random, 0.35d))
+        else if (HasTalent(source, "紫气东来") && skill.WeaponType == WeaponType.Quanzhang && Probability.RollChance(random, 0.35d))
         {
             context.CriticalChance = 1d;
         }
@@ -421,12 +425,12 @@ public static class WanqianLuaCombatRules
         }
 
         var tgtInternalId = tgtChar.GetInternalSkills().FirstOrDefault(static s => s.IsEquipped)?.Definition.Id;
-        if (tgtChar.HasEffectiveTalent("龙象之体") && tgtInternalId == "龙象般若功")
+        if (HasTalent(target, "龙象之体") && tgtInternalId == "龙象般若功")
         {
             context.CriticalChance = 0d;
         }
 
-        if (tgtChar.HasEffectiveTalent("不屈意志"))
+        if (HasTalent(target, "不屈意志"))
         {
             context.CriticalChance -= 0.1d;
         }
@@ -642,62 +646,61 @@ public static class WanqianLuaCombatRules
         using var _ = state.BeginCommand();
 
         var defChar = defender.Character;
-        var atkChar = attacker.Character;
         var jingsuan = 1d;
 
         if (defender.TryGetBuff("运势") is { } ys)
             jingsuan *= 1d + ys.Level * 0.01d;
         if (attacker.TryGetBuff("劫运") is { } jy)
             jingsuan /= 1d + jy.Level * 0.016d;
-        if (defChar.HasEffectiveTalent("精算"))
+        if (HasTalent(defender, "精算"))
             jingsuan += 0.15d;
-        if (defChar.HasEffectiveTalent("道心"))
+        if (HasTalent(defender, "道心"))
             jingsuan += 0.2d;
-        if (defChar.HasEffectiveTalent("返本归缘"))
+        if (HasTalent(defender, "返本归缘"))
             jingsuan += 0.03d;
-        if (atkChar.HasEffectiveTalent("小叫花"))
+        if (HasTalent(attacker, "小叫花"))
             jingsuan -= 0.06d;
-        if (atkChar.HasEffectiveTalent("嗜血魔刀") || atkChar.HasEffectiveTalent("岱宗如何"))
+        if (HasTalent(attacker, "嗜血魔刀") || HasTalent(attacker, "岱宗如何"))
             jingsuan = 0d;
 
-        var shengji = defChar.HasEffectiveTalent("生机") ? 0.1d : 0d;
+        var shengji = HasTalent(defender, "生机") ? 0.1d : 0d;
 
         if (jingsuan > 0d)
         {
-            if (defChar.HasEffectiveTalent("百足") && Probability.RollChance(random, 0.15d * jingsuan))
+            if (HasTalent(defender, "百足") && Probability.RollChance(random, 0.15d * jingsuan))
             {
                 ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "屹立不倒");
             }
-            else if (defChar.HasEffectiveTalent("佛心") && Probability.RollChance(random, 0.15d * jingsuan))
+            else if (HasTalent(defender, "佛心") && Probability.RollChance(random, 0.15d * jingsuan))
             {
                 ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "佛祖保佑我！");
             }
-            else if (defChar.HasEffectiveTalent("武神之躯") && Probability.RollChance(random, 0.33d * jingsuan))
+            else if (HasTalent(defender, "武神之躯") && Probability.RollChance(random, 0.33d * jingsuan))
             {
                 ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "屹立不倒");
             }
-            else if (defChar.HasEffectiveTalent("九阳真气") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
+            else if (HasTalent(defender, "九阳真气") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
                      Probability.RollChance(random, 0.3d * jingsuan))
             {
                 ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "九阳护体");
             }
-            else if (defChar.HasEffectiveTalent("先天真气") && Probability.RollChance(random, 0.3d * jingsuan))
+            else if (HasTalent(defender, "先天真气") && Probability.RollChance(random, 0.3d * jingsuan))
             {
                 defender.DamageMp((int)Math.Ceiling(defender.MaxHp * 0.1d));
                 ReviveWithHp(state, defender, (int)Math.Ceiling(defender.MaxHp * (0.1d + shengji)), "先天真气，生生不息");
             }
-            else if (defChar.HasEffectiveTalent("蛤蟆吐纳") && Probability.RollChance(random, 0.3d * jingsuan))
+            else if (HasTalent(defender, "蛤蟆吐纳") && Probability.RollChance(random, 0.3d * jingsuan))
             {
                 defender.DamageMp((int)Math.Ceiling(defender.MaxHp * 0.1d));
                 ReviveWithHp(state, defender, (int)Math.Ceiling(defender.MaxHp * (0.1d + shengji)), "蛤蟆吐纳术");
             }
-            else if (defChar.HasEffectiveTalent("真气守护") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
+            else if (HasTalent(defender, "真气守护") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
                      Probability.RollChance(random, 0.4d * jingsuan))
             {
                 defender.DamageMp((int)Math.Ceiling(defender.MaxMp * 0.2d));
                 ReviveWithHp(state, defender, (int)Math.Ceiling(1d + defender.MaxHp * shengji), "真气护体");
             }
-            else if (defChar.HasEffectiveTalent("北冥有鱼") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
+            else if (HasTalent(defender, "北冥有鱼") && defender.Mp >= (int)Math.Ceiling(defender.MaxMp * 0.2d) &&
                      Probability.RollChance(random, 0.15d * jingsuan))
             {
                 defender.DamageMp((int)Math.Ceiling(defender.MaxMp * 0.2d));
@@ -707,13 +710,13 @@ public static class WanqianLuaCombatRules
 
         if (!defender.IsAlive)
         {
-            if (defChar.HasEffectiveTalent("真气涌动") && defender.GetLuaVariable(8) == 0d)
+            if (HasTalent(defender, "真气涌动") && defender.GetLuaVariable(8) == 0d)
             {
                 defender.SetLuaVariable(8, 1d);
                 defender.RecordAbilityUsage("wq_revive_zqyd");
                 ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxMp * 0.5d)), "真气涌动");
             }
-            else if (defChar.HasEffectiveTalent("不屈") && defender.GetLuaVariable(9) < 2d)
+            else if (HasTalent(defender, "不屈") && defender.GetLuaVariable(9) < 2d)
             {
                 // Original battle.lua L6981-6994: requires Balls >= 50, restores Balls * 0.005 (25%..50%)
                 var requiredRage = defender.MaxRageLimit >= 50 ? 50 : 5;
@@ -729,7 +732,7 @@ public static class WanqianLuaCombatRules
                     ReviveWithHp(state, defender, Math.Max(1, (int)Math.Ceiling(defender.MaxHp * ratio)), "不屈意志");
                 }
             }
-            else if (defChar.HasEffectiveTalent("生死轮回") && defender.LuaData.FuhuoCount == 0)
+            else if (HasTalent(defender, "生死轮回") && defender.LuaData.FuhuoCount == 0)
             {
                 defender.LuaData.FuhuoCount++;
                 defender.RecordAbilityUsage("wq_revive_sslh");
@@ -737,7 +740,7 @@ public static class WanqianLuaCombatRules
                 defender.RestoreMp(defender.MaxMp);
                 ReviveWithHp(state, defender, defender.MaxHp, "天道轮回，生生不息");
             }
-            else if (defChar.HasEffectiveTalent("神照护体") &&
+            else if (HasTalent(defender, "神照护体") &&
                      defChar.Definition.Id == "狄云" &&
                      defChar.GetInternalSkills().Any(static s => s.IsEquipped && s.Definition.Id == "神照功") &&
                      defender.LuaData.FuhuoCount <= 1)
@@ -750,7 +753,7 @@ public static class WanqianLuaCombatRules
             }
         }
 
-        if (!defender.IsAlive && atkChar.HasEffectiveTalent("风之斩") && attacker.IsAlive)
+        if (!defender.IsAlive && HasTalent(attacker, "风之斩") && attacker.IsAlive)
         {
             attacker.SetActionGauge(attacker.ActionGauge + 100d);
         }

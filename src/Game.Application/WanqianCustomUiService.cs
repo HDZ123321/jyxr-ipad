@@ -180,7 +180,7 @@ public sealed class WanqianCustomUiService
     private InventoryEntry[] GetBloodRefineCandidates(int minLevel, int maxLevel, int maxAffixGroups, bool isReduce) =>
         State.Inventory.Entries
             .Where(entry => entry.Definition is EquipmentDefinition eq &&
-                            IsRefinableSlot(eq.SlotType) &&
+                            IsWanqianEquipmentSlot(eq.SlotType) &&
                             eq.Level >= minLevel && eq.Level <= maxLevel &&
                             (isReduce
                                 ? GetAffixGroupCount(entry) > 0
@@ -205,6 +205,7 @@ public sealed class WanqianCustomUiService
             _ => ("万千铸魂石【武】", "外功"),
         };
 
+        var pendingCharacterId = characterId;
         CharacterInstance? lockedRole = null;
         InventoryEntry? lockedEntry = null;
 
@@ -220,13 +221,14 @@ public sealed class WanqianCustomUiService
 
             var role = lockedRole ?? await ResolveOrSelectPartyMemberAsync(
                 host,
-                characterId,
+                pendingCharacterId,
                 $"请选择提供{label}增益的队员（持有【{costItemId}】x{stockCount}）",
                 cancellationToken);
+            pendingCharacterId = string.Empty;
             if (role is null) return StoryCommandResult.None;
 
             var equipmentCandidates = State.Inventory.Entries
-                .Where(e => e.Definition is EquipmentDefinition eq && IsRefinableSlot(eq.SlotType))
+                .Where(e => e.Definition is EquipmentDefinition eq && IsWanqianEquipmentSlot(eq.SlotType))
                 .OrderByDescending(e => HasMatchingDirectedAffix(e, kind))
                 .ThenBy(static e => e.EntryNumber)
                 .ToArray();
@@ -926,7 +928,7 @@ public sealed class WanqianCustomUiService
         var heroName = hero?.Name ?? "主角";
         var round = State.Adventure.Round;
         var maxHpMp = new CharacterResourceLimitPolicy(_session).GetMaxHpMp();
-        var chestCapacity = _session.Config.ChestBaseCapacity + Math.Max(0, round - 1) * _session.Config.ChestPerRoundCapacity;
+        var chestCapacity = _session.ChestService.GetCapacity();
         var chestUsed = State.Chest.GetStoredItemCount();
         var trialCount = State.SpecialBattle.TrialCompletedCharacterIds.Count;
         var profile = _session.Profile;
@@ -1064,8 +1066,8 @@ public sealed class WanqianCustomUiService
             ? EquipmentAffixGroups.Count(inst.Equipment.ExtraAffixes)
             : 0;
 
-    private static bool IsRefinableSlot(EquipmentSlotType slotType) =>
-        slotType is EquipmentSlotType.Weapon or EquipmentSlotType.Armor or EquipmentSlotType.Accessory or EquipmentSlotType.Book;
+    private static bool IsWanqianEquipmentSlot(EquipmentSlotType slotType) =>
+        slotType is EquipmentSlotType.Weapon or EquipmentSlotType.Armor or EquipmentSlotType.Accessory;
 
     private static async ValueTask<int> ChooseAsync(
         IRuntimeHost host,

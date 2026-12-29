@@ -2054,6 +2054,123 @@ public sealed class WanqianResourcePackTests
         Assert.True(CountInv(session, "虚空结晶") < beforeCraft);
     }
 
+    [Fact]
+    public async Task WanqianV3968DeepAudit_AffixedEquipmentSynthesisDeadEndMapsMissingBuffsItemTargetAndFeedbackWork()
+    {
+        var loaded = LoadWanqianMod(out var loadout);
+        Assert.Equal("3.96.8", loadout.PrimaryMod.Manifest.Version);
+
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(2026));
+        host.Session = session;
+        session.SessionFlowService.StartNewGame();
+
+        // 1. Affixed equipment instances are counted by item_count and removed lowest-affix-first during hecheng synthesis!
+        var junziDef = (Game.Core.Definitions.EquipmentDefinition)loaded.Repository.GetItem("君子剑");
+        var shunvDef = (Game.Core.Definitions.EquipmentDefinition)loaded.Repository.GetItem("淑女剑");
+        var valuableJunzi = session.State.EquipmentInstanceFactory.Create(
+            junziDef,
+            [
+                new Game.Core.Affix.StatModifierAffix(StatType.Bili, Game.Core.Affix.ModifierValue.Add(20)),
+                new Game.Core.Affix.StatModifierAffix(StatType.Shenfa, Game.Core.Affix.ModifierValue.Add(20)),
+                new Game.Core.Affix.StatModifierAffix(StatType.Wuxing, Game.Core.Affix.ModifierValue.Add(20)),
+            ]);
+        var lowAffixJunzi = session.State.EquipmentInstanceFactory.Create(
+            junziDef,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Bili, Game.Core.Affix.ModifierValue.Add(5))]);
+        var affixedShunv = session.State.EquipmentInstanceFactory.Create(
+            shunvDef,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Shenfa, Game.Core.Affix.ModifierValue.Add(8))]);
+
+        session.State.Inventory.AddEquipmentInstance(valuableJunzi);
+        session.State.Inventory.AddEquipmentInstance(lowAffixJunzi);
+        session.State.Inventory.AddEquipmentInstance(affixedShunv);
+        session.InventoryService.AddItem("朝英神剑裂片", 4);
+
+        await session.StoryService.ExecuteAsync("朝英神剑合成");
+        Assert.Equal(1, CountInv(session, "朝英神剑"));
+        Assert.Equal(0, CountInv(session, "淑女剑"));
+        Assert.Equal(1, CountInv(session, "君子剑"));
+        // The 3-affix valuable 君子剑 must be preserved while the 1-affix 君子剑 was consumed!
+        var survivingJunzi = Assert.Single(session.State.Inventory.Entries.OfType<EquipmentInstanceInventoryEntry>(),
+            static e => e.Definition.Id == "君子剑");
+        Assert.Equal(valuableJunzi.Id, survivingJunzi.Equipment.Id);
+
+        // 2. total_item_count includes equipped gear across party members (for eq_more_than parity)
+        var hero = session.State.Party.Members.Single(m => m.Definition.Id == "主角");
+        var bigSwordDef = (Game.Core.Definitions.EquipmentDefinition)loaded.Repository.GetItem("万千神之大宝剑【2024专属】");
+        session.InventoryService.AddItem(bigSwordDef, 1);
+        session.InventoryService.EquipFromStack(hero, bigSwordDef);
+        var env = new GameExpressionEnvironment(session).Create();
+        var eval = new ExpressionEvaluator();
+        var parser = new ExpressionParser();
+        Assert.Equal(0, eval.Evaluate(parser.ParseExpression("item_count('万千神之大宝剑【2024专属】')"), env).AsNumber("bag"));
+        Assert.Equal(1, eval.Evaluate(parser.ParseExpression("total_item_count('万千神之大宝剑【2024专属】')"), env).AsNumber("total"));
+
+        // 3. Reserve character queries resolve cleanly without throwing InvalidOperationException
+        session.PartyService.Join("女主");
+        session.PartyService.Leave("女主");
+        Assert.True(eval.Evaluate(parser.ParseExpression("character_level('女主') >= 1"), env).AsBoolean("reserve_lv"));
+
+        // 4. All 5 previously empty 时光襄阳 sub-maps now have valid locations and return exits
+        foreach (var mapId in new[] { "时光襄阳北森一", "时光襄阳北森二", "时光襄阳北森三", "时光襄阳南行", "时光襄阳西行" })
+        {
+            var mapView = session.MapService.EnterMap(mapId);
+            Assert.True(mapView.Locations.Count >= 2, $"Map '{mapId}' must have exploration and exit locations.");
+        }
+
+        // 5. Missing Wanqian Lua buffs 迷魂 & 六合至尊 exist in repository, and 六合至尊 triggers guaranteed crit burst
+        Assert.True(loaded.Repository.TryGetBuff("迷魂", out var mihunBuff) && mihunBuff.IsDebuff);
+        Assert.True(loaded.Repository.TryGetBuff("六合至尊", out var liuheBuff) && !liuheBuff.IsDebuff);
+        hero.SetExternalSkillState(loaded.Repository.GetExternalSkill("基础拳术"), 10, 0, true);
+        var fistSkill = hero.GetExternalSkills().Single(s => s.Definition.Id == "基础拳术");
+        var heroUnit = new BattleUnit("hero", hero, team: 1, new GridPosition(2, 2));
+        var dummyUnit = new BattleUnit("dummy", hero, team: 2, new GridPosition(3, 2));
+        heroUnit.TryApplyBuff(new BattleBuffInstance(liuheBuff, 1, 2, heroUnit.Id, 1));
+        var dmgCalc = new BattleDamageCalculator();
+        var dmgCtx = dmgCalc.CreateSkillDamageContext(new BattleDamageContext(heroUnit, dummyUnit, fistSkill));
+        var baseHigh = dmgCtx.AttackHigh;
+        WanqianLuaCombatRules.ApplyFormulaModifiers(dmgCtx, new SeededRandom(7));
+        Assert.Equal(1d, dmgCtx.CriticalChance);
+        Assert.True(dmgCtx.AttackHigh > baseHigh);
+
+        // 6. Using 天赋洗练书 on a specific teammate auto-forwards item_target without prompting a second member picker!
+        session.PartyService.Join("女主");
+        var heroine = session.State.Party.GetMember("女主");
+        var washTalentDef = loaded.Repository.Talents.Values.First(t => t.Id != "筋脉紊乱" && t.Point == 0 && !heroine.HasTalent(t.Id));
+        heroine.LearnTalent(washTalentDef);
+        var washBookEntry = session.InventoryService.AddItem("天赋洗练书", 1);
+        var targetTalentIndex = heroine.UnlockedTalents.Select((t, i) => (t.Id, i)).Single(x => x.Id == washTalentDef.Id).i;
+        host.EnqueueChoices(targetTalentIndex); // Only ONE choice needed (the talent to remove), NOT a party member choice!
+        var useRes = await session.ItemUseService.UseAsync(washBookEntry, heroine.Id);
+        Assert.True(useRes.Success);
+        Assert.False(heroine.HasTalent(washTalentDef.Id));
+
+        // 7. Book-slot items are excluded from blood refinement, Jianghu summary chest capacity matches ChestService, and silent options now emit feedback!
+        var bookEq = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.SlotType == EquipmentSlotType.Book && e.Level <= 7);
+        foreach (var e in session.State.Inventory.Entries.Where(e => e.Definition is Game.Core.Definitions.EquipmentDefinition).ToArray())
+        {
+            if (e is EquipmentInstanceInventoryEntry inst) session.State.Inventory.RemoveEquipmentInstance(inst.Equipment.Id);
+            else if (e is StackInventoryEntry st) session.State.Inventory.RemoveItem(st.Definition, st.Quantity);
+        }
+        session.InventoryService.AddItem(bookEq, 1);
+        session.InventoryService.AddItem("血炼石", 1);
+        await session.WanqianCustomUiService.RunBloodRefineAsync(host, "aa");
+        Assert.Equal(1, CountInv(session, "血炼石")); // Book was NOT refined, stone untouched!
+
+        host.Dialogues.Clear();
+        await session.WanqianCustomUiService.RunJianghuSummaryAsync(host);
+        var expectedChestCap = session.ChestService.GetCapacity();
+        Assert.Contains(host.Dialogues, d => d.Contains($"/{expectedChestCap}", StringComparison.Ordinal));
+
+        host.Dialogues.Clear();
+        session.State.Currency.ChangeSilver(-session.State.Currency.Silver); // 0 silver
+        host.EnqueueChoices(0); // "- 试就试" in #易容女1 (requires 100000 silver)
+        await session.StoryService.ExecuteAsync("易容女1");
+        Assert.Contains(host.Dialogues, static d => d.Contains("100000", StringComparison.Ordinal));
+    }
+
     private static int CountInv(GameSession session, string itemId) =>
         session.State.Inventory.Entries
             .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))

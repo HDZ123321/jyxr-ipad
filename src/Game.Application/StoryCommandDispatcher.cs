@@ -28,7 +28,7 @@ public sealed class StoryCommandDispatcher
             .AddLibrary<StoryCommandAttribute>(new StoryStateCommands(session, VariableMutations))
             .AddLibrary<StoryCommandAttribute>(new CharacterGrowthStoryCommands(session))
             .AddLibrary<StoryCommandAttribute>(new PartyLearningStoryCommands(session))
-            .AddLibrary<StoryCommandAttribute>(new SpecialFlowStoryCommands(session, host))
+            .AddLibrary<StoryCommandAttribute>(new SpecialFlowStoryCommands(session, host, _context))
             .AddLibrary<StoryCommandAttribute>(host);
         if (includeDebugCommands)
         {

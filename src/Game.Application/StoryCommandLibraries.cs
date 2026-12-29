@@ -364,11 +364,26 @@ internal sealed class SpecialFlowStoryCommands
 {
     private readonly GameSession _session;
     private readonly IRuntimeHost _host;
+    private readonly StoryExecutionContext _context;
 
-    public SpecialFlowStoryCommands(GameSession session, IRuntimeHost host)
+    public SpecialFlowStoryCommands(GameSession session, IRuntimeHost host, StoryExecutionContext? context = null)
     {
         _session = session;
         _host = host;
+        _context = context ?? StoryExecutionContext.Empty;
+    }
+
+    private string ResolveTargetCharacterId(string explicitCharacterId)
+    {
+        if (!string.IsNullOrWhiteSpace(explicitCharacterId))
+        {
+            return explicitCharacterId;
+        }
+
+        return _context.Variables.TryGetValue(ItemUseService.ItemTargetCharacterIdVariable, out var target) &&
+               target.Kind == ExpressionValueKind.String
+            ? (target.Text ?? string.Empty)
+            : string.Empty;
     }
 
     [StoryCommand("game_over", "gameover")]
@@ -397,15 +412,15 @@ internal sealed class SpecialFlowStoryCommands
 
     [StoryCommand("directed_refine")]
     public ValueTask<StoryCommandResult> DirectedRefine(string slotKind = "external", string characterId = "", CancellationToken cancellationToken = default) =>
-        _session.WanqianCustomUiService.RunDirectedRefineAsync(_host, slotKind, characterId, cancellationToken);
+        _session.WanqianCustomUiService.RunDirectedRefineAsync(_host, slotKind, ResolveTargetCharacterId(characterId), cancellationToken);
 
     [StoryCommand("wash_talent")]
     public ValueTask<StoryCommandResult> WashTalent(string characterId = "", CancellationToken cancellationToken = default) =>
-        _session.WanqianCustomUiService.RunDynamicTalentWashAsync(_host, characterId, cancellationToken);
+        _session.WanqianCustomUiService.RunDynamicTalentWashAsync(_host, ResolveTargetCharacterId(characterId), cancellationToken);
 
     [StoryCommand("batch_eat_pills")]
     public ValueTask<StoryCommandResult> BatchEatPills(string characterId = "", CancellationToken cancellationToken = default) =>
-        _session.WanqianCustomUiService.RunBatchEatPillsAsync(_host, characterId, cancellationToken);
+        _session.WanqianCustomUiService.RunBatchEatPillsAsync(_host, ResolveTargetCharacterId(characterId), cancellationToken);
 
     [StoryCommand("recall_party")]
     public ValueTask<StoryCommandResult> RecallParty(CancellationToken cancellationToken = default) =>
