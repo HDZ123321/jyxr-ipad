@@ -184,7 +184,8 @@ public sealed class ChestService
         return item.Type != ItemType.QuestItem;
     }
 
-    public int GetCapacity() => checked(Config.ChestBaseCapacity + State.Adventure.Round * Config.ChestPerRoundCapacity);
+    public int GetCapacity() =>
+        (int)Math.Clamp((long)Config.ChestBaseCapacity + (long)State.Adventure.Round * Config.ChestPerRoundCapacity, 0L, 1_000_000L);
 
     private void PublishChanged()
     {

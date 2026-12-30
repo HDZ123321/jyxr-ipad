@@ -31,8 +31,9 @@ public sealed class CharacterResourceLimitPolicy
         ArgumentOutOfRangeException.ThrowIfLessThan(config.MaxHpMp, 1);
         ArgumentOutOfRangeException.ThrowIfNegative(config.MaxHpMpPerRound);
         ArgumentOutOfRangeException.ThrowIfNegative(config.MaxHpMpPerRoundGrowthPerRound);
-        var perRound = checked(config.MaxHpMpPerRound + round * config.MaxHpMpPerRoundGrowthPerRound);
-        return checked(config.MaxHpMp + (round - 1) * perRound);
+        var perRound = (long)config.MaxHpMpPerRound + (long)round * config.MaxHpMpPerRoundGrowthPerRound;
+        var total = (long)config.MaxHpMp + (long)(round - 1) * perRound;
+        return (int)Math.Clamp(total, config.MaxHpMp, 1_000_000_000L);
     }
 
     public bool ClampBaseResourceStats(CharacterInstance character)

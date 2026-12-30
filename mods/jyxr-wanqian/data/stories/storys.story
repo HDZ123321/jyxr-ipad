@@ -44966,8 +44966,12 @@ jump 控制台指令
   change_stat('主角', '内力上限', 1000)
   suggest('主角十维 +50，气血与内力上限 +1000。')
   jump 控制台指令
-- 【快捷功能】打开随身仓库 / 装备洗炼
+- 【快捷功能】打开随身仓库
   chest()
+- 【快捷功能】打开自由洗炼台（控制台自选词条）
+  custom_refine()
+- 【快捷功能】打开元宝随机洗炼台
+  xilian()
 - 【关闭】返回游戏
   旁白：如需再次查看，可在背包使用「控制台密卷」或在控制台执行 story help。
 
@@ -45008,7 +45012,7 @@ jump 控制台指令
 旁白：2) run_battle <战斗ID> / battle <战斗ID>：直接开启战斗（例：run_battle 练级木头人）
 旁白：3) map <地图ID> [落点ID]：传送地图（例：map 大地图 / map 武界之战大地图 / map 洛阳）
 旁白：4) shop <商店ID>：打开商店（例：shop 洛阳.商店.神秘 / shop 十周.商店）
-旁白：5) 特殊玩法：xilian（洗炼）/ tower（天关）/ huashan / trial / zhenlong / arena / minigame <qinggong|dianxue|levelup>
+旁白：5) 特殊玩法：xilian（元宝洗炼）/ custom_refine（控制台自由自选洗炼）/ add_affix <装备> <词条> [目标/数值] / clear_affix <装备> [槽位] / tower（天关）/ huashan / trial / zhenlong / arena / minigame <qinggong|dianxue|levelup>
 jump 控制台指令
 
 # 控制台指令_进度周目

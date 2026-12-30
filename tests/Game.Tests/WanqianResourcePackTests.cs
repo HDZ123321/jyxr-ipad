@@ -688,7 +688,7 @@ public sealed class WanqianResourcePackTests
 
         // 1. Blood refine adds real affix slot to low-level equipment and consumes 血炼石
         var eqDef = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
-            .First(e => e.Level <= 7 && e.SlotType == EquipmentSlotType.Weapon);
+            .First(e => e.Level <= 7 && e.SlotType == EquipmentSlotType.Weapon && e.Id != "虚空背包");
         session.InventoryService.AddItem(eqDef, 1);
         session.InventoryService.AddItem("血炼石", 1);
         host.EnqueueChoices(0); // select equipment
@@ -2059,7 +2059,7 @@ public sealed class WanqianResourcePackTests
     public async Task WanqianV3968DeepAudit_AffixedEquipmentSynthesisDeadEndMapsMissingBuffsItemTargetAndFeedbackWork()
     {
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("3.96.9", loadout.PrimaryMod.Manifest.Version);
+        Assert.Equal("3.96.10", loadout.PrimaryMod.Manifest.Version);
 
         var host = new ScriptedChoiceHost();
         var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(2026));
@@ -2176,7 +2176,7 @@ public sealed class WanqianResourcePackTests
     public async Task WanqianV3969DeepAudit_ZeroAffixSaveSelfHealNextRoundIdCollisionCharacterAliasesTrialAoyiAndCombatFixesWork()
     {
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("3.96.9", loadout.PrimaryMod.Manifest.Version);
+        Assert.Equal("3.96.10", loadout.PrimaryMod.Manifest.Version);
 
         var host = new ScriptedChoiceHost();
         var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(3969));
@@ -2295,6 +2295,201 @@ public sealed class WanqianResourcePackTests
         Assert.Equal(88, hero.CurrentRage);
     }
 
+    [Fact]
+    public async Task WanqianV39610DeepAudit_AffixRoundScalingReplaceSameCategoryConsoleCustomRefineAndHighRoundSafetyWork()
+    {
+        var loaded = LoadWanqianMod(out var loadout);
+        Assert.Equal("3.96.10", loadout.PrimaryMod.Manifest.Version);
+
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(39610));
+        host.Session = session;
+        session.SessionFlowService.StartNewGame();
+
+        var lv5Eq = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.Level == 5 && e.SlotType == EquipmentSlotType.Weapon);
+        var lv7Eq = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.Level == 7 && e.SlotType == EquipmentSlotType.Weapon);
+        var lv8Eq = loaded.Repository.Items.Values.OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .First(e => e.Level >= 8 && e.SlotType == EquipmentSlotType.Weapon);
+
+        // 1. Original Wanqian round-scaling formulas for weapon_bonus, defence_combo, legend_skill_bonus, and crit_chance
+        var wbR1Lv7 = EquipmentRandomAffixGenerator.TryEvaluateOptionRangeBounds(
+            lv7Eq, loaded.Repository, round: 1, Game.Core.Definitions.EquipmentRandomAffixKind.WeaponBonus, weaponType: WeaponType.Quanzhang);
+        Assert.NotNull(wbR1Lv7);
+        Assert.Equal(4d, wbR1Lv7.Value.Min); // floor(7 * 0.4 * 1.7) = 4
+        Assert.Equal(7d, wbR1Lv7.Value.Max); // floor(7 * 0.6 * 1.7) = 7
+
+        var wbR20Lv7 = EquipmentRandomAffixGenerator.TryEvaluateOptionRangeBounds(
+            lv7Eq, loaded.Repository, round: 20, Game.Core.Definitions.EquipmentRandomAffixKind.WeaponBonus, weaponType: WeaponType.Jianfa);
+        Assert.NotNull(wbR20Lv7);
+        Assert.Equal(42d, wbR20Lv7.Value.Min); // floor(7 * 0.4 * 15) = 42
+        Assert.Equal(63d, wbR20Lv7.Value.Max); // floor(7 * 0.6 * 15) = 63
+
+        var lv8Cap = Math.Min(10, lv8Eq.Level);
+        var wbR20Lv8 = EquipmentRandomAffixGenerator.TryEvaluateOptionRangeBounds(
+            lv8Eq, loaded.Repository, round: 20, Game.Core.Definitions.EquipmentRandomAffixKind.WeaponBonus, weaponType: WeaponType.Daofa);
+        Assert.NotNull(wbR20Lv8);
+        Assert.Equal(Math.Truncate(lv8Cap * 0.4d * 15d), wbR20Lv8.Value.Min);
+        Assert.Equal(Math.Truncate(lv8Cap * 0.6d * 15d), wbR20Lv8.Value.Max);
+
+        var defR20Lv5 = EquipmentRandomAffixGenerator.TryEvaluateOptionRangeBounds(
+            lv5Eq, loaded.Repository, round: 20, Game.Core.Definitions.EquipmentRandomAffixKind.DefenceCombo, rangeIndex: 0);
+        Assert.NotNull(defR20Lv5);
+        Assert.Equal(205d, defR20Lv5.Value.Min); // 5 * (1 + 20 * 2) = 205
+        Assert.Equal(430d, defR20Lv5.Value.Max); // 5 * 2 * (1 + 20 * 2) + 20 = 430
+
+        var aoyiChanceR20 = EquipmentRandomAffixGenerator.TryEvaluateOptionRangeBounds(
+            lv7Eq, loaded.Repository, round: 20, Game.Core.Definitions.EquipmentRandomAffixKind.LegendSkillBonus, skillHard: 10d, rangeIndex: 1);
+        Assert.NotNull(aoyiChanceR20);
+        Assert.Equal(10d, aoyiChanceR20.Value.Min);
+        Assert.Equal(20d, aoyiChanceR20.Value.Max);
+
+        var critLv8 = EquipmentRandomAffixGenerator.TryEvaluateOptionRangeBounds(
+            lv8Eq, loaded.Repository, round: 20, Game.Core.Definitions.EquipmentRandomAffixKind.CritChance, rangeIndex: 0);
+        Assert.NotNull(critLv8);
+        Assert.Equal(Math.Truncate(lv8Cap * 0.5d), critLv8.Value.Min);
+        Assert.Equal((double)lv8Cap, critLv8.Value.Max);
+
+        // Actual rolls at Round 20 on Lv.7 gear produce weapon bonuses in [42%, 63%] (never stuck at 3%~10%)
+        var rollRng = new SeededRandom(12345);
+        var observedWeaponBonuses = new List<double>();
+        for (var i = 0; i < 400; i++)
+        {
+            var r = EquipmentRandomAffixGenerator.GenerateSingleRoll(lv7Eq, loaded.Repository, round: 20, rollRng);
+            if (r.Affixes is [Game.Core.Affix.WeaponBonusModifierAffix wb])
+            {
+                observedWeaponBonuses.Add(wb.Value.Delta);
+            }
+        }
+
+        Assert.NotEmpty(observedWeaponBonuses);
+        Assert.All(observedWeaponBonuses, static bonus => Assert.InRange(bonus, 0.42d - 1e-9, 0.63d + 1e-9));
+
+        // 2. Replace exclusion fix: replacing slot 0 (拳掌系技能加成 +9%) at Round 20 can roll upgraded 拳掌系技能加成 in [42%, 63%]
+        await session.StoryService.CommandLine.ExecuteAsync("set_round 20");
+        session.ProfileService.AddYuanbao(200);
+        foreach (var e in session.State.Inventory.Entries.Where(e => e.Definition is Game.Core.Definitions.EquipmentDefinition).ToArray())
+        {
+            if (e is EquipmentInstanceInventoryEntry inst) session.State.Inventory.RemoveEquipmentInstance(inst.Equipment.Id);
+            else if (e is StackInventoryEntry st) session.State.Inventory.RemoveItem(st.Definition, st.Quantity);
+        }
+
+        var oldFistSword = session.State.EquipmentInstanceFactory.Create(
+            lv7Eq,
+            [new Game.Core.Affix.WeaponBonusModifierAffix(WeaponType.Quanzhang, Game.Core.Affix.ModifierValue.Add(0.09d))]);
+        session.State.Inventory.AddEquipmentInstance(oldFistSword);
+
+        var sawSameCategoryUpgrade = false;
+        for (var attempt = 0; attempt < 25 && !sawSameCategoryUpgrade; attempt++)
+        {
+            host.ChoiceBatches.Clear();
+            // Select item 0 -> choose Replace slot 0 -> cancel replacement (option 8) -> exit loop (option 2)
+            host.EnqueueChoices(0, 0, 8, 2);
+            await session.EquipmentRefinementService.RunAsync(host);
+
+            if (host.ChoiceBatches.Count >= 2)
+            {
+                var candidateLabels = host.ChoiceBatches[1].Take(8).ToArray();
+                foreach (var label in candidateLabels)
+                {
+                    if (label.StartsWith("拳掌系技能加成 +", StringComparison.Ordinal) && label.EndsWith('%'))
+                    {
+                        var pctText = label["拳掌系技能加成 +".Length..^1];
+                        if (int.TryParse(pctText, out var pct))
+                        {
+                            Assert.InRange(pct, 42, 63);
+                            sawSameCategoryUpgrade = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        Assert.True(sawSameCategoryUpgrade, "Replacing a WeaponBonus(Quanzhang) affix at Round 20 must allow rolling an upgraded Quanzhang bonus.");
+
+        // 3. Console interactive custom_refine: one-click 【满值】 upgrades Round-1 9% Quanzhang bonus to Round-20 max 63%
+        // Choice sequence: select item 0 -> action 2 (【满值】) -> action 5 (退出自由洗练)
+        host.EnqueueChoices(0, 2, 5);
+        await session.StoryService.CommandLine.ExecuteAsync("custom_refine");
+        var upgradedInst = Assert.Single(
+            session.State.Inventory.Entries.OfType<EquipmentInstanceInventoryEntry>(),
+            e => e.Definition.Id == lv7Eq.Id);
+        var upgradedWb = Assert.IsType<Game.Core.Affix.WeaponBonusModifierAffix>(Assert.Single(upgradedInst.Equipment.ExtraAffixes));
+        Assert.Equal(WeaponType.Quanzhang, upgradedWb.WeaponType);
+        Assert.Equal(0.63d, upgradedWb.Value.Delta, precision: 6);
+
+        // 4. Console CLI add_affix & clear_affix (including 0-affix safe demotion and Save/Load integrity)
+        var targetExtSkill = loaded.Repository.ExternalSkills.Values.First(s => s.Hard >= 4);
+        var poolTalentId = EquipmentRandomAffixGenerator.GetAllConfiguredTalentPoolIds(loaded.Repository)[0];
+
+        await session.StoryService.CommandLine.ExecuteAsync($"add_affix '{lv7Eq.Id}' '剑系'");
+        await session.StoryService.CommandLine.ExecuteAsync($"add_affix '{lv7Eq.Id}' '外功' '{targetExtSkill.Id}' 85");
+        await session.StoryService.CommandLine.ExecuteAsync($"add_affix '{lv7Eq.Id}' '天赋' '{poolTalentId}'");
+
+        var multiInst = Assert.Single(
+            session.State.Inventory.Entries.OfType<EquipmentInstanceInventoryEntry>(),
+            e => e.Definition.Id == lv7Eq.Id);
+        Assert.Equal(4, multiInst.Equipment.ExtraAffixes.Count);
+        Assert.Contains(multiInst.Equipment.ExtraAffixes, static a => a is Game.Core.Affix.WeaponBonusModifierAffix { WeaponType: WeaponType.Jianfa } w && Math.Abs(w.Value.Delta - 0.63d) < 1e-6);
+        Assert.Contains(multiInst.Equipment.ExtraAffixes, a => a is Game.Core.Affix.SkillBonusModifierAffix s && s.SkillId == targetExtSkill.Id && Math.Abs(s.Value.Delta - 0.85d) < 1e-6);
+        Assert.Contains(multiInst.Equipment.ExtraAffixes, a => a is Game.Core.Affix.GrantTalentAffix t && t.TalentId == poolTalentId);
+
+        // Clear single slot (slot 2 = 剑系)
+        await session.StoryService.CommandLine.ExecuteAsync($"clear_affix '{lv7Eq.Id}' 2");
+        Assert.Equal(3, multiInst.Equipment.ExtraAffixes.Count);
+        Assert.DoesNotContain(multiInst.Equipment.ExtraAffixes, static a => a is Game.Core.Affix.WeaponBonusModifierAffix { WeaponType: WeaponType.Jianfa });
+
+        // Clear all slots -> safely demotes back to StackInventoryEntry and survives Save/Load
+        await session.StoryService.CommandLine.ExecuteAsync($"clear_affix '{lv7Eq.Id}'");
+        Assert.DoesNotContain(session.State.Inventory.Entries, e => e is EquipmentInstanceInventoryEntry && e.Definition.Id == lv7Eq.Id);
+        Assert.Equal(1, CountInv(session, lv7Eq.Id));
+
+        var save = session.SaveGameService.CreateSave();
+        var json = System.Text.Json.JsonSerializer.Serialize(save, Game.Core.Serialization.GameJson.Default);
+        var restored = System.Text.Json.JsonSerializer.Deserialize<Game.Core.Persistence.SaveGame>(json, Game.Core.Serialization.GameJson.Default);
+        Assert.NotNull(restored);
+        session.SaveGameService.LoadSave(restored);
+        Assert.Equal(1, CountInv(session, lv7Eq.Id));
+
+        // 5. 虚空背包 exclusion from refinement & blood_refine('cs') support for Lv.8+ gear
+        foreach (var e in session.State.Inventory.Entries.Where(e => e.Definition is Game.Core.Definitions.EquipmentDefinition).ToArray())
+        {
+            if (e is EquipmentInstanceInventoryEntry inst) session.State.Inventory.RemoveEquipmentInstance(inst.Equipment.Id);
+            else if (e is StackInventoryEntry st) session.State.Inventory.RemoveItem(st.Definition, st.Quantity);
+        }
+
+        if (loaded.Repository.TryGetItem("虚空背包", out var voidBagDef))
+        {
+            session.InventoryService.AddItem(voidBagDef, 1);
+            var refineVoidBagResult = await session.EquipmentRefinementService.RunAsync(host);
+            Assert.Equal("洗练_没有装备", refineVoidBagResult.JumpTarget);
+            await Assert.ThrowsAsync<InvalidOperationException>(
+                async () => await session.StoryService.CommandLine.ExecuteAsync("add_affix '虚空背包' '臂力' 50"));
+        }
+
+        var affixedLv8 = session.State.EquipmentInstanceFactory.Create(
+            lv8Eq,
+            [new Game.Core.Affix.StatModifierAffix(StatType.Bili, Game.Core.Affix.ModifierValue.Add(30))]);
+        session.State.Inventory.AddEquipmentInstance(affixedLv8);
+        host.EnqueueChoices(0);
+        await session.WanqianCustomUiService.RunBloodRefineAsync(host, "cs");
+        Assert.DoesNotContain(session.State.Inventory.Entries, e => e is EquipmentInstanceInventoryEntry && e.Definition.Id == lv8Eq.Id);
+        Assert.Equal(1, CountInv(session, lv8Eq.Id));
+
+        // 6. High-round overflow safety (Round 500): caps, chest capacity, affix rolling, and 100M HP 测试木头人 battle build
+        await session.StoryService.CommandLine.ExecuteAsync("set_round 500");
+        Assert.InRange(session.CharacterResourceLimitPolicy.GetMaxHpMp(), 1, 1_000_000_000);
+        Assert.InRange(session.ChestService.GetCapacity(), 1, 1_000_000);
+
+        var highRoundRolls = EquipmentRandomAffixGenerator.GenerateRolls(lv8Eq, loaded.Repository, round: 500, rollCount: 4, new SeededRandom(500));
+        Assert.NotEmpty(highRoundRolls);
+
+        var dummyBattle = session.BattleService.BuildBattleState(new OrdinaryBattleRequest("测试木头人", ["主角"]));
+        var dummyUnit = dummyBattle.Units.First(u => u.Character.Definition.Id == "测试木头人");
+        Assert.InRange(dummyUnit.MaxHp, 1, 1_000_000_000);
+    }
+
     private static int CountInv(GameSession session, string itemId) =>
         session.State.Inventory.Entries
             .Where(e => string.Equals(e.Definition.Id, itemId, StringComparison.Ordinal))
@@ -2304,6 +2499,7 @@ public sealed class WanqianResourcePackTests
     {
         private readonly Queue<int> _choices = new();
         public List<string> Dialogues { get; } = [];
+        public List<IReadOnlyList<string>> ChoiceBatches { get; } = [];
         public List<string> OpenedShops { get; } = [];
         public int BattleSpeedMultiplier { get; private set; } = 2;
         public GameSession? Session { get; set; }
@@ -2357,8 +2553,11 @@ public sealed class WanqianResourcePackTests
             Dialogues.Add(dialogue.Text);
             return ValueTask.CompletedTask;
         }
-        public ValueTask<int> ChooseOptionAsync(Game.Core.Story.ChoiceContext choice, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(_choices.Count > 0 ? _choices.Dequeue() : choice.Options.Count - 1);
+        public ValueTask<int> ChooseOptionAsync(Game.Core.Story.ChoiceContext choice, CancellationToken cancellationToken)
+        {
+            ChoiceBatches.Add(choice.Options.Select(static o => o.Text).ToArray());
+            return ValueTask.FromResult(_choices.Count > 0 ? _choices.Dequeue() : choice.Options.Count - 1);
+        }
         public ValueTask<Game.Core.Story.BattleOutcome> ResolveBattleAsync(Game.Core.Story.BattleContext battle, CancellationToken cancellationToken) =>
             ValueTask.FromResult(Game.Core.Story.BattleOutcome.Win);
         public ValueTask PlayEffectAsync(string effectId, CancellationToken cancellationToken) => ValueTask.CompletedTask;

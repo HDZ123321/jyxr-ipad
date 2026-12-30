@@ -134,6 +134,76 @@ public static class EquipmentRandomAffixGenerator
             equipment.Level, round, contentRepository, random);
     }
 
+    public static (double Min, double Max, EquipmentRandomAffixRangeMode Mode, int DecimalPlaces)? TryEvaluateOptionRangeBounds(
+        EquipmentDefinition equipment,
+        IContentRepository contentRepository,
+        int round,
+        EquipmentRandomAffixKind kind,
+        double? skillHard = null,
+        WeaponType? weaponType = null,
+        int rangeIndex = 0)
+    {
+        ArgumentNullException.ThrowIfNull(equipment);
+        ArgumentNullException.ThrowIfNull(contentRepository);
+        ArgumentOutOfRangeException.ThrowIfLessThan(round, 1);
+
+        var tables = contentRepository.GetEquipmentRandomAffixTables();
+        var matchingOptions = tables
+            .Where(table => EvaluateBoolean(table.When, equipment.Level, round, skillHard: null, $"table '{table.Id}' when"))
+            .SelectMany(static table => table.Options);
+        var option = matchingOptions.FirstOrDefault(o =>
+            o.Kind == kind &&
+            (weaponType is null || o.WeaponType == weaponType) &&
+            o.Ranges.Count > rangeIndex);
+
+        if (option is null)
+        {
+            option = tables
+                .SelectMany(static table => table.Options)
+                .LastOrDefault(o =>
+                    o.Kind == kind &&
+                    (weaponType is null || o.WeaponType == weaponType) &&
+                    o.Ranges.Count > rangeIndex);
+        }
+
+        if (option is null)
+        {
+            return null;
+        }
+
+        var range = option.Ranges[rangeIndex];
+        var min = EvaluateNumber(range.Min, equipment.Level, round, skillHard, $"option '{option.Kind}' range {rangeIndex} min");
+        var max = EvaluateNumber(range.Max, equipment.Level, round, skillHard, $"option '{option.Kind}' range {rangeIndex} max");
+        if (min > max)
+        {
+            (min, max) = (max, min);
+        }
+
+        if (range.Mode == EquipmentRandomAffixRangeMode.Integer)
+        {
+            min = Math.Clamp(Math.Truncate(min), int.MinValue / 2d, int.MaxValue / 2d);
+            max = Math.Clamp(Math.Truncate(max), min, int.MaxValue / 2d);
+        }
+        else
+        {
+            min = Math.Round(min, range.DecimalPlaces);
+            max = Math.Round(max, range.DecimalPlaces);
+        }
+
+        return (min, max, range.Mode, range.DecimalPlaces);
+    }
+
+    public static IReadOnlyList<string> GetAllConfiguredTalentPoolIds(IContentRepository contentRepository)
+    {
+        ArgumentNullException.ThrowIfNull(contentRepository);
+        return contentRepository.GetEquipmentRandomAffixTables()
+            .SelectMany(static t => t.Options)
+            .Where(static o => o.Kind == EquipmentRandomAffixKind.Talent)
+            .SelectMany(static o => o.Pool)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+    }
+
     private static EquipmentRandomAffixOptionDefinition[] ResolveOptions(
         EquipmentDefinition equipment,
         IContentRepository contentRepository,
@@ -418,9 +488,11 @@ public static class EquipmentRandomAffixGenerator
 
         if (range.Mode == EquipmentRandomAffixRangeMode.Integer)
         {
-            var intMin = ExpressionValue.FromNumber(min).AsInt32($"Option '{option.Kind}' range {index} min");
-            var intMax = ExpressionValue.FromNumber(max).AsInt32($"Option '{option.Kind}' range {index} max");
-            return random.Next(intMin, checked(intMax + 1));
+            var clampedMin = Math.Clamp(Math.Truncate(min), int.MinValue / 2d, int.MaxValue / 2d);
+            var clampedMax = Math.Clamp(Math.Truncate(max), clampedMin, int.MaxValue / 2d);
+            var intMin = (int)clampedMin;
+            var intMax = (int)clampedMax;
+            return intMin >= intMax ? intMin : random.Next(intMin, intMax + 1);
         }
 
         var value = min == max ? min : min + random.NextDouble() * (max - min);

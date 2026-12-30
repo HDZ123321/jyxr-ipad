@@ -15,7 +15,7 @@ namespace Game.Application;
 /// dynamic talent washing, batch pill consumption, dynamic party recall, equipment decomposition,
 /// virtual bag pack/unpack, categorized full fragment crafting, battle speed menu, and newbie guide tracker.
 /// </summary>
-public sealed class WanqianCustomUiService
+public sealed partial class WanqianCustomUiService
 {
     private const string SuccessEffectId = "音效.装备";
     private const string UpgradeEffectId = "音效.升级";
@@ -60,7 +60,7 @@ public sealed class WanqianCustomUiService
             "aa" => ("血炼石", 7, 1, 3, false),
             "xx" => ("万千之魂【2020专属】", 7, 1, 4, false),
             "1" => ("万千大宝剑之魂【2024专属】", 99, 8, 5, false),
-            "cs" => ("", 7, 1, 99, true),
+            "cs" => ("", 99, 1, 99, true),
             _ => ("血炼石", 7, 1, 3, false),
         };
 
@@ -181,6 +181,7 @@ public sealed class WanqianCustomUiService
         State.Inventory.Entries
             .Where(entry => entry.Definition is EquipmentDefinition eq &&
                             IsWanqianEquipmentSlot(eq.SlotType) &&
+                            !string.Equals(eq.Id, "虚空背包", StringComparison.Ordinal) &&
                             eq.Level >= minLevel && eq.Level <= maxLevel &&
                             (isReduce
                                 ? GetAffixGroupCount(entry) > 0
@@ -228,7 +229,9 @@ public sealed class WanqianCustomUiService
             if (role is null) return StoryCommandResult.None;
 
             var equipmentCandidates = State.Inventory.Entries
-                .Where(e => e.Definition is EquipmentDefinition eq && IsWanqianEquipmentSlot(eq.SlotType))
+                .Where(e => e.Definition is EquipmentDefinition eq &&
+                            IsWanqianEquipmentSlot(eq.SlotType) &&
+                            !string.Equals(eq.Id, "虚空背包", StringComparison.Ordinal))
                 .OrderByDescending(e => HasMatchingDirectedAffix(e, kind))
                 .ThenBy(static e => e.EntryNumber)
                 .ToArray();

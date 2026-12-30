@@ -52,7 +52,7 @@ public partial class RefinementEquipmentSelectionPanel : JyPanel
 			{
 				if (_selectionCompletion.TrySetCanceled(cancellationToken) && GodotObject.IsInstanceValid(this))
 				{
-					QueueFree();
+					CallDeferred(Node.MethodName.QueueFree);
 				}
 			})
 			: default;

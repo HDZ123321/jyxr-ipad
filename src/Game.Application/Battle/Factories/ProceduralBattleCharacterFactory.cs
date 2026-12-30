@@ -209,7 +209,7 @@ internal sealed class ProceduralBattleCharacterFactory
         }
 
         var multiplier = 1d + ratio * (round - 1);
-        var scaledValue = checked((int)(currentValue * multiplier));
+        var scaledValue = (int)Math.Min(1_000_000_000d, Math.Max(1d, currentValue * multiplier));
         if (scaledValue == currentValue)
         {
             return false;

@@ -406,6 +406,23 @@ internal sealed class SpecialFlowStoryCommands
     public ValueTask<StoryCommandResult> Refine(CancellationToken cancellationToken) =>
         _session.EquipmentRefinementService.RunAsync(_host, cancellationToken);
 
+    [StoryCommand("custom_refine", "xilian_custom", "diy_refine")]
+    public ValueTask<StoryCommandResult> CustomRefine(CancellationToken cancellationToken = default) =>
+        _session.WanqianCustomUiService.RunConsoleCustomRefineAsync(_host, cancellationToken);
+
+    [StoryCommand("add_affix", "xilian_add")]
+    public void AddAffix(
+        string itemId,
+        string affixSpec,
+        string? arg3 = null,
+        string? arg4 = null,
+        string? arg5 = null) =>
+        _session.WanqianCustomUiService.ConsoleAddAffix(itemId, affixSpec, arg3, arg4, arg5);
+
+    [StoryCommand("clear_affix", "xilian_clear")]
+    public void ClearAffix(string itemId, int slotIndex = 0) =>
+        _session.WanqianCustomUiService.ConsoleClearAffix(itemId, slotIndex);
+
     [StoryCommand("blood_refine")]
     public ValueTask<StoryCommandResult> BloodRefine(string mode = "aa", CancellationToken cancellationToken = default) =>
         _session.WanqianCustomUiService.RunBloodRefineAsync(_host, mode, cancellationToken);

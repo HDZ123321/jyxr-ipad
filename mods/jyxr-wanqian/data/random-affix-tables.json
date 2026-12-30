@@ -9,7 +9,7 @@
         "ranges": [
           {
             "min": "item_level * (1 + round * 2)",
-            "max": "item_level * 2 * (1 + round * 2)"
+            "max": "item_level * 2 * (1 + round * 2) + round * 2"
           },
           {
             "min": "1",
@@ -22,12 +22,12 @@
         "weight": 30,
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "item_level * (1 + round * 2)",
+            "max": "item_level * 2 * (1 + round * 2) + round"
           },
           {
-            "min": "0",
-            "max": "5"
+            "min": "1",
+            "max": "item_level + 2"
           }
         ]
       },
@@ -36,8 +36,8 @@
         "weight": 30,
         "ranges": [
           {
-            "min": "floor(item_level * (round + 3) / 4) + item_level",
-            "max": "floor(item_level * (round + 3) / 3) + item_level * 2"
+            "min": "floor(item_level * (round + 3) / 4) + item_level * 2",
+            "max": "floor(item_level * (round + 3) / 3) + item_level * 4"
           }
         ]
       },
@@ -75,8 +75,8 @@
         "weight": 10,
         "ranges": [
           {
-            "min": "floor(item_level * (round + 3) / 4) + item_level",
-            "max": "floor(item_level * (round + 3) / 3) + item_level * 2"
+            "min": "floor(item_level * (round + 3) / 4) + item_level * 2",
+            "max": "floor(item_level * (round + 3) / 3) + item_level * 4"
           }
         ]
       },
@@ -86,8 +86,8 @@
         "weaponType": "quanzhang",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor(item_level * 0.4 * (1 + round * 0.7))",
+            "max": "floor(item_level * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -97,8 +97,8 @@
         "weaponType": "jianfa",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor(item_level * 0.4 * (1 + round * 0.7))",
+            "max": "floor(item_level * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -108,8 +108,8 @@
         "weaponType": "daofa",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor(item_level * 0.4 * (1 + round * 0.7))",
+            "max": "floor(item_level * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -119,8 +119,8 @@
         "weaponType": "qimen",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor(item_level * 0.4 * (1 + round * 0.7))",
+            "max": "floor(item_level * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -134,8 +134,8 @@
             "max": "floor(30 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"
           },
           {
-            "min": "0",
-            "max": "10"
+            "min": "10",
+            "max": "20"
           }
         ]
       },
@@ -192,8 +192,8 @@
         "weight": 3,
         "ranges": [
           {
-            "min": "floor((item_level > 10 ? 10 : item_level) * (round + 3) / 4) + (item_level > 10 ? 10 : item_level)",
-            "max": "floor((item_level > 10 ? 10 : item_level) * (round + 3) / 3) + (item_level > 10 ? 10 : item_level) * 2"
+            "min": "floor((item_level > 10 ? 10 : item_level) * (round + 3) / 4) + (item_level > 10 ? 10 : item_level) * 2",
+            "max": "floor((item_level > 10 ? 10 : item_level) * (round + 3) / 3) + (item_level > 10 ? 10 : item_level) * 4"
           }
         ]
       },
@@ -203,8 +203,8 @@
         "weaponType": "quanzhang",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor((item_level > 10 ? 10 : item_level) * 0.4 * (1 + round * 0.7))",
+            "max": "floor((item_level > 10 ? 10 : item_level) * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -214,8 +214,8 @@
         "weaponType": "jianfa",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor((item_level > 10 ? 10 : item_level) * 0.4 * (1 + round * 0.7))",
+            "max": "floor((item_level > 10 ? 10 : item_level) * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -225,8 +225,8 @@
         "weaponType": "daofa",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor((item_level > 10 ? 10 : item_level) * 0.4 * (1 + round * 0.7))",
+            "max": "floor((item_level > 10 ? 10 : item_level) * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -236,8 +236,8 @@
         "weaponType": "qimen",
         "ranges": [
           {
-            "min": "3",
-            "max": "10"
+            "min": "floor((item_level > 10 ? 10 : item_level) * 0.4 * (1 + round * 0.7))",
+            "max": "floor((item_level > 10 ? 10 : item_level) * 0.6 * (1 + round * 0.7))"
           }
         ]
       },
@@ -267,8 +267,8 @@
             "max": "floor(30 * (round + 3) / (skill_hard / 2 + 1)) + (skill_hard < 6 ? round * 15 : 0)"
           },
           {
-            "min": "0",
-            "max": "10"
+            "min": "10",
+            "max": "20"
           }
         ]
       },
@@ -299,7 +299,7 @@
         "weight": 10,
         "ranges": [
           {
-            "min": "1",
+            "min": "(item_level > 10 ? 10 : item_level) * 0.5",
             "max": "(item_level > 10 ? 10 : item_level)",
             "mode": "decimal",
             "decimalPlaces": 2

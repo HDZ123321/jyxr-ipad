@@ -40,8 +40,34 @@ public sealed class StoryCommandLineService
         }
 
         var invocation = Parse(line);
-        await _dispatcher.ExecuteCommandAsync(invocation.Name, invocation.Arguments, cancellationToken);
+        var coercedArgs = CoerceArgumentsForDescriptor(invocation.Name, invocation.Arguments);
+        await _dispatcher.ExecuteCommandAsync(invocation.Name, coercedArgs, cancellationToken);
         return invocation;
+    }
+
+    private IReadOnlyList<ExpressionValue> CoerceArgumentsForDescriptor(
+        string name,
+        IReadOnlyList<ExpressionValue> arguments)
+    {
+        if (arguments.Count == 0 || !_dispatcher.Registry.TryGetDescriptor(name, out var descriptor))
+        {
+            return arguments;
+        }
+
+        ExpressionValue[]? rewritten = null;
+        for (var i = 0; i < arguments.Count && i < descriptor.Parameters.Count; i++)
+        {
+            var arg = arguments[i];
+            var param = descriptor.Parameters[i];
+            if (param.Kind == ExpressionValueKind.String &&
+                arg.Kind is ExpressionValueKind.Number or ExpressionValueKind.Boolean)
+            {
+                rewritten ??= arguments.ToArray();
+                rewritten[i] = ExpressionValue.FromString(arg.ToString());
+            }
+        }
+
+        return rewritten ?? arguments;
     }
 
     private static bool IsFullDslCall(string line)

@@ -37,7 +37,9 @@ public sealed class EquipmentRefinementService
         var state = State;
         var profile = _session.Profile;
         var equipmentEntries = state.Inventory.Entries
-            .Where(static entry => entry.Definition is EquipmentDefinition definition && IsRefinableSlot(definition.SlotType))
+            .Where(static entry => entry.Definition is EquipmentDefinition definition &&
+                                   IsRefinableSlot(definition.SlotType) &&
+                                   !string.Equals(definition.Id, "虚空背包", StringComparison.Ordinal))
             .ToArray();
         if (equipmentEntries.Length == 0)
         {
@@ -82,7 +84,7 @@ public sealed class EquipmentRefinementService
                 return StoryCommandResult.Jump(InsufficientYuanbaoStoryId);
             }
 
-            var candidates = GenerateCandidates((EquipmentDefinition)entry.Definition, affixGroups, state.Adventure.Round);
+            var candidates = GenerateCandidates((EquipmentDefinition)entry.Definition, affixGroups, operation, state.Adventure.Round);
             if (candidates.Count == 0)
             {
                 _session.Events.Publish(new ToastRequestedEvent("无可用新词条，未扣元宝。"));
@@ -193,23 +195,47 @@ public sealed class EquipmentRefinementService
     private IReadOnlyList<GeneratedEquipmentAffixRoll> GenerateCandidates(
         EquipmentDefinition equipment,
         IReadOnlyList<EquipmentAffixGroup> currentAffixGroups,
+        RefinementOperation operation,
         int round)
     {
         var candidates = new List<GeneratedEquipmentAffixRoll>(CandidateCount);
-        var excludedGroups = currentAffixGroups.Select(static group => group.Affixes).ToArray();
+        var excludedGroups = (operation.Kind == RefinementOperationKind.Replace && operation.Group is { } replacedGroup
+                ? currentAffixGroups.Where(group => !ReferenceEquals(group, replacedGroup))
+                : currentAffixGroups)
+            .Select(static group => group.Affixes)
+            .ToArray();
+
+        var seenFormatted = new HashSet<string>(StringComparer.Ordinal);
         for (var candidateIndex = 0; candidateIndex < CandidateCount; candidateIndex++)
         {
-            var candidate = EquipmentRandomAffixGenerator.TryGenerateSingleRoll(
-                equipment,
-                ContentRepository,
-                round,
-                _session.RandomService,
-                excludedGroups);
-            if (candidate is null)
+            GeneratedEquipmentAffixRoll? picked = null;
+            for (var attempt = 0; attempt < 12; attempt++)
+            {
+                var candidate = EquipmentRandomAffixGenerator.TryGenerateSingleRoll(
+                    equipment,
+                    ContentRepository,
+                    round,
+                    _session.RandomService,
+                    excludedGroups);
+                if (candidate is null)
+                {
+                    return candidates;
+                }
+
+                picked = candidate;
+                var signature = FormatAffixGroup(candidate.Affixes);
+                if (seenFormatted.Add(signature))
+                {
+                    break;
+                }
+            }
+
+            if (picked is null)
             {
                 break;
             }
-            candidates.Add(candidate);
+
+            candidates.Add(picked);
         }
 
         return candidates;
