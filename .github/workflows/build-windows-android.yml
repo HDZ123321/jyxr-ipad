@@ -512,7 +512,15 @@ jobs:
             if [ -d "mods/${mod_id}" ]; then
               echo "  + Staging mod for APK: ${mod_id}"
               cp -R "mods/${mod_id}" "${STAGE_MODS}/${mod_id}"
-              MANIFEST_LIST+="${mod_id}"$'\n'
+              local mod_ver=""
+              if [ -f "mods/${mod_id}/mod.json" ]; then
+                mod_ver="$(jq -r '.version // empty' "mods/${mod_id}/mod.json" 2>/dev/null || true)"
+              fi
+              if [ -n "${mod_ver}" ]; then
+                MANIFEST_LIST+="${mod_id}=${mod_ver}"$'\n'
+              else
+                MANIFEST_LIST+="${mod_id}"$'\n'
+              fi
             fi
           }
 

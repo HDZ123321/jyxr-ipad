@@ -43,7 +43,7 @@ public partial class ItemTagBar : HFlowContainer
             RemoveChild(child);
             child.QueueFree();
         }
-        Visible = _filter.ItemType is not null;
+        Visible = _filter.ItemType is not null && _filter.AvailableTags.Count > 0;
         if (!Visible)
         {
             return;

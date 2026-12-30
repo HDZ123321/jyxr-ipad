@@ -180,6 +180,10 @@
         "type": "add_mp_percent",
         "value": 30
       }
+    ],
+    "tagIds": [
+      "restore_hp",
+      "restore_mp"
     ]
   },
   {
@@ -204,6 +208,10 @@
         "type": "add_mp_percent",
         "value": 70
       }
+    ],
+    "tagIds": [
+      "restore_hp",
+      "restore_mp"
     ]
   },
   {
@@ -228,6 +236,10 @@
         "type": "add_mp_percent",
         "value": 50
       }
+    ],
+    "tagIds": [
+      "restore_hp",
+      "restore_mp"
     ]
   },
   {
@@ -474,6 +486,10 @@
         "level": 0,
         "duration": 5
       }
+    ],
+    "tagIds": [
+      "add_rage",
+      "battle_buff"
     ]
   },
   {
@@ -489,7 +505,10 @@
     "description": "喝完感觉爆力哒。",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -504,7 +523,10 @@
     "description": "喝完感觉萌萌哒。",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -519,7 +541,10 @@
     "description": "好汉饶命！",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -534,7 +559,10 @@
     "description": "更快，更快！",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -549,7 +577,10 @@
     "description": "醉仙之意不在酒！",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -564,7 +595,10 @@
     "description": "好酒好酒！",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -579,7 +613,10 @@
     "description": "喝完就想飞！",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -594,7 +631,10 @@
     "description": "变身！",
     "picture": "物品.奇淫合欢散",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "battle_buff"
+    ]
   },
   {
     "category": "normal",
@@ -614,6 +654,9 @@
         "type": "add_rage",
         "value": 5
       }
+    ],
+    "tagIds": [
+      "add_rage"
     ]
   },
   {
@@ -640,6 +683,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -666,6 +713,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -692,6 +743,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -718,6 +773,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -744,6 +803,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -770,6 +833,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -796,6 +863,10 @@
         "type": "add_rage",
         "value": 3
       }
+    ],
+    "tagIds": [
+      "battle_buff",
+      "add_rage"
     ]
   },
   {
@@ -816,6 +887,9 @@
         "type": "add_hp_percent",
         "value": 50
       }
+    ],
+    "tagIds": [
+      "restore_hp"
     ]
   },
   {
@@ -836,6 +910,9 @@
         "type": "add_mp_percent",
         "value": 50
       }
+    ],
+    "tagIds": [
+      "restore_mp"
     ]
   },
   {
@@ -860,6 +937,10 @@
         "type": "add_hp_percent",
         "value": 100
       }
+    ],
+    "tagIds": [
+      "restore_mp",
+      "restore_hp"
     ]
   },
   {
@@ -906,6 +987,9 @@
       {
         "type": "force_battle_defeat"
       }
+    ],
+    "tagIds": [
+      "consumable.special"
     ]
   },
   {
@@ -930,6 +1014,10 @@
         "type": "add_hp_percent",
         "value": 35
       }
+    ],
+    "tagIds": [
+      "restore_mp",
+      "restore_hp"
     ]
   },
   {
@@ -981,6 +1069,9 @@
           10
         ]
       }
+    ],
+    "tagIds": [
+      "detoxify"
     ]
   },
   {
@@ -1351,7 +1442,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1376,7 +1468,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1401,7 +1494,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1421,7 +1515,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1441,7 +1536,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1461,7 +1557,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1486,7 +1583,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1519,7 +1617,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1552,7 +1651,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1572,7 +1672,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1597,7 +1698,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1626,7 +1728,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1646,7 +1749,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1666,7 +1770,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1691,7 +1796,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1724,7 +1830,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1753,7 +1860,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1782,7 +1890,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1802,7 +1911,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -1822,7 +1932,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1847,7 +1958,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -1884,7 +1996,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -2287,7 +2400,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -2316,7 +2430,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -2336,7 +2451,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -2356,7 +2472,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -2376,7 +2493,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -2396,7 +2514,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -2442,7 +2561,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -2475,7 +2595,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -2495,7 +2616,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -2528,7 +2650,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3010,7 +3133,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3094,7 +3218,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -3213,7 +3338,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -3370,7 +3496,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3410,7 +3537,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3470,7 +3598,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3524,7 +3653,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3608,7 +3738,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -3775,7 +3906,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3829,7 +3961,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3849,7 +3982,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3869,7 +4003,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3889,7 +4024,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3947,7 +4083,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -3967,7 +4104,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4025,7 +4163,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4066,7 +4205,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4106,7 +4246,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4147,7 +4288,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4201,7 +4343,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4234,7 +4377,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4254,7 +4398,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4295,7 +4440,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4315,7 +4461,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4348,7 +4495,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4389,7 +4537,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4409,7 +4558,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4463,7 +4613,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4504,7 +4655,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4524,7 +4676,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4544,7 +4697,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4564,7 +4718,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4584,7 +4739,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4625,7 +4781,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4645,7 +4802,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4686,7 +4844,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4706,7 +4865,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4726,7 +4886,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4746,7 +4907,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4766,7 +4928,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4786,7 +4949,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4827,7 +4991,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4864,7 +5029,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -4905,7 +5071,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4925,7 +5092,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4945,7 +5113,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4965,7 +5134,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -4985,7 +5155,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -5005,7 +5176,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -5045,7 +5217,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -5065,7 +5238,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -5085,7 +5259,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -5125,7 +5300,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -5145,7 +5321,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -6962,7 +7139,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -7694,7 +7872,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -7714,7 +7893,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -7734,7 +7914,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -7754,7 +7935,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -7905,7 +8087,8 @@
     ],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -8027,6 +8210,9 @@
         "skillId": "傲寒六诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8053,6 +8239,9 @@
         "skillId": "蚀日剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8079,6 +8268,9 @@
         "skillId": "圣灵剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8105,6 +8297,9 @@
         "skillId": "衡山五神剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8126,6 +8321,9 @@
         "skillId": "基础拳术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8147,6 +8345,9 @@
         "skillId": "基础剑术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8168,6 +8369,9 @@
         "skillId": "基础刀术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8189,6 +8393,9 @@
         "skillId": "基础枪术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -8210,6 +8417,9 @@
         "skillId": "唐门刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8231,6 +8441,9 @@
         "skillId": "霹雳雷火刀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8252,6 +8465,9 @@
         "skillId": "天魔刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8273,6 +8489,9 @@
         "skillId": "书生夺命剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8294,6 +8513,9 @@
         "skillId": "蚀日剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8315,6 +8537,9 @@
         "skillId": "圣灵剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8336,6 +8561,9 @@
         "skillId": "傲寒六诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8357,6 +8585,9 @@
         "skillId": "三才化生",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8378,6 +8609,9 @@
         "skillId": "吕祖阴阳扇",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8399,6 +8633,9 @@
         "skillId": "玄一无相",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8420,6 +8657,9 @@
         "skillId": "九转归一",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8441,6 +8681,9 @@
         "skillId": "醉八仙",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8462,6 +8705,9 @@
         "skillId": "居合贯诚",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8483,6 +8729,9 @@
         "skillId": "灵峰剑式",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8504,6 +8753,9 @@
         "skillId": "秀水剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8525,6 +8777,9 @@
         "skillId": "意剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8551,6 +8806,9 @@
         "skillId": "居合贯诚",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8577,6 +8835,9 @@
         "skillId": "灵峰剑式",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8603,6 +8864,9 @@
         "skillId": "秀水剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8629,6 +8893,9 @@
         "skillId": "九转归一",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8655,6 +8922,9 @@
         "skillId": "醉八仙",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8681,6 +8951,9 @@
         "skillId": "诗圣刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8707,6 +8980,9 @@
         "skillId": "霹雳雷火刀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8733,6 +9009,9 @@
         "skillId": "天魔刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8754,6 +9033,9 @@
         "skillId": "羽林枪法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -8775,6 +9057,9 @@
         "skillId": "唐门刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -8796,6 +9081,9 @@
         "skillId": "玄一无相",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8817,6 +9105,9 @@
         "skillId": "三才化生",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8838,6 +9129,9 @@
         "skillId": "长歌剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8859,6 +9153,9 @@
         "skillId": "青木剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8880,6 +9177,9 @@
         "skillId": "浩然正气掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8901,6 +9201,9 @@
         "skillId": "九宫飞星",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8922,6 +9225,9 @@
         "skillId": "黑木掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8943,6 +9249,9 @@
         "skillId": "意剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -8964,6 +9273,9 @@
         "skillId": "断流踢",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -8985,6 +9297,9 @@
         "skillId": "日月神掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9006,6 +9321,9 @@
         "skillId": "风陵剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9027,6 +9345,9 @@
         "skillId": "灭绝剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9048,6 +9369,9 @@
         "skillId": "暴雨梨花针",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9069,6 +9393,9 @@
         "skillId": "星罗密布",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9090,6 +9417,9 @@
         "skillId": "纵鹤擒龙",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9111,6 +9441,9 @@
         "skillId": "诗仙剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9132,6 +9465,9 @@
         "skillId": "游龙枪术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9153,6 +9489,9 @@
         "skillId": "奔雷枪术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9174,6 +9513,9 @@
         "skillId": "龙牙枪法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9195,6 +9537,9 @@
         "skillId": "沧月枪法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9216,6 +9561,9 @@
         "skillId": "破风枪法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9237,6 +9585,9 @@
         "skillId": "定军枪法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9258,6 +9609,9 @@
         "skillId": "吕祖阴阳扇",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9279,6 +9633,9 @@
         "skillId": "人剑合一",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9300,6 +9657,9 @@
         "skillId": "四季剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9321,6 +9681,9 @@
         "skillId": "劈石拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9342,6 +9705,9 @@
         "skillId": "鬼谷剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9363,6 +9729,9 @@
         "skillId": "横贯四方",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9384,6 +9753,9 @@
         "skillId": "百步飞剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9405,6 +9777,9 @@
         "skillId": "青字九打",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9426,6 +9801,9 @@
         "skillId": "千里御剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9447,6 +9825,9 @@
         "skillId": "归藏剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9468,6 +9849,9 @@
         "skillId": "天霜拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9489,6 +9873,9 @@
         "skillId": "排云掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9510,6 +9897,9 @@
         "skillId": "风神腿",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9531,6 +9921,9 @@
         "skillId": "君子风",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9552,6 +9945,9 @@
         "skillId": "残照剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9573,6 +9969,9 @@
         "skillId": "寒冰神掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9594,6 +9993,9 @@
         "skillId": "大嵩阳手",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9615,6 +10017,9 @@
         "skillId": "岱宗如何",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9636,6 +10041,9 @@
         "skillId": "天长掌法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9657,6 +10065,9 @@
         "skillId": "慈悲拂尘功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9678,6 +10089,9 @@
         "skillId": "奏乐衡阳古林",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9699,6 +10113,9 @@
         "skillId": "奏乐笑傲江湖上",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9720,6 +10137,9 @@
         "skillId": "奏乐笑傲江湖下",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9741,6 +10161,9 @@
         "skillId": "观音拂尘功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9767,6 +10190,9 @@
         "skillId": "观音拂尘功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -9860,6 +10286,9 @@
         "skillId": "太祖长拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -9953,6 +10382,9 @@
         "skillId": "子午十二剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -9979,6 +10411,9 @@
         "skillId": "子午十二剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -10000,6 +10435,9 @@
         "skillId": "绵里藏针剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -10021,6 +10459,9 @@
         "skillId": "万花剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -10047,6 +10488,9 @@
         "skillId": "万花剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -10116,6 +10560,9 @@
         "skillId": "菩提血",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10137,6 +10584,9 @@
         "skillId": "含沙射影",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10158,6 +10608,9 @@
         "skillId": "孔雀翎",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10323,6 +10776,9 @@
         "skillId": "奏乐生命旋律",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -10344,6 +10800,9 @@
         "skillId": "碧落余情",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10365,6 +10824,9 @@
         "skillId": "云生结海",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10386,6 +10848,9 @@
         "skillId": "打狗棒法入门",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10407,6 +10872,9 @@
         "skillId": "天绫地罗缎",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10433,6 +10901,9 @@
         "skillId": "天绫地罗缎",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -10502,6 +10973,9 @@
         "skillId": "大洪拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10523,6 +10997,9 @@
         "skillId": "小洪拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10544,6 +11021,9 @@
         "skillId": "天罗地网掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10565,6 +11045,9 @@
         "skillId": "花扇掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10586,6 +11069,9 @@
         "skillId": "吴钩拳法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10607,6 +11093,9 @@
         "skillId": "美女拳法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10633,6 +11122,9 @@
         "skillId": "美女拳法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10750,6 +11242,9 @@
         "skillId": "空明拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10776,6 +11271,9 @@
         "skillId": "空明拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10797,6 +11295,9 @@
         "skillId": "黑沙掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10818,6 +11319,9 @@
         "skillId": "摧心掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10839,6 +11343,9 @@
         "skillId": "观世音掌法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10865,6 +11372,9 @@
         "skillId": "观世音掌法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10886,6 +11396,9 @@
         "skillId": "绵掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10931,6 +11444,9 @@
         "skillId": "神驼雪山掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10952,6 +11468,9 @@
         "skillId": "青莲掌法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -10997,6 +11516,9 @@
         "skillId": "摆姨拂尘功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -11042,6 +11564,9 @@
         "skillId": "灵蛇杖法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -11111,6 +11636,9 @@
         "skillId": "一剑化三清",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11180,6 +11708,9 @@
         "skillId": "太白剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11321,6 +11852,9 @@
         "skillId": "泰山剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11342,6 +11876,9 @@
         "skillId": "恒山剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11363,6 +11900,9 @@
         "skillId": "衡山剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11384,6 +11924,9 @@
         "skillId": "淑女剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11405,6 +11948,9 @@
         "skillId": "古墓剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11426,6 +11972,9 @@
         "skillId": "玉女剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -11471,6 +12020,9 @@
         "skillId": "金乌刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -11516,6 +12068,9 @@
         "skillId": "切糕刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -11537,6 +12092,9 @@
         "skillId": "奇门三才刀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -11606,6 +12164,9 @@
         "skillId": "天罡刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -11723,6 +12284,9 @@
         "skillId": "金刚神柱",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -11912,6 +12476,9 @@
         "skillId": "莲花掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -11933,6 +12500,9 @@
         "skillId": "铜锤手",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12050,6 +12620,9 @@
         "skillId": "极九阴神爪",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12071,6 +12644,9 @@
         "skillId": "鹰爪功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12140,6 +12716,9 @@
         "skillId": "龙爪手",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12281,6 +12860,9 @@
         "skillId": "袖里乾坤",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12350,6 +12932,9 @@
         "skillId": "弄伏山拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12371,6 +12956,9 @@
         "skillId": "绝户虎爪手",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12397,6 +12985,9 @@
         "skillId": "绝户虎爪手",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12418,6 +13009,9 @@
         "skillId": "嵩山神掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12511,6 +13105,9 @@
         "skillId": "观澜剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12532,6 +13129,9 @@
         "skillId": "暮雨剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12553,6 +13153,9 @@
         "skillId": "剑冲阴阳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12574,6 +13177,9 @@
         "skillId": "天地无极",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12595,6 +13201,9 @@
         "skillId": "四星轮回",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12616,6 +13225,9 @@
         "skillId": "五方行尽",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -12637,6 +13249,9 @@
         "skillId": "金蛇锥",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -12706,6 +13321,9 @@
         "skillId": "五大夫剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12727,6 +13345,9 @@
         "skillId": "天山剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12772,6 +13393,9 @@
         "skillId": "狂风快剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12817,6 +13441,9 @@
         "skillId": "夺命连环三仙剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -12982,6 +13609,9 @@
         "skillId": "大剪刀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -13027,6 +13657,9 @@
         "skillId": "天竺佛指",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -13096,6 +13729,9 @@
         "skillId": "韦陀棍",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -13381,6 +14017,9 @@
         "skillId": "倚天屠龙笔法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -13810,6 +14449,9 @@
         "skillId": "单身狗拳法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -13831,6 +14473,9 @@
         "skillId": "圣蛋剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -13852,6 +14497,9 @@
         "skillId": "烟花刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -13873,6 +14521,9 @@
         "skillId": "鞭炮杖法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -13942,6 +14593,9 @@
         "skillId": "麻辣烫心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14011,6 +14665,9 @@
         "skillId": "七伤拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -14128,6 +14785,9 @@
         "skillId": "斗转星移",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14149,6 +14809,9 @@
         "skillId": "日月乾坤",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -14170,6 +14833,9 @@
         "skillId": "缚星锁",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -14191,6 +14857,9 @@
         "skillId": "盾术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -14212,6 +14881,9 @@
         "skillId": "奏乐潇湘仙雨",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14233,6 +14905,9 @@
         "skillId": "烟雨剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14259,6 +14934,9 @@
         "skillId": "烟雨剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14280,6 +14958,9 @@
         "skillId": "七星落长空",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14301,6 +14982,9 @@
         "skillId": "泰山十八盘",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14322,6 +15006,9 @@
         "skillId": "太岳三青峰",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14348,6 +15035,9 @@
         "skillId": "太岳三青峰",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -14465,6 +15155,9 @@
         "skillId": "伏虎掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -14630,6 +15323,9 @@
         "skillId": "少林心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14651,6 +15347,9 @@
         "skillId": "丐帮心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14672,6 +15371,9 @@
         "skillId": "化功大法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14693,6 +15395,9 @@
         "skillId": "天山剑法决",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14714,6 +15419,9 @@
         "skillId": "玉女心经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14735,6 +15443,9 @@
         "skillId": "天山心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14756,6 +15467,9 @@
         "skillId": "星宿心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14777,6 +15491,9 @@
         "skillId": "华山心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14798,6 +15515,9 @@
         "skillId": "嵩山心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14819,6 +15539,9 @@
         "skillId": "泰山心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14840,6 +15563,9 @@
         "skillId": "衡山心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14861,6 +15587,9 @@
         "skillId": "恒山心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14882,6 +15611,9 @@
         "skillId": "寒冰真气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14908,6 +15640,9 @@
         "skillId": "寒冰真气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14953,6 +15688,9 @@
         "skillId": "日月心经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -14974,6 +15712,9 @@
         "skillId": "吸星心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15000,6 +15741,9 @@
         "skillId": "吸星心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15021,6 +15765,9 @@
         "skillId": "八荒六合唯我独尊功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15047,6 +15794,9 @@
         "skillId": "八荒六合唯我独尊功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15068,6 +15818,9 @@
         "skillId": "泰山凝气功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15094,6 +15847,9 @@
         "skillId": "泰山凝气功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15115,6 +15871,9 @@
         "skillId": "镇岳诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15141,6 +15900,9 @@
         "skillId": "镇岳诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15162,6 +15924,9 @@
         "skillId": "恒山静诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15188,6 +15953,9 @@
         "skillId": "恒山静诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15209,6 +15977,9 @@
         "skillId": "纯阳无极功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15235,6 +16006,9 @@
         "skillId": "纯阳无极功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15256,6 +16030,9 @@
         "skillId": "猛男心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15277,6 +16054,9 @@
         "skillId": "鬼影心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15298,6 +16078,9 @@
         "skillId": "逍遥游",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15324,6 +16107,9 @@
         "skillId": "逍遥游",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15345,6 +16131,9 @@
         "skillId": "控鹤功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15366,6 +16155,9 @@
         "skillId": "段氏心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15699,6 +16491,9 @@
         "skillId": "唐寅心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15768,6 +16563,9 @@
         "skillId": "无妄神功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15813,6 +16611,9 @@
         "skillId": "混元掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -15834,6 +16635,9 @@
         "skillId": "无影神拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -15879,6 +16683,9 @@
         "skillId": "烈焰黑剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -15900,6 +16707,9 @@
         "skillId": "墨拳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -15921,6 +16731,9 @@
         "skillId": "墨剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -15942,6 +16755,9 @@
         "skillId": "黑炎心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15963,6 +16779,9 @@
         "skillId": "墨阴神功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -15984,6 +16803,9 @@
         "skillId": "墨阳神功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16005,6 +16827,9 @@
         "skillId": "霸王枪",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -16170,6 +16995,9 @@
         "skillId": "峨眉九阳功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16191,6 +17019,9 @@
         "skillId": "少林九阳功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16236,6 +17067,9 @@
         "skillId": "太玄神功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16257,6 +17091,9 @@
         "skillId": "天罡战气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16470,6 +17307,9 @@
         "skillId": "罗汉剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -16491,6 +17331,9 @@
         "skillId": "降魔刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -16512,6 +17355,9 @@
         "skillId": "化骨绵掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16533,6 +17379,9 @@
         "skillId": "夫妻刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -16554,6 +17403,9 @@
         "skillId": "碧针清掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16575,6 +17427,9 @@
         "skillId": "日月神鞭",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -16596,6 +17451,9 @@
         "skillId": "玄冥神掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16617,6 +17475,9 @@
         "skillId": "凝血神爪",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16638,6 +17499,9 @@
         "skillId": "昊天掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16659,6 +17523,9 @@
         "skillId": "截手九式",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16685,6 +17552,9 @@
         "skillId": "截手九式",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16706,6 +17576,9 @@
         "skillId": "三阴蜈蚣爪",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16727,6 +17600,9 @@
         "skillId": "药王神掌",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.quanzhang"
     ]
   },
   {
@@ -16748,6 +17624,9 @@
         "skillId": "回风拂柳剑",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -16769,6 +17648,9 @@
         "skillId": "雪山剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -16790,6 +17672,9 @@
         "skillId": "日月神鞭",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.qimen"
     ]
   },
   {
@@ -16811,6 +17696,9 @@
         "skillId": "夫妻刀法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.daofa"
     ]
   },
   {
@@ -16832,6 +17720,9 @@
         "skillId": "天龙剑法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "skill_book.jianfa"
     ]
   },
   {
@@ -16853,6 +17744,9 @@
         "skillId": "玄水心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16874,6 +17768,9 @@
         "skillId": "山居剑意",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16900,6 +17797,9 @@
         "skillId": "山居剑意",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16921,6 +17821,9 @@
         "skillId": "问水决",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16947,6 +17850,9 @@
         "skillId": "问水决",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16968,6 +17874,9 @@
         "skillId": "唐门心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -16989,6 +17898,9 @@
         "skillId": "惊羽诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17015,6 +17927,9 @@
         "skillId": "惊羽诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17036,6 +17951,9 @@
         "skillId": "天罗诡道",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17062,6 +17980,9 @@
         "skillId": "天罗诡道",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17083,6 +18004,9 @@
         "skillId": "长歌心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17104,6 +18028,9 @@
         "skillId": "莫问",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17130,6 +18057,9 @@
         "skillId": "莫问",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17151,6 +18081,9 @@
         "skillId": "相知",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17177,6 +18110,9 @@
         "skillId": "相知",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17198,6 +18134,9 @@
         "skillId": "纯阳心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17219,6 +18158,9 @@
         "skillId": "坐忘经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17245,6 +18187,9 @@
         "skillId": "坐忘经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17266,6 +18211,9 @@
         "skillId": "无极经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17292,6 +18240,9 @@
         "skillId": "无极经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17313,6 +18264,9 @@
         "skillId": "太虚剑意",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17339,6 +18293,9 @@
         "skillId": "太虚剑意",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17360,6 +18317,9 @@
         "skillId": "紫阳经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17386,6 +18346,9 @@
         "skillId": "紫阳经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17407,6 +18370,9 @@
         "skillId": "八仙过海",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17433,6 +18399,9 @@
         "skillId": "八仙过海",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17454,6 +18423,9 @@
         "skillId": "天策心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17475,6 +18447,9 @@
         "skillId": "傲血战意",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17501,6 +18476,9 @@
         "skillId": "傲血战意",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17522,6 +18500,9 @@
         "skillId": "铁牢律",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17548,6 +18529,9 @@
         "skillId": "铁牢律",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17569,6 +18553,9 @@
         "skillId": "逆运九阴神功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17595,6 +18582,9 @@
         "skillId": "逆运九阴神功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17621,6 +18611,9 @@
         "skillId": "阴阳双修功法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17647,6 +18640,9 @@
         "skillId": "寒冰烈火功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17673,6 +18669,9 @@
         "skillId": "鬼谷吐纳术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17699,6 +18698,9 @@
         "skillId": "天魔无相",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17725,6 +18727,9 @@
         "skillId": "如来心经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17751,6 +18756,9 @@
         "skillId": "冰心诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17777,6 +18785,9 @@
         "skillId": "断脉剑气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17803,6 +18814,9 @@
         "skillId": "三分归元气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17829,6 +18843,9 @@
         "skillId": "无双诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17850,6 +18867,9 @@
         "skillId": "青城内功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17871,6 +18891,9 @@
         "skillId": "炼气术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17892,6 +18915,9 @@
         "skillId": "基本吐纳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17913,6 +18939,9 @@
         "skillId": "玄门正气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17934,6 +18963,9 @@
         "skillId": "如来心经",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17955,6 +18987,9 @@
         "skillId": "天魔无相",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17976,6 +19011,9 @@
         "skillId": "少林心法",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -17997,6 +19035,9 @@
         "skillId": "鬼谷吐纳术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18018,6 +19059,9 @@
         "skillId": "基本吐纳",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18039,6 +19083,9 @@
         "skillId": "断脉剑气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18060,6 +19107,9 @@
         "skillId": "冰心诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18081,6 +19131,9 @@
         "skillId": "三分归元气",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18102,6 +19155,9 @@
         "skillId": "炼气术",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18123,6 +19179,9 @@
         "skillId": "无双诀",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -18144,6 +19203,9 @@
         "skillId": "龙象般若功",
         "level": 10
       }
+    ],
+    "tagIds": [
+      "internal_skill"
     ]
   },
   {
@@ -20565,7 +21627,10 @@
     "description": "用来招募旅馆队友的令牌一",
     "picture": "物品.令牌二",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20580,7 +21645,10 @@
     "description": "用来招募旅馆队友的令牌二",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20595,7 +21663,10 @@
     "description": "用来招募旅馆队友的令牌三",
     "picture": "物品.令牌二",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20610,7 +21681,10 @@
     "description": "用来招募旅馆队友的令牌四",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20625,7 +21699,10 @@
     "description": "有了他，你就可以进入时光之塔",
     "picture": "物品.龙游帮VIP令牌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20640,7 +21717,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20655,7 +21735,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20670,7 +21753,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20685,7 +21771,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20700,7 +21789,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20715,7 +21807,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20730,7 +21825,10 @@
     "description": "敌军首领的令牌，在战场中起着决定性的作用",
     "picture": "物品.令牌四",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20745,7 +21843,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20760,7 +21861,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20775,7 +21879,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20790,7 +21897,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20805,7 +21915,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20820,7 +21933,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20835,7 +21951,10 @@
     "description": "大家作战辛苦了，此令牌可找杨小哥兑换各种补给品哦",
     "picture": "物品.令牌三",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20850,7 +21969,10 @@
     "description": "土豪的象征，可以进行各种花式炫富，不要三四千，也不要一两千，只要998！只要998！万千金砖抱回家",
     "picture": null,
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -20865,7 +21987,10 @@
     "description": "秘传的炼丹法门",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -20880,7 +22005,10 @@
     "description": "曾几何时，小明……",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -22662,6 +23790,10 @@
           "max_mp": 1000
         }
       }
+    ],
+    "tagIds": [
+      "max_hp",
+      "max_mp"
     ]
   },
   {
@@ -22685,6 +23817,10 @@
           "max_mp": 3000
         }
       }
+    ],
+    "tagIds": [
+      "max_hp",
+      "max_mp"
     ]
   },
   {
@@ -22708,6 +23844,10 @@
           "max_mp": 10000
         }
       }
+    ],
+    "tagIds": [
+      "max_hp",
+      "max_mp"
     ]
   },
   {
@@ -22774,7 +23914,9 @@
     "picture": "物品.柳叶刀",
     "requirements": [],
     "useEffects": [],
-    "tagIds": []
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -22790,7 +23932,9 @@
     "picture": "物品.奇门谱",
     "requirements": [],
     "useEffects": [],
-    "tagIds": []
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -22805,7 +23949,10 @@
     "description": "去长安琴舍，变成各种造型",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -22820,7 +23967,10 @@
     "description": "聚齐天地精华之药",
     "picture": "物品.神彩之灵丹",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -22835,7 +23985,10 @@
     "description": "520的爷爷",
     "picture": "物品.大还丹",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -22850,7 +24003,10 @@
     "description": "绿之结晶的内核",
     "picture": "物品.绿晶核",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -22900,6 +24056,9 @@
         "type": "run_story",
         "storyId": "可以开启虚空结界"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -22920,6 +24079,9 @@
         "type": "run_story",
         "storyId": "超级加速器"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -22935,7 +24097,10 @@
     "description": "风花雪玉，晶莹剔透",
     "picture": "物品.雪玉晶",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -22950,7 +24115,10 @@
     "description": "水飞仙后结成的",
     "picture": "物品.水结晶",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -22965,7 +24133,10 @@
     "description": "五彩炫光之石",
     "picture": "物品.炫晶石",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -22980,7 +24151,10 @@
     "description": "由一种神奇的植物与矿物结合成的果实",
     "picture": "物品.火焰果",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -22995,7 +24169,10 @@
     "description": "散发着神奇青光的铁矿",
     "picture": "物品.青光铁",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23010,7 +24187,10 @@
     "description": "紫得成精的石矿",
     "picture": "物品.紫晶石",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23025,7 +24205,10 @@
     "description": "夜里能发出极亮的青光之珠",
     "picture": "物品.青明珠",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23040,7 +24223,10 @@
     "description": "似乎是长期被燃烧却未烧烬",
     "picture": "物品.炽焰未尽",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23055,7 +24241,10 @@
     "description": "极其珍贵的木材",
     "picture": "物品.红神木",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23070,7 +24259,10 @@
     "description": "从猛男一毕业获得的证明",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23085,7 +24277,10 @@
     "description": "从猛男一毕业获得的证明",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23100,7 +24295,10 @@
     "description": "从猛男一毕业获得的证明",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23115,7 +24313,10 @@
     "description": "证明你就是全宇宙第一猛男",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23130,7 +24331,10 @@
     "description": "证明你日过鬼了",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23145,7 +24349,10 @@
     "description": "李白爱你",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23160,7 +24367,10 @@
     "description": "杜甫爱你",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23175,7 +24385,10 @@
     "description": "王维爱你",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23190,7 +24403,10 @@
     "description": "诗圣杜甫所作之诗集，不过还没写完",
     "picture": "物品.宝典",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23205,7 +24421,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23220,7 +24439,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23235,7 +24457,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23250,7 +24475,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23265,7 +24493,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23280,7 +24511,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23295,7 +24529,10 @@
     "description": "证明你...你懂的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.token"
+    ]
   },
   {
     "category": "normal",
@@ -23310,7 +24547,10 @@
     "description": "集齐七种，可招唤神龙",
     "picture": "物品.蛋二",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23325,7 +24565,10 @@
     "description": "集齐七种，可招唤神龙",
     "picture": "物品.蛋二",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23340,7 +24583,10 @@
     "description": "集齐七种，可招唤神龙",
     "picture": "物品.蛋二",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23355,7 +24601,10 @@
     "description": "集齐七种，可招唤神龙",
     "picture": "物品.蛋二",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23370,7 +24619,10 @@
     "description": "制造灵系装备的图纸，然而我是不会告诉你配方的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23385,7 +24637,10 @@
     "description": "制造神系装备的图纸，然而我是不会告诉你配方的",
     "picture": "物品.请贴",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.material"
+    ]
   },
   {
     "category": "normal",
@@ -23400,7 +24655,10 @@
     "description": "知道这是什么吗？知道吗？你造吗？",
     "picture": "物品.奇淫合欢散",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -23415,7 +24673,10 @@
     "description": "一吃就不能动了，只能跳，懂吗。",
     "picture": "物品.含笑半步跌",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [],
+    "tagIds": [
+      "utility.tool"
+    ]
   },
   {
     "category": "normal",
@@ -26194,7 +27455,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26239,7 +27501,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26296,7 +27559,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26341,7 +27605,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26398,7 +27663,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26443,7 +27709,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26500,7 +27767,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26545,7 +27813,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26602,7 +27871,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26647,7 +27917,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26704,7 +27975,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26749,7 +28021,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26806,7 +28079,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26875,7 +28149,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26936,7 +28211,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -26997,7 +28273,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27058,7 +28335,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27119,7 +28397,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27180,7 +28459,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27249,7 +28529,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27318,7 +28599,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27371,7 +28653,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27440,7 +28723,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -27460,7 +28744,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27529,7 +28814,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27582,7 +28868,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27643,7 +28930,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27712,7 +29000,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27781,7 +29070,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27834,7 +29124,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27903,7 +29194,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -27972,7 +29264,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28041,7 +29334,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28110,7 +29404,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28171,7 +29466,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28232,7 +29528,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28285,7 +29582,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28346,7 +29644,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28415,7 +29714,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28484,7 +29784,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28553,7 +29854,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28614,7 +29916,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28675,7 +29978,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28744,7 +30048,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": []
@@ -28764,7 +30069,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28825,7 +30131,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28886,7 +30193,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -28947,7 +30255,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29008,7 +30317,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29061,7 +30371,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29114,7 +30425,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29167,7 +30479,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29220,7 +30533,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29273,7 +30587,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29326,7 +30641,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29379,7 +30695,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29486,7 +30803,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29539,7 +30857,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29592,7 +30911,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29645,7 +30965,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29698,7 +31019,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29751,7 +31073,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29804,7 +31127,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29857,7 +31181,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29910,7 +31235,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -29963,7 +31289,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30016,7 +31343,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30069,7 +31397,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30122,7 +31451,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30175,7 +31505,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30228,7 +31559,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30281,7 +31613,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30338,7 +31671,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30391,7 +31725,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30444,7 +31779,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30501,7 +31837,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30562,7 +31899,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.daofa"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30619,7 +31957,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -30676,7 +32015,8 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -34203,7 +35543,11 @@
     ],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.quanzhang",
+      "weapon.jianfa",
+      "weapon.daofa",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -34340,6 +35684,9 @@
         "type": "run_story",
         "storyId": "天关.古墓天绫挑战天关合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34360,6 +35707,9 @@
         "type": "run_story",
         "storyId": "天关.古墓天绫挑战天关合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34380,6 +35730,9 @@
         "type": "run_story",
         "storyId": "天关.少林之挑战天关合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34400,6 +35753,9 @@
         "type": "run_story",
         "storyId": "天关.少林之挑战天关合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34420,6 +35776,9 @@
         "type": "run_story",
         "storyId": "天关.真武之战天关合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34440,6 +35799,9 @@
         "type": "run_story",
         "storyId": "天关.真武之战天关合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34460,6 +35822,9 @@
         "type": "run_story",
         "storyId": "天关.灵鹫之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34480,6 +35845,9 @@
         "type": "run_story",
         "storyId": "天关.灵鹫之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34500,6 +35868,9 @@
         "type": "run_story",
         "storyId": "天关.灵鹫之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34520,6 +35891,9 @@
         "type": "run_story",
         "storyId": "天关.丐帮之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34540,6 +35914,9 @@
         "type": "run_story",
         "storyId": "天关.丐帮之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34560,6 +35937,9 @@
         "type": "run_story",
         "storyId": "天关.御风之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34580,6 +35960,9 @@
         "type": "run_story",
         "storyId": "天关.御风之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34600,6 +35983,9 @@
         "type": "run_story",
         "storyId": "天关.大伦之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34620,6 +36006,9 @@
         "type": "run_story",
         "storyId": "天关.大伦之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34640,6 +36029,9 @@
         "type": "run_story",
         "storyId": "天关.华山气宗之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34660,6 +36052,9 @@
         "type": "run_story",
         "storyId": "天关.华山气宗之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34680,6 +36075,9 @@
         "type": "run_story",
         "storyId": "天关.华山剑宗之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34700,6 +36098,9 @@
         "type": "run_story",
         "storyId": "天关.华山剑宗之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34720,6 +36121,9 @@
         "type": "run_story",
         "storyId": "天关.五岳神剑之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34740,6 +36144,9 @@
         "type": "run_story",
         "storyId": "天关.五岳神剑之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34760,6 +36167,9 @@
         "type": "run_story",
         "storyId": "天关.五岳神剑之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34780,6 +36190,9 @@
         "type": "run_story",
         "storyId": "天关.五岳神剑之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34800,6 +36213,9 @@
         "type": "run_story",
         "storyId": "天关.五岳神剑之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34820,6 +36236,9 @@
         "type": "run_story",
         "storyId": "天关.嵩山之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34840,6 +36259,9 @@
         "type": "run_story",
         "storyId": "天关.嵩山之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34860,6 +36282,9 @@
         "type": "run_story",
         "storyId": "天关.镇岳之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34880,6 +36305,9 @@
         "type": "run_story",
         "storyId": "天关.镇岳之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34900,6 +36328,9 @@
         "type": "run_story",
         "storyId": "天关.笑傲江湖之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -34920,14 +36351,17 @@
         "type": "run_story",
         "storyId": "天关.笑傲江湖之战合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
     "category": "normal",
     "id": "恒山之战碎片一",
     "name": "恒山之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34935,14 +36369,22 @@
     "description": "可以恒山之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.恒山之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "恒山之战碎片二",
     "name": "恒山之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34950,14 +36392,22 @@
     "description": "可以恒山之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.恒山之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "泰山铁剑之战碎片一",
     "name": "泰山铁剑之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34965,14 +36415,22 @@
     "description": "可以泰山铁剑之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.泰山铁剑之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "泰山铁剑之战碎片二",
     "name": "泰山铁剑之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34980,14 +36438,22 @@
     "description": "可以泰山铁剑之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.泰山铁剑之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "倚天神剑之战碎片一",
     "name": "倚天神剑之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -34995,14 +36461,22 @@
     "description": "可以倚天神剑之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.倚天神剑之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "倚天神剑之战碎片二",
     "name": "倚天神剑之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35010,14 +36484,22 @@
     "description": "可以倚天神剑之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.倚天神剑之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "屠龙宝刀之战碎片一",
     "name": "屠龙宝刀之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35025,14 +36507,22 @@
     "description": "可以屠龙宝刀之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.屠龙宝刀之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "屠龙宝刀之战碎片二",
     "name": "屠龙宝刀之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35040,14 +36530,22 @@
     "description": "可以屠龙宝刀之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.屠龙宝刀之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "青城之挑战碎片一",
     "name": "青城之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35055,14 +36553,22 @@
     "description": "可以青城之挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.青城之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "青城之挑战碎片二",
     "name": "青城之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35070,14 +36576,22 @@
     "description": "可以青城之挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.青城之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "唐门雷刀之挑战碎片一",
     "name": "唐门雷刀之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35085,14 +36599,22 @@
     "description": "可以唐门雷刀之挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.唐门雷刀之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "唐门雷刀之挑战碎片二",
     "name": "唐门雷刀之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35100,14 +36622,22 @@
     "description": "可以唐门雷刀之挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.唐门雷刀之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "唐门追云之挑战碎片一",
     "name": "唐门追云之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35115,14 +36645,22 @@
     "description": "可以唐门追云之挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.唐门追云之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "唐门追云之挑战碎片二",
     "name": "唐门追云之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35130,14 +36668,22 @@
     "description": "可以唐门追云之挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.唐门追云之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "天策龙魂之挑战碎片一",
     "name": "天策龙魂之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35145,14 +36691,22 @@
     "description": "可以天策龙魂之挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.天策龙魂之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "天策龙魂之挑战碎片二",
     "name": "天策龙魂之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35160,14 +36714,22 @@
     "description": "可以天策龙魂之挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.天策龙魂之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "吕祖纯阳之战碎片一",
     "name": "吕祖纯阳之战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35175,14 +36737,22 @@
     "description": "可以吕祖纯阳之战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.吕祖纯阳之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "吕祖纯阳之战碎片二",
     "name": "吕祖纯阳之战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35190,14 +36760,22 @@
     "description": "可以吕祖纯阳之战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.吕祖纯阳之战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "正阳之挑战碎片一",
     "name": "正阳之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35205,14 +36783,22 @@
     "description": "可以正阳之挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.正阳之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "正阳之挑战碎片二",
     "name": "正阳之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35220,14 +36806,22 @@
     "description": "可以正阳之挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.正阳之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "长歌紫金风琴之挑战碎片一",
     "name": "长歌紫金风琴之挑战碎片一",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35235,14 +36829,22 @@
     "description": "可以长歌紫金风琴之挑战碎片二合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.长歌紫金风琴之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
     "id": "长歌紫金风琴之挑战碎片二",
     "name": "长歌紫金风琴之挑战碎片二",
-    "type": "booster",
-    "consumeOnUse": true,
+    "type": "utility",
+    "consumeOnUse": false,
     "level": 6,
     "price": 10000,
     "cooldown": 0,
@@ -35250,7 +36852,15 @@
     "description": "可以长歌紫金风琴之挑战碎片一合成天关令牌",
     "picture": "物品.天关合成书",
     "requirements": [],
-    "useEffects": []
+    "useEffects": [
+      {
+        "type": "run_story",
+        "storyId": "天关.长歌紫金风琴之挑战合成"
+      }
+    ],
+    "tagIds": [
+      "utility.fragment"
+    ]
   },
   {
     "category": "normal",
@@ -35270,6 +36880,9 @@
         "type": "run_story",
         "storyId": "天关.诗王争霸赛合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -35290,6 +36903,9 @@
         "type": "run_story",
         "storyId": "天关.诗王争霸赛合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -37470,6 +39086,9 @@
         "type": "run_story",
         "storyId": "血炼装备"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -37490,6 +39109,9 @@
         "type": "run_story",
         "storyId": "终极强化装备"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -37510,6 +39132,9 @@
         "type": "run_story",
         "storyId": "万千大宝剑强化"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -37530,6 +39155,9 @@
         "type": "run_story",
         "storyId": "2020春节福利送大礼队友"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37550,6 +39178,9 @@
         "type": "run_story",
         "storyId": "2024春节福利送大礼队友"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37570,6 +39201,9 @@
         "type": "run_story",
         "storyId": "队友全部召回"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37605,6 +39239,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏五"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37625,6 +39262,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏六"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37645,6 +39285,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏七"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37665,6 +39308,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏八"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37685,6 +39331,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏九"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37705,6 +39354,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37725,6 +39377,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十一"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37745,6 +39400,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十二"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37765,6 +39423,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十三"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37785,6 +39446,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十四"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37805,6 +39469,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十五"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37825,6 +39492,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十六"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37845,6 +39515,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十七"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37865,6 +39538,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十八"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37885,6 +39561,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏十九"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37905,6 +39584,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37925,6 +39607,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十一"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37945,6 +39630,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十二"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37965,6 +39653,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十三"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -37985,6 +39676,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十四"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38005,6 +39699,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十五"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38025,6 +39722,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十六"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38045,6 +39745,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十七"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38065,6 +39768,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十八"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38085,6 +39791,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏二十九"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38105,6 +39814,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38125,6 +39837,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十一"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38145,6 +39860,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十二"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38165,6 +39883,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十三"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38185,6 +39906,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十四"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38205,6 +39929,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十五"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38225,6 +39952,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十六"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38245,6 +39975,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十七"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38265,6 +39998,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十八"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38285,6 +40021,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏三十九"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38305,6 +40044,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏四十"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38325,6 +40067,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏四十一"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38345,6 +40090,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏四十二"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38365,6 +40113,9 @@
         "type": "run_story",
         "storyId": "开启武界之藏终"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -38385,6 +40136,9 @@
         "type": "run_story",
         "storyId": "天绫银丝手合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38405,6 +40159,9 @@
         "type": "run_story",
         "storyId": "朝英神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38425,6 +40182,9 @@
         "type": "run_story",
         "storyId": "北斗七星剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38445,6 +40205,9 @@
         "type": "run_story",
         "storyId": "真元拳套合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38465,6 +40228,9 @@
         "type": "run_story",
         "storyId": "嗜血魔刀合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38485,6 +40251,9 @@
         "type": "run_story",
         "storyId": "尘佛合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38505,6 +40274,9 @@
         "type": "run_story",
         "storyId": "真武神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38525,6 +40297,9 @@
         "type": "run_story",
         "storyId": "飞星扇合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38560,6 +40335,9 @@
         "type": "run_story",
         "storyId": "灭神合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38580,6 +40358,9 @@
         "type": "run_story",
         "storyId": "碧玉打狗棒合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38600,6 +40381,9 @@
         "type": "run_story",
         "storyId": "御风合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38620,6 +40404,9 @@
         "type": "run_story",
         "storyId": "大力金刚神柱合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38640,6 +40427,9 @@
         "type": "run_story",
         "storyId": "紫薇神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38660,6 +40450,9 @@
         "type": "run_story",
         "storyId": "破神合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38680,6 +40473,9 @@
         "type": "run_story",
         "storyId": "五岳神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38700,6 +40496,9 @@
         "type": "run_story",
         "storyId": "冰火移魂合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38720,6 +40519,9 @@
         "type": "run_story",
         "storyId": "镇岳合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38740,6 +40542,9 @@
         "type": "run_story",
         "storyId": "镇魂琴合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38760,6 +40565,9 @@
         "type": "run_story",
         "storyId": "慧心合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38780,6 +40588,9 @@
         "type": "run_story",
         "storyId": "泰山铁剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38800,6 +40611,9 @@
         "type": "run_story",
         "storyId": "倚天神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38820,6 +40634,9 @@
         "type": "run_story",
         "storyId": "屠龙宝刀合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38840,6 +40657,9 @@
         "type": "run_story",
         "storyId": "无心合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38860,6 +40680,9 @@
         "type": "run_story",
         "storyId": "诛魂合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38880,6 +40703,9 @@
         "type": "run_story",
         "storyId": "雷魂魔刃合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38900,6 +40726,9 @@
         "type": "run_story",
         "storyId": "追云合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38920,6 +40749,9 @@
         "type": "run_story",
         "storyId": "龙魂合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38940,6 +40772,9 @@
         "type": "run_story",
         "storyId": "天问合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38960,6 +40795,9 @@
         "type": "run_story",
         "storyId": "吕祖纯阳合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -38995,6 +40833,9 @@
         "type": "run_story",
         "storyId": "正阳合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39015,6 +40856,9 @@
         "type": "run_story",
         "storyId": "绝世好剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39035,6 +40879,9 @@
         "type": "run_story",
         "storyId": "雪饮狂刀合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39055,6 +40902,9 @@
         "type": "run_story",
         "storyId": "火麟剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39075,6 +40925,9 @@
         "type": "run_story",
         "storyId": "天机罗盘合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39095,6 +40948,9 @@
         "type": "run_story",
         "storyId": "紫金风琴合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39115,6 +40971,9 @@
         "type": "run_story",
         "storyId": "诗刃合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39135,6 +40994,9 @@
         "type": "run_story",
         "storyId": "虹光拳套合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39155,6 +41017,9 @@
         "type": "run_story",
         "storyId": "碧空神刀合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39175,6 +41040,9 @@
         "type": "run_story",
         "storyId": "辟邪之剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39195,6 +41063,9 @@
         "type": "run_story",
         "storyId": "仙羽拂尘合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39215,6 +41086,9 @@
         "type": "run_story",
         "storyId": "金蛇神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39235,6 +41109,9 @@
         "type": "run_story",
         "storyId": "越女神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39255,6 +41132,9 @@
         "type": "run_story",
         "storyId": "青龙护手合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39275,6 +41155,9 @@
         "type": "run_story",
         "storyId": "白虎之刃合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39295,6 +41178,9 @@
         "type": "run_story",
         "storyId": "玄武神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39315,6 +41201,9 @@
         "type": "run_story",
         "storyId": "朱雀羽扇合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39335,6 +41224,9 @@
         "type": "run_story",
         "storyId": "混元护手合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39355,6 +41247,9 @@
         "type": "run_story",
         "storyId": "天罡战刃合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39375,6 +41270,9 @@
         "type": "run_story",
         "storyId": "彩虹合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39395,6 +41293,9 @@
         "type": "run_story",
         "storyId": "无双神剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39415,6 +41316,9 @@
         "type": "run_story",
         "storyId": "神器碧落合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39435,6 +41339,9 @@
         "type": "run_story",
         "storyId": "雪山之剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39455,6 +41362,9 @@
         "type": "run_story",
         "storyId": "天堂之拳合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39475,6 +41385,9 @@
         "type": "run_story",
         "storyId": "黄泉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39495,6 +41408,9 @@
         "type": "run_story",
         "storyId": "浑天宝剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39515,6 +41431,9 @@
         "type": "run_story",
         "storyId": "霸王之刃合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39535,6 +41454,9 @@
         "type": "run_story",
         "storyId": "雷炎合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39555,6 +41477,9 @@
         "type": "run_story",
         "storyId": "天机合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39575,6 +41500,9 @@
         "type": "run_story",
         "storyId": "贪狼合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39595,6 +41523,9 @@
         "type": "run_story",
         "storyId": "赤魂裂天爪合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39615,6 +41546,9 @@
         "type": "run_story",
         "storyId": "风中奇缘合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39635,6 +41569,9 @@
         "type": "run_story",
         "storyId": "空气之剑合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39655,6 +41592,9 @@
         "type": "run_story",
         "storyId": "引流之刃合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39675,6 +41615,9 @@
         "type": "run_story",
         "storyId": "无限手套合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39695,6 +41638,9 @@
         "type": "run_story",
         "storyId": "霸王神枪合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39715,6 +41661,9 @@
         "type": "run_story",
         "storyId": "烈阳之衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39735,6 +41684,9 @@
         "type": "run_story",
         "storyId": "花猛男甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39755,6 +41707,9 @@
         "type": "run_story",
         "storyId": "战魂衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39775,6 +41730,9 @@
         "type": "run_story",
         "storyId": "天罡战甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39795,6 +41753,9 @@
         "type": "run_story",
         "storyId": "紫晶神甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39815,6 +41776,9 @@
         "type": "run_story",
         "storyId": "先天神衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39835,6 +41799,9 @@
         "type": "run_story",
         "storyId": "达摩祖师的袈裟合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39855,6 +41822,9 @@
         "type": "run_story",
         "storyId": "钢铁铠甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39875,6 +41845,9 @@
         "type": "run_story",
         "storyId": "星移披肩合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39895,6 +41868,9 @@
         "type": "run_story",
         "storyId": "猛男的披风合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39915,6 +41891,9 @@
         "type": "run_story",
         "storyId": "紫霞披风合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39935,6 +41914,9 @@
         "type": "run_story",
         "storyId": "青龙战衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39955,6 +41937,9 @@
         "type": "run_story",
         "storyId": "仙游羽衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39975,6 +41960,9 @@
         "type": "run_story",
         "storyId": "朱雀神铠合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -39995,6 +41983,9 @@
         "type": "run_story",
         "storyId": "白虎圣袍合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40015,6 +42006,9 @@
         "type": "run_story",
         "storyId": "云龙披风合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40035,6 +42029,9 @@
         "type": "run_story",
         "storyId": "玄武披风合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40055,6 +42052,9 @@
         "type": "run_story",
         "storyId": "仙露羽衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40075,6 +42075,9 @@
         "type": "run_story",
         "storyId": "恒山神衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40095,6 +42098,9 @@
         "type": "run_story",
         "storyId": "不老长春衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40115,6 +42121,9 @@
         "type": "run_story",
         "storyId": "罗汉伏魔铠合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40135,6 +42144,9 @@
         "type": "run_story",
         "storyId": "天劫合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40155,6 +42167,9 @@
         "type": "run_story",
         "storyId": "金刚战铠合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40175,6 +42190,9 @@
         "type": "run_story",
         "storyId": "千叶羽衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40195,6 +42213,9 @@
         "type": "run_story",
         "storyId": "混元战甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40215,6 +42236,9 @@
         "type": "run_story",
         "storyId": "永恒战甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40235,6 +42259,9 @@
         "type": "run_story",
         "storyId": "浑天战甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40255,6 +42282,9 @@
         "type": "run_story",
         "storyId": "玄天战衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40275,6 +42305,9 @@
         "type": "run_story",
         "storyId": "御心宝甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40295,6 +42328,9 @@
         "type": "run_story",
         "storyId": "天威圣甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40315,6 +42351,9 @@
         "type": "run_story",
         "storyId": "星辰铠甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40335,6 +42374,9 @@
         "type": "run_story",
         "storyId": "七星护甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40355,6 +42397,9 @@
         "type": "run_story",
         "storyId": "五岳神衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40375,6 +42420,9 @@
         "type": "run_story",
         "storyId": "四海神衣合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40395,6 +42443,9 @@
         "type": "run_story",
         "storyId": "麒麟披风合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40415,6 +42466,9 @@
         "type": "run_story",
         "storyId": "无双战甲合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40435,6 +42489,9 @@
         "type": "run_story",
         "storyId": "星光靴合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40455,6 +42512,9 @@
         "type": "run_story",
         "storyId": "重阳挂饰合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40475,6 +42535,9 @@
         "type": "run_story",
         "storyId": "灵火神戒合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40495,6 +42558,9 @@
         "type": "run_story",
         "storyId": "枫叶项链合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40515,6 +42581,9 @@
         "type": "run_story",
         "storyId": "飞仙鞋合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40535,6 +42604,9 @@
         "type": "run_story",
         "storyId": "紫晶护手合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40555,6 +42627,9 @@
         "type": "run_story",
         "storyId": "凌波靴合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40575,6 +42650,9 @@
         "type": "run_story",
         "storyId": "天马靴合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40595,6 +42673,9 @@
         "type": "run_story",
         "storyId": "小人物的愤怒合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40615,6 +42696,9 @@
         "type": "run_story",
         "storyId": "玉女项链合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40635,6 +42719,9 @@
         "type": "run_story",
         "storyId": "魂玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40655,6 +42742,9 @@
         "type": "run_story",
         "storyId": "无双腰带合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40675,6 +42765,9 @@
         "type": "run_story",
         "storyId": "流光羽盔合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40695,6 +42788,9 @@
         "type": "run_story",
         "storyId": "玄天宝玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40715,6 +42811,9 @@
         "type": "run_story",
         "storyId": "深蓝之泪合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40735,6 +42834,9 @@
         "type": "run_story",
         "storyId": "两仪八卦之魂合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40755,6 +42857,9 @@
         "type": "run_story",
         "storyId": "血腥徽章合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40775,6 +42880,9 @@
         "type": "run_story",
         "storyId": "奇迹之魂合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40795,6 +42903,9 @@
         "type": "run_story",
         "storyId": "青龙盘指合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40815,6 +42926,9 @@
         "type": "run_story",
         "storyId": "玄武手镯合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40835,6 +42949,9 @@
         "type": "run_story",
         "storyId": "朱雀护腕合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40855,6 +42972,9 @@
         "type": "run_story",
         "storyId": "白虎戒指合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40875,6 +42995,9 @@
         "type": "run_story",
         "storyId": "星陨宝石合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40895,6 +43018,9 @@
         "type": "run_story",
         "storyId": "破天靴合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40915,6 +43041,9 @@
         "type": "run_story",
         "storyId": "如来东游记合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40935,6 +43064,9 @@
         "type": "run_story",
         "storyId": "日月八星合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40955,6 +43087,9 @@
         "type": "run_story",
         "storyId": "星歌星愿合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40975,6 +43110,9 @@
         "type": "run_story",
         "storyId": "无双宝玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -40995,6 +43133,9 @@
         "type": "run_story",
         "storyId": "魂心宝玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41015,6 +43156,9 @@
         "type": "run_story",
         "storyId": "无心宝玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41035,6 +43179,9 @@
         "type": "run_story",
         "storyId": "浑天宝玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41055,6 +43202,9 @@
         "type": "run_story",
         "storyId": "至尊宝玉合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41075,6 +43225,9 @@
         "type": "run_story",
         "storyId": "灵幻彩合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41095,6 +43248,9 @@
         "type": "run_story",
         "storyId": "神幻彩合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41115,6 +43271,9 @@
         "type": "run_story",
         "storyId": "灵彩云合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41135,6 +43294,9 @@
         "type": "run_story",
         "storyId": "神彩云合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41155,6 +43317,9 @@
         "type": "run_story",
         "storyId": "灵缤纷合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41175,6 +43340,9 @@
         "type": "run_story",
         "storyId": "神缤纷合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -41195,6 +43363,9 @@
         "type": "run_story",
         "storyId": "tianfuxilian"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -42625,6 +44796,9 @@
         "type": "run_story",
         "storyId": "开启惊世宝箱"
       }
+    ],
+    "tagIds": [
+      "utility.box"
     ]
   },
   {
@@ -42645,6 +44819,9 @@
         "type": "run_story",
         "storyId": "开始打包物品啦"
       }
+    ],
+    "tagIds": [
+      "utility.box"
     ]
   },
   {
@@ -42695,6 +44872,9 @@
         "type": "run_story",
         "storyId": "开始打包物品啦"
       }
+    ],
+    "tagIds": [
+      "utility.box"
     ]
   },
   {
@@ -42715,6 +44895,9 @@
         "type": "run_story",
         "storyId": "开启惊世宝箱"
       }
+    ],
+    "tagIds": [
+      "utility.box"
     ]
   },
   {
@@ -42735,6 +44918,9 @@
         "type": "run_story",
         "storyId": "开启惊世宝箱"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43180,6 +45366,9 @@
         "type": "run_story",
         "storyId": "万千五行珠获得2024"
       }
+    ],
+    "tagIds": [
+      "utility.box"
     ]
   },
   {
@@ -43200,6 +45389,9 @@
         "type": "run_story",
         "storyId": "万千合成"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -43220,6 +45412,9 @@
         "type": "run_story",
         "storyId": "外功洗练重置"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -43240,6 +45435,9 @@
         "type": "run_story",
         "storyId": "内功洗练重置"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -43260,6 +45458,9 @@
         "type": "run_story",
         "storyId": "奥义洗练重置"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -43280,6 +45481,9 @@
         "type": "run_story",
         "storyId": "万千铸魂石合成"
       }
+    ],
+    "tagIds": [
+      "utility.fragment"
     ]
   },
   {
@@ -43300,6 +45504,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片（露比）"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43320,6 +45527,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片（测试）"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43340,6 +45550,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像.主角一号"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -43360,6 +45573,9 @@
         "type": "run_story",
         "storyId": "召唤林朝英"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43380,6 +45596,9 @@
         "type": "run_story",
         "storyId": "召唤觉远大师"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43400,6 +45619,9 @@
         "type": "run_story",
         "storyId": "召唤张君宝"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43420,6 +45642,9 @@
         "type": "run_story",
         "storyId": "召唤王重阳"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43440,6 +45665,9 @@
         "type": "run_story",
         "storyId": "召唤黄药师"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43460,6 +45688,9 @@
         "type": "run_story",
         "storyId": "召唤星宿魔神"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43480,6 +45711,9 @@
         "type": "run_story",
         "storyId": "召唤天山童姥"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43500,6 +45734,9 @@
         "type": "run_story",
         "storyId": "召唤嗜血魔蝠"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43520,6 +45757,9 @@
         "type": "run_story",
         "storyId": "召唤洪七公"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43540,6 +45780,9 @@
         "type": "run_story",
         "storyId": "召唤金轮法王"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43560,6 +45803,9 @@
         "type": "run_story",
         "storyId": "召唤独孤求败"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43580,6 +45826,9 @@
         "type": "run_story",
         "storyId": "召唤莫大"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43600,6 +45849,9 @@
         "type": "run_story",
         "storyId": "召唤晓风师太"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43620,6 +45872,9 @@
         "type": "run_story",
         "storyId": "召唤左冷禅"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43640,6 +45895,9 @@
         "type": "run_story",
         "storyId": "召唤东灵道长"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43660,6 +45918,9 @@
         "type": "run_story",
         "storyId": "召唤任我行"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43680,6 +45941,9 @@
         "type": "run_story",
         "storyId": "召唤关羽"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43700,6 +45964,9 @@
         "type": "run_story",
         "storyId": "召唤张道陵"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43720,6 +45987,9 @@
         "type": "run_story",
         "storyId": "召唤唐雪见"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43740,6 +46010,9 @@
         "type": "run_story",
         "storyId": "召唤叶凡"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43760,6 +46033,9 @@
         "type": "run_story",
         "storyId": "召唤吕祖"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43780,6 +46056,9 @@
         "type": "run_story",
         "storyId": "召唤凤息颜"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43800,6 +46079,9 @@
         "type": "run_story",
         "storyId": "召唤李靖"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43820,6 +46102,9 @@
         "type": "run_story",
         "storyId": "召唤小梦"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43840,6 +46125,9 @@
         "type": "run_story",
         "storyId": "召唤雄霸"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43860,6 +46148,9 @@
         "type": "run_story",
         "storyId": "召唤聂风"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43880,6 +46171,9 @@
         "type": "run_story",
         "storyId": "召唤步惊云"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43900,6 +46194,9 @@
         "type": "run_story",
         "storyId": "召唤剑圣"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43920,6 +46217,9 @@
         "type": "run_story",
         "storyId": "召唤帝明"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -43943,6 +46243,10 @@
           "max_mp": 300
         }
       }
+    ],
+    "tagIds": [
+      "max_hp",
+      "max_mp"
     ]
   },
   {
@@ -44023,6 +46327,9 @@
         "type": "run_story",
         "storyId": "我要嗑药了"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -44043,6 +46350,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片1"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44063,6 +46373,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片2"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44083,6 +46396,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片3"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44103,6 +46419,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片4"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44123,6 +46442,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片5"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44143,6 +46465,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片6"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44163,6 +46488,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片7"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44183,6 +46511,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片8"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44203,6 +46534,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片9"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44223,6 +46557,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片10"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44243,6 +46580,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片11"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44263,6 +46603,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片12"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44283,6 +46626,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片13"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44303,6 +46649,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片14"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44323,6 +46672,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片15"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44343,6 +46695,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片16"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44363,6 +46718,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片17"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44383,6 +46741,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片18"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44403,6 +46764,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片19"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44423,6 +46787,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片20"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44443,6 +46810,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片21"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44463,6 +46833,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片22"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44483,6 +46856,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片23"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44503,6 +46879,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片24"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44523,6 +46902,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片25"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44543,6 +46925,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片26"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44563,6 +46948,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片27"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44583,6 +46971,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片28"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44603,6 +46994,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片29"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44623,6 +47017,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片30"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44643,6 +47040,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片31"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44663,6 +47063,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片32"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44683,6 +47086,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片33"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44703,6 +47109,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片34"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44723,6 +47132,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片35"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44743,6 +47155,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片36"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44763,6 +47178,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片37"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44783,6 +47201,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片38"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44803,6 +47224,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片39"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44823,6 +47247,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片40"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44843,6 +47270,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片41"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44863,6 +47293,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片42"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44883,6 +47316,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片43"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44903,6 +47339,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片44"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44923,6 +47362,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片45"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44943,6 +47385,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片46"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44963,6 +47408,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片47"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -44983,6 +47431,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片48"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45003,6 +47454,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片49"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45023,6 +47477,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片50"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45043,6 +47500,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片51"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45063,6 +47523,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片52"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45083,6 +47546,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片53"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45103,6 +47569,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片54"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45123,6 +47592,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片55"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45143,6 +47615,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片56"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45163,6 +47638,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片57"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45183,6 +47661,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片58"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45203,6 +47684,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片59"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45223,6 +47707,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片60"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45243,6 +47730,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片61"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45263,6 +47753,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片62"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45283,6 +47776,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片63"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45303,6 +47799,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片64"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45323,6 +47822,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片65"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45343,6 +47845,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片66"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45363,6 +47868,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片67"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45383,6 +47891,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片68"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45403,6 +47914,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片69"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45423,6 +47937,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片70"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45443,6 +47960,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片71"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45463,6 +47983,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片72"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45483,6 +48006,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片73"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45503,6 +48029,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片74"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45523,6 +48052,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片75"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45543,6 +48075,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片76"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45563,6 +48098,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片77"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45583,6 +48121,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片78"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45603,6 +48144,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片79"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45623,6 +48167,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片80"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45643,6 +48190,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片81"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45663,6 +48213,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片82"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45683,6 +48236,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片83"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45703,6 +48259,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片84"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45723,6 +48282,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片85"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45743,6 +48305,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片86"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45763,6 +48328,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片87"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45783,6 +48351,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片88"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45803,6 +48374,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片89"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45823,6 +48397,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片90"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45843,6 +48420,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片91"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45863,6 +48443,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片92"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45883,6 +48466,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片93"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45903,6 +48489,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片94"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45923,6 +48512,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片95"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45943,6 +48535,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片96"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45963,6 +48558,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片97"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -45983,6 +48581,9 @@
         "type": "run_story",
         "storyId": "万千_换装_模型卡片98"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46003,6 +48604,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片1"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46023,6 +48627,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片2"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46043,6 +48650,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片3"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46063,6 +48673,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片4"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46083,6 +48696,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片5"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46103,6 +48719,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片6"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46123,6 +48742,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片7"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46143,6 +48765,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片8"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46163,6 +48788,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片9"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46183,6 +48811,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片10"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46203,6 +48834,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片11"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46223,6 +48857,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片12"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46243,6 +48880,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片13"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46263,6 +48903,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片14"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46283,6 +48926,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片15"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46303,6 +48949,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片16"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46323,6 +48972,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片17"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46343,6 +48995,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片18"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46363,6 +49018,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片19"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46383,6 +49041,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片20"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46403,6 +49064,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片21"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46423,6 +49087,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片22"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46443,6 +49110,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片23"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46463,6 +49133,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片24"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46483,6 +49156,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片25"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46503,6 +49179,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片26"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46523,6 +49202,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片27"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46543,6 +49225,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片28"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46563,6 +49248,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片29"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46583,6 +49271,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片30"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46603,6 +49294,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片31"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46623,6 +49317,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片32"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46643,6 +49340,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片33"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46663,6 +49363,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片34"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46683,6 +49386,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片35"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46703,6 +49409,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片36"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46723,6 +49432,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片37"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46743,6 +49455,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片38"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46763,6 +49478,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片39"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46783,6 +49501,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片40"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46803,6 +49524,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片41"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46823,6 +49547,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片42"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46843,6 +49570,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片43"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46863,6 +49593,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片44"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46883,6 +49616,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片45"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46903,6 +49639,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片46"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46923,6 +49662,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片47"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46943,6 +49685,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片48"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46963,6 +49708,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片49"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -46983,6 +49731,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片50"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47003,6 +49754,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片51"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47023,6 +49777,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片52"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47043,6 +49800,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片53"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47063,6 +49823,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片54"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47083,6 +49846,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片55"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47103,6 +49869,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片56"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47123,6 +49892,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片57"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47143,6 +49915,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片58"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47163,6 +49938,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片59"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47183,6 +49961,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片60"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47203,6 +49984,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片61"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47223,6 +50007,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片62"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47243,6 +50030,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片63"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47263,6 +50053,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片64"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47283,6 +50076,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片65"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47303,6 +50099,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片66"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47323,6 +50122,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片67"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47343,6 +50145,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片68"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47363,6 +50168,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片69"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47383,6 +50191,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片70"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47403,6 +50214,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片71"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47423,6 +50237,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片72"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47443,6 +50260,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片73"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47463,6 +50283,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片74"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47483,6 +50306,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片75"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47503,6 +50329,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片76"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47523,6 +50352,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片77"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47543,6 +50375,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片78"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47563,6 +50398,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片79"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47583,6 +50421,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片80"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47603,6 +50444,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片81"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47623,6 +50467,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片82"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47643,6 +50490,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片83"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47663,6 +50513,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片84"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47683,6 +50536,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片85"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47703,6 +50559,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片86"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47723,6 +50582,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片87"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47743,6 +50605,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片88"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47763,6 +50628,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片89"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47783,6 +50651,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片90"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47803,6 +50674,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片91"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47823,6 +50697,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片92"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47843,6 +50720,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片93"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47863,6 +50743,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片94"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47883,6 +50766,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片95"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47903,6 +50789,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片96"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47923,6 +50812,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片97"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47943,6 +50835,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片98"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47963,6 +50858,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片99"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -47983,6 +50881,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片100"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48003,6 +50904,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片101"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48023,6 +50927,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片102"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48043,6 +50950,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片103"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48063,6 +50973,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片104"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48083,6 +50996,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片105"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48103,6 +51019,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片106"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48123,6 +51042,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片107"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48143,6 +51065,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片108"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48163,6 +51088,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片109"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48183,6 +51111,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片110"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48203,6 +51134,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片111"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48223,6 +51157,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片112"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48243,6 +51180,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片113"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48263,6 +51203,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片114"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48283,6 +51226,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片115"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48303,6 +51249,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片116"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48323,6 +51272,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片117"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48343,6 +51295,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片118"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48363,6 +51318,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片119"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48383,6 +51341,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片120"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48403,6 +51364,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片121"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48423,6 +51387,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片122"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48443,6 +51410,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片123"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48463,6 +51433,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片124"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48483,6 +51456,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片125"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48503,6 +51479,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片126"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48523,6 +51502,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片127"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48543,6 +51525,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片128"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48563,6 +51548,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片129"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48583,6 +51571,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片130"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48603,6 +51594,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片131"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48623,6 +51617,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片132"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48643,6 +51640,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片133"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48663,6 +51663,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片134"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48683,6 +51686,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片135"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48703,6 +51709,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片136"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48723,6 +51732,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片137"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48743,6 +51755,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片138"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48763,6 +51778,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片139"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48783,6 +51801,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片140"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48803,6 +51824,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片141"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48823,6 +51847,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片142"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48843,6 +51870,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片143"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48863,6 +51893,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片144"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48883,6 +51916,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片145"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48903,6 +51939,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片146"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48923,6 +51962,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片147"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48943,6 +51985,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片148"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48963,6 +52008,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片149"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -48983,6 +52031,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片150"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49003,6 +52054,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片151"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49023,6 +52077,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片152"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49043,6 +52100,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片153"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49063,6 +52123,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片154"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49083,6 +52146,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片155"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49103,6 +52169,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片156"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49123,6 +52192,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片157"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49143,6 +52215,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片158"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49163,6 +52238,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片159"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49183,6 +52261,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片160"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49203,6 +52284,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片161"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49223,6 +52307,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片162"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49243,6 +52330,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片163"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49263,6 +52353,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片164"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49283,6 +52376,9 @@
         "type": "run_story",
         "storyId": "万千_换头像_头像卡片165"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49303,6 +52399,9 @@
         "type": "run_story",
         "storyId": "2020春节福利送大礼队友1"
       }
+    ],
+    "tagIds": [
+      "utility.token"
     ]
   },
   {
@@ -49548,7 +52647,11 @@
     "requirements": [],
     "useEffects": [],
     "tagIds": [
-      "weapon"
+      "weapon",
+      "weapon.jianfa",
+      "weapon.daofa",
+      "weapon.quanzhang",
+      "weapon.qimen"
     ],
     "slotType": "weapon",
     "affixes": [
@@ -49710,6 +52813,9 @@
         "type": "run_story",
         "storyId": "水魂之力"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -49730,6 +52836,9 @@
         "type": "run_story",
         "storyId": "土圣之力"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -49750,6 +52859,9 @@
         "type": "run_story",
         "storyId": "火神之力"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -49770,6 +52882,9 @@
         "type": "run_story",
         "storyId": "金源之力"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -49790,6 +52905,9 @@
         "type": "run_story",
         "storyId": "木玄之力"
       }
+    ],
+    "tagIds": [
+      "utility.material"
     ]
   },
   {
@@ -49810,6 +52928,9 @@
         "type": "run_story",
         "storyId": "万千_属性测试"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {
@@ -49830,6 +52951,9 @@
         "type": "run_story",
         "storyId": "控制台指令"
       }
+    ],
+    "tagIds": [
+      "utility.tool"
     ]
   },
   {

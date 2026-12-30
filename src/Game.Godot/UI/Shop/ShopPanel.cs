@@ -460,11 +460,13 @@ public partial class ShopPanel : JyPanel
 	private void UpdateTagButtons(IReadOnlyList<ItemTagDefinition> tags)
 	{
 		ClearChildren(_tagButtons);
-		if (_selectedCategory.ItemType is null)
+		_tagButtons.Visible = _selectedCategory.ItemType is not null && tags.Count > 0;
+		if (!_tagButtons.Visible)
 		{
 			return;
 		}
 
+		AddTagButton(null, "全部");
 		foreach (var tag in tags)
 		{
 			AddTagButton(tag.Id, tag.Name);

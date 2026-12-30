@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.IO.Compression;
+using System.Text.Json;
 
 namespace Game.Application.Mods;
 
@@ -11,7 +13,16 @@ public enum BundledModInstallStatus
 
 public sealed record BundledModInstallResult(
     BundledModInstallStatus Status,
-    IReadOnlyList<string> InstalledModIds);
+    IReadOnlyList<string> InstalledModIds,
+    IReadOnlyList<string> UpgradedModIds)
+{
+    public BundledModInstallResult(
+        BundledModInstallStatus status,
+        IReadOnlyList<string> installedModIds)
+        : this(status, installedModIds, [])
+    {
+    }
+}
 
 public sealed record BundledModsProbeResult(
     string? ResolvedPath,
@@ -168,12 +179,33 @@ public static class BundledModInstaller
 
         var initializedHistory = LoadInitializedHistory(projectDataRoot);
         var installedModIds = new List<string>(sourceModDirectories.Length);
+        var upgradedModIds = new List<string>(sourceModDirectories.Length);
+        var existingModsById = BuildExistingModsById(projectDataRoot);
 
         if (!hasInstalledGameMod)
         {
             foreach (var sourceModDirectory in sourceModDirectories)
             {
                 var folderName = Path.GetFileName(sourceModDirectory);
+                var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
+                if (manifest is not null && existingModsById.TryGetValue(manifest.Id, out var existingMod))
+                {
+                    if (IsBundledVersionNewer(manifest.Version, existingMod.Manifest.Version))
+                    {
+                        ReplaceBundledModDirectory(
+                            sourceModDirectory,
+                            existingMod.ModDirectoryPath,
+                            folderName,
+                            projectDataRoot,
+                            logInfo);
+                        upgradedModIds.Add(manifest.Id);
+                        initializedHistory.Add(folderName);
+                        initializedHistory.Add(manifest.Id);
+                    }
+
+                    continue;
+                }
+
                 var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
                 if (Directory.Exists(targetModDirectory))
                 {
@@ -183,7 +215,7 @@ public static class BundledModInstaller
                 InstallBundledModDirectory(sourceModDirectory, targetModDirectory, folderName, projectDataRoot, logInfo);
                 installedModIds.Add(folderName);
                 initializedHistory.Add(folderName);
-                if (TryLoadBundledManifest(projectDataRoot, sourceModDirectory) is { } manifest)
+                if (manifest is not null)
                 {
                     initializedHistory.Add(manifest.Id);
                 }
@@ -191,20 +223,36 @@ public static class BundledModInstaller
         }
         else
         {
-            var existingModIds = new HashSet<string>(
-                new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
-                StringComparer.OrdinalIgnoreCase);
+            var existingModIds = new HashSet<string>(existingModsById.Keys, StringComparer.OrdinalIgnoreCase);
 
             foreach (var sourceModDirectory in sourceModDirectories)
             {
                 var folderName = Path.GetFileName(sourceModDirectory);
+                var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
+                if (manifest is not null && existingModsById.TryGetValue(manifest.Id, out var existingMod))
+                {
+                    if (IsBundledVersionNewer(manifest.Version, existingMod.Manifest.Version))
+                    {
+                        ReplaceBundledModDirectory(
+                            sourceModDirectory,
+                            existingMod.ModDirectoryPath,
+                            folderName,
+                            projectDataRoot,
+                            logInfo);
+                        upgradedModIds.Add(manifest.Id);
+                        initializedHistory.Add(folderName);
+                        initializedHistory.Add(manifest.Id);
+                    }
+
+                    continue;
+                }
+
                 var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
                 if (Directory.Exists(targetModDirectory) || initializedHistory.Contains(folderName))
                 {
                     continue;
                 }
 
-                var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
                 if (manifest is null ||
                     manifest.Type != ModType.Addon ||
                     existingModIds.Contains(manifest.Id) ||
@@ -226,10 +274,10 @@ public static class BundledModInstaller
             }
         }
 
-        if (installedModIds.Count > 0)
+        if (installedModIds.Count > 0 || upgradedModIds.Count > 0)
         {
             SaveInitializedHistory(projectDataRoot, initializedHistory);
-            return new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds);
+            return new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds, upgradedModIds);
         }
 
         return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
@@ -256,27 +304,51 @@ public static class BundledModInstaller
             return false;
         }
 
+        var existingModsById = BuildExistingModsById(projectDataRoot);
         if (!HasAnyInstalledMod(projectDataRoot))
         {
-            return sourceModDirectories.Any(dir =>
-                !Directory.Exists(Path.Combine(projectDataRoot.ModsDirectoryPath, Path.GetFileName(dir))));
+            foreach (var dir in sourceModDirectories)
+            {
+                var manifest = TryLoadBundledManifest(projectDataRoot, dir);
+                if (manifest is not null &&
+                    existingModsById.TryGetValue(manifest.Id, out var existingMod) &&
+                    IsBundledVersionNewer(manifest.Version, existingMod.Manifest.Version))
+                {
+                    return true;
+                }
+
+                if (!Directory.Exists(Path.Combine(projectDataRoot.ModsDirectoryPath, Path.GetFileName(dir))))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         var initializedHistory = LoadInitializedHistory(projectDataRoot);
-        var existingModIds = new HashSet<string>(
-            new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
-            StringComparer.OrdinalIgnoreCase);
+        var existingModIds = new HashSet<string>(existingModsById.Keys, StringComparer.OrdinalIgnoreCase);
 
         foreach (var sourceModDirectory in sourceModDirectories)
         {
             var folderName = Path.GetFileName(sourceModDirectory);
+            var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
+            if (manifest is not null && existingModsById.TryGetValue(manifest.Id, out var existingMod))
+            {
+                if (IsBundledVersionNewer(manifest.Version, existingMod.Manifest.Version))
+                {
+                    return true;
+                }
+
+                continue;
+            }
+
             var targetModDirectory = Path.Combine(projectDataRoot.ModsDirectoryPath, folderName);
             if (Directory.Exists(targetModDirectory) || initializedHistory.Contains(folderName))
             {
                 continue;
             }
 
-            var manifest = TryLoadBundledManifest(projectDataRoot, sourceModDirectory);
             if (manifest is null ||
                 manifest.Type != ModType.Addon ||
                 existingModIds.Contains(manifest.Id) ||
@@ -295,18 +367,34 @@ public static class BundledModInstaller
     }
 
     public static bool NeedsArchiveInitialization(
-        IEnumerable<string> bundledModIds,
+        IEnumerable<string> bundledModEntries,
         ProjectDataRoot projectDataRoot)
     {
-        ArgumentNullException.ThrowIfNull(bundledModIds);
+        ArgumentNullException.ThrowIfNull(bundledModEntries);
         ArgumentNullException.ThrowIfNull(projectDataRoot);
 
-        var ids = bundledModIds
-            .Select(static id => id.Trim())
-            .Where(static id => id.Length > 0)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToArray();
-        if (ids.Length == 0)
+        var parsedEntries = new List<(string Id, string? Version)>();
+        var seenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var rawEntry in bundledModEntries)
+        {
+            if (string.IsNullOrWhiteSpace(rawEntry))
+            {
+                continue;
+            }
+
+            var trimmed = rawEntry.Trim();
+            var eqIdx = trimmed.IndexOf('=');
+            var id = eqIdx >= 0 ? trimmed[..eqIdx].Trim() : trimmed;
+            var version = eqIdx >= 0 ? trimmed[(eqIdx + 1)..].Trim() : null;
+            if (id.Length == 0 || !seenIds.Add(id))
+            {
+                continue;
+            }
+
+            parsedEntries.Add((id, string.IsNullOrWhiteSpace(version) ? null : version));
+        }
+
+        if (parsedEntries.Count == 0)
         {
             return false;
         }
@@ -317,13 +405,22 @@ public static class BundledModInstaller
         }
 
         var initializedHistory = LoadInitializedHistory(projectDataRoot);
-        var existingModIds = new HashSet<string>(
-            new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
-            StringComparer.OrdinalIgnoreCase);
+        var existingModsById = BuildExistingModsById(projectDataRoot);
 
-        foreach (var id in ids)
+        foreach (var (id, bundledVersion) in parsedEntries)
         {
-            if (initializedHistory.Contains(id) || existingModIds.Contains(id))
+            if (existingModsById.TryGetValue(id, out var existingMod))
+            {
+                if (!string.IsNullOrWhiteSpace(bundledVersion) &&
+                    IsBundledVersionNewer(bundledVersion, existingMod.Manifest.Version))
+                {
+                    return true;
+                }
+
+                continue;
+            }
+
+            if (initializedHistory.Contains(id))
             {
                 continue;
             }
@@ -348,16 +445,14 @@ public static class BundledModInstaller
         Directory.CreateDirectory(projectDataRoot.ModsDirectoryPath);
         var hasInstalledGameMod = HasAnyInstalledMod(projectDataRoot);
         var initializedHistory = LoadInitializedHistory(projectDataRoot);
-        var existingModIds = hasInstalledGameMod
-            ? new HashSet<string>(
-                new ModRegistry(projectDataRoot).DiscoverMods().Select(static mod => mod.ModId),
-                StringComparer.OrdinalIgnoreCase)
-            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var existingModsById = BuildExistingModsById(projectDataRoot);
+        var existingModIds = new HashSet<string>(existingModsById.Keys, StringComparer.OrdinalIgnoreCase);
 
         using var archive = new ZipArchive(archiveStream, ZipArchiveMode.Read, leaveOpen: true);
 
-        // Discover top-level MOD folders inside the archive by locating <folder>/mod.json entries.
-        var candidateFolders = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+        // Discover top-level MOD folders inside the archive by locating <folder>/mod.json entries
+        // and read their lightweight manifest headers (id & version) without extracting unchanged mods.
+        var candidateManifestEntries = new SortedDictionary<string, ZipArchiveEntry>(StringComparer.OrdinalIgnoreCase);
         foreach (var entry in archive.Entries)
         {
             var normalized = entry.FullName.Replace('\\', '/');
@@ -366,11 +461,11 @@ public static class BundledModInstaller
                 !parts[0].StartsWith('.') &&
                 string.Equals(parts[1], ModManifest.FileName, StringComparison.OrdinalIgnoreCase))
             {
-                candidateFolders.Add(parts[0]);
+                candidateManifestEntries.TryAdd(parts[0], entry);
             }
         }
 
-        if (candidateFolders.Count == 0)
+        if (candidateManifestEntries.Count == 0)
         {
             return hasInstalledGameMod
                 ? new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, [])
@@ -378,15 +473,33 @@ public static class BundledModInstaller
         }
 
         var foldersToExtract = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var folder in candidateFolders)
+        var upgradeTargetsByFolder = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (folder, manifestEntry) in candidateManifestEntries)
         {
+            var header = TryReadArchiveManifestHeader(manifestEntry);
+            var lookupId = header?.Id ?? folder;
+
+            if (existingModsById.TryGetValue(lookupId, out var existingMod) ||
+                existingModsById.TryGetValue(folder, out existingMod))
+            {
+                if (header is { } h && IsBundledVersionNewer(h.Version, existingMod.Manifest.Version))
+                {
+                    foldersToExtract.Add(folder);
+                    upgradeTargetsByFolder[folder] = existingMod.ModDirectoryPath;
+                }
+
+                continue;
+            }
+
             var targetDir = Path.Combine(projectDataRoot.ModsDirectoryPath, folder);
-            if (Directory.Exists(targetDir) || existingModIds.Contains(folder))
+            if (Directory.Exists(targetDir))
             {
                 continue;
             }
 
-            if (hasInstalledGameMod && initializedHistory.Contains(folder))
+            if (hasInstalledGameMod &&
+                (initializedHistory.Contains(folder) ||
+                 (header is { } h2 && initializedHistory.Contains(h2.Id))))
             {
                 continue;
             }
@@ -462,10 +575,28 @@ public static class BundledModInstaller
                 .ToArray();
 
             var installedModIds = new List<string>(stagedMods.Length);
+            var upgradedModIds = new List<string>(stagedMods.Length);
             foreach (var (folder, stagedDir, manifest) in stagedMods)
             {
                 if (manifest is null)
                 {
+                    continue;
+                }
+
+                if (upgradeTargetsByFolder.TryGetValue(folder, out var upgradeTargetDir))
+                {
+                    if (existingModsById.TryGetValue(manifest.Id, out var currentInstalled) &&
+                        !IsBundledVersionNewer(manifest.Version, currentInstalled.Manifest.Version))
+                    {
+                        continue;
+                    }
+
+                    AtomicReplaceDirectory(stagedDir, upgradeTargetDir, projectDataRoot.ModsDirectoryPath, folder);
+                    upgradedModIds.Add(manifest.Id);
+                    existingModIds.Add(manifest.Id);
+                    initializedHistory.Add(folder);
+                    initializedHistory.Add(manifest.Id);
+                    logInfo?.Invoke($"Upgraded bundled archive mod '{manifest.Id}' to v{manifest.Version} at '{upgradeTargetDir}'.");
                     continue;
                 }
 
@@ -494,10 +625,10 @@ public static class BundledModInstaller
                 logInfo?.Invoke($"Initialized bundled archive mod '{folder}' to '{targetDir}'.");
             }
 
-            if (installedModIds.Count > 0)
+            if (installedModIds.Count > 0 || upgradedModIds.Count > 0)
             {
                 SaveInitializedHistory(projectDataRoot, initializedHistory);
-                return new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds);
+                return new BundledModInstallResult(BundledModInstallStatus.Installed, installedModIds, upgradedModIds);
             }
 
             return new BundledModInstallResult(BundledModInstallStatus.AlreadyInitialized, []);
@@ -506,6 +637,207 @@ public static class BundledModInstaller
         {
             TryDeleteDirectory(stagingRoot);
         }
+    }
+
+    public static int CompareModVersion(string? leftVersion, string? rightVersion)
+    {
+        var (leftParts, leftPre) = ParseModVersion(leftVersion);
+        var (rightParts, rightPre) = ParseModVersion(rightVersion);
+
+        var maxLen = Math.Max(leftParts.Length, rightParts.Length);
+        for (var i = 0; i < maxLen; i++)
+        {
+            var l = i < leftParts.Length ? leftParts[i] : 0;
+            var r = i < rightParts.Length ? rightParts[i] : 0;
+            if (l != r)
+            {
+                return l.CompareTo(r);
+            }
+        }
+
+        if (leftParts.Length == 0 && rightParts.Length == 0)
+        {
+            return StringComparer.OrdinalIgnoreCase.Compare(leftVersion?.Trim() ?? string.Empty, rightVersion?.Trim() ?? string.Empty);
+        }
+
+        // Release version (no prerelease tag) is newer than a prerelease with the same numeric parts.
+        var leftHasPre = !string.IsNullOrEmpty(leftPre);
+        var rightHasPre = !string.IsNullOrEmpty(rightPre);
+        if (leftHasPre != rightHasPre)
+        {
+            return leftHasPre ? -1 : 1;
+        }
+
+        return StringComparer.OrdinalIgnoreCase.Compare(leftPre, rightPre);
+    }
+
+    private static bool IsBundledVersionNewer(string? bundledVersion, string? installedVersion) =>
+        !string.IsNullOrWhiteSpace(bundledVersion) &&
+        !string.IsNullOrWhiteSpace(installedVersion) &&
+        CompareModVersion(bundledVersion, installedVersion) > 0;
+
+    private static (int[] NumericParts, string Prerelease) ParseModVersion(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return ([], string.Empty);
+        }
+
+        var trimmed = raw.Trim();
+        if (trimmed.StartsWith('v') || trimmed.StartsWith('V'))
+        {
+            trimmed = trimmed[1..];
+        }
+
+        var dashIdx = trimmed.IndexOf('-');
+        var core = dashIdx >= 0 ? trimmed[..dashIdx] : trimmed;
+        var prerelease = dashIdx >= 0 ? trimmed[(dashIdx + 1)..].Trim() : string.Empty;
+
+        var segments = core.Split('.', StringSplitOptions.RemoveEmptyEntries);
+        var parts = new List<int>(segments.Length);
+        foreach (var seg in segments)
+        {
+            if (int.TryParse(seg.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var num))
+            {
+                parts.Add(num);
+            }
+            else
+            {
+                // Extract leading numeric prefix if mixed (e.g., "10a" -> 10) and keep rest in prerelease
+                var digits = new string(seg.Trim().TakeWhile(char.IsDigit).ToArray());
+                if (digits.Length > 0 && int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var prefixNum))
+                {
+                    parts.Add(prefixNum);
+                    var tail = seg.Trim()[digits.Length..];
+                    prerelease = string.IsNullOrEmpty(prerelease) ? tail : $"{tail}-{prerelease}";
+                }
+                else
+                {
+                    return ([], trimmed);
+                }
+            }
+        }
+
+        return (parts.ToArray(), prerelease);
+    }
+
+    private static Dictionary<string, ModContext> BuildExistingModsById(ProjectDataRoot projectDataRoot)
+    {
+        var map = new Dictionary<string, ModContext>(StringComparer.OrdinalIgnoreCase);
+        if (!Directory.Exists(projectDataRoot.ModsDirectoryPath))
+        {
+            return map;
+        }
+
+        foreach (var mod in new ModRegistry(projectDataRoot).DiscoverMods())
+        {
+            map.TryAdd(mod.ModId, mod);
+        }
+
+        return map;
+    }
+
+    private static (string Id, string Version)? TryReadArchiveManifestHeader(ZipArchiveEntry manifestEntry)
+    {
+        try
+        {
+            using var stream = manifestEntry.Open();
+            using var doc = JsonDocument.Parse(stream);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+            {
+                return null;
+            }
+
+            string? id = null;
+            string? version = null;
+            foreach (var prop in doc.RootElement.EnumerateObject())
+            {
+                if (prop.Value.ValueKind != JsonValueKind.String)
+                {
+                    continue;
+                }
+
+                if (string.Equals(prop.Name, "id", StringComparison.OrdinalIgnoreCase))
+                {
+                    id = prop.Value.GetString()?.Trim();
+                }
+                else if (string.Equals(prop.Name, "version", StringComparison.OrdinalIgnoreCase))
+                {
+                    version = prop.Value.GetString()?.Trim();
+                }
+            }
+
+            return !string.IsNullOrWhiteSpace(id) && !string.IsNullOrWhiteSpace(version)
+                ? (id, version)
+                : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private static void ReplaceBundledModDirectory(
+        string sourceModDirectory,
+        string targetModDirectory,
+        string folderName,
+        ProjectDataRoot projectDataRoot,
+        Action<string>? logInfo)
+    {
+        var stagingDirectory = Path.Combine(
+            projectDataRoot.ModsDirectoryPath,
+            $".installing-{folderName}-{Guid.NewGuid():N}");
+
+        try
+        {
+            CopyDirectoryRecursive(sourceModDirectory, stagingDirectory);
+            AtomicReplaceDirectory(stagingDirectory, targetModDirectory, projectDataRoot.ModsDirectoryPath, folderName);
+            logInfo?.Invoke($"Upgraded bundled mod '{folderName}' at '{targetModDirectory}'.");
+        }
+        catch
+        {
+            TryDeleteDirectory(stagingDirectory);
+            throw;
+        }
+    }
+
+    private static void AtomicReplaceDirectory(
+        string stagedNewDirectory,
+        string targetDirectory,
+        string modsRootPath,
+        string folderName)
+    {
+        if (!Directory.Exists(targetDirectory))
+        {
+            Directory.Move(stagedNewDirectory, targetDirectory);
+            return;
+        }
+
+        var backupDirectory = Path.Combine(modsRootPath, $".replacing-{folderName}-{Guid.NewGuid():N}");
+        Directory.Move(targetDirectory, backupDirectory);
+        try
+        {
+            Directory.Move(stagedNewDirectory, targetDirectory);
+        }
+        catch
+        {
+            // Roll back to previous working mod directory if moving staged files into place fails.
+            if (!Directory.Exists(targetDirectory) && Directory.Exists(backupDirectory))
+            {
+                try
+                {
+                    Directory.Move(backupDirectory, targetDirectory);
+                }
+                catch
+                {
+                    // Best-effort rollback; original exception will propagate.
+                }
+            }
+
+            throw;
+        }
+
+        TryDeleteDirectory(backupDirectory);
     }
 
     private static void InstallBundledModDirectory(

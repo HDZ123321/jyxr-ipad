@@ -135,7 +135,10 @@ public partial class ModLauncherPanel : Control
 				}
 
 				_logger.Info($"Resolved bundled mods directory: {probe.ResolvedPath}");
-				SetBusy(true, "首次启动：正在初始化内置基础 MOD，请稍候…");
+				var isUpgrade = BundledModInstaller.HasAnyInstalledMod(_projectDataRoot);
+				SetBusy(true, isUpgrade
+					? "检测到新版内置 MOD，正在自动升级数据文件，请稍候…"
+					: "首次启动：正在初始化内置基础 MOD，请稍候…");
 				await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
 				var result = await Task.Run(() => BundledModInstaller.EnsureInitialized(
 					probe.ResolvedPath,
@@ -149,11 +152,13 @@ public partial class ModLauncherPanel : Control
 				SetBusy(false);
 				if (RefreshMods())
 				{
-					if (result.Status == BundledModInstallStatus.Installed && result.InstalledModIds.Count > 0)
+					if (result.Status == BundledModInstallStatus.Installed)
 					{
-						_showcasePage.ShowMessage(
-							$"已自动初始化内置 MOD：{string.Join("、", result.InstalledModIds)}",
-							isError: false);
+						var summary = FormatBundledInstallSummary(result);
+						if (!string.IsNullOrEmpty(summary))
+						{
+							_showcasePage.ShowMessage(summary, isError: false);
+						}
 					}
 					else if (result.Status == BundledModInstallStatus.NoBundledMods)
 					{
@@ -190,7 +195,10 @@ public partial class ModLauncherPanel : Control
 				}
 
 				_logger.Info($"Resolved embedded bundled mods archive: {BundledModsArchiveResourcePath}");
-				SetBusy(true, "首次启动：正在解压内置 MOD（万千群侠传 3.96），请稍候…");
+				var isArchiveUpgrade = BundledModInstaller.HasAnyInstalledMod(_projectDataRoot);
+				SetBusy(true, isArchiveUpgrade
+					? "检测到新版内置 MOD（万千群侠传 3.96），正在自动升级，请稍候…"
+					: "首次启动：正在解压内置 MOD（万千群侠传 3.96），请稍候…");
 				await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
 				var archiveResult = await Task.Run(InstallEmbeddedBundledArchive);
 				if (!GodotObject.IsInstanceValid(this) || !IsInsideTree())
@@ -199,13 +207,13 @@ public partial class ModLauncherPanel : Control
 				}
 
 				SetBusy(false);
-				if (RefreshMods() &&
-					archiveResult.Status == BundledModInstallStatus.Installed &&
-					archiveResult.InstalledModIds.Count > 0)
+				if (RefreshMods() && archiveResult.Status == BundledModInstallStatus.Installed)
 				{
-					_showcasePage.ShowMessage(
-						$"已自动初始化内置 MOD：{string.Join("、", archiveResult.InstalledModIds)}",
-						isError: false);
+					var summary = FormatBundledInstallSummary(archiveResult);
+					if (!string.IsNullOrEmpty(summary))
+					{
+						_showcasePage.ShowMessage(summary, isError: false);
+					}
 				}
 				return;
 			}
@@ -442,6 +450,22 @@ public partial class ModLauncherPanel : Control
 			_showcasePage.ShowLoadError(FormatLoadError(exception));
 			return false;
 		}
+	}
+
+	private static string FormatBundledInstallSummary(BundledModInstallResult result)
+	{
+		var parts = new List<string>(2);
+		if (result.UpgradedModIds.Count > 0)
+		{
+			parts.Add($"已自动升级内置 MOD：{string.Join("、", result.UpgradedModIds)}");
+		}
+
+		if (result.InstalledModIds.Count > 0)
+		{
+			parts.Add($"已自动初始化内置 MOD：{string.Join("、", result.InstalledModIds)}");
+		}
+
+		return string.Join("；", parts);
 	}
 
 	private static string FormatLoadError(Exception exception) => exception switch

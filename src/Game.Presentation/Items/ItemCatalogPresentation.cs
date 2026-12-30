@@ -7,6 +7,15 @@ public sealed record ItemCategoryOption(string Key, string DisplayName, ItemType
 
 public static class ItemCatalogPresentation
 {
+    public const string UntaggedTagId = "__untagged__";
+
+    public static ItemTagDefinition UntaggedTag { get; } = new()
+    {
+        Id = UntaggedTagId,
+        Name = "其他",
+        Order = int.MaxValue,
+    };
+
     public static IReadOnlyList<ItemCategoryOption> Categories { get; } =
     [
         new("All", "全部", null),
@@ -30,20 +39,44 @@ public static class ItemCatalogPresentation
             return [];
         }
 
-        return items
+        var matchingItems = items
             .Where(item => item.Type == itemType.Value)
+            .ToArray();
+
+        var tags = matchingItems
             .SelectMany(item => item.Tags)
             .DistinctBy(tag => tag.Id, StringComparer.Ordinal)
             .OrderBy(tag => tag.Order)
             .ThenBy(tag => tag.Id, StringComparer.Ordinal)
             .ToList();
+
+        if (tags.Count > 0 && matchingItems.Any(static item => item.Tags.Count == 0))
+        {
+            tags.Add(UntaggedTag);
+        }
+
+        return tags;
     }
 
     public static bool Matches(ItemDefinition item, ItemType? itemType, string? tagId)
     {
         ArgumentNullException.ThrowIfNull(item);
-        return (itemType is null || item.Type == itemType.Value) &&
-               (tagId is null || item.Tags.Any(tag => string.Equals(tag.Id, tagId, StringComparison.Ordinal)));
+        if (itemType is not null && item.Type != itemType.Value)
+        {
+            return false;
+        }
+
+        if (tagId is null)
+        {
+            return true;
+        }
+
+        if (string.Equals(tagId, UntaggedTagId, StringComparison.Ordinal))
+        {
+            return item.Tags.Count == 0;
+        }
+
+        return item.Tags.Any(tag => string.Equals(tag.Id, tagId, StringComparison.Ordinal));
     }
 
     public static string FormatCategory(ItemDefinition item)

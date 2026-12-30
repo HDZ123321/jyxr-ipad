@@ -87,6 +87,25 @@ public sealed class ItemCatalogFilterTests
         Assert.Null(filter.SelectedTagId);
     }
 
+    [Fact]
+    public void MixedTaggedAndUntaggedItems_ExposeUntaggedFallbackTagAndFilterCleanly()
+    {
+        var sword = Equipment("sword", ("weapon", 10));
+        var untagged = Equipment("untagged");
+        var filter = new ItemCatalogFilter();
+
+        filter.UpdateItems([sword, untagged], ItemType.Equipment);
+        Assert.Equal(["weapon", ItemCatalogPresentation.UntaggedTagId], filter.AvailableTags.Select(t => t.Id));
+
+        filter.SelectTag(ItemCatalogPresentation.UntaggedTagId);
+        Assert.False(filter.Matches(sword));
+        Assert.True(filter.Matches(untagged));
+
+        // Purely untagged category should not emit a redundant "其他" sub-tag
+        filter.UpdateItems([untagged], ItemType.Equipment);
+        Assert.Empty(filter.AvailableTags);
+    }
+
     private static EquipmentDefinition Equipment(string id, params (string Id, int Order)[] tags)
     {
         var repository = TestContentFactory.CreateRepository();

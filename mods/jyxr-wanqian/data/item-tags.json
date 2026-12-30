@@ -95,6 +95,11 @@
     "order": 140
   },
   {
+    "id": "consumable.special",
+    "name": "特殊道具",
+    "order": 150
+  },
+  {
     "id": "max_hp",
     "name": "生命上限",
     "order": 200
@@ -103,5 +108,30 @@
     "id": "max_mp",
     "name": "内力上限",
     "order": 210
+  },
+  {
+    "id": "utility.fragment",
+    "name": "天关碎片",
+    "order": 310
+  },
+  {
+    "id": "utility.token",
+    "name": "令牌凭证",
+    "order": 320
+  },
+  {
+    "id": "utility.material",
+    "name": "强化材料",
+    "order": 330
+  },
+  {
+    "id": "utility.box",
+    "name": "秘匣礼包",
+    "order": 340
+  },
+  {
+    "id": "utility.tool",
+    "name": "功能杂物",
+    "order": 350
   }
 ]

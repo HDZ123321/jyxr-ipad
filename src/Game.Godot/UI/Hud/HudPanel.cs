@@ -60,10 +60,9 @@ public partial class HudPanel : Control
 		_systemButton = GetNode<JyButton>("%SystemButton");
 
 		_runInfo.GuiInput += OnRunInfoGuiInput;
-		_heroBox.MouseFilter = MouseFilterEnum.Stop;
-		_heroBox.MouseDefaultCursorShape = CursorShape.PointingHand;
-		_heroBox.TooltipText = "点击直达主角属性 / 武学 / 装备面板";
-		_heroBox.GuiInput += OnHeroBoxGuiInput;
+		_heroBox.MouseFilter = MouseFilterEnum.Ignore;
+		_heroButton.TooltipText = "玩家数据（周目详情 / 我的成就 / 武学预览；右键直达主角属性）";
+		_heroButton.GuiInput += OnHeroButtonGuiInput;
 		_heroButton.Pressed += OnHeroButtonPressed;
 		_teamButton.Pressed += OnTeamButtonPressed;
 		_backpackButton.Pressed += () => UIRoot.Instance.ShowInventoryPanel();
@@ -124,14 +123,14 @@ public partial class HudPanel : Control
 		_heroBox.SetAvatarTexture(ResolveHeroPortrait());
 	}
 
-	private void OnHeroBoxGuiInput(InputEvent inputEvent)
+	private void OnHeroButtonGuiInput(InputEvent inputEvent)
 	{
 		if (!Game.IsInitialized)
 		{
 			return;
 		}
 
-		if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+		if (inputEvent is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right })
 		{
 			var hero = TryGetHero();
 			if (hero is not null)

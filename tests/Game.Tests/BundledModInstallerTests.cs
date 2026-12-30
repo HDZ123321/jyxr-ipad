@@ -226,11 +226,109 @@ public sealed class BundledModInstallerTests : IDisposable
         }
     }
 
+    [Fact]
+    public void CompareModVersion_HandlesMultiDigitNumericSegmentsAndPrereleases()
+    {
+        Assert.True(BundledModInstaller.CompareModVersion("3.96.10", "3.96.9") > 0);
+        Assert.True(BundledModInstaller.CompareModVersion("3.96.11", "3.96.10") > 0);
+        Assert.True(BundledModInstaller.CompareModVersion("3.96.11", "3.96.11") == 0);
+        Assert.True(BundledModInstaller.CompareModVersion("3.96.10", "3.96.11") < 0);
+        Assert.True(BundledModInstaller.CompareModVersion("3.96.11", "3.96.11-beta1") > 0);
+        Assert.True(BundledModInstaller.CompareModVersion("v3.96.11", "3.96.10") > 0);
+    }
+
+    [Fact]
+    public void UpgradesExistingBundledModFromDirectoryWhenVersionIncreasesAndPreventsDowngrade()
+    {
+        var bundledRoot = Path.Combine(_root, "bundled_upgrade");
+        var dataRoot = ProjectDataRoot.FromPath(Path.Combine(_root, "ios-upgrade"));
+
+        // Existing user has base 1.1.0 (unchanged) + wanqian 3.96.9 (stale data)
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base"), "jyxr-base", "game", version: "1.1.0");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base", "user-note.txt"), "keep-base");
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian"), "jyxr-wanqian", "game", version: "3.96.9");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt"), "old-3.96.9");
+
+        // New client ships base 1.1.0 + wanqian 3.96.11
+        CreateValidMod(Path.Combine(bundledRoot, "jyxr-base"), "jyxr-base", "game", version: "1.1.0");
+        CreateValidMod(Path.Combine(bundledRoot, "jyxr-wanqian"), "jyxr-wanqian", "game", version: "3.96.11");
+        File.WriteAllText(Path.Combine(bundledRoot, "jyxr-wanqian", "data", "marker.txt"), "new-3.96.11");
+
+        Assert.True(BundledModInstaller.HasPendingBundledMods(bundledRoot, dataRoot));
+        var upgrade = BundledModInstaller.EnsureInitialized(bundledRoot, dataRoot);
+
+        Assert.Equal(BundledModInstallStatus.Installed, upgrade.Status);
+        Assert.Empty(upgrade.InstalledModIds);
+        Assert.Equal(["jyxr-wanqian"], upgrade.UpgradedModIds);
+        Assert.Equal("new-3.96.11", File.ReadAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt")));
+        Assert.True(File.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base", "user-note.txt")));
+        Assert.False(BundledModInstaller.HasPendingBundledMods(bundledRoot, dataRoot));
+
+        // Same version: no further overwrite
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "user-tweak.txt"), "keep-me");
+        var second = BundledModInstaller.EnsureInitialized(bundledRoot, dataRoot);
+        Assert.Equal(BundledModInstallStatus.AlreadyInitialized, second.Status);
+        Assert.True(File.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "user-tweak.txt")));
+
+        // User manually imports a newer version (3.96.12): bundled 3.96.11 must NEVER downgrade it!
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian"), "jyxr-wanqian", "game", version: "3.96.12");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt"), "newer-3.96.12");
+        Assert.False(BundledModInstaller.HasPendingBundledMods(bundledRoot, dataRoot));
+        var downgradeAttempt = BundledModInstaller.EnsureInitialized(bundledRoot, dataRoot);
+        Assert.Equal(BundledModInstallStatus.AlreadyInitialized, downgradeAttempt.Status);
+        Assert.Equal("newer-3.96.12", File.ReadAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt")));
+    }
+
+    [Fact]
+    public void UpgradesExistingBundledModFromArchiveUsingVersionedManifestAndPreventsDowngrade()
+    {
+        var staging = Path.Combine(_root, "archive-upgrade-src");
+        CreateValidMod(Path.Combine(staging, "jyxr-base"), "jyxr-base", "game", version: "1.1.0");
+        CreateValidMod(Path.Combine(staging, "jyxr-wanqian"), "jyxr-wanqian", "game", version: "3.96.11");
+        File.WriteAllText(Path.Combine(staging, "jyxr-wanqian", "data", "marker.txt"), "archive-3.96.11");
+        var zipPath = Path.Combine(_root, "bundled-mods-v39611.zip");
+        ZipFile.CreateFromDirectory(staging, zipPath);
+
+        var dataRoot = ProjectDataRoot.FromPath(Path.Combine(_root, "android-upgrade"));
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base"), "jyxr-base", "game", version: "1.1.0");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base", "user-note.txt"), "keep-base");
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian"), "jyxr-wanqian", "game", version: "3.96.10");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt"), "stale-3.96.10");
+
+        string[] manifestEntries = ["jyxr-base=1.1.0", "jyxr-wanqian=3.96.11"];
+        Assert.True(BundledModInstaller.NeedsArchiveInitialization(manifestEntries, dataRoot));
+
+        using (var fs = File.OpenRead(zipPath))
+        {
+            var result = BundledModInstaller.EnsureInitializedFromArchive(fs, dataRoot);
+            Assert.Equal(BundledModInstallStatus.Installed, result.Status);
+            Assert.Empty(result.InstalledModIds);
+            Assert.Equal(["jyxr-wanqian"], result.UpgradedModIds);
+        }
+
+        Assert.Equal("archive-3.96.11", File.ReadAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt")));
+        Assert.True(File.Exists(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-base", "user-note.txt")));
+        Assert.False(BundledModInstaller.NeedsArchiveInitialization(manifestEntries, dataRoot));
+
+        // Higher user-installed version (3.96.12) must never be downgraded by archive 3.96.11
+        CreateValidMod(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian"), "jyxr-wanqian", "game", version: "3.96.12");
+        File.WriteAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt"), "user-3.96.12");
+        Assert.False(BundledModInstaller.NeedsArchiveInitialization(manifestEntries, dataRoot));
+        using (var fs = File.OpenRead(zipPath))
+        {
+            var noDowngrade = BundledModInstaller.EnsureInitializedFromArchive(fs, dataRoot);
+            Assert.Equal(BundledModInstallStatus.AlreadyInitialized, noDowngrade.Status);
+            Assert.Empty(noDowngrade.UpgradedModIds);
+        }
+        Assert.Equal("user-3.96.12", File.ReadAllText(Path.Combine(dataRoot.ModsDirectoryPath, "jyxr-wanqian", "data", "marker.txt")));
+    }
+
     private static void CreateValidMod(
         string modDirectory,
         string modId,
         string modType,
-        IReadOnlyList<string>? dependencies = null)
+        IReadOnlyList<string>? dependencies = null,
+        string version = "1.0.0")
     {
         Directory.CreateDirectory(Path.Combine(modDirectory, "data"));
         var saveImpact = string.Equals(modType, "game", StringComparison.Ordinal) ? "structural" : "gameplay";
@@ -243,7 +341,7 @@ public sealed class BundledModInstallerTests : IDisposable
             {
               "id": "{{modId}}",
               "name": "{{modId}}",
-              "version": "1.0.0",
+              "version": "{{version}}",
               "type": "{{modType}}",
               "dependencies": {{depsJson}},
               "saveImpact": "{{saveImpact}}"

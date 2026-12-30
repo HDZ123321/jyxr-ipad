@@ -2059,7 +2059,7 @@ public sealed class WanqianResourcePackTests
     public async Task WanqianV3968DeepAudit_AffixedEquipmentSynthesisDeadEndMapsMissingBuffsItemTargetAndFeedbackWork()
     {
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("3.96.10", loadout.PrimaryMod.Manifest.Version);
+        Assert.Equal("3.96.11", loadout.PrimaryMod.Manifest.Version);
 
         var host = new ScriptedChoiceHost();
         var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(2026));
@@ -2176,7 +2176,7 @@ public sealed class WanqianResourcePackTests
     public async Task WanqianV3969DeepAudit_ZeroAffixSaveSelfHealNextRoundIdCollisionCharacterAliasesTrialAoyiAndCombatFixesWork()
     {
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("3.96.10", loadout.PrimaryMod.Manifest.Version);
+        Assert.Equal("3.96.11", loadout.PrimaryMod.Manifest.Version);
 
         var host = new ScriptedChoiceHost();
         var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(3969));
@@ -2299,7 +2299,7 @@ public sealed class WanqianResourcePackTests
     public async Task WanqianV39610DeepAudit_AffixRoundScalingReplaceSameCategoryConsoleCustomRefineAndHighRoundSafetyWork()
     {
         var loaded = LoadWanqianMod(out var loadout);
-        Assert.Equal("3.96.10", loadout.PrimaryMod.Manifest.Version);
+        Assert.Equal("3.96.11", loadout.PrimaryMod.Manifest.Version);
 
         var host = new ScriptedChoiceHost();
         var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(39610));
@@ -2488,6 +2488,59 @@ public sealed class WanqianResourcePackTests
         var dummyBattle = session.BattleService.BuildBattleState(new OrdinaryBattleRequest("测试木头人", ["主角"]));
         var dummyUnit = dummyBattle.Units.First(u => u.Character.Definition.Id == "测试木头人");
         Assert.InRange(dummyUnit.MaxHp, 1, 1_000_000_000);
+    }
+
+    [Fact]
+    public async Task WanqianV39611DeepAudit_ItemTagCoverageBoosterFragmentSynthesisAndHudHeroEntranceWork()
+    {
+        var loaded = LoadWanqianMod(out var loadout);
+        Assert.Equal("3.96.11", loadout.PrimaryMod.Manifest.Version);
+
+        var allItems = loaded.Repository.Items.Values.ToArray();
+
+        // 1. Every item in all tag-filtered categories must have >= 1 resolved tag (zero invisible items on sub-tag filter!)
+        foreach (var itemType in new[] { ItemType.Equipment, ItemType.SkillBook, ItemType.Consumable, ItemType.Booster, ItemType.Utility })
+        {
+            var untagged = allItems
+                .Where(i => i.Type == itemType && i.Tags.Count == 0)
+                .Select(i => i.Id)
+                .ToArray();
+            Assert.True(untagged.Length == 0, $"ItemType.{itemType} has untagged items: {string.Join(", ", untagged.Take(10))}");
+        }
+
+        // 2. Every real weapon (except utility tool 虚空背包) has a weapon.* sub-tag
+        var weaponsWithoutSubTag = allItems
+            .OfType<Game.Core.Definitions.EquipmentDefinition>()
+            .Where(e => e.SlotType == EquipmentSlotType.Weapon && e.Id != "虚空背包")
+            .Where(e => !e.Tags.Any(t => t.Id.StartsWith("weapon.", StringComparison.Ordinal)))
+            .Select(e => e.Id)
+            .ToArray();
+        Assert.Empty(weaponsWithoutSubTag);
+
+        // 3. Key spot-checks across previously untagged items
+        Assert.Contains(loaded.Repository.GetItem("傲寒六诀-天下会专属").Tags, static t => t.Id == "skill_book.daofa");
+        Assert.Contains(loaded.Repository.GetItem("九天造化丹").Tags, static t => t.Id == "restore_hp");
+        Assert.Contains(loaded.Repository.GetItem("九天造化丹").Tags, static t => t.Id == "restore_mp");
+        Assert.Contains(loaded.Repository.GetItem("七星黄腊丹").Tags, static t => t.Id == "detoxify");
+        Assert.Contains(loaded.Repository.GetItem("千珍汤").Tags, static t => t.Id == "max_hp");
+        Assert.Contains(loaded.Repository.GetItem("千珍汤").Tags, static t => t.Id == "max_mp");
+        Assert.Contains(loaded.Repository.GetItem("血炼石").Tags, static t => t.Id == "utility.material");
+        Assert.Contains(loaded.Repository.GetItem("控制台密卷").Tags, static t => t.Id == "utility.tool");
+
+        // 4. Reclassified tianguan fragments (previously type=booster with empty useEffects) now synthesize cleanly!
+        var hsFrag1 = loaded.Repository.GetItem("恒山之战碎片一");
+        Assert.Equal(ItemType.Utility, hsFrag1.Type);
+        Assert.Contains(hsFrag1.Tags, static t => t.Id == "utility.fragment");
+
+        var host = new ScriptedChoiceHost();
+        var session = new GameSession(new GameState(), loaded.Repository, host, config: loaded.Config, randomService: new SeededRandom(39611));
+        host.Session = session;
+        session.SessionFlowService.StartNewGame();
+        var entry1 = session.InventoryService.AddItem("恒山之战碎片一", 1);
+        session.InventoryService.AddItem("恒山之战碎片二", 1);
+        var useRes = await session.ItemUseService.UseAsync(entry1, "主角");
+        Assert.True(useRes.Success);
+        Assert.Equal(1, CountInv(session, "天关.恒山之战"));
     }
 
     private static int CountInv(GameSession session, string itemId) =>
